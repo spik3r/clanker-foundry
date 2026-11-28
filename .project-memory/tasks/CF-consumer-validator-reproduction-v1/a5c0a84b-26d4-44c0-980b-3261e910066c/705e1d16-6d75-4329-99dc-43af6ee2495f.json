@@ -1,0 +1,34 @@
+{
+  "formatVersion": 2,
+  "eventId": "705e1d16-6d75-4329-99dc-43af6ee2495f",
+  "runId": "a5c0a84b-26d4-44c0-980b-3261e910066c",
+  "kind": "start",
+  "parents": [
+    "8d705ce9-2663-4354-a774-6e3653b47bfa"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-validator-reproduction-v1",
+    "path": "tasks/CF-consumer-validator-reproduction-v1-guide.md",
+    "revision": "86659f5f8c0b4d89c0f738e80be2c96a0d55b291",
+    "blob": "73f73dc85f63a7cd2d9e608caa730f04cffad202",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8f0ba87c0a3885ea44413971d2d5ca5ba6e796b01103be04b22f4a2187f2a2ae"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-consumer-editorial-proof",
+  "pullRequest": null,
+  "at": "2026-11-28T14:05:32.742Z",
+  "summary": "Integrate the verifier regression under existing Node 24 validation and distinguish pinned browser harness from suite inventory",
+  "next": "Verify normal validation and bind the new snapshot without touching earlier evidence",
+  "files": [
+    ".github/workflows/validate.yml",
+    "docs/consumer-pipeline-gates.md",
+    "tasks/CF-consumer-validator-reproduction-v1-guide.md",
+    "scripts/verify-consumer-receipt.mjs",
+    "tests/verify-consumer-receipt.test.mjs"
+  ]
+}

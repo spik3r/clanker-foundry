@@ -122,10 +122,14 @@ Use an independently prepared `expected.sha256`, never one copied from the
 receipt under review. Assemble the following facts in this order on each side:
 
 - `revision.txt`: the exact accepted consumer and generator revision records.
+  The browser JavaScript harness is part of the clean pinned consumer
+  revision. Run that harness from the pinned source, not an edited copy.
 - `model.json`: the exact reviewed policy bytes.
 - `foundry-manifest.json`: the verified manifest for the generated Go and
   TypeScript files.
-- `suite.json`: the exact acceptance inventory actually used.
+- `suite.json`: the exact browser acceptance inventory actually used. This is
+  distinct from the frozen Go and TypeScript predicate literals; keep those
+  literal inputs and their results separately.
 - `build.sha256`: the deterministic relative-path checksum inventory of the
   built consumer. Generate the expected inventory from a separate build of
   the accepted revision or use a previously independently frozen inventory.

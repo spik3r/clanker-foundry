@@ -1,0 +1,57 @@
+{
+  "formatVersion": 2,
+  "eventId": "f31ea437-669d-425b-8a74-ec7d09382009",
+  "runId": "a5c0a84b-26d4-44c0-980b-3261e910066c",
+  "kind": "complete",
+  "parents": [
+    "705e1d16-6d75-4329-99dc-43af6ee2495f"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-validator-reproduction-v1",
+    "path": "tasks/CF-consumer-validator-reproduction-v1-guide.md",
+    "revision": "86659f5f8c0b4d89c0f738e80be2c96a0d55b291",
+    "blob": "73f73dc85f63a7cd2d9e608caa730f04cffad202",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8f0ba87c0a3885ea44413971d2d5ca5ba6e796b01103be04b22f4a2187f2a2ae"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-consumer-editorial-proof",
+  "pullRequest": null,
+  "at": "2026-11-28T14:05:46.877Z",
+  "summary": "Add dedicated verifier regression step to existing Node 24 CI and document browser harness identity",
+  "next": "Review exact amended candidate and hosted validation",
+  "files": [
+    ".github/workflows/validate.yml",
+    "docs/consumer-pipeline-gates.md",
+    "tasks/CF-consumer-validator-reproduction-v1-guide.md",
+    "scripts/verify-consumer-receipt.mjs",
+    "tests/verify-consumer-receipt.test.mjs"
+  ],
+  "validation": "Node 24.22.3 exact existing Project Memory test command, new verifier step, scripts/validate.sh and diff whitespace checks passed; underlying verifier and its previously observed consumer controls unchanged",
+  "snapshot": {
+    ".github/workflows/validate.yml": {
+      "blob": "7b5fc07eb78c0d5d546397220ba336be60d62b09",
+      "mode": "100644"
+    },
+    "docs/consumer-pipeline-gates.md": {
+      "blob": "4a36bf4048d43ca3bf2a998095ceead51c2607a8",
+      "mode": "100644"
+    },
+    "tasks/CF-consumer-validator-reproduction-v1-guide.md": {
+      "blob": "afde465e0dedc26709e53f9ee1e41a83543dd47a",
+      "mode": "100644"
+    },
+    "scripts/verify-consumer-receipt.mjs": {
+      "blob": "5b7a668cc01801382d6bfe32ac679a212f2fda23",
+      "mode": "100644"
+    },
+    "tests/verify-consumer-receipt.test.mjs": {
+      "blob": "202473eef4da27d822b59039151fa0110d5913b5",
+      "mode": "100644"
+    }
+  }
+}
