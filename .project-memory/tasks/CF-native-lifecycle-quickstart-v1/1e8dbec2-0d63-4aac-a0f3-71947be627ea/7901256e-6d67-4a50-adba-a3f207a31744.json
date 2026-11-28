@@ -1,0 +1,33 @@
+{
+  "formatVersion": 2,
+  "eventId": "7901256e-6d67-4a50-adba-a3f207a31744",
+  "runId": "1e8dbec2-0d63-4aac-a0f3-71947be627ea",
+  "kind": "checkpoint",
+  "parents": [
+    "aafa6239-bb4e-4643-892a-d96dd86736ca"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-native-lifecycle-quickstart-v1",
+    "path": "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+    "revision": "16c8a68c39d479b25abbb5991416f39f1c551960",
+    "blob": "49c93df927b3aefd8ea257c98bdebb663506d4db",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "879190f9d1e7c75b08c9bf3bcc54b1f69ad87d854b2f32d4403c31e0be8a0514"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/native-lifecycle-quickstart",
+  "pullRequest": null,
+  "at": "2026-11-28T17:36:26.093Z",
+  "summary": "Independent cold run found that native replay retains an archive digest but no inspectable source; add optional archive export and digest comparison in the linked existing guide",
+  "next": "Run the updated docs against fresh caches including deliberate wrong binding",
+  "files": [
+    "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+    "README.md",
+    "modeling/lifecycle/revisionreview/acceptance-html.sh",
+    "docs/model-driven-current-workflow.md"
+  ]
+}

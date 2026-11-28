@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "16c8a68c39d479b25abbb5991416f39f1c551960",
+  "id": "CF-native-lifecycle-quickstart-v1",
+  "path": "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+  "blob": "49c93df927b3aefd8ea257c98bdebb663506d4db",
+  "record": "---\nid: CF-native-lifecycle-quickstart-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Make the lifecycle quick-start fail honestly and link the native route\n\n## Implementation claim\n\nKeep the README tutorial explicitly fixed-example only. Fail before announcing\nreports if either tutorial command fails, and build only the disposable\ngenerated tutorial reducer without ambient Git metadata. Add a direct README\nlink from lifecycle adoption to the existing custom proposal workflow. No\nprofile, runner interface, policy, evidence schema or deployment changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+        "id": "CF-native-lifecycle-quickstart-v1",
+        "blob": "49c93df927b3aefd8ea257c98bdebb663506d4db",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

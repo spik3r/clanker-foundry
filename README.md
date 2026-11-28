@@ -43,11 +43,14 @@ From a Foundry checkout, run the bundled lifecycle example with Go 1.27.3,
 Bash and Python 3. The replay uses a disposable copy of the model.
 
 ```bash
-cd modeling/lifecycle
-review_dir="$(mktemp -d)"
-go run ./cmd/foundryreview --tutorial > "$review_dir/unrun.html"
-./revisionreview/acceptance-html.sh > "$review_dir/replay.html"
-printf 'Open the reports in %s\n' "$review_dir"
+(
+  set -euo pipefail
+  cd modeling/lifecycle
+  review_dir="$(mktemp -d)"
+  go run ./cmd/foundryreview --tutorial > "$review_dir/unrun.html"
+  ./revisionreview/acceptance-html.sh > "$review_dir/replay.html"
+  printf 'Open the reports in %s\n' "$review_dir"
+)
 ```
 
 Open the HTML files in your browser. In `unrun.html`, the expectations are
@@ -71,6 +74,10 @@ requirements are correct or the change is approved.
    **not run** and evidence for a different revision **stale**. The renderer
    presents observations; it does not independently authenticate them.
 
+- [Review and run your own lifecycle proposal](docs/model-driven-current-workflow.md):
+  prepare and check your exact model and independent suite, inspect the process
+  view, then explicitly run the candidate-bound Go replay. The HTML tutorial
+  above runs only the bundled example.
 - [Consumer gates and Mement0rq article pilot](docs/consumer-pipeline-gates.md):
   pin the generator, check generated diagrams, then verify real browser outcomes.
 - [Kai’s homepage and blog link](https://blog.kaitait.com/dev/thoughts/2026/11/28/i-only-wanted-to-add-a-link.html):

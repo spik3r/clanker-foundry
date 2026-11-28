@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "aafa6239-bb4e-4643-892a-d96dd86736ca",
+  "runId": "1e8dbec2-0d63-4aac-a0f3-71947be627ea",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-native-lifecycle-quickstart-v1",
+    "path": "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+    "revision": "16c8a68c39d479b25abbb5991416f39f1c551960",
+    "blob": "49c93df927b3aefd8ea257c98bdebb663506d4db",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "879190f9d1e7c75b08c9bf3bcc54b1f69ad87d854b2f32d4403c31e0be8a0514"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/native-lifecycle-quickstart",
+  "pullRequest": null,
+  "at": "2026-11-28T17:35:58.465Z",
+  "summary": "Fix the independently reproduced false-success tutorial and expose existing custom native workflow",
+  "next": "Verify exact cold-start and failed tutorial behavior",
+  "files": [
+    "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+    "README.md",
+    "modeling/lifecycle/revisionreview/acceptance-html.sh"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "7afa62f1-2d44-4b79-b8e6-50571b245c94",
+  "runId": "1e8dbec2-0d63-4aac-a0f3-71947be627ea",
+  "kind": "complete",
+  "parents": [
+    "7901256e-6d67-4a50-adba-a3f207a31744"
+  ],
+  "sequence": 2,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-native-lifecycle-quickstart-v1",
+    "path": "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+    "revision": "16c8a68c39d479b25abbb5991416f39f1c551960",
+    "blob": "49c93df927b3aefd8ea257c98bdebb663506d4db",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "879190f9d1e7c75b08c9bf3bcc54b1f69ad87d854b2f32d4403c31e0be8a0514"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/native-lifecycle-quickstart",
+  "pullRequest": null,
+  "at": "2026-11-28T17:37:56.570Z",
+  "summary": "Make bundled tutorial fail honestly and preserve inspectable generated code beside the native replay",
+  "next": "Review local patch; no remote write",
+  "files": [
+    "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+    "README.md",
+    "modeling/lifecycle/revisionreview/acceptance-html.sh",
+    "docs/model-driven-current-workflow.md"
+  ],
+  "validation": "Exact README Bash passed from cold cache in provider /tmp and produced same nonempty HTML in ordinary temp; injected candidate build error returned 42 with no success message. Exact workflow from fresh cache compiled and matched 9/9, archive matched native receipt; altered archive, altered suite bytes, and unmatched receipt each refused before writing Go. scripts/validate.sh passed (optional skills-ref unavailable); git diff --check passed.",
+  "snapshot": {
+    "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md": {
+      "blob": "49c93df927b3aefd8ea257c98bdebb663506d4db",
+      "mode": "100644"
+    },
+    "README.md": {
+      "blob": "1f9fc6ada7eff1dc906a62ba0bc091feb3caf71e",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/revisionreview/acceptance-html.sh": {
+      "blob": "b1bbc9ba6195b2f4e0fe8cd27d00359dea972b08",
+      "mode": "100755"
+    },
+    "docs/model-driven-current-workflow.md": {
+      "blob": "64cfa799e89f9a3f03422b56de89cb24b14682f3",
+      "mode": "100644"
+    }
+  }
+}
