@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "0daad6c8-ca0a-4ee6-b73f-8d5c8b4c16e4",
+  "runId": "dad9b954-26ed-422d-889b-4964d81ef6b0",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-validator-reproduction-v1",
+    "path": "tasks/CF-consumer-validator-reproduction-v1-guide.md",
+    "revision": "86659f5f8c0b4d89c0f738e80be2c96a0d55b291",
+    "blob": "73f73dc85f63a7cd2d9e608caa730f04cffad202",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8f0ba87c0a3885ea44413971d2d5ca5ba6e796b01103be04b22f4a2187f2a2ae"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-consumer-editorial-proof",
+  "pullRequest": null,
+  "at": "2026-11-28T14:00:00.212Z",
+  "summary": "Make the existing Go and TypeScript consumer checks reproducible without a new gate tool",
+  "next": "Verify a maintained consumer and pin refusal",
+  "files": [
+    "docs/consumer-pipeline-gates.md",
+    "tasks/CF-consumer-validator-reproduction-v1-guide.md"
+  ]
+}

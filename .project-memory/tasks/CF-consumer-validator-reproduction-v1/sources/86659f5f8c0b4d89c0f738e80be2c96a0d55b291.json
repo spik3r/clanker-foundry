@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "86659f5f8c0b4d89c0f738e80be2c96a0d55b291",
+  "id": "CF-consumer-validator-reproduction-v1",
+  "path": "tasks/CF-consumer-validator-reproduction-v1-guide.md",
+  "blob": "73f73dc85f63a7cd2d9e608caa730f04cffad202",
+  "record": "---\nid: CF-consumer-validator-reproduction-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Make dual-language consumer proof repeatable\n\n## Implementation claim\n\nDocument one reusable pinned consumer gate for the existing JSON boolean\nprofile: model and generated Go/TypeScript identities, actual consumer\nchecks, independent literals, and a falsifiable stale artifact control.\nReuse current Foundry tools and the offline review format as written;\nno new commands, schemas, application changes, or deployment.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-consumer-validator-reproduction-v1-guide.md",
+        "id": "CF-consumer-validator-reproduction-v1",
+        "blob": "73f73dc85f63a7cd2d9e608caa730f04cffad202",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

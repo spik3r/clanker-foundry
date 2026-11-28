@@ -43,6 +43,8 @@ jobs:
           node-version: '24'
       - name: Test Project Memory lifecycle rules
         run: node --test tests/project-memory.test.mjs tests/project-memory-workflow.test.mjs
+      - name: Test consumer receipt binding
+        run: node --test tests/verify-consumer-receipt.test.mjs
       - name: Verify committed pull-request lifecycle evidence
         if: github.event_name == 'pull_request'
         env:
