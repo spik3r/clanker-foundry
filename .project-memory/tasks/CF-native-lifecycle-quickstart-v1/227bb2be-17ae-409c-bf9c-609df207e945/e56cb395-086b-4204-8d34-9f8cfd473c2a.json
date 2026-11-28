@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "e56cb395-086b-4204-8d34-9f8cfd473c2a",
+  "runId": "227bb2be-17ae-409c-bf9c-609df207e945",
+  "kind": "complete",
+  "parents": [
+    "fd8551a2-46c9-4fb0-840b-148fc62b0736"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-native-lifecycle-quickstart-v1",
+    "path": "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+    "revision": "16c8a68c39d479b25abbb5991416f39f1c551960",
+    "blob": "49c93df927b3aefd8ea257c98bdebb663506d4db",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "879190f9d1e7c75b08c9bf3bcc54b1f69ad87d854b2f32d4403c31e0be8a0514"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/native-lifecycle-quickstart",
+  "pullRequest": null,
+  "at": "2026-11-28T17:39:30.797Z",
+  "summary": "Bind all three reviewed originals, require confirmed native completion and preserve prior export output",
+  "next": "Independent final review; no remote write",
+  "files": [
+    "docs/model-driven-current-workflow.md"
+  ],
+  "validation": "Exact documented path under fresh Go cache: 9/9 and generated archive matched native digest. Manifest, suite and archive mutations plus each of six unsuccessful native status fields refused before code extraction. Repeated optional block failed without changing prior export. scripts/validate.sh and git diff --check passed.",
+  "snapshot": {
+    "docs/model-driven-current-workflow.md": {
+      "blob": "c11e67b231a28a0b207b7a8142ebce9a42c6309b",
+      "mode": "100644"
+    }
+  }
+}

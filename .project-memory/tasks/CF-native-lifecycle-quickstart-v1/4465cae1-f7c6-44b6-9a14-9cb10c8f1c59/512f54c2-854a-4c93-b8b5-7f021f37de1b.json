@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "512f54c2-854a-4c93-b8b5-7f021f37de1b",
+  "runId": "4465cae1-f7c6-44b6-9a14-9cb10c8f1c59",
+  "kind": "complete",
+  "parents": [
+    "a4aed776-1a9f-40d1-a4e5-01376669112e"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-native-lifecycle-quickstart-v1",
+    "path": "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+    "revision": "16c8a68c39d479b25abbb5991416f39f1c551960",
+    "blob": "49c93df927b3aefd8ea257c98bdebb663506d4db",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "879190f9d1e7c75b08c9bf3bcc54b1f69ad87d854b2f32d4403c31e0be8a0514"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/native-lifecycle-quickstart",
+  "pullRequest": null,
+  "at": "2026-11-28T17:39:50.684Z",
+  "summary": "Record one complete final snapshot for the combined tutorial and archive handoff",
+  "next": "Independent final review; no remote write",
+  "files": [
+    "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md",
+    "README.md",
+    "modeling/lifecycle/revisionreview/acceptance-html.sh",
+    "docs/model-driven-current-workflow.md"
+  ],
+  "validation": "Unchanged README/tutorial patch passed exact fresh-cache fence under ambient /tmp and normal temp with identical nonempty reports; injected child exit 42 did not announce success. Final native documentation cold matched 9/9 and exact archive; altered manifest, suite and archive and six invalid native status values refused before extraction; duplicate invocation preserved existing outputs. scripts/validate.sh and git diff --check passed. Optional skills-ref not installed.",
+  "snapshot": {
+    "tasks/CF-native-lifecycle-quickstart-v1-cold-entrypoint.md": {
+      "blob": "49c93df927b3aefd8ea257c98bdebb663506d4db",
+      "mode": "100644"
+    },
+    "README.md": {
+      "blob": "1f9fc6ada7eff1dc906a62ba0bc091feb3caf71e",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/revisionreview/acceptance-html.sh": {
+      "blob": "b1bbc9ba6195b2f4e0fe8cd27d00359dea972b08",
+      "mode": "100755"
+    },
+    "docs/model-driven-current-workflow.md": {
+      "blob": "c11e67b231a28a0b207b7a8142ebce9a42c6309b",
+      "mode": "100644"
+    }
+  }
+}

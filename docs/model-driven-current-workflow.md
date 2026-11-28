@@ -47,7 +47,7 @@ private scratch files; the later execute and rehearsal commands also run generat
 Go. Local execution requires the operator's authority and is not an OS sandbox.
 Keep real proposals and reports private as appropriate.
 
-Run the four fixed-example Bash blocks below in order in the same Bash session.
+Run the fixed-example Bash blocks below in order in the same Bash session.
 Keep its shell options, exported variables and working directory between blocks.
 
 ```bash
@@ -148,6 +148,58 @@ preflight with no candidate start or a behavioral mismatch after execution. Its
 stages and failure codes. A mismatch is a reason to investigate; do not rewrite
 literals from observed output. Abrupt interruption or cleanup failure can leave
 scratch files, and failure after candidate start does not imply rollback.
+
+## Optional: keep the generated Go beside the replay
+
+Native execution removes its private build. To retain inspectable code, export
+the same model and suite separately with [`modelqualify`](../modeling/lifecycle/qualification/README.md).
+Export does not run the suite. Continue after a matching replay from the same
+module and shell. For your own proposal, replace the `INPUT` assignment with
+the directory holding your retained reviewed model, suite and manifest. Use a
+fresh private run: the block refuses to overwrite existing export files.
+
+```bash
+INPUT="$ROOT/skills/model-driven-design/examples"
+if [[ -e "$WORK/candidate.foundry" || -L "$WORK/candidate.foundry" ||
+      -e "$WORK/generated-lifecycle.go" || -L "$WORK/generated-lifecycle.go" ]]; then
+  printf 'Use a fresh private run for the generated export\n' >&2
+  exit 1
+fi
+go build -o "$WORK/modelqualify" ./cmd/modelqualify
+python3 -I - "$INPUT" <<'PY' | "$WORK/modelqualify" export > "$WORK/candidate.foundry"
+import base64, json, pathlib, sys
+inputs = pathlib.Path(sys.argv[1])
+print(json.dumps({key: base64.b64encode((inputs / name).read_bytes()).decode("ascii")
+                  for key, name in (("candidate", "model.json"), ("suite", "suite.json"))}))
+PY
+python3 -I - "$WORK" "$INPUT" <<'PY'
+import hashlib, json, pathlib, sys, zipfile
+work, inputs = map(pathlib.Path, sys.argv[1:])
+sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+archive = work / "candidate.foundry"
+replay = json.loads((work / "replay.json").read_bytes())
+if (replay.get("outcome") != "matched" or replay.get("compilation") != "passed"
+        or replay.get("replay") != "matched" or replay.get("candidateStarted") is not True
+        or type(replay.get("candidateExitCode")) is not int or replay["candidateExitCode"] != 0
+        or replay.get("cleanup") != "removed"):
+    raise SystemExit("A matching native replay with successful compilation and cleanup is required")
+if any(sha(inputs / file) != replay["sources"][key] for file, key in
+       (("model.json", "modelSha256"), ("suite.json", "suiteSha256"),
+        ("manifest.json", "manifestSha256"))):
+    raise SystemExit("Reviewed originals do not match the replay receipt")
+if sha(archive) != replay["archiveSha256"]:
+    raise SystemExit("Exported archive does not match the replay receipt")
+with zipfile.ZipFile(archive) as project:
+    (work / "generated-lifecycle.go").write_bytes(project.read("generated/lifecycle.go"))
+PY
+```
+
+The archive includes the model and suite, not the manifest. The manifest
+check compares your reviewed manifest bytes to the native replay receipt.
+If any check fails, do not attach that run’s output to a replay. Keep the
+archive and native receipt separate: one supplies the generated project, the
+other records what ran. A hash match does not authenticate the host or
+approve the design.
 
 ## Inspect a separate fixed rehearsal carrier
 

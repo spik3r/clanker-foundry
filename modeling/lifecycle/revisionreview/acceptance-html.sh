@@ -18,7 +18,8 @@ cp -R . "$scratch/candidate/"
  "$scratch/modelc" validate >&2
  "$scratch/modelc" generate >&2
  "$scratch/modelc" check >&2
- go build -o "$scratch/acceptance-v2" ./cmd/modelacceptance
+ # The generated copy is not a Git checkout; do not stamp ambient Git metadata.
+ go build -buildvcs=false -o "$scratch/acceptance-v2" ./cmd/modelacceptance
 )
 request() {
  python3 - "$1" "$2" "$3" <<'PY'
