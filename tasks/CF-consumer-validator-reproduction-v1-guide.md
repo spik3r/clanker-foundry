@@ -1,6 +1,6 @@
 ---
 id: CF-consumer-validator-reproduction-v1
-status: in-progress
+status: completed
 owner: Byte
 repositories: [spik3r/clanker-foundry]
 ---
@@ -12,5 +12,5 @@ repositories: [spik3r/clanker-foundry]
 Document one reusable pinned consumer gate for the existing JSON boolean
 profile: model and generated Go/TypeScript identities, actual consumer
 checks, independent literals, and a falsifiable stale artifact control.
-Reuse current Foundry tools and the offline review format as written;
-no new commands, schemas, application changes, or deployment.
+Reuse the offline review format and standard detached checksums. Add only a
+read-only receipt verifier; no new schema, site changes, or deployment.
