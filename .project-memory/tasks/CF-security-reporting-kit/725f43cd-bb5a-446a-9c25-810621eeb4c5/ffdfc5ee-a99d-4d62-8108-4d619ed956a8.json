@@ -1,0 +1,36 @@
+{
+  "formatVersion": 2,
+  "eventId": "ffdfc5ee-a99d-4d62-8108-4d619ed956a8",
+  "runId": "725f43cd-bb5a-446a-9c25-810621eeb4c5",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-reporting-kit",
+    "path": "tasks/CF-security-reporting-kit-defensive-handoffs.md",
+    "revision": "4738961dc9d9ef034bb5788c5c55a9f6399beac9",
+    "blob": "fe27c6d7afee4e810914b0ffb4c43bedd5ef555e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "85db063fbaf3a60eac0dff5e101f14a9724820d0423e20b50f669b864dcdf33a"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/security-reporting-templates",
+  "pullRequest": null,
+  "at": "2026-11-29T23:21:45.214Z",
+  "summary": "Prepare and verify the reporting kit with exact path coverage.",
+  "next": "Apply reviewed documentation and run validation.",
+  "files": [
+    "tasks/CF-security-reporting-kit-defensive-handoffs.md",
+    "templates/README.md",
+    "quickstart.md",
+    "templates/security-reporting/README.md",
+    "templates/security-reporting/evidence-intake.md",
+    "templates/security-reporting/internal-triage.md",
+    "templates/security-reporting/fix-verification.md",
+    "templates/security-reporting/pre-send-review.md",
+    "templates/security-reporting/worked-example.md"
+  ]
+}

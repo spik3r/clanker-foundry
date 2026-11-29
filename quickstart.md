@@ -32,6 +32,9 @@ To use these modes in your own agent, [install or update the skill](README.md#in
 from Foundry's current `main` branch. The detached checkout below is for
 reproducing the generator tutorial; it has the older, plan-only skill.
 
+For structured intake, a one-page internal triage brief, or a fix verification
+note, see the [security reporting kit](templates/security-reporting/README.md).
+
 ## 1. Try a review before changing your project
 
 Use Git, Bash, Python 3 and [Go **1.27.3**](https://go.dev/dl/#go1.27.3) on

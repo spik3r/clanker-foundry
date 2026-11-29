@@ -1,0 +1,42 @@
+# Fictional example: an internal report includes an unnecessary field
+
+This example uses training records only. It does not describe a real system or
+give testing instructions. References are illustrative and are not live links.
+
+## Intake
+
+**Expected:** The export for the training reporting role omits the internal
+review label. **Observed:** A saved sandbox export from the training role
+included that label.
+
+| ID | What it shows | Reference |
+| --- | --- | --- |
+| E-01 | The approved field list omits the review label. | Training spec, approved excerpt |
+| E-02 | One sandbox export includes the label for fictional records. | Redacted training excerpt, 2026-11-27 UTC, approved |
+| E-03 | The label is absent in a reviewed fixed sandbox export. | Training verification record, 2026-11-28 UTC, internal only |
+
+No production, customer data or additional roles were checked.
+
+## Private disclosure draft
+
+**Sandbox report export includes an internal review label.** The approved
+field list omits this label (E-01), but one export in the training environment
+included it (E-02). The evidence covers fictional records in one sandbox role.
+Production exposure and sensitivity are not established; severity is not
+assessed. Please confirm whether the same field allowlist covers other
+export variants. Draft only, not submitted.
+
+## Internal triage brief
+
+**Decision:** Assign the reporting owner to review the field allowlist and
+confirm which variants use it. E-01 and E-02 show a mismatch in one sandbox
+role. No production or customer impact is established. Priority is pending
+triage. Acceptance: the approved sandbox export omits the label and still
+contains the required fields.
+
+## Fix verification note
+
+The reviewed sandbox build omitted the label (E-03). Preservation of all
+required fields was not recorded. Keep the finding open pending that check
+and confirmation of the applicable production versions. Do not describe
+E-03 as a production verification or share it in the private draft.
