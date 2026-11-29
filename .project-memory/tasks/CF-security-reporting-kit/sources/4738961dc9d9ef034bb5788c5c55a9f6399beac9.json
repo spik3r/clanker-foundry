@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "4738961dc9d9ef034bb5788c5c55a9f6399beac9",
+  "id": "CF-security-reporting-kit",
+  "path": "tasks/CF-security-reporting-kit-defensive-handoffs.md",
+  "blob": "fe27c6d7afee4e810914b0ffb4c43bedd5ef555e",
+  "record": "---\nid: CF-security-reporting-kit\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Make completed security observations easier to review and hand off\n\n## Implementation claim\n\nAdd a small Markdown kit for pre-send disclosure review, internal triage and\nfix verification, with a shared evidence intake and one fictional worked\nexample. Link it from the templates index and quickstart. Preserve existing\nreport formats. Accept only already-collected observations and approved\nreferences. No target access, reproduction instructions, exploit generation,\nreport transmission, or public disclosure of real evidence.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-security-reporting-kit-defensive-handoffs.md",
+        "id": "CF-security-reporting-kit",
+        "blob": "fe27c6d7afee4e810914b0ffb4c43bedd5ef555e",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

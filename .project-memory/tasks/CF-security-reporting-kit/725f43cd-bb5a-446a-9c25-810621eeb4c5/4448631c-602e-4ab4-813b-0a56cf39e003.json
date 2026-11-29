@@ -1,0 +1,77 @@
+{
+  "formatVersion": 2,
+  "eventId": "4448631c-602e-4ab4-813b-0a56cf39e003",
+  "runId": "725f43cd-bb5a-446a-9c25-810621eeb4c5",
+  "kind": "complete",
+  "parents": [
+    "ffdfc5ee-a99d-4d62-8108-4d619ed956a8"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-reporting-kit",
+    "path": "tasks/CF-security-reporting-kit-defensive-handoffs.md",
+    "revision": "4738961dc9d9ef034bb5788c5c55a9f6399beac9",
+    "blob": "fe27c6d7afee4e810914b0ffb4c43bedd5ef555e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "85db063fbaf3a60eac0dff5e101f14a9724820d0423e20b50f669b864dcdf33a"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/security-reporting-templates",
+  "pullRequest": null,
+  "at": "2026-11-29T23:21:46.773Z",
+  "summary": "Added evidence intake, disclosure review, triage and fix verification templates with a fictional case.",
+  "next": "Verify normal hosted PR checks.",
+  "files": [
+    "tasks/CF-security-reporting-kit-defensive-handoffs.md",
+    "templates/README.md",
+    "quickstart.md",
+    "templates/security-reporting/README.md",
+    "templates/security-reporting/evidence-intake.md",
+    "templates/security-reporting/internal-triage.md",
+    "templates/security-reporting/fix-verification.md",
+    "templates/security-reporting/pre-send-review.md",
+    "templates/security-reporting/worked-example.md"
+  ],
+  "validation": "Pack validator and whitespace passed. Same independently checked worked example uses only recipient-eligible evidence in disclosure and leaves unverified fix scope open.",
+  "snapshot": {
+    "tasks/CF-security-reporting-kit-defensive-handoffs.md": {
+      "blob": "fe27c6d7afee4e810914b0ffb4c43bedd5ef555e",
+      "mode": "100644"
+    },
+    "templates/README.md": {
+      "blob": "8a5ec3b2f6d34c464d7f4ce491310886f50d22ac",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "a9a1594b54b24368344ad70fa8d2e716c11a390b",
+      "mode": "100644"
+    },
+    "templates/security-reporting/README.md": {
+      "blob": "932eb3b9aa62bdb59d1a151e3c2c31736e26f120",
+      "mode": "100644"
+    },
+    "templates/security-reporting/evidence-intake.md": {
+      "blob": "2130b8a275d251edfd85df6b412cb9a4ddd2964e",
+      "mode": "100644"
+    },
+    "templates/security-reporting/internal-triage.md": {
+      "blob": "33044246024fe7a32de72c79062e5dfd67d77976",
+      "mode": "100644"
+    },
+    "templates/security-reporting/fix-verification.md": {
+      "blob": "cc333f86c44818a4ea64b6831b95cd03d5aede10",
+      "mode": "100644"
+    },
+    "templates/security-reporting/pre-send-review.md": {
+      "blob": "6c8d91d9643b21daa24fd66191338c5d6ea9ca32",
+      "mode": "100644"
+    },
+    "templates/security-reporting/worked-example.md": {
+      "blob": "d705d992b779ae3a155ca3bca850f59850e189c9",
+      "mode": "100644"
+    }
+  }
+}
