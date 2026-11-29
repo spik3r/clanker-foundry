@@ -20,18 +20,27 @@ scenarios separate so they can catch a wrong rule as well as wrong code.
 
 ## 1. Try a review before changing your project
 
-Use Git, Bash, Python 3 and Go **1.27.3** on your PATH. Run this in Bash in a
+Use Git, Bash, Python 3 and [Go **1.27.3**](https://go.dev/dl/#go1.27.3) on
+your PATH. The walkthrough checks the exact Go version before downloading or
+building anything. Run this in Bash in a
 directory where you can create a checkout. It uses a known Foundry commit and
 runs the bundled example locally; it does not install anything globally.
 
 ```bash
-git clone https://github.com/spik3r/clanker-foundry.git
-cd clanker-foundry
-git checkout --detach d5f848b736fd616b016de79e057252bf92a2c348
-FOUNDRY="$(pwd -P)"
+FOUNDRY="$(pwd -P)/clanker-foundry"
 (
   set -euo pipefail
   export GOTOOLCHAIN=local GOWORK=off
+  if ! go_version="$(go env GOVERSION 2>/dev/null)"; then
+    printf 'Cannot find a working Go compiler on PATH. Use Go 1.27.3.\n' >&2
+    exit 1
+  fi
+  if [[ "$go_version" != go1.27.3 ]]; then
+    printf 'Expected Go 1.27.3, found %s. Put Go 1.27.3 first on PATH.\n' "$go_version" >&2
+    exit 1
+  fi
+  git clone https://github.com/spik3r/clanker-foundry.git "$FOUNDRY"
+  git -C "$FOUNDRY" checkout --detach d5f848b736fd616b016de79e057252bf92a2c348
   cd "$FOUNDRY/modeling/lifecycle"
   review_dir="$(mktemp -d)"
   export GOCACHE="$review_dir/go-cache"

@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "876c90f6-f16e-44a9-b5ae-09890fee1166",
+  "runId": "43d94188-d6e9-46c6-b49f-ff6efe597ad7",
+  "kind": "complete",
+  "parents": [
+    "dcc8e8fa-4c25-4bac-91cb-22864fd22f6f"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-toolchain-v1",
+    "path": "tasks/CF-quickstart-toolchain-v1-actionable-prerequisite.md",
+    "revision": "e0d068fe1283131f323d48137c5e0362c0ed84d5",
+    "blob": "cccb99aad58509571f54fd8ddc37480f78cb6e97",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "ac918775736f5a91a7749f47188b8a38ae5effadac7b55eb207148afab9ba6ae"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-quickstart-go-preflight",
+  "pullRequest": null,
+  "at": "2026-11-29T03:38:55.514Z",
+  "summary": "Added actionable Go preflight and official version link",
+  "next": "Open doc PR for hosted checks",
+  "files": [
+    "quickstart.md",
+    "tasks/CF-quickstart-toolchain-v1-actionable-prerequisite.md"
+  ],
+  "validation": "Exact Bash blocks: non-Go binary and Go 1.27.4 report actionable exit 1 before clone; real Go 1.27.3 both runs passed from fresh clone, lifecycle HTML and validator generation/check; scripts/validate.sh and diff check passed",
+  "snapshot": {
+    "quickstart.md": {
+      "blob": "eca187a57be16eb3e4e3aaeded0a09aaddcc4709",
+      "mode": "100644"
+    },
+    "tasks/CF-quickstart-toolchain-v1-actionable-prerequisite.md": {
+      "blob": "cccb99aad58509571f54fd8ddc37480f78cb6e97",
+      "mode": "100644"
+    }
+  }
+}
