@@ -18,6 +18,16 @@ run independent acceptance tests → review the evidence**. The model defines
 the rule; the acceptance scenarios define what a user should see. Keep the
 scenarios separate so they can catch a wrong rule as well as wrong code.
 
+## Turn rough notes into a draft
+
+With the [brain-dump distiller](skills/braindump-distiller/README.md) available
+in your agent, paste your sanitised notes into a private chat and ask for a
+“short professional summary” or a “private bug bounty report draft.” Use the
+latter to organise existing observations and evidence, not to run new tests
+or submit a report. See the [worked example](skills/braindump-distiller/assets/notes-to-draft-example.md)
+for the same notes in both formats. This is an optional agent writing skill,
+not deterministic code generation.
+
 ## 1. Try a review before changing your project
 
 Use Git, Bash, Python 3 and [Go **1.27.3**](https://go.dev/dl/#go1.27.3) on

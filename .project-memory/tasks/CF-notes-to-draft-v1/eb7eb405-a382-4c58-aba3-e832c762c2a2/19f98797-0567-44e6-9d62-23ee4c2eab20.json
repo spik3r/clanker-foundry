@@ -1,0 +1,57 @@
+{
+  "formatVersion": 2,
+  "eventId": "19f98797-0567-44e6-9d62-23ee4c2eab20",
+  "runId": "eb7eb405-a382-4c58-aba3-e832c762c2a2",
+  "kind": "complete",
+  "parents": [
+    "df2a6e64-b8dd-4c81-b4ec-75478870f0b1"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-notes-to-draft-v1",
+    "path": "tasks/CF-notes-to-draft-v1-brain-dump-reports.md",
+    "revision": "fa8eaf4c62d3464bbfbce662f1d578a3bec90b58",
+    "blob": "625bb4186754357daac7c91e730f56753dc2ca4a",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e5b854d208da574c14a81dd4692dbbd9e86e2951069b46674ec609c85a523340"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/brain-dump-report-drafts",
+  "pullRequest": null,
+  "at": "2026-11-29T12:48:44.835Z",
+  "summary": "Added summary and private defensive disclosure modes with a synthetic example and quickstart",
+  "next": "Review exact GitHub PR and wait for CI; no external report is created or submitted",
+  "files": [
+    "tasks/CF-notes-to-draft-v1-brain-dump-reports.md",
+    "skills/braindump-distiller/SKILL.md",
+    "skills/braindump-distiller/README.md",
+    "skills/braindump-distiller/assets/notes-to-draft-example.md",
+    "quickstart.md"
+  ],
+  "validation": "scripts/validate.sh passed (optional skills-ref not installed); git diff --check and staged equivalent passed; Node assertions confirmed unchanged planning procedure and checked both example outputs, evidence references, missing attachment and unrated severity",
+  "snapshot": {
+    "tasks/CF-notes-to-draft-v1-brain-dump-reports.md": {
+      "blob": "625bb4186754357daac7c91e730f56753dc2ca4a",
+      "mode": "100644"
+    },
+    "skills/braindump-distiller/SKILL.md": {
+      "blob": "6c004412449535f38af7eeb53f366d1b92ff6e5b",
+      "mode": "100644"
+    },
+    "skills/braindump-distiller/README.md": {
+      "blob": "67cdfe175049cfa4e777e56c5ec39dcc5767ee4d",
+      "mode": "100644"
+    },
+    "skills/braindump-distiller/assets/notes-to-draft-example.md": {
+      "blob": "96b0a476455db61a77f7e11089dce169865d550c",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "f676d4bf8b18e688f1b0a4fdb182e6c3629f6bfb",
+      "mode": "100644"
+    }
+  }
+}

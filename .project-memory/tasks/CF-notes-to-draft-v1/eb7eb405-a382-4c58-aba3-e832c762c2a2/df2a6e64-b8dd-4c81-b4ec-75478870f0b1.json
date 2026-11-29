@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "df2a6e64-b8dd-4c81-b4ec-75478870f0b1",
+  "runId": "eb7eb405-a382-4c58-aba3-e832c762c2a2",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-notes-to-draft-v1",
+    "path": "tasks/CF-notes-to-draft-v1-brain-dump-reports.md",
+    "revision": "fa8eaf4c62d3464bbfbce662f1d578a3bec90b58",
+    "blob": "625bb4186754357daac7c91e730f56753dc2ca4a",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e5b854d208da574c14a81dd4692dbbd9e86e2951069b46674ec609c85a523340"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/brain-dump-report-drafts",
+  "pullRequest": null,
+  "at": "2026-11-29T12:48:42.751Z",
+  "summary": "Integrate and verify notes-to-draft documentation from the pinned public-safe task",
+  "next": "Apply the reviewed skill, inspect actual outputs and run the repository validator",
+  "files": [
+    "tasks/CF-notes-to-draft-v1-brain-dump-reports.md",
+    "skills/braindump-distiller/SKILL.md",
+    "skills/braindump-distiller/README.md",
+    "skills/braindump-distiller/assets/notes-to-draft-example.md",
+    "quickstart.md"
+  ]
+}
