@@ -1,14 +1,16 @@
 # braindump-distiller
 
-Turns unstructured notes, requirements, or ideas into an actionable plan with a clear
-goal, ordered small tasks, assumptions, risks, and questions to resolve. It returns
-Markdown by default and can create an interactive HTML checklist when requested.
+Turns unstructured notes into a plan, a short professional summary, or a private
+defensive disclosure draft. The writing modes use the supplied evidence and leave
+unknowns explicit; they do not perform an investigation.
 
 ## When to use
 
-Use when the user needs to organise a brain-dump, decide where to start, or break a
-messy idea into a plan. It is a planning aid, not an implementation or architecture
-review workflow.
+Use when you want to organise a brain dump, explain work already done, or prepare
+a draft for human review. For example: “Turn these notes into a short professional
+summary,” or “Draft a private bug bounty report from these notes. Keep the
+observed impact separate from possibilities.” Paste sanitised notes into a
+private conversation with the skill available.
 
 ## Output
 

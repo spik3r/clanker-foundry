@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "fa8eaf4c62d3464bbfbce662f1d578a3bec90b58",
+  "id": "CF-notes-to-draft-v1",
+  "path": "tasks/CF-notes-to-draft-v1-brain-dump-reports.md",
+  "blob": "625bb4186754357daac7c91e730f56753dc2ca4a",
+  "record": "---\nid: CF-notes-to-draft-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Add read-only notes-to-draft modes to the brain-dump distiller\n\n## Implementation claim\n\nExtend the existing distiller and its quickstart with an explicit professional\nsummary mode and a private defensive disclosure draft mode. Keep default plan\nand HTML behavior intact. Use synthetic examples, distinguish observations\nfrom unverified claims, redact private information, and require human review.\nDo not add target access, scanning, reproduction, or submission.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-notes-to-draft-v1-brain-dump-reports.md",
+        "id": "CF-notes-to-draft-v1",
+        "blob": "625bb4186754357daac7c91e730f56753dc2ca4a",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
