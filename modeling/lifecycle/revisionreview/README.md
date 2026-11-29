@@ -135,7 +135,10 @@ go run ./cmd/foundryreview --tutorial > /tmp/lifecycle-unrun.html
 
 The first command makes the check-only distinction visible; the second replays
 the original independent literals with revision-bound native reducers in a
-disposable directory. Neither changes the checked-in model, suites or manifests.
+disposable directory and passes their replay receipts to the renderer.
+`foundryreview --tutorial` checks supplied receipts against the tutorial
+fixtures; it does not execute the reducers. Neither command changes the
+checked-in model, suites or manifests.
 Open the resulting HTML directly. The report contains the two process
 projections, the native v3 change/trace/suite evidence with digests, and
 baseline/candidate acceptance examples. UR-101 stays **unlinked** even when
@@ -143,11 +146,22 @@ both replays match. Matching describes consistency with the supplied fixture,
 not correctness of the requirement, an authenticated execution, or approval.
 
 For another consumer, `foundryreview EVIDENCE_JSON` renders the same view for
-`foundry-review-evidence/v1`. It presents caller-supplied observations without
-authenticating them; consumer adapters must verify revision/fixture binding
-before they claim matching or divergent execution. The lifecycle fixture displays revision-bound SVG projections as inert images. Text, including source refs
-and embedded native reports, is HTML-escaped. The view runs no JavaScript and
-loads no remote resources.
+`foundry-review-evidence/v1`. It labels a packet's matching or divergent
+observations as reported by the caller. It checks the packet's declarations,
+but does not compare the reported digests with external files, verify a
+consumer receipt or run the consumer's tests.
+
+To reproduce a result, start from the pinned consumer and Foundry revisions.
+Follow [the consumer receipt check](../../../docs/consumer-pipeline-gates.md#reject-a-passing-receipt-from-the-wrong-build)
+to compare the receipt with independently recorded build and input identities.
+Then run the consumer's own [behaviour check](../../../docs/consumer-pipeline-gates.md)
+against that build. Matching receipt bytes do not establish that the
+application behaved as expected. If the behaviour check was unavailable, do
+not report a passing result.
+
+The lifecycle fixture displays revision-bound SVG projections as inert images.
+Text, including source refs and embedded native reports, is HTML-escaped. The
+view runs no JavaScript and loads no remote resources.
 
 The HTML uses [Tesserae Slate](https://github.com/spik3r/tesserae/blob/7e1ede50508427d9d01f45ce42c3028423787443/themes/tokens.css)
 for light and dark colours. The report follows the viewer’s system or browser

@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "4445d43c04b4377c052f49c3caecc96fac870937",
+  "id": "CF-review-consumer-observation-labels-v1",
+  "path": "tasks/CF-review-consumer-observation-labels-v1-offline.md",
+  "blob": "8ac177b26409bb8e037a7ef81d0cc013461d8d30",
+  "record": "---\nid: CF-review-consumer-observation-labels-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Label consumer-reported observations in offline Foundry review\n\n## Implementation claim\n\nClarify the trust boundary of the existing offline `foundryreview` consumer\npacket. Label caller-reported results and explain which external artefacts\nand verdicts the renderer does not independently verify. Document how to\nrepeat the byte-identity and runtime checks outside the renderer. Add focused\ntests for reported outcomes, refusal of invalid bindings and the native path.\n\nScope: this task record, `modeling/lifecycle/cmd/foundryreview/main.go`,\n`modeling/lifecycle/cmd/foundryreview/main_test.go` and\n`modeling/lifecycle/revisionreview/README.md`. Keep the v1 packet and validation\nunchanged, preserve the native tutorial, and do not expose raw log URLs,\nadd new generators or implement a policy projection.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-review-consumer-observation-labels-v1-offline.md",
+        "id": "CF-review-consumer-observation-labels-v1",
+        "blob": "8ac177b26409bb8e037a7ef81d0cc013461d8d30",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

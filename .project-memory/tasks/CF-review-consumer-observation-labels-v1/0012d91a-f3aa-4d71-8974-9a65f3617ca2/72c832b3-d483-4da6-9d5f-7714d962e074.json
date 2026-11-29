@@ -1,0 +1,28 @@
+{
+  "formatVersion": 2,
+  "eventId": "72c832b3-d483-4da6-9d5f-7714d962e074",
+  "runId": "0012d91a-f3aa-4d71-8974-9a65f3617ca2",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-consumer-observation-labels-v1",
+    "path": "tasks/CF-review-consumer-observation-labels-v1-offline.md",
+    "revision": "4445d43c04b4377c052f49c3caecc96fac870937",
+    "blob": "8ac177b26409bb8e037a7ef81d0cc013461d8d30",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "56799f5f20d5fc9a55fff8b0c3f7361f0a90aeded9fb06bf5a19cb4652085883"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/label-external-review-outcomes",
+  "pullRequest": null,
+  "at": "2026-11-29T00:21:26.103Z",
+  "summary": "Label external outcomes as reported without changing their accepted inputs or replacing native evidence.",
+  "next": "Implement and run the CLI and repository checks.",
+  "files": [
+    "tasks/CF-review-consumer-observation-labels-v1-offline.md,modeling/lifecycle/cmd/foundryreview/main.go,modeling/lifecycle/cmd/foundryreview/main_test.go,modeling/lifecycle/revisionreview/README.md"
+  ]
+}
