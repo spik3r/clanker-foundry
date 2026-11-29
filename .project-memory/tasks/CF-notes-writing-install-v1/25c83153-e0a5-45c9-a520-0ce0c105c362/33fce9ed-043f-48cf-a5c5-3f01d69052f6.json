@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "33fce9ed-043f-48cf-a5c5-3f01d69052f6",
+  "runId": "25c83153-e0a5-45c9-a520-0ce0c105c362",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-notes-writing-install-v1",
+    "path": "tasks/CF-notes-writing-install-v1-quickstart-guidance.md",
+    "revision": "4f4d2bedfd9eb549e27674e42f9e770af7380525",
+    "blob": "285383fb5f305eb78ad11dd1f4e68e7293b808b7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "66498284f40c42040a723583b7b5ca2aff59057ecc6f527378692624c5d559cf"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/notes-writing-skill-install",
+  "pullRequest": null,
+  "at": "2026-11-29T21:29:40.144Z",
+  "summary": "Clarify which Foundry checkout provides notes writing modes and document their outputs.",
+  "next": "Edit both guides and verify source revisions, links and unchanged tutorial.",
+  "files": [
+    "tasks/CF-notes-writing-install-v1-quickstart-guidance.md",
+    "quickstart.md",
+    "skills/braindump-distiller/README.md"
+  ]
+}

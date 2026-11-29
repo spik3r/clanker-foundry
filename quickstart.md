@@ -28,6 +28,10 @@ or submit a report. See the [worked example](skills/braindump-distiller/assets/n
 for the same notes in both formats. This is an optional agent writing skill,
 not deterministic code generation.
 
+To use these modes in your own agent, [install or update the skill](README.md#install-agent-skills)
+from Foundry's current `main` branch. The detached checkout below is for
+reproducing the generator tutorial; it has the older, plan-only skill.
+
 ## 1. Try a review before changing your project
 
 Use Git, Bash, Python 3 and [Go **1.27.3**](https://go.dev/dl/#go1.27.3) on

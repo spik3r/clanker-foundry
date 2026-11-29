@@ -14,8 +14,15 @@ private conversation with the skill available.
 
 ## Output
 
-**Summary**, a phased **Plan**, **Risks**, and a **Next action**. HTML plans use the
-bundled template and retain browser-local checklist progress and notes.
+- **Plan (default):** a summary, phased plan, risks and next action. HTML plans
+  use the bundled template and retain browser-local checklist progress and notes.
+- **Short professional summary:** one brief paragraph on what was checked and
+  what came out of it, with key evidence or unknowns when useful.
+- **Private disclosure draft:** scope, summary, observed evidence, impact and
+  open items. Possible impact is kept separate from observed impact. Nothing
+  is submitted.
+
+See the [fictional example in both writing formats](assets/notes-to-draft-example.md).
 
 ## Installation
 
