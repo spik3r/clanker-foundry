@@ -22,9 +22,9 @@ scenarios separate so they can catch a wrong rule as well as wrong code.
 
 With the [brain-dump distiller](skills/braindump-distiller/README.md) available
 in your agent, paste your sanitised notes into a private chat and ask for a
-“short professional summary” or a “private bug bounty report draft.” Use the
-latter to organise existing observations and evidence, not to run new tests
-or submit a report. See the [worked example](skills/braindump-distiller/assets/notes-to-draft-example.md)
+“short professional summary,” a “one-page internal security brief,” or a
+“private bug bounty report draft.” These organise existing observations and
+evidence without running new tests or submitting a report. See the [worked example](skills/braindump-distiller/assets/notes-to-draft-example.md)
 for the same notes in both formats. This is an optional agent writing skill,
 not deterministic code generation.
 

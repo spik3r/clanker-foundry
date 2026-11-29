@@ -7,7 +7,7 @@ Fictional example. No real targets, attachments or reproduction details.
 > Private training environment, sample workspace only. Reviewed the
 > notification settings. Saving with notifications off should keep them
 > off. After reopening settings they displayed as on. E-01 is my redacted
-> comparison screenshot; not attached here. Not sure if an actual
+> comparison screenshot, approved for the fictional programme but not attached here. Not sure if an actual
 > notification went out. Didn't check other workspaces. No severity rating.
 
 ## Short professional summary

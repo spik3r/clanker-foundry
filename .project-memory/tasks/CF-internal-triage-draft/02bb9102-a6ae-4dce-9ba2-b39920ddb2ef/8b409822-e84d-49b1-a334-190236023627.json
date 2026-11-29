@@ -1,0 +1,35 @@
+{
+  "formatVersion": 2,
+  "eventId": "8b409822-e84d-49b1-a334-190236023627",
+  "runId": "02bb9102-a6ae-4dce-9ba2-b39920ddb2ef",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-internal-triage-draft",
+    "path": "tasks/CF-internal-triage-draft-audience-routing.md",
+    "revision": "6ddc9e83cd1bd71adb6f69396e015075e531f1f5",
+    "blob": "677b481eb5af040a69d1cb8e1260e7c68cdab698",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5781f7b5ec8acfcefc01abb66eab6a6b7c527eba61e96da5f978f2eb0f21ed6c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/internal-triage-draft",
+  "pullRequest": null,
+  "at": "2026-11-29T23:37:16.870Z",
+  "summary": "Add explicit internal triage routing and recipient-scoped evidence handling.",
+  "next": "Review and validate the four writing and planning routes.",
+  "files": [
+    "tasks/CF-internal-triage-draft-audience-routing.md",
+    "skills/braindump-distiller/SKILL.md",
+    "skills/braindump-distiller/README.md",
+    "quickstart.md",
+    "templates/security-reporting/README.md",
+    "templates/security-reporting/evidence-intake.md",
+    "templates/security-reporting/worked-example.md",
+    "skills/braindump-distiller/assets/notes-to-draft-example.md"
+  ]
+}

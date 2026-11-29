@@ -15,7 +15,7 @@ same detail.
 
 If you prefer to start with a brain dump, give the
 [distiller](../../skills/braindump-distiller/README.md) sanitised notes and ask
-for a short professional summary or a private bug bounty draft. Use the intake
-to check its evidence references and fill the internal fields yourself or with
-your approved writing tool. These templates do not open tickets, inspect
+for a short professional summary, a one-page internal security brief, or a
+private bug bounty draft. Use the intake to check evidence and sharing
+permissions for the intended recipient before forwarding the draft. These templates do not open tickets, inspect
 attachments, test systems or submit reports.

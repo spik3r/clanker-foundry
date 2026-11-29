@@ -6,7 +6,7 @@
 
 | ID | Observation it supports | Source and UTC time, if known | Restricted reference and share status |
 | --- | --- | --- | --- |
-| E-01 | {{one observation}} | {{source type and collection time, or unknown}} | {{reference only; approved / internal only / not reviewed}} |
+| E-01 | {{one observation}} | {{source type and collection time, or unknown}} | {{reference only; approved for named recipient / internal only / not reviewed}} |
 
 - Confirmed impact: {{effect shown by the available evidence, or not established}}
 - Potential impact: {{hypothesis and what would have to be true, or none noted}}

@@ -1,0 +1,72 @@
+{
+  "formatVersion": 2,
+  "eventId": "3feab5a8-54c8-4e0d-9e6b-7776c5e385ca",
+  "runId": "02bb9102-a6ae-4dce-9ba2-b39920ddb2ef",
+  "kind": "complete",
+  "parents": [
+    "8b409822-e84d-49b1-a334-190236023627"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-internal-triage-draft",
+    "path": "tasks/CF-internal-triage-draft-audience-routing.md",
+    "revision": "6ddc9e83cd1bd71adb6f69396e015075e531f1f5",
+    "blob": "677b481eb5af040a69d1cb8e1260e7c68cdab698",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5781f7b5ec8acfcefc01abb66eab6a6b7c527eba61e96da5f978f2eb0f21ed6c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/internal-triage-draft",
+  "pullRequest": null,
+  "at": "2026-11-29T23:37:46.034Z",
+  "summary": "Added opt-in internal triage drafting and explicit evidence sharing boundaries.",
+  "next": "Check exact PR head and hosted checks.",
+  "files": [
+    "tasks/CF-internal-triage-draft-audience-routing.md",
+    "skills/braindump-distiller/SKILL.md",
+    "skills/braindump-distiller/README.md",
+    "quickstart.md",
+    "templates/security-reporting/README.md",
+    "templates/security-reporting/evidence-intake.md",
+    "templates/security-reporting/worked-example.md",
+    "skills/braindump-distiller/assets/notes-to-draft-example.md"
+  ],
+  "validation": "Pack validator and whitespace passed. Static contract review: unchanged plan workflow, internal audience precedence, fictional eligible and ineligible evidence IDs, owner and date unknowns, and open verification. No model evaluation.",
+  "snapshot": {
+    "tasks/CF-internal-triage-draft-audience-routing.md": {
+      "blob": "677b481eb5af040a69d1cb8e1260e7c68cdab698",
+      "mode": "100644"
+    },
+    "skills/braindump-distiller/SKILL.md": {
+      "blob": "761b037db874b94a9ce0fe3c463ecab2aea3701e",
+      "mode": "100644"
+    },
+    "skills/braindump-distiller/README.md": {
+      "blob": "b5f417b4efd84ab5f83afdda03363f1d035842b1",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "e416b1720702f40eab258b11b46ccaa1debfcb85",
+      "mode": "100644"
+    },
+    "templates/security-reporting/README.md": {
+      "blob": "b355bef886c074ba850e2a2c1f860e40a7c4e6c9",
+      "mode": "100644"
+    },
+    "templates/security-reporting/evidence-intake.md": {
+      "blob": "f89c0886205c40ac005a669c9d2ee9d33362401c",
+      "mode": "100644"
+    },
+    "templates/security-reporting/worked-example.md": {
+      "blob": "a59ad556340b2edb80b2ec88ec19431f7bc8e159",
+      "mode": "100644"
+    },
+    "skills/braindump-distiller/assets/notes-to-draft-example.md": {
+      "blob": "539d5a0bf8a9d94747e84c44091300e4ae13b792",
+      "mode": "100644"
+    }
+  }
+}

@@ -11,8 +11,8 @@ included that label.
 
 | ID | What it shows | Reference |
 | --- | --- | --- |
-| E-01 | The approved field list omits the review label. | Training spec, approved excerpt |
-| E-02 | One sandbox export includes the label for fictional records. | Redacted training excerpt, 2026-11-27 UTC, approved |
+| E-01 | The approved field list omits the review label. | Training spec excerpt, approved for the fictional programme and internal triage team |
+| E-02 | One sandbox export includes the label for fictional records. | Redacted training excerpt, 2026-11-27 UTC, approved for the fictional programme and internal triage team |
 | E-03 | The label is absent in a reviewed fixed sandbox export. | Training verification record, 2026-11-28 UTC, internal only |
 
 No production, customer data or additional roles were checked.
@@ -28,11 +28,16 @@ export variants. Draft only, not submitted.
 
 ## Internal triage brief
 
+**Status:** Verification incomplete. **Owner:** Unassigned. **Next update:**
+Not agreed.
+
 **Decision:** Assign the reporting owner to review the field allowlist and
 confirm which variants use it. E-01 and E-02 show a mismatch in one sandbox
 role. No production or customer impact is established. Priority is pending
 triage. Acceptance: the approved sandbox export omits the label and still
-contains the required fields.
+contains the required fields. The internal verification record E-03 shows the
+label was omitted in one fixed sandbox build. Required-field preservation and
+production coverage are still unverified, so the finding remains open.
 
 ## Fix verification note
 

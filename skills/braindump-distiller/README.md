@@ -1,6 +1,7 @@
 # braindump-distiller
 
-Turns unstructured notes into a plan, a short professional summary, or a private
+Turns unstructured notes into a plan, a short professional summary, an internal security
+triage brief, or a private
 defensive disclosure draft. The writing modes use the supplied evidence and leave
 unknowns explicit; they do not perform an investigation.
 
@@ -8,7 +9,7 @@ unknowns explicit; they do not perform an investigation.
 
 Use when you want to organise a brain dump, explain work already done, or prepare
 a draft for human review. For example: “Turn these notes into a short professional
-summary,” or “Draft a private bug bounty report from these notes. Keep the
+summary,” “Write a one-page internal vulnerability triage brief,” or “Draft a private bug bounty report from these notes. Keep the
 observed impact separate from possibilities.” Paste sanitised notes into a
 private conversation with the skill available.
 
@@ -18,6 +19,8 @@ private conversation with the skill available.
   use the bundled template and retain browser-local checklist progress and notes.
 - **Short professional summary:** one brief paragraph on what was checked and
   what came out of it, with key evidence or unknowns when useful.
+- **Internal security brief:** the decision needed, status, owner, next update,
+  known impact, gaps, and fix acceptance. Unknown fields stay unknown.
 - **Private disclosure draft:** scope, summary, observed evidence, impact and
   open items. Possible impact is kept separate from observed impact. Nothing
   is submitted.

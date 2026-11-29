@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "6ddc9e83cd1bd71adb6f69396e015075e531f1f5",
+  "id": "CF-internal-triage-draft",
+  "path": "tasks/CF-internal-triage-draft-audience-routing.md",
+  "blob": "677b481eb5af040a69d1cb8e1260e7c68cdab698",
+  "record": "---\nid: CF-internal-triage-draft\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Draft an internal security brief from existing notes\n\n## Implementation claim\n\nExtend the existing opt-in writing skill with an internal triage format and\nrecipient-specific evidence handling. Reuse the existing kit's structure and\nfictional case. Preserve the default plan and existing writing purposes.\nNo target access, testing, reproduction, external transmission or disclosure\nof real evidence.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-internal-triage-draft-audience-routing.md",
+        "id": "CF-internal-triage-draft",
+        "blob": "677b481eb5af040a69d1cb8e1260e7c68cdab698",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
