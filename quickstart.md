@@ -118,6 +118,11 @@ contains `validator.go`, `validator.ts` and `foundry-manifest.json`.
 `plan` and `check` don't write project outputs; `generate` does. This
 exercise proves generation and drift checking, not application acceptance.
 
+**Optional:** [run the parcel rehearsal](https://github.com/spik3r/clanker-foundry/blob/d5f848b736fd616b016de79e057252bf92a2c348/modeling/lifecycle/mergerehearsal/README.md)
+from the same pinned checkout. It runs compiled Go generated from an invented
+parcel workflow and checks that deliberately broken rules fail against unchanged
+expectations. It does not test the Go or TypeScript validators generated above.
+
 ## 3. Use it on your own repo
 
 1. **Pick a small, testable change.** Use a branch and write down the behaviour
