@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "a9219e89-6996-4ea7-9f9a-13db5b37e5b6",
+  "runId": "cd6e9e48-aa81-4059-ba3b-04c5d5c0c881",
+  "kind": "complete",
+  "parents": [
+    "3bf7a907-40ba-4499-9a15-4bda5848834e"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-shareable-quickstart-v1",
+    "path": "tasks/CF-shareable-quickstart-v1-first-user.md",
+    "revision": "6c603cc839deeb742bcd5b13691f906038509c7b",
+    "blob": "94d150296128d42a8f4ef4484fb05c0c8a7317da",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c0d88936088c830c52fadc114d1451c35e155655b97b9322997e3630bc15f8d4"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-quickstart",
+  "pullRequest": null,
+  "at": "2026-11-29T02:43:56.334Z",
+  "summary": "Added standalone quickstart and README entry point",
+  "next": "Open PR for hosted checks",
+  "files": [
+    "README.md",
+    "quickstart.md",
+    "tasks/CF-shareable-quickstart-v1-first-user.md"
+  ],
+  "validation": "Go 1.27.3: both copied Bash blocks passed in fresh checkout at d5f848b; native review reports rendered; generator plan create, generate and check passed; scripts/validate.sh and git diff --cached --check passed",
+  "snapshot": {
+    "README.md": {
+      "blob": "e4c74217dec4a494d25030b57b58840a933fe6eb",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "2a17c0bca8c0bcb4668569807f12dd67ea54f8fd",
+      "mode": "100644"
+    },
+    "tasks/CF-shareable-quickstart-v1-first-user.md": {
+      "blob": "94d150296128d42a8f4ef4484fb05c0c8a7317da",
+      "mode": "100644"
+    }
+  }
+}

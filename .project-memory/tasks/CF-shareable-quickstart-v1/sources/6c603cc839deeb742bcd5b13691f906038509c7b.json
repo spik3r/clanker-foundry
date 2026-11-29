@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "6c603cc839deeb742bcd5b13691f906038509c7b",
+  "id": "CF-shareable-quickstart-v1",
+  "path": "tasks/CF-shareable-quickstart-v1-first-user.md",
+  "blob": "94d150296128d42a8f4ef4484fb05c0c8a7317da",
+  "record": "---\nid: CF-shareable-quickstart-v1\nstatus: in-progress\nowner: Foundry documentation maintainer\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Add a walkthrough for first-time Foundry users\n\n## Implementation claim\n\nAdd a root quickstart.md and link it from README.md. Explain scope and limits,\ntest a pinned lifecycle review and JSON validator generation in local scratch,\nand describe adoption and separate behaviour checks on a consumer branch.\nNo tool, CI, consumer repository or deployment changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-shareable-quickstart-v1-first-user.md",
+        "id": "CF-shareable-quickstart-v1",
+        "blob": "94d150296128d42a8f4ef4484fb05c0c8a7317da",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

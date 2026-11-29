@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "3bf7a907-40ba-4499-9a15-4bda5848834e",
+  "runId": "cd6e9e48-aa81-4059-ba3b-04c5d5c0c881",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-shareable-quickstart-v1",
+    "path": "tasks/CF-shareable-quickstart-v1-first-user.md",
+    "revision": "6c603cc839deeb742bcd5b13691f906038509c7b",
+    "blob": "94d150296128d42a8f4ef4484fb05c0c8a7317da",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c0d88936088c830c52fadc114d1451c35e155655b97b9322997e3630bc15f8d4"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-quickstart",
+  "pullRequest": null,
+  "at": "2026-11-29T02:43:54.845Z",
+  "summary": "Document a first-user scratch walkthrough and consumer adoption",
+  "next": "Run the quickstart examples and repository checks",
+  "files": [
+    "README.md",
+    "quickstart.md",
+    "tasks/CF-shareable-quickstart-v1-first-user.md"
+  ]
+}
