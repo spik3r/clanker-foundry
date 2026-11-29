@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "1f54b6e3-126f-4b96-8453-616b74c45630",
+  "runId": "4dce9729-5dd1-425a-b6d6-7499616d7de4",
+  "kind": "complete",
+  "parents": [
+    "83ecb48c-b3a5-4039-acea-2bfc7be70b47"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-consumer-observation-labels-v1",
+    "path": "tasks/CF-review-consumer-observation-labels-v1-offline.md",
+    "revision": "4445d43c04b4377c052f49c3caecc96fac870937",
+    "blob": "8ac177b26409bb8e037a7ef81d0cc013461d8d30",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "56799f5f20d5fc9a55fff8b0c3f7361f0a90aeded9fb06bf5a19cb4652085883"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/label-external-review-outcomes",
+  "pullRequest": null,
+  "at": "2026-11-29T00:27:39.250Z",
+  "summary": "Label consumer-reported verdicts and input declarations separately from native reports; renderer only checks packet consistency. The prior scope listed one comma-joined filename; this snapshot covers the four exact paths.",
+  "next": "Independently review exact candidate; no publication.",
+  "files": [
+    "tasks/CF-review-consumer-observation-labels-v1-offline.md",
+    "modeling/lifecycle/cmd/foundryreview/main.go",
+    "modeling/lifecycle/cmd/foundryreview/main_test.go",
+    "modeling/lifecycle/revisionreview/README.md"
+  ],
+  "validation": "Go 1.27.3 focused race tests, formatting, vet, modelc validate/check and direct CLI checks pass; native check and replay HTML byte-match exact base. Default TMPDIR lifecycle race run had 90 passing packages and existing scratch Git discovery failed; exact clean base reproduced that failure, and the separate reproducibility test passed for both base and candidate with writable Git-initialized TMPDIR. Repository checks pass; 219 Project Memory regression tests pass on Node 24.",
+  "snapshot": {
+    "tasks/CF-review-consumer-observation-labels-v1-offline.md": {
+      "blob": "8ac177b26409bb8e037a7ef81d0cc013461d8d30",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/cmd/foundryreview/main.go": {
+      "blob": "992c82941c4106ce996e2f3b5cc7bafe05d48481",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/cmd/foundryreview/main_test.go": {
+      "blob": "ad6f3ac2788ffab05120f2f694ccdf97981412f5",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/revisionreview/README.md": {
+      "blob": "ed9f3d5304a13dc59131ea29c4c4bdcfb31606d7",
+      "mode": "100644"
+    }
+  }
+}
