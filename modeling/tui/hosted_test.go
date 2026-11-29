@@ -151,7 +151,7 @@ func TestEmbedAndSpacingValidation(t *testing.T) {
 }
 
 func TestHostedFileSetsAndVersion(t *testing.T) {
-	if GeneratorVersion != "1.5.3" {
+	if GeneratorVersion != "1.5.4" {
 		t.Fatalf("generator version %s", GeneratorVersion)
 	}
 	raw, err := os.ReadFile("examples/browser-hosted.json")

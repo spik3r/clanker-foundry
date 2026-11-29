@@ -83,6 +83,31 @@ func ftype(m Model, s string) Model {
 
 func fview(m Model) string { return ansi.Strip(m.View().Content) }
 
+func TestFilterStandaloneFooterAtMinimumWidth(t *testing.T) {
+	if fhosted() {
+		t.Skip("hosted browsers have no footer")
+	}
+	expect := func(m Model, height int, want string) {
+		t.Helper()
+		lines := strings.Split(fview(m), "\n")
+		if len(lines) != height {
+			t.Fatalf("got %d rows, want %d", len(lines), height)
+		}
+		if got := strings.TrimSpace(lines[height-1]); got != want {
+			t.Errorf("footer = %q, want %q", got, want)
+		}
+	}
+	narrow := fnew(t, 24, 6, frecs())
+	expect(narrow, 6, "enter open ? help q quit")
+	expect(fkeys(narrow, "enter"), 6, "esc back ? help q quit")
+	expect(fkeys(narrow, "/"), 6, "enter/esc ctrl+c quit")
+	expect(fkeys(narrow, "/", "a", "enter"), 6, "enter open ? help q quit")
+	expect(fkeys(narrow, "/", "z", "z", "enter"), 6, "? help esc clear q quit")
+	wide := fnew(t, 80, 12, frecs())
+	expect(wide, 12, "j/k select  tab pane enter open ? help / filter q quit")
+	expect(fkeys(wide, "/"), 12, "enter keep esc clear ctrl+c quit")
+}
+
 func TestFilterOpenTypeAndMatchRule(t *testing.T) {
 	m := fnew(t, 80, 12, frecs())
 	if m.FilterOpen() || m.CapturesKeys() || m.FilterText() != "" || m.Shown() != 4 {

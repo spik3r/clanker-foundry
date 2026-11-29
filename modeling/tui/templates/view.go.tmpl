@@ -335,12 +335,39 @@ func keyHints(s state, d data) []KeyHint {
 [[[end]]]	return hints
 }
 
+[[[if and .Filter (not .Hosted)]]]
+// fitFilterHints drops optional filter shortcuts before the footer can cut off
+// the exit. Clearing a kept filter has priority over opening a new one.
+func fitFilterHints(hints []KeyHint, width int) string {
+	for _, id := range []string{"filter.open", "filter.clear"} {
+		if full := hintText(hints); ansi.StringWidth(full) <= width {
+			return full
+		}
+		hints = slices.DeleteFunc(hints, func(h KeyHint) bool { return h.ID == id })
+	}
+	return hintText(hints)
+}
+[[[end]]]
 func footer(s state, d data, p layout) string {
 	hints := keyHints(s, d)
-	if s.helpOpen || s.filterOpen || s.selectedIndex(d) < 0 {
+[[[if and .Filter (not .Hosted)]]]	if s.helpOpen {
 		return hintText(hints)
 	}
-	// Keep the way into or out of a pane visible at the minimum width. Extra
+	if s.filterOpen {
+		full := hintText(hints)
+		if ansi.StringWidth(full) <= p.width {
+			return full
+		}
+		// Keep both edit keys and the explicit quit action at 24 columns.
+		return hints[0].Key + "/" + hints[1].Key + " " + hintText(hints[2:])
+	}
+	if s.selectedIndex(d) < 0 {
+		return fitFilterHints(hints, p.width)
+	}
+[[[else]]]	if s.helpOpen || s.filterOpen || s.selectedIndex(d) < 0 {
+		return hintText(hints)
+	}
+[[[end]]]	// Keep the way into or out of a pane visible at the minimum width. Extra
 	// hints are optional, but an incomplete clipped key description is not.
 	compact := hintText(hints[2:])
 	pane := hintText(hints[1:])
@@ -350,8 +377,9 @@ func footer(s state, d data, p layout) string {
 			return hint
 		}
 	}
-	return compact
-}
+[[[if and .Filter (not .Hosted)]]]	return fitFilterHints(hints[2:], p.width)
+[[[else]]]	return compact
+[[[end]]]}
 
 func (b browser) render(p layout, t theme) string {
 	if p.width <= 0 || p.height <= 0 {

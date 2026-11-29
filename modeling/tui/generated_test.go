@@ -222,6 +222,9 @@ func TestGeneratedFilterBehavior(t *testing.T) {
 			}
 			goIn(t, dir, nil, "vet", "./...")
 			out := goIn(t, dir, []string{"TUI_ACCEPTANCE_VARIANT=" + variant}, "test", "-race", "-count=1", "-p=1", "-run", "^TestFilter", "-v", "./...")
+			if variant == "standalone" && !strings.Contains(out, "--- PASS: TestFilterStandaloneFooterAtMinimumWidth") {
+				t.Fatalf("missing standalone minimum-width footer test in\n%s", out)
+			}
 			for _, want := range []string{"--- PASS: TestFilterCtrlCQuitPolicy", "--- PASS: TestFilterOpenTypeAndMatchRule", "--- PASS: TestFilterEscPrecedence", "--- PASS: TestFilterInputCapturesEveryKey", "--- PASS: TestFilterBoundsAndSanitising", "--- PASS: TestFilterNavigationUsesTheFilteredList", "--- PASS: TestFilterKeyHintIDs", "--- PASS: TestFilterValidReplacementCharacter", "--- PASS: TestFilterLargeInputAllocation", "--- PASS: TestFilterAppendCompatibility"} {
 				if !strings.Contains(out, want) {
 					t.Fatalf("missing %q in\n%s", want, out)
