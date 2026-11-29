@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "1ec0d68c-5527-44a1-b133-e66bfafc2857",
+  "runId": "fa4497f5-f6fe-4812-9df4-764963584277",
+  "kind": "complete",
+  "parents": [
+    "cfbfb5eb-4a63-4a1a-a2c0-51566f9df5cc"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-parcel-rehearsal-v1",
+    "path": "tasks/CF-quickstart-parcel-rehearsal-v1-optional-replay.md",
+    "revision": "e8377e7aace49f7da51b09a988014e14f99bb0a6",
+    "blob": "e7c7c0cf8d064f405b1810e6cd27c72084c0f232",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3b0f17de70010e27bbbb44b795ad7379e5d7ae15403fd75d6750b5bbaf2621b6"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-parcel-rehearsal",
+  "pullRequest": null,
+  "at": "2026-11-29T19:37:19.971Z",
+  "summary": "Linked the pinned parcel rehearsal as a separate, optional real generated-Go example.",
+  "next": "Open the docs PR and verify hosted checks.",
+  "files": [
+    "tasks/CF-quickstart-parcel-rehearsal-v1-optional-replay.md",
+    "quickstart.md"
+  ],
+  "validation": "Executed the pinned command on Go 1.27.3 in a clean checkout: six generated replays; both successful merge orders; conflicts and invalid combinations never ran; all stale suites refused; three mismatch controls and restored replay matched; cleanup completed. Verified pinned link, unchanged Bash blocks, whitespace and pack validation.",
+  "snapshot": {
+    "tasks/CF-quickstart-parcel-rehearsal-v1-optional-replay.md": {
+      "blob": "e7c7c0cf8d064f405b1810e6cd27c72084c0f232",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "71d178db8f029b3637bfbae6637094c42d884cea",
+      "mode": "100644"
+    }
+  }
+}

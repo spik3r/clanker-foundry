@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "cfbfb5eb-4a63-4a1a-a2c0-51566f9df5cc",
+  "runId": "fa4497f5-f6fe-4812-9df4-764963584277",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-parcel-rehearsal-v1",
+    "path": "tasks/CF-quickstart-parcel-rehearsal-v1-optional-replay.md",
+    "revision": "e8377e7aace49f7da51b09a988014e14f99bb0a6",
+    "blob": "e7c7c0cf8d064f405b1810e6cd27c72084c0f232",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3b0f17de70010e27bbbb44b795ad7379e5d7ae15403fd75d6750b5bbaf2621b6"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-parcel-rehearsal",
+  "pullRequest": null,
+  "at": "2026-11-29T19:37:17.979Z",
+  "summary": "Link the existing, locally verified optional parcel rehearsal immediately after the generation example.",
+  "next": "Add the link and verify the pinned walkthrough still reads and runs as before.",
+  "files": [
+    "tasks/CF-quickstart-parcel-rehearsal-v1-optional-replay.md",
+    "quickstart.md"
+  ]
+}

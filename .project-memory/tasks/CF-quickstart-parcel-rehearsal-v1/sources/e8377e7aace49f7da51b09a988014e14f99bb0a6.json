@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "e8377e7aace49f7da51b09a988014e14f99bb0a6",
+  "id": "CF-quickstart-parcel-rehearsal-v1",
+  "path": "tasks/CF-quickstart-parcel-rehearsal-v1-optional-replay.md",
+  "blob": "e7c7c0cf8d064f405b1810e6cd27c72084c0f232",
+  "record": "---\nid: CF-quickstart-parcel-rehearsal-v1\nstatus: in-progress\nowner: Foundry documentation maintenance\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Link the runnable parcel rehearsal from the quickstart\n\n## Implementation claim\n\nAdd one optional link in `quickstart.md` after its generation-only walkthrough.\nUse the existing parcel rehearsal at the same revision already pinned in the\nquickstart. Introduce no new runner, executable tutorial, release or file\nformat. Distinguish this synthetic Go example from acceptance of the Go and\nTypeScript rule in the previous section.\n\nValidate the existing pinned command with Go 1.27.3 and check its observed\ngenerated replay, expected refusals, deliberate mismatch controls and cleanup.\nVerify the link destination and unchanged walkthrough commands. Run the\nrepository validator and committed Project Memory check. No deployments.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-parcel-rehearsal-v1-optional-replay.md",
+        "id": "CF-quickstart-parcel-rehearsal-v1",
+        "blob": "e7c7c0cf8d064f405b1810e6cd27c72084c0f232",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
