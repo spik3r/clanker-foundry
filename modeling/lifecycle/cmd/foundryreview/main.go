@@ -59,6 +59,7 @@ type evidence struct {
 }
 type page struct {
 	evidence
+	ConsumerPacket              bool
 	BeforeSVG, AfterSVG         template.URL
 	BeforeProcess, AfterProcess map[string]any
 	Native                      []native
@@ -160,15 +161,15 @@ body{font:1rem system-ui;max-width:78rem;margin:2rem auto;padding:0 1rem;color:v
 :focus-visible{outline:2px solid var(--ts-accent);outline-offset:3px}
 </style></head><body><main><h1>{{.Title}}</h1>
 <p>Review evidence only. Validation and matching behaviour do not approve the intended design.</p>
-<section><h2>Revisions</h2><div class="grid">
+<section><h2>Revisions</h2>{{if .ConsumerPacket}}<p>Revision labels and digests are declared by the caller.</p>{{end}}<div class="grid">
 <div><h3>Baseline: {{.Baseline.Label}}</h3><code>{{.Baseline.SHA256}}</code>{{if .BeforeSVG}}<figure><img src="{{.BeforeSVG}}" alt="Baseline process projection"></figure>{{end}}{{with .BeforeProcess}}{{template "processText" .}}{{end}}</div>
 <div><h3>Candidate: {{.Candidate.Label}}</h3><code>{{.Candidate.SHA256}}</code>{{if .AfterSVG}}<figure><img src="{{.AfterSVG}}" alt="Candidate process projection"></figure>{{end}}{{with .AfterProcess}}{{template "processText" .}}{{end}}</div></div>{{if not .BeforeSVG}}<p>No diagram supplied for this review.</p>{{end}}</section>
 <section><h2>What changed</h2>{{range .Changes}}<p id="change-{{.ID}}"><strong>{{.ID}}:</strong> {{.Statement}} <br><code>{{.Source}}</code></p>{{else}}<p>No change was supplied in this packet.</p>{{end}}</section>
 <section><h2>Requirement trace</h2>{{range .Requirements}}<p id="req-{{.ID}}"><strong>{{.ID}} · {{.Status}}</strong>: {{.Statement}}<br><code>{{.Source}}</code></p>{{else}}<p>No requirement trace was supplied.</p>{{end}}</section>
-<section><h2>Acceptance: Given / When / Then</h2>{{if .ScenarioSuite}}<p>Independent suite: <code>{{.ScenarioSuite.Source}} · {{.ScenarioSuite.SHA256}}</code></p>{{end}}{{if .ObservationRevision}}<p>Reported observation revision: <code>{{.ObservationRevision.Label}} · {{.ObservationRevision.SHA256}}</code>. Producer not authenticated.</p>{{end}}{{range .Scenarios}}<article><h3>{{.Title}} · {{.Status}}</h3><p><code>{{.ID}} · {{.Source}}</code></p>
+<section><h2>Acceptance: Given / When / Then</h2>{{if .ConsumerPacket}}<p>The caller reports scenario outcomes. This renderer checks the packet for consistency, but does not verify the reported digests against external files, verify a consumer receipt, or run the consumer's tests.</p>{{end}}{{if .ScenarioSuite}}<p>{{if .ConsumerPacket}}Reported suite{{else}}Independent suite{{end}}: <code>{{.ScenarioSuite.Source}} · {{.ScenarioSuite.SHA256}}</code></p>{{end}}{{if .ObservationRevision}}<p>Reported observation revision: <code>{{.ObservationRevision.Label}} · {{.ObservationRevision.SHA256}}</code>. Producer not authenticated.</p>{{end}}{{range .Scenarios}}<article><h3>{{.Title}} · {{if and $.ConsumerPacket .Observed}}reported {{end}}{{.Status}}</h3><p><code>{{.ID}} · {{.Source}}</code></p>
 <p>{{range .ChangeIDs}}<a href="#change-{{.}}">Change: {{.}}</a> {{end}}{{range .RequirementIDs}}<a href="#req-{{.}}">Requirement: {{.}}</a> {{else}}No requirement link declared.{{end}}</p>
 <dl><dt>Given</dt><dd>{{.Given}}</dd><dt>When</dt><dd>{{.When}}</dd><dt>Then</dt><dd>{{.Then}}</dd></dl>
-<div class="grid"><div><details><summary>Expected (literal)</summary><pre>{{.Expected}}</pre></details></div><div>{{if .Observed}}<details><summary>Observed · {{.Status}}</summary><pre>{{.Observed}}</pre></details>{{else}}<h4>Observed</h4><p>No bound observation: {{.Status}}.</p>{{end}}</div></div></article>{{else}}<p>No acceptance scenarios were supplied.</p>{{end}}</section>
+<div class="grid"><div><details><summary>Expected (literal)</summary><pre>{{.Expected}}</pre></details></div><div>{{if .Observed}}<details><summary>{{if $.ConsumerPacket}}Reported observation{{else}}Observed{{end}} · {{.Status}}</summary><pre>{{.Observed}}</pre></details>{{else}}<h4>Observed</h4><p>No bound observation: {{.Status}}.</p>{{end}}</div></div></article>{{else}}<p>No acceptance scenarios were supplied.</p>{{end}}</section>
 {{if .Native}}<section><h2>Native evidence</h2>{{range .Native}}<details><summary>{{.Title}}</summary><p>SHA-256: <code>{{.SHA256}}</code></p><pre>{{.Body}}</pre></details>{{end}}</section>{{end}}
 </main></body></html>
 {{define "processText"}}{{$view := .}}<details class="process-text"><summary>Process details as text</summary>
@@ -235,7 +236,7 @@ func run(args []string) ([]byte, error) {
 	if len(args) != 1 {
 		return nil, fmt.Errorf("usage: foundryreview [--theme slate|sand] [--mode auto|light|dark] (EVIDENCE_JSON | --tutorial [BASELINE_ACCEPTANCE CANDIDATE_ACCEPTANCE])")
 	}
-	p := page{Appearance: a}
+	p := page{Appearance: a, ConsumerPacket: true}
 	raw, err := bounded(args[0], maxInput)
 	if err != nil {
 		return nil, err

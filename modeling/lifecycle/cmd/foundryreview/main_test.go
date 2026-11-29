@@ -42,6 +42,74 @@ func TestEscapeAndEvidenceStatus(t *testing.T) {
 	}
 }
 
+func TestConsumerPacketLabelsReportedOutcomes(t *testing.T) {
+	h := strings.Repeat("a", 64)
+	candidate := revision{"head", h}
+	packet := evidence{
+		FormatVersion: "foundry-review-evidence/v1", Title: "Consumer review",
+		Baseline: revision{"base", h}, Candidate: candidate, ObservationRevision: &candidate,
+		ScenarioSuite: &source{"https://example.invalid/suite", h},
+		Changes:       []change{}, Requirements: []requirement{},
+	}
+	path := filepath.Join(t.TempDir(), "consumer.json")
+	renderPacket := func(packet evidence) ([]byte, error) {
+		t.Helper()
+		if err := os.WriteFile(path, []byte(toJSON(packet)), 0600); err != nil {
+			t.Fatal(err)
+		}
+		return run([]string{path})
+	}
+	for _, tc := range []struct{ status, observed, heading, summary string }{
+		// A caller-reported result is not recomputed by comparing literal prose.
+		{"matching", "Caller says check passed", "Case · reported matching", "Reported observation · matching"},
+		{"divergent", "Browser check failed", "Case · reported divergent", "Reported observation · divergent"},
+		{"not-run", "", "Case · not-run", "No bound observation: not-run."},
+		{"stale", "", "Case · stale", "No bound observation: stale."},
+	} {
+		t.Run(tc.status, func(t *testing.T) {
+			packet.Scenarios = []scenario{{
+				ID: "case", Title: "Case", Given: "A build", When: "Open it", Then: "Link visible",
+				Expected: "Link is visible", Observed: tc.observed, Status: tc.status, Source: "suite.json",
+			}}
+			html, err := renderPacket(packet)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, want := range []string{tc.heading, tc.summary, "Expected (literal)", "Link is visible",
+				"Revision labels and digests are declared by the caller.", "The caller reports scenario outcomes.",
+				"does not verify the reported digests against external files, verify a consumer receipt, or run the consumer's tests.",
+				"Reported suite:", "Reported observation revision:"} {
+				if !bytes.Contains(html, []byte(want)) {
+					t.Errorf("consumer review omitted %q", want)
+				}
+			}
+			if tc.observed != "" && !bytes.Contains(html, []byte(tc.observed)) {
+				t.Errorf("consumer review omitted observation %q", tc.observed)
+			}
+			if tc.observed == "" && bytes.Contains(html, []byte("Reported observation ·")) {
+				t.Error("consumer review displayed an observation where none was supplied")
+			}
+			for _, unwanted := range []string{"Native evidence", "Independent suite:", `href="https://example.invalid/suite"`} {
+				if bytes.Contains(html, []byte(unwanted)) {
+					t.Errorf("consumer review unexpectedly includes %q", unwanted)
+				}
+			}
+		})
+	}
+
+	packet.Scenarios[0].Status, packet.Scenarios[0].Observed = "matching", "Caller says check passed"
+	unbound := packet
+	unbound.ScenarioSuite = nil
+	if html, err := renderPacket(unbound); err == nil || len(html) != 0 || err.Error() != "executed evidence lacks revision or suite binding" {
+		t.Fatalf("unbound result was not rejected without HTML: %v", err)
+	}
+	wrongRevision := packet
+	wrongRevision.ObservationRevision = &revision{"old", strings.Repeat("b", 64)}
+	if html, err := renderPacket(wrongRevision); err == nil || len(html) != 0 || err.Error() != "observation revision differs from candidate" {
+		t.Fatalf("wrong revision was not rejected without HTML: %v", err)
+	}
+}
+
 func TestNativeReceiptBinding(t *testing.T) {
 	t.Chdir("../..")
 	before, err := loadDemo(1)
@@ -96,10 +164,13 @@ func TestTutorialRenders(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"UR-101 · unlinked", "G_actor", "not-run", "Baseline process projection", "Candidate process projection"} {
+	for _, want := range []string{"UR-101 · unlinked", "G_actor", "not-run", "Baseline process projection", "Candidate process projection", "Native evidence"} {
 		if !bytes.Contains(html, []byte(want)) {
 			t.Errorf("tutorial omitted %q", want)
 		}
+	}
+	if bytes.Contains(html, []byte("The caller reports scenario outcomes.")) {
+		t.Fatal("native tutorial was presented as a consumer packet")
 	}
 }
 

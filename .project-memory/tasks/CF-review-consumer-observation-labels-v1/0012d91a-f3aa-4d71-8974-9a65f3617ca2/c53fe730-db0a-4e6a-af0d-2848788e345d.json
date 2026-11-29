@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "c53fe730-db0a-4e6a-af0d-2848788e345d",
+  "runId": "0012d91a-f3aa-4d71-8974-9a65f3617ca2",
+  "kind": "complete",
+  "parents": [
+    "72c832b3-d483-4da6-9d5f-7714d962e074"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-consumer-observation-labels-v1",
+    "path": "tasks/CF-review-consumer-observation-labels-v1-offline.md",
+    "revision": "4445d43c04b4377c052f49c3caecc96fac870937",
+    "blob": "8ac177b26409bb8e037a7ef81d0cc013461d8d30",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "56799f5f20d5fc9a55fff8b0c3f7361f0a90aeded9fb06bf5a19cb4652085883"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/label-external-review-outcomes",
+  "pullRequest": null,
+  "at": "2026-11-29T00:26:10.866Z",
+  "summary": "Offline HTML labels packet outcomes as caller reports and distinguishes claimed identities from separate artifact and runtime checks. Native CLI reports remain byte-identical.",
+  "next": "Independently review the exact clean candidate; no push, merge or deployment.",
+  "files": [
+    "tasks/CF-review-consumer-observation-labels-v1-offline.md,modeling/lifecycle/cmd/foundryreview/main.go,modeling/lifecycle/cmd/foundryreview/main_test.go,modeling/lifecycle/revisionreview/README.md"
+  ],
+  "validation": "Go 1.27.3: focused renderer tests pass; CLI reports valid external evidence and refuses a mismatched revision with exit 2, empty stdout; tutorial and replay HTML both byte-match base; lifecycle race suite passed except scratch VCS discovery in clean regeneration, which passed its race rerun with an isolated Git-backed TMPDIR; go vet, modelc validate/check, and gofmt clean. Repository validator passed; 219 Project Memory regression tests passed on Node 24.",
+  "snapshot": {
+    "tasks/CF-review-consumer-observation-labels-v1-offline.md,modeling/lifecycle/cmd/foundryreview/main.go,modeling/lifecycle/cmd/foundryreview/main_test.go,modeling/lifecycle/revisionreview/README.md": {
+      "blob": null,
+      "mode": null
+    }
+  }
+}
