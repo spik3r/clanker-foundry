@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "e0d068fe1283131f323d48137c5e0362c0ed84d5",
+  "id": "CF-quickstart-toolchain-v1",
+  "path": "tasks/CF-quickstart-toolchain-v1-actionable-prerequisite.md",
+  "blob": "cccb99aad58509571f54fd8ddc37480f78cb6e97",
+  "record": "---\nid: CF-quickstart-toolchain-v1\nstatus: in-progress\nowner: Foundry documentation maintainer\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Make the quickstart toolchain prerequisite actionable\n\n## Implementation claim\n\nUpdate only quickstart.md to check the pinned Go version before running its\nlocal walkthrough and link the official archive. Test the documented commands\nwith the pinned toolchain and the diagnostic with an incompatible version.\nNo Go tool, toolchain pin, CI, consumer repository or deployment changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-toolchain-v1-actionable-prerequisite.md",
+        "id": "CF-quickstart-toolchain-v1",
+        "blob": "cccb99aad58509571f54fd8ddc37480f78cb6e97",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

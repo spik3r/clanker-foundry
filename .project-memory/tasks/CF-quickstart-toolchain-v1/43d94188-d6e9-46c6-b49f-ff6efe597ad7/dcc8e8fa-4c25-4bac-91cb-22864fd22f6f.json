@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "dcc8e8fa-4c25-4bac-91cb-22864fd22f6f",
+  "runId": "43d94188-d6e9-46c6-b49f-ff6efe597ad7",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-toolchain-v1",
+    "path": "tasks/CF-quickstart-toolchain-v1-actionable-prerequisite.md",
+    "revision": "e0d068fe1283131f323d48137c5e0362c0ed84d5",
+    "blob": "cccb99aad58509571f54fd8ddc37480f78cb6e97",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "ac918775736f5a91a7749f47188b8a38ae5effadac7b55eb207148afab9ba6ae"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-quickstart-go-preflight",
+  "pullRequest": null,
+  "at": "2026-11-29T03:38:08.444Z",
+  "summary": "Replace opaque quickstart errors with a Go version preflight",
+  "next": "Rehearse mismatched and pinned toolchains",
+  "files": [
+    "quickstart.md",
+    "tasks/CF-quickstart-toolchain-v1-actionable-prerequisite.md"
+  ]
+}
