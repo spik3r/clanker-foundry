@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d1d53aca2eb6915ccbf6113e77f87a974eb244a5",
+  "id": "CF-quickstart-entry-v1",
+  "path": "tasks/CF-quickstart-entry-v1-single-lifecycle-entry.md",
+  "blob": "caecef39a5292506067bd69b1f0c460f1f493c2b",
+  "record": "---\nid: CF-quickstart-entry-v1\nstatus: in-progress\nowner: Foundry documentation maintainer\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Keep one tested lifecycle quickstart entry\n\n## Implementation claim\n\nUpdate only README.md to direct lifecycle newcomers to the pinned quickstart\ncommands, retain the two review-outcome explanations, and describe the portfolio\nexample as its original pilot. Verify the link and existing docs checks. No\nquickstart command, application, downstream site, workflow or deployment changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-entry-v1-single-lifecycle-entry.md",
+        "id": "CF-quickstart-entry-v1",
+        "blob": "caecef39a5292506067bd69b1f0c460f1f493c2b",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

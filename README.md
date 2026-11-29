@@ -41,19 +41,9 @@ rather than granting ownership or proving that tests ran.
 
 ## Try a model review without installing skills
 
-From a Foundry checkout, run the bundled lifecycle example with Go 1.27.3,
-Bash and Python 3. The replay uses a disposable copy of the model.
-
-```bash
-(
-  set -euo pipefail
-  cd modeling/lifecycle
-  review_dir="$(mktemp -d)"
-  go run ./cmd/foundryreview --tutorial > "$review_dir/unrun.html"
-  ./revisionreview/acceptance-html.sh > "$review_dir/replay.html"
-  printf 'Open the reports in %s\n' "$review_dir"
-)
-```
+[Run the bundled lifecycle example](quickstart.md#1-try-a-review-before-changing-your-project).
+The quickstart checks your Go version before cloning the pinned revision and
+replays the example in a disposable copy.
 
 Open the HTML files in your browser. In `unrun.html`, the expectations are
 declared but execution is **not run**. In `replay.html`, compare the same
@@ -83,8 +73,9 @@ requirements are correct or the change is approved.
 - [Consumer gates and Mement0rq article pilot](docs/consumer-pipeline-gates.md):
   pin the generator, check generated diagrams, then verify real browser outcomes.
 - [Kai’s homepage and blog link](https://blog.kaitait.com/dev/thoughts/2026/11/28/i-only-wanted-to-add-a-link.html):
-  the model owns just the introduction and two links. Hiding the blog link in
-  CSS left the generated HTML current but broke the independent browser test.
+  in the first portfolio pilot, the model owned the introduction and two links.
+  Hiding the blog link in CSS left the generated HTML current but broke the
+  independent browser test.
 - [Go model-builder example](examples/model-builder-go/README.md): see a scoped
   example, its review packet and the recorded evidence.
 - [Generation commands](modeling/foundrygen/README.md): see how to plan, generate

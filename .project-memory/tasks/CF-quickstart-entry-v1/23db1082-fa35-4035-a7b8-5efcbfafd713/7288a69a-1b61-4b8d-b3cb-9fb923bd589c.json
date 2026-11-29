@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "7288a69a-1b61-4b8d-b3cb-9fb923bd589c",
+  "runId": "23db1082-fa35-4035-a7b8-5efcbfafd713",
+  "kind": "complete",
+  "parents": [
+    "b5af8c03-487c-43bd-aa37-ab29444fda83"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-entry-v1",
+    "path": "tasks/CF-quickstart-entry-v1-single-lifecycle-entry.md",
+    "revision": "d1d53aca2eb6915ccbf6113e77f87a974eb244a5",
+    "blob": "caecef39a5292506067bd69b1f0c460f1f493c2b",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "ae0c418dc6c6011920a25329402a817a1a6380cb5a8cbfc5ee30180a5fe39bbd"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-single-lifecycle-entry",
+  "pullRequest": null,
+  "at": "2026-11-29T07:27:27.870Z",
+  "summary": "Root README points to one pinned lifecycle setup",
+  "next": "Open PR and check hosted validation",
+  "files": [
+    "README.md",
+    "tasks/CF-quickstart-entry-v1-single-lifecycle-entry.md"
+  ],
+  "validation": "Validator and diff check passed; link slug and explanations verified against unchanged quickstart, including Go preflight before clone",
+  "snapshot": {
+    "README.md": {
+      "blob": "43876ad4297ce55bd109a68fbf456d67ed4fdc29",
+      "mode": "100644"
+    },
+    "tasks/CF-quickstart-entry-v1-single-lifecycle-entry.md": {
+      "blob": "caecef39a5292506067bd69b1f0c460f1f493c2b",
+      "mode": "100644"
+    }
+  }
+}
