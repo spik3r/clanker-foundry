@@ -3,6 +3,8 @@
 Reusable skills, instructions and tools for AI-assisted engineering, from
 investigating a change to building it and reviewing the evidence.
 
+**New to Foundry?** [Start with the quickstart](quickstart.md).
+
 ## Four core parts
 
 ### 🧩 Model-driven pipeline
