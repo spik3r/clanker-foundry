@@ -1,0 +1,82 @@
+{
+  "formatVersion": 2,
+  "eventId": "0d7cf93d-bfb9-4945-9736-bb2bf70f75e9",
+  "runId": "e67f3858-0f48-41bc-851b-efdfd8a29fdf",
+  "kind": "complete",
+  "parents": [
+    "12f7595f-15af-46f1-82b4-4bde37236941"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tui-filter-exit-hints-v1",
+    "path": "tasks/CF-tui-filter-exit-hints-v1-narrow-footer.md",
+    "revision": "ae31fc61ffb293190179194f1004e56fe17a12a4",
+    "blob": "54436cfa4836321e94ef89148e826d99a08ccbaf",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "89e4d66187d08fdbdf33bc0aa5c59008631bd77940c8e2fe80d09377e0d29041"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/minimum-terminal-exit-hints",
+  "pullRequest": null,
+  "at": "2026-11-29T17:27:20.100Z",
+  "summary": "Kept the complete standalone quit hints visible at 24 columns; full desktop hints, hosted behaviour and bindings unchanged.",
+  "next": "Open the reviewed pull request, qualify all hosted checks, then merge if eligible.",
+  "files": [
+    "modeling/tui/PROFILE.md",
+    "modeling/tui/README.md",
+    "modeling/tui/acceptance/filter_test.go.txt",
+    "modeling/tui/contract.go",
+    "modeling/tui/contract_test.go",
+    "modeling/tui/generated_test.go",
+    "modeling/tui/hosted_test.go",
+    "modeling/tui/options_test.go",
+    "modeling/tui/templates/view.go.tmpl",
+    "tasks/CF-tui-filter-exit-hints-v1-narrow-footer.md"
+  ],
+  "validation": "Exact candidate matched reviewed TUI files. Go 1.27.4 generated standalone and hosted filter suites (including race and vet) passed again; pack validator passed. Local exact candidate also passed full TUI test and vet, real 24x6/60x6 PTY, frozen View oracle and unchanged-generator red control.",
+  "snapshot": {
+    "modeling/tui/PROFILE.md": {
+      "blob": "3789ce32fc47bd90012435cdda18b63657a264ef",
+      "mode": "100644"
+    },
+    "modeling/tui/README.md": {
+      "blob": "affd3519e4ca19447bfb4c5d17ecce88f9dcedd7",
+      "mode": "100644"
+    },
+    "modeling/tui/acceptance/filter_test.go.txt": {
+      "blob": "a10cd4bab50e62b23d9b0fa7484376d1efc473b0",
+      "mode": "100644"
+    },
+    "modeling/tui/contract.go": {
+      "blob": "d2e99e3d9d4ec305d53dfd4ee533eff60e842ab8",
+      "mode": "100644"
+    },
+    "modeling/tui/contract_test.go": {
+      "blob": "13a87508151360e5733c73fddac49cc7394d9220",
+      "mode": "100644"
+    },
+    "modeling/tui/generated_test.go": {
+      "blob": "01405588f7c5e58dbfd5abec793c09c6b3ff6218",
+      "mode": "100644"
+    },
+    "modeling/tui/hosted_test.go": {
+      "blob": "15c051e0ac296a5ab25af16e54a210daed81828d",
+      "mode": "100644"
+    },
+    "modeling/tui/options_test.go": {
+      "blob": "60ab2e0333a78a32b7fddad7528f82421da236ab",
+      "mode": "100644"
+    },
+    "modeling/tui/templates/view.go.tmpl": {
+      "blob": "4eab72792de930dc633be95daecabdccfe0d102c",
+      "mode": "100644"
+    },
+    "tasks/CF-tui-filter-exit-hints-v1-narrow-footer.md": {
+      "blob": "54436cfa4836321e94ef89148e826d99a08ccbaf",
+      "mode": "100644"
+    }
+  }
+}

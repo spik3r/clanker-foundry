@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "ae31fc61ffb293190179194f1004e56fe17a12a4",
+  "id": "CF-tui-filter-exit-hints-v1",
+  "path": "tasks/CF-tui-filter-exit-hints-v1-narrow-footer.md",
+  "blob": "54436cfa4836321e94ef89148e826d99a08ccbaf",
+  "record": "---\nid: CF-tui-filter-exit-hints-v1\nstatus: in-progress\nowner: Foundry template maintenance contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Keep filter exit hints readable at the supported minimum width\n\n## Implementation claim\n\nRoot coordinator reviewed and assigned this isolated slice after a synthetic\ncloud PTY reproduction on main ea6aa1e. Existing overlapping PRs #109 and #121\nare merged; the earlier navigation implementation event is complete and no active\nPR was present. Scope: standalone filter-enabled record browser status footer,\ngenerated acceptance, and matching compiler patch version/contract documentation.\nPreserve full hints when they fit, the hosted shell model and full KeyHints API,\nactual key bindings, input/selection state and upstream Flexgo pins. No deploy.\nShow complete quit hints in both filtering and not-filtering states at 24x6, while\nkeeping the standard enter/esc/help affordances where possible.\n\nPaths: modeling/tui/templates/view.go.tmpl, modeling/tui/acceptance/filter_test.go.txt,\nmodeling/tui/generated_test.go, modeling/tui/contract.go,\nmodeling/tui/contract_test.go, modeling/tui/hosted_test.go, modeling/tui/options_test.go,\nmodeling/tui/PROFILE.md, modeling/tui/README.md, plus this record and new\nimmutable Project Memory evidence. No schema, state, layout or app source changes.\n\nReproduce a failure from an unchanged generator with a synthetic model adding\nonly a filter to the baseline. Verify generated behavior at 24x6 and 60x6 in\nthe real demo and generated package with independent expectations. Run generated\nfilter suites for standalone and hosted, surrounding TUI tests, repository\nvalidation and exact committed lifecycle coverage before handoff.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-tui-filter-exit-hints-v1-narrow-footer.md",
+        "id": "CF-tui-filter-exit-hints-v1",
+        "blob": "54436cfa4836321e94ef89148e826d99a08ccbaf",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

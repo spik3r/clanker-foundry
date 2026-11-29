@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "12f7595f-15af-46f1-82b4-4bde37236941",
+  "runId": "e67f3858-0f48-41bc-851b-efdfd8a29fdf",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tui-filter-exit-hints-v1",
+    "path": "tasks/CF-tui-filter-exit-hints-v1-narrow-footer.md",
+    "revision": "ae31fc61ffb293190179194f1004e56fe17a12a4",
+    "blob": "54436cfa4836321e94ef89148e826d99a08ccbaf",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "89e4d66187d08fdbdf33bc0aa5c59008631bd77940c8e2fe80d09377e0d29041"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/minimum-terminal-exit-hints",
+  "pullRequest": null,
+  "at": "2026-11-29T17:26:51.032Z",
+  "summary": "Replay the independently reviewed minimum-width standalone filter footer fix from its exact repository task.",
+  "next": "Apply and verify the reviewed TUI changes.",
+  "files": [
+    "modeling/tui/PROFILE.md",
+    "modeling/tui/README.md",
+    "modeling/tui/acceptance/filter_test.go.txt",
+    "modeling/tui/contract.go",
+    "modeling/tui/contract_test.go",
+    "modeling/tui/generated_test.go",
+    "modeling/tui/hosted_test.go",
+    "modeling/tui/options_test.go",
+    "modeling/tui/templates/view.go.tmpl",
+    "tasks/CF-tui-filter-exit-hints-v1-narrow-footer.md"
+  ]
+}

@@ -17,7 +17,7 @@ import (
 const (
 	ContractID       = "foundry-generator/v1"
 	GeneratorID      = "tuic"
-	GeneratorVersion = "1.5.3"
+	GeneratorVersion = "1.5.4"
 	// Toolchain is the Go release this generator was qualified with. It is a
 	// constant, not detected at run time.
 	Toolchain    = "go1.27.4"
