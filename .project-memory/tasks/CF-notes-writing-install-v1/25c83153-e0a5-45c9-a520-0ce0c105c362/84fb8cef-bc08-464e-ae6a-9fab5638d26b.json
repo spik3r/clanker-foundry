@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "84fb8cef-bc08-464e-ae6a-9fab5638d26b",
+  "runId": "25c83153-e0a5-45c9-a520-0ce0c105c362",
+  "kind": "complete",
+  "parents": [
+    "33fce9ed-043f-48cf-a5c5-3f01d69052f6"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-notes-writing-install-v1",
+    "path": "tasks/CF-notes-writing-install-v1-quickstart-guidance.md",
+    "revision": "4f4d2bedfd9eb549e27674e42f9e770af7380525",
+    "blob": "285383fb5f305eb78ad11dd1f4e68e7293b808b7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "66498284f40c42040a723583b7b5ca2aff59057ecc6f527378692624c5d559cf"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/notes-writing-skill-install",
+  "pullRequest": null,
+  "at": "2026-11-29T21:29:41.468Z",
+  "summary": "Explained where to install the two writing modes while preserving the reproducible tutorial pin, and documented the three existing outputs.",
+  "next": "Open the docs PR and verify hosted checks.",
+  "files": [
+    "tasks/CF-notes-writing-install-v1-quickstart-guidance.md",
+    "quickstart.md",
+    "skills/braindump-distiller/README.md"
+  ],
+  "validation": "Git readback confirmed tutorial is plan-only and current main contains document modes; original Bash blocks and skill instructions unchanged; links, whitespace and repository validator passed.",
+  "snapshot": {
+    "tasks/CF-notes-writing-install-v1-quickstart-guidance.md": {
+      "blob": "285383fb5f305eb78ad11dd1f4e68e7293b808b7",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "b39ed60b069dd6127dbe4f36a0add9ab81431f7a",
+      "mode": "100644"
+    },
+    "skills/braindump-distiller/README.md": {
+      "blob": "18be87460fcb1be73cefcb0a2be1a036b25f747d",
+      "mode": "100644"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "4f4d2bedfd9eb549e27674e42f9e770af7380525",
+  "id": "CF-notes-writing-install-v1",
+  "path": "tasks/CF-notes-writing-install-v1-quickstart-guidance.md",
+  "blob": "285383fb5f305eb78ad11dd1f4e68e7293b808b7",
+  "record": "---\nid: CF-notes-writing-install-v1\nstatus: in-progress\nowner: Foundry documentation maintenance\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Distinguish the notes skill from the tutorial checkout\n\n## Implementation claim\n\nUpdate the quickstart's notes-writing section and the distiller's README.\nThe reproducible generator tutorial remains pinned and installs nothing.\nPoint skill users at current main, which contains both writing modes; the\ndetached tutorial pin has the older planning-only skill. Describe each\nexisting output accurately and link the existing fictional example.\n\nVerify both Git revisions, preserve all walkthrough commands and skill\ninstructions, and run the repository and committed Project Memory validators.\nDo not change, release, or deploy the generator or skill implementation.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-notes-writing-install-v1-quickstart-guidance.md",
+        "id": "CF-notes-writing-install-v1",
+        "blob": "285383fb5f305eb78ad11dd1f4e68e7293b808b7",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
