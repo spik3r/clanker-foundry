@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "b5af8c03-487c-43bd-aa37-ab29444fda83",
+  "runId": "23db1082-fa35-4035-a7b8-5efcbfafd713",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-entry-v1",
+    "path": "tasks/CF-quickstart-entry-v1-single-lifecycle-entry.md",
+    "revision": "d1d53aca2eb6915ccbf6113e77f87a974eb244a5",
+    "blob": "caecef39a5292506067bd69b1f0c460f1f493c2b",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "ae0c418dc6c6011920a25329402a817a1a6380cb5a8cbfc5ee30180a5fe39bbd"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-single-lifecycle-entry",
+  "pullRequest": null,
+  "at": "2026-11-29T07:27:26.000Z",
+  "summary": "Unify the reader-facing lifecycle entry on the quickstart",
+  "next": "Verify root links and exact walkthrough",
+  "files": [
+    "README.md",
+    "tasks/CF-quickstart-entry-v1-single-lifecycle-entry.md"
+  ]
+}
