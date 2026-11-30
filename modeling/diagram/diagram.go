@@ -15,6 +15,7 @@ import (
 	"github.com/spik3r/clanker-foundry/modeling/diagram/dashboard"
 	"github.com/spik3r/clanker-foundry/modeling/diagram/process"
 	"github.com/spik3r/clanker-foundry/modeling/diagram/researchpage"
+	"github.com/spik3r/clanker-foundry/modeling/diagram/securityreport"
 	"github.com/spik3r/clanker-foundry/modeling/diagram/sequence"
 )
 
@@ -33,12 +34,13 @@ var Self = contract.Generator{ID: GeneratorID, Version: GeneratorVersion, Toolch
 
 // profiles lists the supported profiles by profileVersion.
 var profiles = map[string]contract.Profile{
-	architecture.Profile: architecture.Profiler{},
-	process.Profile:      process.Profiler{},
-	dashboard.Profile:    dashboard.Profiler{},
-	sequence.Profile:     sequence.Profiler{},
-	class.Profile:        class.Profiler{},
-	researchpage.Profile: researchpage.Profiler{},
+	architecture.Profile:   architecture.Profiler{},
+	process.Profile:        process.Profiler{},
+	dashboard.Profile:      dashboard.Profiler{},
+	sequence.Profile:       sequence.Profiler{},
+	class.Profile:          class.Profiler{},
+	researchpage.Profile:   researchpage.Profiler{},
+	securityreport.Profile: securityreport.Profiler{},
 }
 
 // Supported returns the supported profileVersion values, sorted.

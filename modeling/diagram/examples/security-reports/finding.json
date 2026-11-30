@@ -1,0 +1,25 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "security-report/v1",
+  "id": "ArchiveRetentionFinding",
+  "title": "Training Records Retained Beyond the Archive Policy",
+  "finding": {
+    "record": "SEC-012 (fictional)",
+    "status": "Remediation planned",
+    "severity": "Pending triage",
+    "affectedScope": "Training archive, staging",
+    "observedOn": "27 November 2026",
+    "summary": "The staging archive kept a synthetic training record after its configured retention period. The archive owner will review the retention setting and verify the change.",
+    "expected": "Expired records should be removed on the next scheduled cleanup.",
+    "observed": "One synthetic record remained after two scheduled staging cleanups (E-01).",
+    "evidence": [
+      {"id": "E-01", "observation": "Synthetic record expiry and staging cleanup outcome", "reference": "Fictional SEC-012 evidence log"}
+    ],
+    "confirmed": "One synthetic record remained in staging after its expiry.",
+    "potential": "Records could be retained too long if production uses the same settings.",
+    "unknown": "Production settings and affected record count remain unverified.",
+    "recommendedFix": "Apply the approved retention rule in the archive cleanup configuration.",
+    "fixAcceptance": "Expired synthetic records are removed and in-date records remain. Verification is pending.",
+    "ownerAndTarget": "Records Platform, target date pending."
+  }
+}

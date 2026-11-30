@@ -1,24 +1,27 @@
 ---
 name: security-report-writer
-description: Create a consistently styled, editable Word report for dependency vulnerability remediation progress or an individual vulnerability finding from existing evidence. Use for full Word reports. Excludes vulnerability testing, reproduction and report submission.
+description: Create a consistently styled Word, Markdown or PDF report for dependency vulnerability remediation progress or an individual vulnerability finding from existing evidence. Excludes vulnerability testing, reproduction and report submission.
 ---
 
 # Security Report Writer
 
-## Choose a Word master
+## Choose a master and format
 
-- [Dependency vulnerability progress](assets/dependency-progress-report.docx)
-  for a dated update across dependencies, repositories or remediation queues.
-- [Vulnerability report](assets/vulnerability-report.docx) for a single finding
-  and its evidence, impact, remediation and verification.
+| Report | Word | Markdown | PDF layout |
+| --- | --- | --- | --- |
+| Dependency vulnerability progress | [Editable master](assets/dependency-progress-report.docx) | [Template](assets/dependency-progress-report.md) | [Reference](assets/dependency-progress-report.pdf) |
+| Individual vulnerability finding | [Editable master](assets/vulnerability-report.docx) | [Template](assets/vulnerability-report.md) | [Reference](assets/vulnerability-report.pdf) |
 
-Open a fresh copy of the appropriate master. Use its Word styles, page setup,
-table treatments and footer as the layout authority. Replace the bracketed
-prompts in their existing paragraphs and table cells. Copy a styled row to add
-entries and keep the header repeating if a table continues onto another page.
-Use the built-in Title and Heading 1 styles. Keep the first page focused on the
-finding or status, with no cover page. Add lengthy registers or evidence indexes
-as an appendix or link to an approved private record.
+Default to Word and use the format the user requests. Copy the appropriate
+template and replace its bracketed prompts. For PDF, fill the Word master and
+export it to PDF. In a Foundry checkout, a reviewed `security-report/v1` model
+can generate Markdown and PDF together with `diagramgen generate MODEL OUT`.
+
+Use the master's headings and table structure in every format. In Word, keep
+the built-in Title and Heading 1 styles, table treatments and page numbers.
+Copy a styled row to add entries and repeat the header if a table continues on
+another page. Start with the finding or status on the first page. Add lengthy
+registers or evidence indexes in an appendix or link to an approved private record.
 
 ## Fill the report
 
@@ -55,14 +58,16 @@ unassigned”. Remove unused optional rows, prompts and headings before delivery
   verification only when a supplied record supports it.
 - Include only redacted evidence details needed for the intended reader.
   Reference restricted records for supporting material. If the reader needs a
-  supplied, redacted screenshot in Word, place it in an appendix and caption it
+  supplied, redacted screenshot in the report, place it in an appendix and caption it
   with the evidence ID and what it shows. Keep raw sensitive data, payloads and
   procedural reproduction details out of the Word report.
 
 ## Deliver a checked copy
 
-Save the new `.docx` as a chat attachment or to the private path the user names.
+Deliver the requested formats as chat attachments or to the private path the user names.
 Keep completed reports out of the template repository. Review headings, prompts,
-evidence links and claims against the source. Render the copy when a Word-compatible
-renderer is available. Inspect every page for split rows, clipped text, stranded
-headings and unnecessary gaps. Report any layout verification you could not do.
+evidence links and claims against the source. When delivering several formats,
+check that the same facts and section order carry through. Review Markdown
+headings, tables and links. Render Word and PDF and inspect every page for split
+rows, clipped text, stranded headings and unnecessary gaps. Report any layout
+verification you could not do.

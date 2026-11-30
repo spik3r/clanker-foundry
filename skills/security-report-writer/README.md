@@ -1,14 +1,14 @@
 # Security Report Writer
 
-Two editable Word masters use the same typography, heading spacing, table
-styles and page numbers. Duplicate a master for each report. For a longer
-report, let the content flow across pages and keep the full register or evidence
-index in an appendix or its approved system of record.
+The Word and PDF layouts use the same typography, table styles and page numbers.
+Markdown keeps the same headings and tables. Copy a Word or Markdown master for
+each report. Use the matching PDF as a layout reference and export a completed
+Word copy for a shareable PDF.
 
-| Report | What it covers |
-| --- | --- |
-| [Dependency vulnerability progress](assets/dependency-progress-report.docx) | A dated summary, comparable counts, priority remediation, risks, decisions and sources |
-| [Vulnerability report](assets/vulnerability-report.docx) | One finding, expected and observed behaviour, evidence, impact, remediation and fix acceptance |
+| Report | Word | Markdown | PDF |
+| --- | --- | --- | --- |
+| Dependency vulnerability progress | [Word](assets/dependency-progress-report.docx) | [Markdown](assets/dependency-progress-report.md) | [PDF](assets/dependency-progress-report.pdf) |
+| Individual vulnerability finding | [Word](assets/vulnerability-report.docx) | [Markdown](assets/vulnerability-report.md) | [PDF](assets/vulnerability-report.pdf) |
 
 ## Use with Codex
 
@@ -18,11 +18,13 @@ If you [install the skill](../../docs/getting-started.md), you can tag
 their approved private location.
 
 > Use $security-report-writer to create this week’s dependency vulnerability
-> progress report in Word for engineering and security leads. Use the attached
+> progress report in Word and PDF for engineering and security leads. Use the attached
 > snapshot. If I have also supplied a prior snapshot, compare counts wherever
 > coverage and counting rules match.
 
-> Use $security-report-writer to create a Word vulnerability report for the
+> Use $security-report-writer to create a Markdown vulnerability report for the
 > application owner from these observations and evidence references.
 
-The masters contain prompts that you can also replace directly in Word.
+For repeatable generation, give Foundry one reviewed JSON model per report. The
+[security report profile](../../modeling/diagram/SECURITY-REPORT.md) generates
+Markdown and PDF together and works with `foundrygen plan`, `generate` and `check`.

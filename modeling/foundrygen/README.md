@@ -12,6 +12,9 @@ It builds each generator from a Foundry checkout and runs it through the
 [generator contract](../CONTRACT.md) (`validate`, `generate`, `check`). It has
 no generator logic of its own and uses only the Go standard library.
 
+The [security report example](../diagram/SECURITY-REPORT.md#use-the-project-pipeline)
+shows how to include generated Markdown and PDF reports in a project.
+
 ## Project file
 
 `foundry.json` sits in the project root:
