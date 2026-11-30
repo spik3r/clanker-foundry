@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -171,6 +172,76 @@ func TestTutorialRenders(t *testing.T) {
 	}
 	if bytes.Contains(html, []byte("The caller reports scenario outcomes.")) {
 		t.Fatal("native tutorial was presented as a consumer packet")
+	}
+	for _, version := range []string{"v1", "v2"} {
+		for _, id := range []string{"blank_actor.blank_prepare", "named_actor.named_prepare", "unknown_command.unknown_step"} {
+			assertScenarioLink(t, html, version+"."+id)
+		}
+	}
+}
+
+func assertScenarioLink(t *testing.T, html []byte, id string) {
+	t.Helper()
+	target := "scenario-" + id
+	attr := `id="` + target + `"`
+	doc := string(html)
+	if strings.Count(doc, attr) != 1 {
+		t.Fatalf("expected exactly one target for %q", id)
+	}
+	_, row, ok := strings.Cut(doc, `<article `+attr+`>`)
+	if !ok {
+		t.Fatalf("target for %q is not a scenario article", id)
+	}
+	row, _, _ = strings.Cut(row, "</article>")
+	prefix, _, ok := strings.Cut(row, `" aria-label="Link to scenario `+id+`">Link to scenario</a>`)
+	if !ok {
+		t.Fatalf("missing accessible link in scenario %q", id)
+	}
+	i := strings.LastIndex(prefix, `<a href="`)
+	if i == -1 {
+		t.Fatalf("link for %q has no href", id)
+	}
+	href := prefix[i+len(`<a href="`):]
+	u, err := url.Parse(href)
+	if err != nil || !strings.HasPrefix(href, "#") || u.Fragment != target {
+		t.Fatalf("link for %q does not resolve locally: %q (%v)", id, href, err)
+	}
+}
+
+func TestConsumerScenarioLinkWithPunctuation(t *testing.T) {
+	const id = "R:1.case-2"
+	h := strings.Repeat("a", 64)
+	packet := evidence{
+		FormatVersion: "foundry-review-evidence/v1", Title: "Local case",
+		Baseline: revision{"before", h}, Candidate: revision{"after", h},
+		Changes:      []change{{ID: id, Statement: "Synthetic change", Source: "brief.md"}},
+		Requirements: []requirement{{ID: id, Statement: "Synthetic requirement", Source: "brief.md", Status: "linked"}},
+		Scenarios: []scenario{{
+			ID: id, Title: "Case", Given: "Draft", When: "Prepare", Then: "Refuse", Expected: "refused",
+			Status: "not-run", Source: "suite.json", ChangeIDs: []string{id}, RequirementIDs: []string{id},
+		}},
+	}
+	path := filepath.Join(t.TempDir(), "consumer.json")
+	renderPacket := func() ([]byte, error) {
+		t.Helper()
+		if err := os.WriteFile(path, []byte(toJSON(packet)), 0600); err != nil {
+			t.Fatal(err)
+		}
+		return run([]string{path})
+	}
+	html, err := renderPacket()
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertScenarioLink(t, html, id)
+	for _, prefix := range []string{"change-", "req-"} {
+		if bytes.Count(html, []byte(`id="`+prefix+id+`"`)) != 1 {
+			t.Fatalf("scenario suffix interferes with %s target", prefix)
+		}
+	}
+	packet.Scenarios = append(packet.Scenarios, packet.Scenarios[0])
+	if html, err := renderPacket(); err == nil || len(html) != 0 {
+		t.Fatal("duplicate scenario ID emitted HTML")
 	}
 }
 

@@ -157,6 +157,9 @@ baseline/candidate acceptance examples. UR-101 stays **unlinked** even when
 both replays match. Matching describes consistency with the supplied fixture,
 not correctness of the requirement, an authenticated execution, or approval.
 
+Use **Link to scenario** beside a case to point a reviewer to that row in the
+exact HTML file. The link is navigation, not an evidence identity.
+
 For another consumer, `foundryreview EVIDENCE_JSON` renders the same view for
 `foundry-review-evidence/v1`. It labels a packet's matching or divergent
 observations as reported by the caller. It checks the packet's declarations,

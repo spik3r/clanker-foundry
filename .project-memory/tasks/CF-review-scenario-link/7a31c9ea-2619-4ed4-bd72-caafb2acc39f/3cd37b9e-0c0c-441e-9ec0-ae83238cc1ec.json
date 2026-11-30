@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "3cd37b9e-0c0c-441e-9ec0-ae83238cc1ec",
+  "runId": "7a31c9ea-2619-4ed4-bd72-caafb2acc39f",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-scenario-link",
+    "path": "tasks/CF-review-scenario-link-local-navigation.md",
+    "revision": "84c60e7c7e907693368fff29054ddef61f3ea799",
+    "blob": "0424450d73e4de6ef9794598e0def4ba0e2da0be",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9932ca0eb57af588bd887f37874a48233624a2651cda5494f32d84a265b5bb08"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/review-scenario-link",
+  "pullRequest": null,
+  "at": "2026-11-30T17:25:40.095Z",
+  "summary": "Link offline individual case rows within the exact reviewed HTML",
+  "next": "Verify native and generic ID and fragment bindings without styling or verdict changes",
+  "files": [
+    "tasks/CF-review-scenario-link-local-navigation.md",
+    "modeling/lifecycle/cmd/foundryreview/main.go",
+    "modeling/lifecycle/cmd/foundryreview/main_test.go",
+    "modeling/lifecycle/revisionreview/README.md"
+  ]
+}
