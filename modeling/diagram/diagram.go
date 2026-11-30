@@ -21,15 +21,17 @@ import (
 
 // Generator identity. Toolchain is the Go release this generator was
 // qualified with; it is a constant, not detected at run time. Any change that
-// alters emitted bytes for an existing model needs a new Version. Adding a
-// profile does not rewrite existing artifacts.
+// alters emitted bytes for an existing model needs a new version for that
+// output. Profiles with independent output changes can advance separately.
 const (
 	GeneratorID      = "diagramgen"
 	GeneratorVersion = "1.4.0"
 	Toolchain        = "go1.27.4"
+
+	securityReportGeneratorVersion = "1.5.0"
 )
 
-// Self is the generator identity passed to every profile.
+// Self is the default generator identity for diagram profiles.
 var Self = contract.Generator{ID: GeneratorID, Version: GeneratorVersion, Toolchain: Toolchain}
 
 // profiles lists the supported profiles by profileVersion.
@@ -80,7 +82,11 @@ func Build(raw []byte) (contract.Result, error) {
 	if err != nil {
 		return contract.Result{}, err
 	}
-	res, err := contract.Assemble(p, Self, raw)
+	g := Self
+	if p.ID() == securityreport.Profile {
+		g.Version = securityReportGeneratorVersion
+	}
+	res, err := contract.Assemble(p, g, raw)
 	if err != nil {
 		return contract.Result{}, fmt.Errorf("%s: %w", p.ID(), err)
 	}

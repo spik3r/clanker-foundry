@@ -1,6 +1,6 @@
 # Security Report Writer
 
-The Word and PDF layouts use the same typography, table styles and page numbers.
+The Word and PDF masters use the same typography, table styles and page numbers.
 Markdown keeps the same headings and tables. Copy a Word or Markdown master for
 each report. Use the matching PDF as a layout reference and export a completed
 Word copy for a shareable PDF.
@@ -27,4 +27,4 @@ their approved private location.
 
 For repeatable generation, give Foundry one reviewed JSON model per report. The
 [security report profile](../../modeling/diagram/SECURITY-REPORT.md) generates
-Markdown and PDF together and works with `foundrygen plan`, `generate` and `check`.
+Word, Markdown and PDF together and works with `foundrygen plan`, `generate` and `check`.

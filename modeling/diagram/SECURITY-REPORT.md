@@ -1,11 +1,12 @@
-# Generate security reports in Markdown and PDF
+# Generate security reports in Word, Markdown and PDF
 
 `security-report/v1` takes reviewed facts for one dependency remediation period
 or one vulnerability finding. The profile renders the same text, section order
-and table rows in `report.md` and `report.pdf`. The Letter PDF uses the same
-layout conventions as the [editable masters](../../skills/security-report-writer/README.md).
-It has embedded fonts, repeating table headers and page numbers. The generator
-also writes `model.json` and `foundry-manifest.json`.
+and table rows in `report.docx`, `report.md` and `report.pdf`. Word uses native
+editable headings and tables with styles from the
+[blank masters](../../skills/security-report-writer/README.md). Word and PDF
+use Letter pages, repeating table headers and page numbers. The generator also
+writes `model.json` and `foundry-manifest.json`.
 
 ## Generate and check both reports
 
@@ -20,7 +21,7 @@ for kind in progress finding; do
 done
 ```
 
-Compare the Markdown and PDF. The [progress example](examples/security-reports/progress.json)
+Open any of the three outputs. The [progress example](examples/security-reports/progress.json)
 uses the same fictional snapshots as the [weekly remediation dashboard](examples/remediation/README.md).
 The [finding example](examples/security-reports/finding.json) uses a fictional
 archive retention issue with a restricted evidence record identifier.
@@ -45,8 +46,10 @@ outputs. Pin the Foundry checkout that contains this profile.
 Replace the example revision with your checked-out Foundry commit. Run
 `foundrygen plan`, `foundrygen generate` or `foundrygen check` using the same project and checkout
 arguments described in the [project pipeline guide](../foundrygen/README.md).
-`check` detects changes to either report and the retained model. Edit the reviewed
-JSON and regenerate when facts change.
+`check` detects changes to any of the three formats and to the retained model.
+Edit the reviewed JSON and regenerate when facts change. To add Word to an
+existing project output, update the Foundry revision and regenerate. The report
+manifest records diagramgen version 1.5.0.
 
 ## Author a model
 
@@ -72,4 +75,4 @@ comparison rules, single-line report text and font coverage.
 Use plain text for observations and evidence references. The renderer prints the
 text and never follows links or loads attachments. Keep sensitive evidence in its
 approved private record. The PDF supports glyphs in the embedded Go fonts and
-refuses text it cannot show. Word remains available through the editable master.
+refuses text it cannot show.

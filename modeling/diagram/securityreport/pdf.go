@@ -76,7 +76,7 @@ func renderPDF(d document) ([]byte, error) {
 	p.SetFont("Go", "", 10)
 	p.SetTextColor(66, 80, 100)
 	for _, line := range d.metadata {
-		p.lines(p.split(line, textWidth, false), margin, 13, textWidth, "L")
+		p.lines(p.split(line.text(), textWidth, false), margin, 13, textWidth, "L")
 		p.Ln(3)
 	}
 

@@ -12,10 +12,11 @@ description: Create a consistently styled Word, Markdown or PDF report for depen
 | Dependency vulnerability progress | [Editable master](assets/dependency-progress-report.docx) | [Template](assets/dependency-progress-report.md) | [Reference](assets/dependency-progress-report.pdf) |
 | Individual vulnerability finding | [Editable master](assets/vulnerability-report.docx) | [Template](assets/vulnerability-report.md) | [Reference](assets/vulnerability-report.pdf) |
 
-Default to Word and use the format the user requests. Copy the appropriate
-template and replace its bracketed prompts. For PDF, fill the Word master and
-export it to PDF. In a Foundry checkout, a reviewed `security-report/v1` model
-can generate Markdown and PDF together with `diagramgen generate MODEL OUT`.
+Use the format the user requests and default to Word. In a Foundry checkout, a
+reviewed `security-report/v1` model generates Word, Markdown and PDF together
+with `diagramgen generate MODEL OUT`. For reports drafted from notes, copy the
+appropriate template and replace its bracketed prompts. For a PDF from notes,
+fill the Word master and export it to PDF.
 
 Use the master's headings and table structure in every format. In Word, keep
 the built-in Title and Heading 1 styles, table treatments and page numbers.

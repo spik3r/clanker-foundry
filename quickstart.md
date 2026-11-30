@@ -36,7 +36,7 @@ For structured intake, a one-page internal triage brief, or a fix verification
 note, see the [security reporting kit](templates/security-reporting/README.md).
 For a full vulnerability report or dependency remediation update, use the
 [Word, Markdown and PDF templates](skills/security-report-writer/README.md).
-To generate Markdown and PDF together from reviewed facts, use the
+To generate Word, Markdown and PDF together from reviewed facts, use the
 [security report model](modeling/diagram/SECURITY-REPORT.md).
 
 ## 1. Try a review before changing your project

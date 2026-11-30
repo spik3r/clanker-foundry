@@ -1,11 +1,15 @@
 package securityreport
 
 import (
+	"archive/zip"
 	"bytes"
+	"encoding/xml"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -30,7 +34,7 @@ func TestBothReportsGenerateAndCheck(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			fileNames := []string{"report.md", "report.pdf", "model.json", contract.ManifestName}
+			fileNames := []string{"report.docx", "report.md", "report.pdf", "model.json", contract.ManifestName}
 			if len(result.Files) != len(fileNames) {
 				t.Fatalf("generated %d files", len(result.Files))
 			}
@@ -47,6 +51,11 @@ func TestBothReportsGenerateAndCheck(t *testing.T) {
 			if !bytes.HasPrefix(result.Files["report.pdf"], []byte("%PDF-")) {
 				t.Fatal("missing PDF signature")
 			}
+			model, err := decode(raw)
+			if err != nil {
+				t.Fatal(err)
+			}
+			checkWord(t, result.Files["report.docx"], model.document())
 			out := filepath.Join(t.TempDir(), "report")
 			if err := contract.Write(out, result.Files); err != nil {
 				t.Fatal(err)
@@ -54,11 +63,17 @@ func TestBothReportsGenerateAndCheck(t *testing.T) {
 			if drift, err := contract.Drift(result.Files, out); err != nil || len(drift) != 0 {
 				t.Fatalf("fresh output: drift=%v, err=%v", drift, err)
 			}
-			if err := os.WriteFile(filepath.Join(out, "report.pdf"), []byte("changed"), 0o600); err != nil {
-				t.Fatal(err)
-			}
-			if drift, err := contract.Drift(result.Files, out); err != nil || len(drift) != 1 || !strings.Contains(drift[0], "report.pdf") {
-				t.Fatalf("changed PDF: drift=%v, err=%v", drift, err)
+			for _, name := range []string{"report.docx", "report.md", "report.pdf"} {
+				path := filepath.Join(out, name)
+				if err := os.WriteFile(path, []byte("changed"), 0o600); err != nil {
+					t.Fatal(err)
+				}
+				if drift, err := contract.Drift(result.Files, out); err != nil || !slices.Equal(drift, []string{"drift: modified " + name}) {
+					t.Fatalf("changed %s: drift=%v, err=%v", name, drift, err)
+				}
+				if err := os.WriteFile(path, result.Files[name], 0o600); err != nil {
+					t.Fatal(err)
+				}
 			}
 		})
 	}
@@ -129,11 +144,103 @@ func TestStrictModelAndLiteralText(t *testing.T) {
 	if !strings.Contains(report, `\[label\](javascript:example) \| &lt;span&gt; \*words\*`) {
 		t.Fatalf("model string became Markdown syntax:\n%s", report)
 	}
+	m.Title = `Café & <Scope> "review"`
+	word, err := renderWord(m.document())
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkWord(t, word, m.document())
 	m.Title = "Unsupported \U0001F680"
 	_, err = renderPDF(m.document())
 	var refused contract.ModelError
 	if !errors.As(err, &refused) {
 		t.Fatalf("expected a PDF font refusal, got %v", err)
+	}
+}
+
+func checkWord(t *testing.T, data []byte, d document) {
+	t.Helper()
+	archive, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	parts := make(map[string][]byte)
+	for _, entry := range archive.File {
+		file, err := entry.Open()
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, err := io.ReadAll(file)
+		file.Close()
+		if err != nil {
+			t.Fatal(err)
+		}
+		parts[entry.Name] = raw
+	}
+	body := parts["word/document.xml"]
+	var got []string
+	decoder := xml.NewDecoder(bytes.NewReader(body))
+	for {
+		token, err := decoder.Token()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		start, ok := token.(xml.StartElement)
+		if !ok || start.Name.Space != wordNamespace || start.Name.Local != "p" {
+			continue
+		}
+		var paragraph struct {
+			Runs []struct {
+				Text string `xml:"t"`
+			} `xml:"r"`
+		}
+		if err := decoder.DecodeElement(&paragraph, &start); err != nil {
+			t.Fatal(err)
+		}
+		var text strings.Builder
+		for _, run := range paragraph.Runs {
+			text.WriteString(run.Text)
+		}
+		got = append(got, text.String())
+	}
+	want := []string{d.title}
+	for _, line := range d.metadata {
+		want = append(want, line.text())
+	}
+	tables := 0
+	for _, section := range d.sections {
+		want = append(want, section.title)
+		for _, paragraph := range section.paragraphs {
+			if paragraph.text == "" {
+				continue
+			}
+			text := paragraph.text
+			if paragraph.label != "" {
+				text = paragraph.label + "  " + text
+			}
+			want = append(want, text)
+		}
+		if section.table != nil {
+			tables++
+			want = append(want, section.table.headers...)
+			for _, row := range section.table.rows {
+				want = append(want, row...)
+			}
+		}
+		if section.note != "" {
+			want = append(want, section.note)
+		}
+	}
+	if !slices.Equal(want, got) {
+		t.Errorf("Word report text\ngot: %q\nwant: %q", got, want)
+	}
+	if bytes.Count(body, []byte(`<w:pStyle w:val="Heading1"/>`)) != len(d.sections) ||
+		bytes.Count(body, []byte(`<w:tblHeader/>`)) != tables ||
+		!bytes.Contains(parts["word/footer1.xml"], []byte(`w:instr="PAGE"`)) {
+		t.Error("missing native Word headings, repeating table headers or page field")
 	}
 }
 

@@ -8,7 +8,7 @@ import (
 
 type document struct {
 	title    string
-	metadata []string
+	metadata []metadataLine
 	sections []section
 }
 
@@ -23,6 +23,10 @@ type paragraph struct {
 	label string
 	text  string
 }
+
+type metadataLine []paragraph
+
+const metadataSeparator = "   •   "
 
 type table struct {
 	headers        []string
@@ -39,7 +43,7 @@ func (m model) document() document {
 }
 
 func (p progress) document(title string) document {
-	d := document{title: title, metadata: []string{
+	d := document{title: title, metadata: []metadataLine{
 		metadata("Reporting period", p.Period, "Status", p.Status),
 		metadata("Scope", p.Scope, "Prepared by", p.PreparedBy),
 	}}
@@ -88,7 +92,7 @@ func (f finding) document(title string) document {
 	}
 	return document{
 		title: title,
-		metadata: []string{
+		metadata: []metadataLine{
 			metadata("Record", f.Record, "Status", f.Status, "Severity", f.Severity),
 			metadata("Affected scope", f.AffectedScope, "Observed on", f.ObservedOn),
 		},
@@ -106,12 +110,20 @@ func (f finding) document(title string) document {
 	}
 }
 
-func metadata(pairs ...string) string {
-	var parts []string
+func metadata(pairs ...string) metadataLine {
+	var line metadataLine
 	for i := 0; i < len(pairs); i += 2 {
-		parts = append(parts, pairs[i]+"  "+pairs[i+1])
+		line = append(line, paragraph{label: pairs[i], text: pairs[i+1]})
 	}
-	return strings.Join(parts, "   •   ")
+	return line
+}
+
+func (line metadataLine) text() string {
+	parts := make([]string, 0, len(line))
+	for _, field := range line {
+		parts = append(parts, field.label+"  "+field.text)
+	}
+	return strings.Join(parts, metadataSeparator)
 }
 
 func textSection(title string, lines []string) section {
@@ -165,7 +177,7 @@ func renderMarkdown(d document) []byte {
 	var out strings.Builder
 	fmt.Fprintf(&out, "# %s\n\n", literal(d.title))
 	for _, meta := range d.metadata {
-		fmt.Fprintf(&out, "%s\n\n", literal(meta))
+		fmt.Fprintf(&out, "%s\n\n", literal(meta.text()))
 	}
 	for _, s := range d.sections {
 		fmt.Fprintf(&out, "## %s\n\n", s.title)

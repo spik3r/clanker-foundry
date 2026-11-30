@@ -1,4 +1,4 @@
-// Package securityreport renders reviewed security report facts as Markdown and PDF.
+// Package securityreport renders reviewed reports as Word, Markdown and PDF.
 package securityreport
 
 import (
@@ -123,6 +123,10 @@ func (Profiler) Generate(raw []byte, _ contract.Generator) (contract.Generated, 
 	if err != nil {
 		return contract.Generated{}, err
 	}
+	word, err := renderWord(d)
+	if err != nil {
+		return contract.Generated{}, err
+	}
 	canonical, err := json.Marshal(m)
 	if err != nil {
 		return contract.Generated{}, err
@@ -134,9 +138,10 @@ func (Profiler) Generate(raw []byte, _ contract.Generator) (contract.Generated, 
 	return contract.Generated{
 		Canonical: canonical,
 		Files: map[string][]byte{
-			"model.json": append(pretty, '\n'),
-			"report.md":  renderMarkdown(d),
-			"report.pdf": pdf,
+			"model.json":  append(pretty, '\n'),
+			"report.docx": word,
+			"report.md":   renderMarkdown(d),
+			"report.pdf":  pdf,
 		},
 	}, nil
 }
