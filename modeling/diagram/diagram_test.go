@@ -137,7 +137,7 @@ func TestSourceFormattingDoesNotChangeOutput(t *testing.T) {
 }
 
 func TestSelect(t *testing.T) {
-	want := []string{"architecture-diagram/v1", "class-diagram/v1", "dashboard/v1", "process-diagram/v1", "research-page/v1", "sequence-diagram/v1"}
+	want := []string{"architecture-diagram/v1", "class-diagram/v1", "dashboard/v1", "process-diagram/v1", "research-page/v1", "security-report/v1", "sequence-diagram/v1"}
 	if got := Supported(); strings.Join(got, ",") != strings.Join(want, ",") {
 		t.Errorf("supported profiles %v", got)
 	}
@@ -198,6 +198,37 @@ func TestDashboardIdentityAndManifest(t *testing.T) {
 			t.Errorf("manifest entry %+v", f)
 		}
 	}
+}
+
+func TestSecurityReportWordManifest(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("examples", "security-reports", "progress.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := Build(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var m struct {
+		Profile   string
+		Generator struct{ Version string }
+		Files     []struct {
+			Path   string
+			SHA256 string
+		}
+	}
+	if err := json.Unmarshal(res.Files[contract.ManifestName], &m); err != nil {
+		t.Fatal(err)
+	}
+	if m.Profile != "security-report/v1" || m.Generator.Version != "1.5.0" {
+		t.Fatalf("wrong manifest identity: %+v", m)
+	}
+	for _, f := range m.Files {
+		if f.Path == "report.docx" && f.SHA256 == contract.HexSum(res.Files[f.Path]) {
+			return
+		}
+	}
+	t.Fatal("manifest lacks the Word file hash")
 }
 
 func TestDashboardNumberSpellingDoesNotChangeOutput(t *testing.T) {

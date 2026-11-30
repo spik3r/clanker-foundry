@@ -1,0 +1,33 @@
+{
+  "formatVersion": 2,
+  "eventId": "8aea1934-8336-431e-ab5c-0ae7be56208c",
+  "runId": "30e6869a-bebd-490a-bc51-9f888f15efaa",
+  "kind": "start",
+  "parents": [
+    "0f330c7f-c862-432d-81ec-98ba528d8f9b"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-bound-projection",
+    "path": "tasks/CF-vuln-bound-projection-offline-replay.md",
+    "revision": "285ee40824b5f939d226fd58ef2d671ed05ef2bf",
+    "blob": "ae4e1d932557e3296cffddbd50e3038291353bc5",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d88fc306ba08948d15e126bb4dfe74d77fdb3769194c4eb7e1f604b42f3e45cc"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/replay-structural-review",
+  "pullRequest": null,
+  "at": "2026-11-30T11:22:30.271Z",
+  "summary": "Preserve supported OSV group aliases and reject orphaned group evidence",
+  "next": "Revalidate all final paths and independent controls.",
+  "files": [
+    "tasks/CF-vuln-bound-projection-offline-replay.md",
+    "examples/security-evidence/README.md",
+    "examples/security-evidence/replay.py",
+    "examples/security-evidence/test_replay.py"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "fce3ed0e-4372-4589-bf78-219fc3444ef8",
+  "runId": "d4c9635e-07aa-40cb-aa9f-ab776417d67f",
+  "kind": "complete",
+  "parents": [
+    "152d0ce9-7114-41b1-b482-d85e01239cbd"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-gitops-roadmap-v1",
+    "path": "tasks/CF-security-gitops-roadmap-v1-model-driven-pipeline.md",
+    "revision": "b3ad1b8e5a45075b5a26bd4b188bf4c815489cc2",
+    "blob": "4e8d8d8ea4498c0b051cb3fac8ed1e8b77669dd1",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "17127ce11f29e99bbd9b6b71a24c8596b988d7d78db897497fdb10e207293c13"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/security-gitops-pipeline-plan",
+  "pullRequest": null,
+  "at": "2026-11-30T10:49:14.584Z",
+  "summary": "Reviewed GitHub main c6b2fee and documented the security and GitOps roadmap with nine proposed tasks. Integrated fresh-context review on protected inputs, verified artifact closure, and bounded GitOps projection.",
+  "next": "Open the documentation PR for owner review",
+  "files": [
+    "tasks/CF-security-gitops-roadmap-v1-model-driven-pipeline.md,docs/current-direction.md,docs/security-gitops-pipeline-plan.md,tasks/CF-vuln-snapshot-v1-dependency-evidence.md,tasks/CF-vuln-exception-v1-policy-decisions.md,tasks/CF-foundry-evidence-v1-review-receipts.md,tasks/CF-foundry-replay-v1-isolated-ci.md,tasks/CF-gitops-security-gate-v1-shadow-check.md,tasks/CF-gitops-reconcile-v1-observation-diff.md,tasks/CF-vuln-closure-v1-verification-and-reporting.md,tasks/CF-foundry-projection-v1-linked-input-check.md,tasks/CF-vuln-component-v1-sbom-vex-correlation.md"
+  ],
+  "validation": "scripts/validate.sh passed with skills-ref unavailable and skipped as optional. bash tests/test-validate.sh passed 47 model-map and 92 pack-validator cases. Node Project Memory lifecycle and workflow tests passed 219 cases, and the consumer receipt test passed. All nine proposal IDs, links and unclaimed statuses matched the planning claim. git diff --check and git diff --cached --check passed.",
+  "snapshot": {
+    "tasks/CF-security-gitops-roadmap-v1-model-driven-pipeline.md,docs/current-direction.md,docs/security-gitops-pipeline-plan.md,tasks/CF-vuln-snapshot-v1-dependency-evidence.md,tasks/CF-vuln-exception-v1-policy-decisions.md,tasks/CF-foundry-evidence-v1-review-receipts.md,tasks/CF-foundry-replay-v1-isolated-ci.md,tasks/CF-gitops-security-gate-v1-shadow-check.md,tasks/CF-gitops-reconcile-v1-observation-diff.md,tasks/CF-vuln-closure-v1-verification-and-reporting.md,tasks/CF-foundry-projection-v1-linked-input-check.md,tasks/CF-vuln-component-v1-sbom-vex-correlation.md": {
+      "blob": null,
+      "mode": null
+    }
+  }
+}

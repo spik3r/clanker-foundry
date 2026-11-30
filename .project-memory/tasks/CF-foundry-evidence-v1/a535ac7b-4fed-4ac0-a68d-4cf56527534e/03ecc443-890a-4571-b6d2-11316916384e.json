@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "03ecc443-890a-4571-b6d2-11316916384e",
+  "runId": "a535ac7b-4fed-4ac0-a68d-4cf56527534e",
+  "kind": "complete",
+  "parents": [
+    "f9aaab6c-a5b0-4d32-b277-82919cb47a1b"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-foundry-evidence-v1",
+    "path": "tasks/CF-foundry-evidence-v1-review-receipts.md",
+    "revision": "bda36a715c4d249f3b24197afbe3b37b6ffcc5a0",
+    "blob": "fe3ad2e61e0fcaadb7469652597d3a9e04fee600",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "7e27578730dec6d0afc3ccaea38b5b7fc06bf891a24dc7e70380425176a2244b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/evidence-clarification",
+  "pullRequest": null,
+  "at": "2026-11-30T11:23:36.273Z",
+  "summary": "Clarified byte verifier scope, typed packet validation, and tested merge identity",
+  "next": "Independent exact-head design review; keep PR draft",
+  "files": [
+    "docs/offline-stage-receipts.md"
+  ],
+  "validation": "Synthetic matrix passed; exact existing byte verifier accepted independently rehashed pass, skip and failure logs without claiming a verdict; whitespace and pack validator passed",
+  "snapshot": {
+    "docs/offline-stage-receipts.md": {
+      "blob": "d9f27bda22e0f2058781d3f22eefe10407d8de8e",
+      "mode": "100644"
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "formatVersion": 2,
+  "eventId": "70481bd3-1e7a-436a-917f-05bba77cb193",
+  "runId": "13c8167e-bc7c-4406-8025-b0a8a4bb0f98",
+  "kind": "complete",
+  "parents": [
+    "e8cc32fb-c7c0-4145-b748-96f66b353026"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-model-security-reports",
+    "path": "tasks/CF-model-security-reports-export.md",
+    "revision": "d12517f7697ac8648a949d9a8f02411d4d098ee3",
+    "blob": "ef50e4d6c58c3f438e21ad5f5ee96ac8e75a366b",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "650f3f467eb976ff20b003addd495291fd5c6f7fb53cdb01d47d29da0ac17a4d"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/security-word-templates",
+  "pullRequest": null,
+  "at": "2026-11-30T10:42:45.941Z",
+  "summary": "Added matching Markdown and printable PDF templates and registered the security report profile for both report kinds",
+  "next": "Verify the committed checkout with the pinned project pipeline and full-diff validation",
+  "files": [
+    "tasks/CF-model-security-reports-export.md",
+    "quickstart.md",
+    "skills/security-report-writer/README.md",
+    "skills/security-report-writer/SKILL.md",
+    "skills/security-report-writer/assets/dependency-progress-report.md",
+    "skills/security-report-writer/assets/dependency-progress-report.pdf",
+    "skills/security-report-writer/assets/vulnerability-report.md",
+    "skills/security-report-writer/assets/vulnerability-report.pdf",
+    "templates/README.md",
+    "templates/progress-report/README.md",
+    "templates/security-reporting/README.md",
+    "modeling/profiles.json",
+    "modeling/diagram/README.md",
+    "modeling/diagram/SECURITY-REPORT.md",
+    "modeling/diagram/authoring/security-report-v1.schema.json",
+    "modeling/diagram/examples/security-reports/progress.json",
+    "modeling/diagram/examples/security-reports/finding.json",
+    "modeling/diagram/examples/remediation/README.md",
+    "modeling/diagram/diagram.go",
+    "modeling/diagram/diagram_test.go",
+    "modeling/diagram/go.mod",
+    "modeling/diagram/go.sum",
+    "modeling/diagram/securityreport/model.go",
+    "modeling/diagram/securityreport/render.go",
+    "modeling/diagram/securityreport/pdf.go",
+    "modeling/diagram/securityreport/report_test.go",
+    "modeling/foundrygen/README.md"
+  ],
+  "validation": "Repository validation and Git whitespace checks passed. Go 1.27.4 diagram, generator contract and project pipeline race suites passed, and diagram vet passed. Both examples passed the JSON authoring schema and produced matching Markdown and PDF. The project pipeline detected and repaired edits to each output format. Rendered and inspected both blank masters, both generated samples and a four-page evidence report with repeated headers.",
+  "snapshot": {
+    "tasks/CF-model-security-reports-export.md": {
+      "blob": "ef50e4d6c58c3f438e21ad5f5ee96ac8e75a366b",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "8361bb85bfbb1d8296b0034c4a34a58124594484",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/README.md": {
+      "blob": "a72d451e7ad1c6025c5047c694f834a336af17c5",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/SKILL.md": {
+      "blob": "e5ed538d3b5e5bdd749bb58e995cb079cd4b9641",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/assets/dependency-progress-report.md": {
+      "blob": "f5f27b0005940cd28147a4cb1af5176ca8061c14",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/assets/dependency-progress-report.pdf": {
+      "blob": "4a3136f17d915909a9450f73449e460a66568ac0",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/assets/vulnerability-report.md": {
+      "blob": "1493fd681035298312909c1ccd1ecef5e4e9f1ae",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/assets/vulnerability-report.pdf": {
+      "blob": "bf4856a6698a8c19679452703fd1ebaaebe24ca4",
+      "mode": "100644"
+    },
+    "templates/README.md": {
+      "blob": "5831814516e73c33dc3e4b77ea424a65302f3a66",
+      "mode": "100644"
+    },
+    "templates/progress-report/README.md": {
+      "blob": "05bad3061fba29d37f4fdc0716233ed4d2eba730",
+      "mode": "100644"
+    },
+    "templates/security-reporting/README.md": {
+      "blob": "974b936b6ade9f2cfb05e95d4369429d0994047b",
+      "mode": "100644"
+    },
+    "modeling/profiles.json": {
+      "blob": "8ceb45f67ef19240183bc096172f6c3a6e6381b6",
+      "mode": "100644"
+    },
+    "modeling/diagram/README.md": {
+      "blob": "3ca546e8d4a30ec0d8e0f10ca31c49806c28e731",
+      "mode": "100644"
+    },
+    "modeling/diagram/SECURITY-REPORT.md": {
+      "blob": "0d68d7641dd760a94d82507d7e8faae150f020f9",
+      "mode": "100644"
+    },
+    "modeling/diagram/authoring/security-report-v1.schema.json": {
+      "blob": "82497e0e6ae71f921e7092c2cf7ed13a967206d4",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/security-reports/progress.json": {
+      "blob": "8b1fbea2554c4582d4c905a30d22cba25a3f5360",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/security-reports/finding.json": {
+      "blob": "0c816a7cd0772affb33b4e71108e75f750a9cb5e",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/remediation/README.md": {
+      "blob": "9f7c600f8d551634c478eff60d6a0a90ec99b3a5",
+      "mode": "100644"
+    },
+    "modeling/diagram/diagram.go": {
+      "blob": "5a75e65d34400f73e41aa1e737a07cf41f9633c0",
+      "mode": "100644"
+    },
+    "modeling/diagram/diagram_test.go": {
+      "blob": "71af7f0f87cad7ae6c803f1e8da80c7d2fc17fc3",
+      "mode": "100644"
+    },
+    "modeling/diagram/go.mod": {
+      "blob": "983a24f6457035386f33d6431b23dbbe6b4bb8c0",
+      "mode": "100644"
+    },
+    "modeling/diagram/go.sum": {
+      "blob": "d48a3c14782a8cea0f0d8632b9b58be362ffcf08",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/model.go": {
+      "blob": "c60328f07023b479a9aee80625574d16072046f1",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/render.go": {
+      "blob": "52428aefc668990fe06b2bbd3d23bdfd18e889a4",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/pdf.go": {
+      "blob": "09cc058ace6771622d32adf49a42523622e7b172",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/report_test.go": {
+      "blob": "5bdb2749025c3b4481b96fb34060616784e5ea00",
+      "mode": "100644"
+    },
+    "modeling/foundrygen/README.md": {
+      "blob": "b7725e080d449e64937817f4bf2cdad2f636987b",
+      "mode": "100644"
+    }
+  }
+}

@@ -97,6 +97,23 @@
       ]
     },
     {
+      "profile": "security-report/v1",
+      "generator": "diagramgen",
+      "summary": "Dependency remediation progress or one vulnerability finding from reviewed facts, as Word, Markdown and PDF.",
+      "profileDoc": "modeling/diagram/SECURITY-REPORT.md",
+      "schema": "modeling/diagram/authoring/security-report-v1.schema.json",
+      "examples": [
+        "modeling/diagram/examples/security-reports/progress.json",
+        "modeling/diagram/examples/security-reports/finding.json"
+      ],
+      "emits": ["Editable Word report", "Markdown report", "Letter PDF report"],
+      "cannotExpress": [
+        "custom layout, colours or typography",
+        "live investigations, attachments or external data loading",
+        "derived severity ratings or new evidence"
+      ]
+    },
+    {
       "profile": "research-page/v1",
       "generator": "diagramgen",
       "summary": "Fixed text of a research page (title, purpose, status, bottom line, section headings, method list) as a Solid component that renders one host's page shell, with named slots for the hand-written interactive parts.",

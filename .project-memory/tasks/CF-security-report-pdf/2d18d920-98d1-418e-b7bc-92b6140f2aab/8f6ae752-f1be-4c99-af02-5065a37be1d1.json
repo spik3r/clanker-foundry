@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "8f6ae752-f1be-4c99-af02-5065a37be1d1",
+  "runId": "2d18d920-98d1-418e-b7bc-92b6140f2aab",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-report-pdf",
+    "path": "tasks/CF-security-report-pdf-width-rounding.md",
+    "revision": "e6fe2c69c66890c240d719839e7587a5e7ce80d1",
+    "blob": "0e45bfa6a4147b6b7188dee0668be5a6fd5b2fe7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8e6d7ff456d2b2923a056903c578e7bb2f62582441b5442fdaec52afff44edc2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/stable-report-pdf-width",
+  "pullRequest": null,
+  "at": "2026-11-30T15:36:43.902Z",
+  "summary": "Separate width multiplication from position addition to retain PDF coordinates",
+  "next": "Exercise observed exact progress header operands and no-regression fixtures.",
+  "files": [
+    "tasks/CF-security-report-pdf-width-rounding.md",
+    "modeling/diagram/securityreport/pdf.go",
+    "modeling/diagram/securityreport/report_test.go"
+  ]
+}

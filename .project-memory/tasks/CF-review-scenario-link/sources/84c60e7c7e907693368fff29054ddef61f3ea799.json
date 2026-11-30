@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "84c60e7c7e907693368fff29054ddef61f3ea799",
+  "id": "CF-review-scenario-link",
+  "path": "tasks/CF-review-scenario-link-local-navigation.md",
+  "blob": "0424450d73e4de6ef9794598e0def4ba0e2da0be",
+  "record": "---\nid: CF-review-scenario-link\ncategory: modeling\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\ndepends_on: []\ncredentials: GitHub repository write access for pull requests\n---\n\n# Link to individual scenario rows in offline acceptance review\n\n## Implementation claim\n\nByte owns one artifact-local navigation improvement for the existing offline\nreview. Add a native HTML self-link to each existing scenario using its exact\nvalidated ID and a distinct scenario namespace. Verify both native revisions\nand a generic packet, including a punctuation-bearing ID and existing change\nand requirement targets. Document the link as navigation within the exact\nreview file, not a receipt or evidence identity. Keep CSS, script-free output,\nverdicts, model and evidence formats, workflows and deployment unchanged.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-review-scenario-link-local-navigation.md",
+        "id": "CF-review-scenario-link",
+        "blob": "0424450d73e4de6ef9794598e0def4ba0e2da0be",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

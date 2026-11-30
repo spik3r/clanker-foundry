@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "efb39908-8413-4d85-86c2-82b70e25b822",
+  "runId": "f6757b6d-1380-492d-bc9c-9199aa6619cc",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-report-audience-handoff",
+    "path": "tasks/CF-security-report-audience-handoff-single-file.md",
+    "revision": "49867bfd20003c1919ee388c7a89c572a616de2e",
+    "blob": "1c029047418e5942ef138c351edf498e8ced0bc4",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "a1d55e7bee9223e0aad79719c214567fba9a8ba0f7544bf404a81f81160a00f6"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/report-handoff-guide",
+  "pullRequest": null,
+  "at": "2026-11-30T11:27:12.587Z",
+  "summary": "Document audience approval and single-file handoff",
+  "next": "Replay exact instructions on pinned fictional reports",
+  "files": [
+    "tasks/CF-security-report-audience-handoff-single-file.md",
+    "modeling/diagram/SECURITY-REPORT.md"
+  ]
+}

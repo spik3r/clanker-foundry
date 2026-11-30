@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "e3bf9a49-36a6-4944-84d3-b3718e3a5b4d",
+  "runId": "503c1e23-0708-4461-9621-5e30bde0d857",
+  "kind": "complete",
+  "parents": [
+    "31f9ff9e-7cc8-413b-a3e7-65a5bd637f36"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-bound-projection",
+    "path": "tasks/CF-vuln-bound-projection-offline-replay.md",
+    "revision": "1dfc9648b2de1a07900c14a0b33c35b05150b5d6",
+    "blob": "ff06a69c3d9e63db70fda17f670a929e2e2fe7a1",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "8ebb3ac95a2fd8f96ed083f2c4855bb6ad6777c830be5d77264b0bba86fd96bf"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/integrated-reporting-closeout",
+  "pullRequest": null,
+  "at": "2026-11-30T11:48:13.083Z",
+  "summary": "Recorded merged PR 220 and completed only its bounded implementation claim",
+  "next": "Keep immutable history; no further work in this closed scope",
+  "files": [
+    "tasks/CF-vuln-bound-projection-offline-replay.md"
+  ],
+  "validation": "Confirmed exact merge ancestor of reviewed main; repository pack and whitespace passed; no production or original evidence re-executed",
+  "snapshot": {
+    "tasks/CF-vuln-bound-projection-offline-replay.md": {
+      "blob": "6621f1d3be49fb83afda248303784f1d99b75198",
+      "mode": "100644"
+    }
+  }
+}

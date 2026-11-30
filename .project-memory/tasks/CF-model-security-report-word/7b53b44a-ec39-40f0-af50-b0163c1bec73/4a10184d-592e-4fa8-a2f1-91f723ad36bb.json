@@ -1,0 +1,117 @@
+{
+  "formatVersion": 2,
+  "eventId": "4a10184d-592e-4fa8-a2f1-91f723ad36bb",
+  "runId": "7b53b44a-ec39-40f0-af50-b0163c1bec73",
+  "kind": "complete",
+  "parents": [
+    "c5c3cf44-23cd-4008-8fd4-66515808d553"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-model-security-report-word",
+    "path": "tasks/CF-model-security-report-word-output.md",
+    "revision": "83a4b25f64136b1e4267e235d54180dcd6ab572b",
+    "blob": "b208ea2605c7653692c3659bf22538092d1c0228",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5b78be56ed3468a62b4d5eee4aa12a82e55c93213afa0211fe62648cb0a303de"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/security-word-templates",
+  "pullRequest": null,
+  "at": "2026-11-30T10:50:52.437Z",
+  "summary": "Added a native editable Word report alongside Markdown and PDF for both security report kinds",
+  "next": "Verify upgrade and Word drift detection through foundrygen pinned to the committed checkout",
+  "files": [
+    "tasks/CF-model-security-report-word-output.md",
+    "modeling/diagram/diagram.go",
+    "modeling/diagram/diagram_test.go",
+    "modeling/diagram/securityreport/model.go",
+    "modeling/diagram/securityreport/render.go",
+    "modeling/diagram/securityreport/pdf.go",
+    "modeling/diagram/securityreport/report_test.go",
+    "modeling/diagram/securityreport/word.go",
+    "modeling/diagram/securityreport/word-styles.xml",
+    "modeling/diagram/SECURITY-REPORT.md",
+    "modeling/diagram/README.md",
+    "modeling/diagram/examples/remediation/README.md",
+    "modeling/profiles.json",
+    "modeling/foundrygen/README.md",
+    "quickstart.md",
+    "skills/security-report-writer/README.md",
+    "skills/security-report-writer/SKILL.md"
+  ],
+  "validation": "Go 1.27.4 diagram and generator contract race suites passed, and diagram vet passed. Repository validation and whitespace checks passed. Generator check reproduced both sample Word files and program tests detected changes to each report format. Markdown and PDF files matched byte for byte before and after. Both Word samples opened with native styles and the three-page sample rendered with repeating table headers and page numbers.",
+  "snapshot": {
+    "tasks/CF-model-security-report-word-output.md": {
+      "blob": "b208ea2605c7653692c3659bf22538092d1c0228",
+      "mode": "100644"
+    },
+    "modeling/diagram/diagram.go": {
+      "blob": "4d25af00cd21104e01d41a81d8889b129a9bbbd9",
+      "mode": "100644"
+    },
+    "modeling/diagram/diagram_test.go": {
+      "blob": "03f6a15a75f386e554252b95130a936a2bade34d",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/model.go": {
+      "blob": "5d03743c201f700be9fc4b989df64b9db4b68ded",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/render.go": {
+      "blob": "79abdc8ee75b597205398499c0a839615494ad77",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/pdf.go": {
+      "blob": "e58c7b3e90b746c3030ab015161ffe1ea6df0d27",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/report_test.go": {
+      "blob": "d026946accb568f940d2fc245c969ae7f0ac7011",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/word.go": {
+      "blob": "78b08064401138d1f5fc548f2bce9a1bc65a5e08",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/word-styles.xml": {
+      "blob": "bfab9bea709d10ebf9bd6206131a40e2c822ec87",
+      "mode": "100644"
+    },
+    "modeling/diagram/SECURITY-REPORT.md": {
+      "blob": "693077b851f62f31cf775f95dcaf86f671dfc0f9",
+      "mode": "100644"
+    },
+    "modeling/diagram/README.md": {
+      "blob": "a9305923999094aecb1d1074bcab230f931f6e47",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/remediation/README.md": {
+      "blob": "26ee4d714e6389ddcfe44419ae8501e866d2e1a5",
+      "mode": "100644"
+    },
+    "modeling/profiles.json": {
+      "blob": "a1f20435c540e7656326cbc1a4d7e7310ad30a9a",
+      "mode": "100644"
+    },
+    "modeling/foundrygen/README.md": {
+      "blob": "11c7784d49224990c6b68e87e15a07625ded5247",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "54cc624ff40adce3bdad7d1c2f184b352f82fd86",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/README.md": {
+      "blob": "647d321d8b6cf4e68aff44ad86fb57333c8e0495",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/SKILL.md": {
+      "blob": "d225735e2a4bad48f6e6a9bd8a559a7b23990622",
+      "mode": "100644"
+    }
+  }
+}

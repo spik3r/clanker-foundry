@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "b3ad1b8e5a45075b5a26bd4b188bf4c815489cc2",
+  "id": "CF-security-gitops-roadmap-v1",
+  "path": "tasks/CF-security-gitops-roadmap-v1-model-driven-pipeline.md",
+  "blob": "4e8d8d8ea4498c0b051cb3fac8ed1e8b77669dd1",
+  "record": "---\nid: CF-security-gitops-roadmap-v1\nstatus: in-progress\nowner: Codex\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Plan vulnerability management and GitOps for the model-driven pipeline\n\n## Implementation claim\n\nCodex owns a documentation-only review of the current GitHub main from a\nseparate worktree. Record the pipeline and generator baseline, defensive design\nchoices, pilot, and sequenced feature proposals in\n`docs/security-gitops-pipeline-plan.md`. Link the plan from\n`docs/current-direction.md` and add the nine proposal records listed below.\nHave a fresh-context reviewer check the draft and incorporate improvements\nbefore opening the PR. Use public source, synthetic examples, and repository\nvalidation. Product changes, consumer activation, and rollout require their own\nreviewed claims.\n\n- `tasks/CF-vuln-snapshot-v1-dependency-evidence.md`\n- `tasks/CF-vuln-exception-v1-policy-decisions.md`\n- `tasks/CF-foundry-evidence-v1-review-receipts.md`\n- `tasks/CF-foundry-replay-v1-isolated-ci.md`\n- `tasks/CF-gitops-security-gate-v1-shadow-check.md`\n- `tasks/CF-gitops-reconcile-v1-observation-diff.md`\n- `tasks/CF-vuln-closure-v1-verification-and-reporting.md`\n- `tasks/CF-foundry-projection-v1-linked-input-check.md`\n- `tasks/CF-vuln-component-v1-sbom-vex-correlation.md`\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-security-gitops-roadmap-v1-model-driven-pipeline.md",
+        "id": "CF-security-gitops-roadmap-v1",
+        "blob": "4e8d8d8ea4498c0b051cb3fac8ed1e8b77669dd1",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

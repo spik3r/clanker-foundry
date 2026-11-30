@@ -35,7 +35,14 @@ For Plan, use the planning workflow and output contract that follow.
 
 Read-only unless the user asks to save a plan. **Markdown** is the default output.
 **Interactive HTML** copies `assets/plan_template.html` and replaces only its `PLAN`
-object. Save generated files in a user-approved location; if none is given, use
+object. For a new plan, generate a fresh random UUID v4 using a local system
+UUID generator, normalise it to lowercase, and set it as `PLAN.planId`. When
+explicitly regenerating the same plan, preserve its valid existing ID exactly;
+for any fork or new plan, generate a new ID. Never derive it from the title,
+path or other content, infer an existing ID, or copy title-keyed saved data.
+If a valid ID cannot be established, set `planId` to an empty string so the
+page remains session-only. Save generated files in a user-approved location;
+if none is given, use
 `~/plans/YYYY-MM-DD-<slug>.html` and do not overwrite an existing plan.
 
 ## Workflow

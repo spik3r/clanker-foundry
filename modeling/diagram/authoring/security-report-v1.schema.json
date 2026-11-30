@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Foundry security report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "profileVersion",
+    "id",
+    "title"
+  ],
+  "properties": {
+    "formatVersion": { "const": "diagram-json/v1" },
+    "profileVersion": { "const": "security-report/v1" },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$"
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "progress": { "$ref": "#/$defs/progress" },
+    "finding": { "$ref": "#/$defs/finding" }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "progress"
+      ]
+    },
+    {
+      "required": [
+        "finding"
+      ]
+    }
+  ],
+  "$defs": {
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "period",
+        "scope",
+        "preparedBy",
+        "status",
+        "summary",
+        "measures",
+        "sources"
+      ],
+      "properties": {
+        "period": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "scope": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "preparedBy": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "status": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "previousPeriod": { "type": "string", "maxLength": 240 },
+        "snapshotNote": { "type": "string", "maxLength": 1200 },
+        "measures": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 80,
+          "items": { "$ref": "#/$defs/measure" }
+        },
+        "priorities": {
+          "type": "array",
+          "maxItems": 80,
+          "items": { "$ref": "#/$defs/priority" }
+        },
+        "risksAndDecisions": {
+          "type": "array",
+          "maxItems": 80,
+          "items": { "type": "string", "minLength": 1, "maxLength": 1200 }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 80,
+          "items": { "type": "string", "minLength": 1, "maxLength": 1200 }
+        }
+      }
+    },
+    "measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "current": { "type": "integer", "minimum": 0, "maximum": 9223372036854775807 },
+        "previous": { "type": "integer", "minimum": 0, "maximum": 9223372036854775807 },
+        "comparable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "priority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "status",
+        "owner",
+        "due"
+      ],
+      "properties": {
+        "item": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "status": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "owner": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "due": { "type": "string", "minLength": 1, "maxLength": 60 }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "status",
+        "severity",
+        "affectedScope",
+        "observedOn",
+        "summary",
+        "expected",
+        "observed",
+        "evidence",
+        "confirmed",
+        "recommendedFix",
+        "fixAcceptance"
+      ],
+      "properties": {
+        "record": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "status": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "severity": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "affectedScope": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "observedOn": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "expected": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "observed": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 80,
+          "items": { "$ref": "#/$defs/evidence" }
+        },
+        "confirmed": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "potential": { "type": "string", "maxLength": 1200 },
+        "unknown": { "type": "string", "maxLength": 1200 },
+        "severityBasis": { "type": "string", "maxLength": 1200 },
+        "recommendedFix": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "fixAcceptance": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "ownerAndTarget": { "type": "string", "maxLength": 1200 }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "observation",
+        "reference"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "observation": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "reference": { "type": "string", "minLength": 1, "maxLength": 240 }
+      }
+    }
+  }
+}

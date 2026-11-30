@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "c209f160-badf-4d4e-a031-539eda64eb22",
+  "runId": "9006ca9f-0dac-493d-bc5c-b3972b5ae40c",
+  "kind": "complete",
+  "parents": [
+    "42147c41-26cc-445e-8477-1fcecfbee7ca"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tui-package-parent",
+    "path": "tasks/CF-tui-package-parent-clean-host.md",
+    "revision": "d567d89a19f2f68316be35ffe532d1decd918e6e",
+    "blob": "55509d35c866c81946f16a5926ba66d15ab95b77",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "679ba88a600a69f7a104a159d45e7203e87866d20bff008f59103ca0d20f8d9c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/close-integrated-quickstart-guides",
+  "pullRequest": null,
+  "at": "2026-11-30T14:02:16.379Z",
+  "summary": "Recorded merged PR 231 and completed only its bounded implementation claim",
+  "next": "Keep original history; no further work in this closed scope.",
+  "files": [
+    "tasks/CF-tui-package-parent-clean-host.md"
+  ],
+  "validation": "Exact merge ancestor of observed main; pack/link and whitespace pass; no runtime or evidence execution.",
+  "snapshot": {
+    "tasks/CF-tui-package-parent-clean-host.md": {
+      "blob": "a7d478bb155396a70268ddf237e982569444f754",
+      "mode": "100644"
+    }
+  }
+}

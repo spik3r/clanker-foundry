@@ -18,6 +18,17 @@ run independent acceptance tests → review the evidence**. The model defines
 the rule; the acceptance scenarios define what a user should see. Keep the
 scenarios separate so they can catch a wrong rule as well as wrong code.
 
+## Choose what to generate
+
+- A JSON rule in Go and TypeScript: [generate a predicate](#2-generate-code-in-a-throwaway-project).
+- A finite workflow in Go: [use the lifecycle generator](modeling/lifecycle/README.md).
+- A read-only record browser for a Go terminal app: [use the TUI generator](modeling/tui/README.md).
+- Word, Markdown and PDF from reviewed report facts: [use the security report model](modeling/diagram/SECURITY-REPORT.md).
+
+See the [modeling index](modeling/README.md) for supported outputs and limits.
+[Review HTML](#1-try-a-review-before-changing-your-project) presents the model
+and acceptance evidence; it does not generate an application.
+
 ## Turn rough notes into a draft
 
 With the [brain-dump distiller](skills/braindump-distiller/README.md) available
@@ -34,6 +45,10 @@ reproducing the generator tutorial; it has the older, plan-only skill.
 
 For structured intake, a one-page internal triage brief, or a fix verification
 note, see the [security reporting kit](templates/security-reporting/README.md).
+For a full vulnerability report or dependency remediation update, use the
+[Word, Markdown and PDF templates](skills/security-report-writer/README.md).
+To generate Word, Markdown and PDF together from reviewed facts, use the
+[security report model](modeling/diagram/SECURITY-REPORT.md).
 
 ## 1. Try a review before changing your project
 
@@ -124,6 +139,12 @@ Look for `create` in the plan, then `generated` and `ok`. The output
 contains `validator.go`, `validator.ts` and `foundry-manifest.json`.
 `plan` and `check` don't write project outputs; `generate` does. This
 exercise proves generation and drift checking, not application acceptance.
+
+**Optional:** [run independent Go and TypeScript behaviour checks](examples/quickstart-behaviour/README.md)
+on a scratch copy. A wrong model can generate cleanly and still fail these
+checks.
+
+For a report instead of a validator, [try the security report starter](modeling/diagram/SECURITY-REPORT.md#use-the-project-pipeline). It creates a separate project with fictional progress and finding models, then generates Word, Markdown and PDF.
 
 **Optional:** [run the parcel rehearsal](https://github.com/spik3r/clanker-foundry/blob/d5f848b736fd616b016de79e057252bf92a2c348/modeling/lifecycle/mergerehearsal/README.md)
 from the same pinned checkout. It runs compiled Go generated from an invented

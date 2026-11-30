@@ -12,6 +12,9 @@ Use one report per period. Lead with a short status summary, separate verified
 outcomes from next work, and put an owner and due date beside each ask. Replace
 unused prompts with “None” or omit the section if the audience does not need it.
 
+For a dedicated dependency vulnerability update with counts and a priority
+remediation table, use the [security report templates](../../skills/security-report-writer/README.md).
+
 ## Turn a remediation snapshot into an editable update
 
 See the [fictional weekly remediation example](weekly-remediation-example.md)

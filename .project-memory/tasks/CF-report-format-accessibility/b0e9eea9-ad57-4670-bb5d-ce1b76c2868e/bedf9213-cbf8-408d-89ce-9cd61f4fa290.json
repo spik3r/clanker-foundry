@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "bedf9213-cbf8-408d-89ce-9cd61f4fa290",
+  "runId": "b0e9eea9-ad57-4670-bb5d-ce1b76c2868e",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-format-accessibility",
+    "path": "tasks/CF-report-format-accessibility-guidance.md",
+    "revision": "86af26817f7ec825c2d014dcb15b11e94157fb61",
+    "blob": "f87c6d8e19b6738185454b46a869f4061d6f1414",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "686cfe1e41d21762b1fdc8b457e359fae9c4e63792c7bacd3452cbc1012ed5b3"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/security-report-format-accessibility",
+  "pullRequest": null,
+  "at": "2026-11-30T13:03:03.404Z",
+  "summary": "Document actual PDF versus editable report affordances",
+  "next": "Validate against independent format receipts and pack checks.",
+  "files": [
+    "tasks/CF-report-format-accessibility-guidance.md",
+    "modeling/diagram/SECURITY-REPORT.md"
+  ]
+}

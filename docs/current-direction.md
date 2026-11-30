@@ -1,5 +1,8 @@
 # Current direction and consumer gates
 
+The [vulnerability management and GitOps roadmap](security-gitops-pipeline-plan.md)
+proposes a separate consumer pilot and implementation backlog.
+
 ## Consumer update, 28 November 2026
 
 The [personal homepage and blog case study](https://blog.kaitait.com/dev/thoughts/2026/11/28/i-only-wanted-to-add-a-link.html)

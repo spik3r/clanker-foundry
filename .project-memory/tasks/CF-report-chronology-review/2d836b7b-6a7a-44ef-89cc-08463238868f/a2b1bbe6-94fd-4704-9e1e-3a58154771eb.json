@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "a2b1bbe6-94fd-4704-9e1e-3a58154771eb",
+  "runId": "2d836b7b-6a7a-44ef-89cc-08463238868f",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-chronology-review",
+    "path": "tasks/CF-report-chronology-review-fictional-exercise.md",
+    "revision": "24d66121a3667f5c61b67f9f1e0f35b0bd2911f1",
+    "blob": "038da09f02653feafce68b1bf86782b211487afe",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8a07a5ff1b56d2f6e62f88144772350071679a82803ec04bb1a9d71612032059"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/report-chronology-review",
+  "pullRequest": null,
+  "at": "2026-11-30T12:02:17.707Z",
+  "summary": "Add a literal recipient review for conflicting fictional evidence",
+  "next": "Replay Word Markdown PDF and scoped adverse controls.",
+  "files": [
+    "tasks/CF-report-chronology-review-fictional-exercise.md",
+    "modeling/diagram/SECURITY-REPORT.md",
+    "modeling/diagram/examples/security-reports/chronology.json"
+  ]
+}

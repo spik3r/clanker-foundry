@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"reflect"
+	"slices"
 	"strings"
 
 	"github.com/spik3r/clanker-foundry/modeling/lifecycle/acceptanceauthor"
@@ -182,15 +183,17 @@ func observations(d demo, s literal, suiteDigest, path string) (map[string]obser
 	if err = strictjson.Decode(a.ScenarioReport, &r, maxInput, 48); err != nil {
 		return nil, err
 	}
-	if r.FormatVersion != scenarios.ReportVersion || r.ScenarioVersion != scenarios.ScenarioVersion || r.ProfileVersion != "lifecycle/v1" || r.Mode != "example-only" || r.Authority != "none" || r.ModelDigest != s.ModelDigest || r.SourceDigest == nil || *r.SourceDigest != sh || a.ScenarioDigest == nil || !hashPattern.MatchString(suiteDigest) || *a.ScenarioDigest != suiteDigest || r.ScenarioDigest != suiteDigest || r.CasesCompleted != len(s.Cases) || r.StepsExecuted != len(r.Entries) {
+	if r.FormatVersion != scenarios.ReportVersion || r.ScenarioVersion != scenarios.ScenarioVersion || r.ProfileVersion != "lifecycle/v1" || r.Mode != "example-only" || r.Authority != "none" || r.ModelDigest != s.ModelDigest || r.SourceDigest == nil || *r.SourceDigest != sh || a.ScenarioDigest == nil || !hashPattern.MatchString(suiteDigest) || *a.ScenarioDigest != suiteDigest || r.ScenarioDigest != suiteDigest || r.Matched != (a.Replay == "matched") || len(r.Entries) == 0 || r.StepsExecuted != len(r.Entries) {
 		return nil, fmt.Errorf("unbound scenario report")
 	}
-	i := 0
-	all := true
+	// The native runner stops at the first mismatch, before counting that
+	// case as complete. Only a fully matching replay can complete every case.
+	i, completed := 0, 0
+	diverged := false
 	for _, c := range s.Cases {
 		for stepIndex, step := range c.Steps {
 			if i >= len(r.Entries) {
-				return nil, fmt.Errorf("incomplete replay")
+				return nil, fmt.Errorf("incomplete matched replay")
 			}
 			n := r.Entries[i]
 			i++
@@ -198,19 +201,40 @@ func observations(d demo, s literal, suiteDigest, path string) (map[string]obser
 				return nil, fmt.Errorf("unbound replay case %s/%s", c.ID, step.ID)
 			}
 			body := toJSON(map[string]any{"ok": n.Actual.OK, "transitionId": n.Actual.TransitionID, "task": n.Actual.Task, "refusals": n.Actual.Refusals})
-			matched := equivalent(json.RawMessage(body), step.Expected)
-			if matched != n.Matched {
+			var actualFields, expectedFields map[string]json.RawMessage
+			if json.Unmarshal([]byte(body), &actualFields) != nil || json.Unmarshal(step.Expected, &expectedFields) != nil {
+				return nil, fmt.Errorf("invalid replay comparison")
+			}
+			var differences []string
+			// The result's mode, authority and model digest were bound above.
+			for _, field := range []string{"ok", "transitionId", "task", "refusals"} {
+				if !equivalent(actualFields[field], expectedFields[field]) {
+					differences = append(differences, field)
+				}
+			}
+			matched := len(differences) == 0
+			if matched != n.Matched || !slices.Equal(differences, n.Differences) {
 				return nil, fmt.Errorf("contradictory replay comparison")
 			}
 			status := "matching"
 			if !matched {
+				if r.Matched || i != len(r.Entries) {
+					return nil, fmt.Errorf("replay must stop at its first mismatch")
+				}
+				diverged = true
 				status = "divergent"
-				all = false
 			}
 			seen[c.ID+"/"+step.ID] = observed{pretty(json.RawMessage(body)), status}
+			if diverged {
+				break
+			}
 		}
+		if diverged {
+			break
+		}
+		completed++
 	}
-	if i != len(r.Entries) || all != r.Matched || all != (a.Replay == "matched") {
+	if i != len(r.Entries) || completed != r.CasesCompleted || diverged == r.Matched {
 		return nil, fmt.Errorf("inconsistent replay summary")
 	}
 	return seen, nil

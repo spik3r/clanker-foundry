@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "f596a623-1ba9-4910-a661-6f04b958504c",
+  "runId": "6dc83e3f-4d1b-43ff-9ccb-8de844bb547c",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-not-run-note",
+    "path": "tasks/CF-review-not-run-note-acceptance-handoff.md",
+    "revision": "19ee2ffdac35d99f0759ee06b7223c02daac2040",
+    "blob": "1eba4d8041046a15b121384177babe224f59d0b8",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c21ecfdcd66ffb9fb8f2ae4ca90f1cb1d5af93828e1791a59252413732cec8c3"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/not-run-review-note",
+  "pullRequest": null,
+  "at": "2026-11-30T13:21:39.845Z",
+  "summary": "Document exact-scenario not-run reviewer notes",
+  "next": "Verify tutorial identities and show check-only meaning",
+  "files": [
+    "tasks/CF-review-not-run-note-acceptance-handoff.md",
+    "modeling/lifecycle/revisionreview/README.md"
+  ]
+}

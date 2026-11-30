@@ -156,6 +156,10 @@ The generator then writes only the package's `.go` files (with `package name`),
 different package names can live in one module. The model cannot choose import
 paths, module paths or file names.
 
+The output directory's parent must already exist. For a new host module, run
+`mkdir -p internal` from the host module root before generating into
+`internal/mcpbrowser`. Leave the output directory itself to the generator.
+
 The host module must provide the dependencies, because the package has no
 `go.mod` of its own. Its `go.mod` must require compatible versions of
 `charm.land/bubbletea/v2`, `charm.land/lipgloss/v2`, `github.com/spik3r/flexgo`

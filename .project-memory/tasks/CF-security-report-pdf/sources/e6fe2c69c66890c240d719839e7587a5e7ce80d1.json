@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "e6fe2c69c66890c240d719839e7587a5e7ce80d1",
+  "id": "CF-security-report-pdf",
+  "path": "tasks/CF-security-report-pdf-width-rounding.md",
+  "blob": "0e45bfa6a4147b6b7188dee0668be5a6fd5b2fe7",
+  "record": "---\nid: CF-security-report-pdf\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Preserve PDF table placement across native architectures\n\n## Implementation claim\n\nFix only the report PDF table width calculation's intermediate rounding and add a focused test for three independently observed synthetic progress-page header positions. Native amd64 and arm64 default Go builds differed by hundredths of a point before the fix; keep existing page geometry, font, centered alignment and bundle/manifest contract. No dependency, schema, workflow, report destination or deployment changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-security-report-pdf-width-rounding.md",
+        "id": "CF-security-report-pdf",
+        "blob": "0e45bfa6a4147b6b7188dee0668be5a6fd5b2fe7",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

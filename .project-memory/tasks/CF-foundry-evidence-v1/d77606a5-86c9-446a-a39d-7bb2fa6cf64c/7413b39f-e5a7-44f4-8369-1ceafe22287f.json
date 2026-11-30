@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "7413b39f-e5a7-44f4-8369-1ceafe22287f",
+  "runId": "d77606a5-86c9-446a-a39d-7bb2fa6cf64c",
+  "kind": "start",
+  "parents": [
+    "03ecc443-890a-4571-b6d2-11316916384e"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-foundry-evidence-v1",
+    "path": "tasks/CF-foundry-evidence-v1-review-receipts.md",
+    "revision": "bda36a715c4d249f3b24197afbe3b37b6ffcc5a0",
+    "blob": "fe3ad2e61e0fcaadb7469652597d3a9e04fee600",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "7e27578730dec6d0afc3ccaea38b5b7fc06bf891a24dc7e70380425176a2244b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/evidence-clarification",
+  "pullRequest": null,
+  "at": "2026-11-30T11:23:50.182Z",
+  "summary": "Revalidate the full stacked proposal after clarification",
+  "next": "Check the entire final PR diff",
+  "files": [
+    "docs/offline-stage-receipts.md",
+    "docs/fixtures/offline-stage-receipt-matrix.py",
+    "tasks/CF-foundry-evidence-v1-review-receipts.md"
+  ]
+}

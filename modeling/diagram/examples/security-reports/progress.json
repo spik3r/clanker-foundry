@@ -1,0 +1,29 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "security-report/v1",
+  "id": "WeeklyDependencyRemediation",
+  "title": "Dependency Vulnerability Progress Report",
+  "progress": {
+    "period": "Ending 29 November 2026 UTC",
+    "scope": "Fictional Platform and Service Reliability queues",
+    "preparedBy": "Not provided",
+    "status": "Not assessed",
+    "summary": "The snapshot records one verified closure and zero overdue items. Platform has one fix awaiting verification. Service Reliability needs an ownership decision for its verification queue.",
+    "previousPeriod": "ending 22 November 2026 UTC",
+    "snapshotNote": "The previous period covered Platform and Documentation. The change in queues makes the period totals unsuitable for comparison.",
+    "measures": [
+      {"name": "Verified closures", "current": 1, "previous": 0},
+      {"name": "Overdue findings", "current": 0}
+    ],
+    "priorities": [
+      {"item": "Verify one remaining Platform fix", "status": "Review scheduled", "owner": "Not provided", "due": "Not provided"}
+    ],
+    "risksAndDecisions": [
+      "Review verification ownership for the Service Reliability queue. The snapshot lists zero fixes awaiting verification for that queue."
+    ],
+    "sources": [
+      "Current reviewed snapshot: https://github.com/spik3r/tesserae/blob/2edbce13066aff4d45c61f96c2a6ba14681ad8fb/examples/remediation-snapshot-b.json",
+      "Previous reviewed snapshot: https://github.com/spik3r/tesserae/blob/2edbce13066aff4d45c61f96c2a6ba14681ad8fb/examples/remediation-snapshot-a.json"
+    ]
+  }
+}

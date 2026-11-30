@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "eb76483a352b1dc1041028c1437376b268694597",
+  "id": "CF-vuln-exception-v1",
+  "path": "tasks/CF-vuln-exception-v1-policy-decisions.md",
+  "blob": "afbbfe00c9d65c84751e94eb59eff755ad119076",
+  "record": "---\nid: CF-vuln-exception-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Evaluate scoped, expiring vulnerability exceptions\n\n**Priority P0 · Size M.** Depends on [dependency snapshots](CF-vuln-snapshot-v1-dependency-evidence.md).\nSee the [security and GitOps plan](../docs/security-gitops-pipeline-plan.md).\n\nTurn the existing [decision template](../templates/security-reporting/risk-exception.md)\ninto a small machine-readable contract for one consumer. Pin decisions to an\nadvisory, package, exact versions, service and environment. Record a restricted\ndecision reference, approver, approval time, expiry, compensating control,\nfallback and policy version. Supply the evaluation clock explicitly. Verify\napproval using the consumer's protected review or trusted approval record.\nKeep the decision algorithm in the reviewed Go adapter. Use\n[json-boolean/v1](../modeling/jsonvalidator/PROFILE.md) for the Go and TypeScript\npredicates that validate the decoded gate summary shape.\n\nAcceptance:\n\n- Separately reviewed literals cover valid, requested, declined, superseded,\n  expired, unauthorized, unmatched and conflicting decisions.\n- An exception becomes inactive exactly at expiry, or earlier when scope or a\n  required compensating control changes. Unknown control state gives no waiver.\n- An exception affects only its matching policy decision. The original finding\n  remains visible and closure requires its own verified evidence.\n- The same inputs and UTC clock produce stable verdicts and reason codes.\n  The independent Go and TypeScript cases agree on admitted and refused\n  summary shapes.\n\n## Implementation claim\n\nDocument and test one synthetic offline exception replay. Evaluate exact advisory/package/service/environment scope, an independently supplied selected authority record, fixed clock, and current exact control evidence. Never mutate a finding or promote. This slice is not the maintained Go policy adapter, authenticated authority, production CI gate or Go/TypeScript parity.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-vuln-exception-v1-policy-decisions.md",
+        "id": "CF-vuln-exception-v1",
+        "blob": "afbbfe00c9d65c84751e94eb59eff755ad119076",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

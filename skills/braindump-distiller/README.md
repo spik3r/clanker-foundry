@@ -16,7 +16,11 @@ private conversation with the skill available.
 ## Output
 
 - **Plan (default):** a summary, phased plan, risks and next action. HTML plans
-  use the bundled template and retain browser-local checklist progress and notes.
+  use the bundled template. The plan remains readable when a browser or preview
+  cannot use local storage; the page tells you when checklist changes and notes
+  are session-only and will not be saved. Persistence is scoped to a
+  plan ID and the browser’s storage context. Older title-keyed notes are not
+  automatically imported; keep the original plan if you need those notes.
 - **Short professional summary:** one brief paragraph on what was checked and
   what came out of it, with key evidence or unknowns when useful.
 - **Internal security brief:** the decision needed, status, owner, next update,

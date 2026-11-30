@@ -1,0 +1,44 @@
+{
+  "formatVersion": 2,
+  "eventId": "c5c3cf44-23cd-4008-8fd4-66515808d553",
+  "runId": "7b53b44a-ec39-40f0-af50-b0163c1bec73",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-model-security-report-word",
+    "path": "tasks/CF-model-security-report-word-output.md",
+    "revision": "83a4b25f64136b1e4267e235d54180dcd6ab572b",
+    "blob": "b208ea2605c7653692c3659bf22538092d1c0228",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5b78be56ed3468a62b4d5eee4aa12a82e55c93213afa0211fe62648cb0a303de"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/security-word-templates",
+  "pullRequest": null,
+  "at": "2026-11-30T10:46:57.996Z",
+  "summary": "Add Word to the checked security report outputs from the existing shared report content",
+  "next": "Implement native Word packaging, preserve Markdown and PDF bytes, and verify project generation",
+  "files": [
+    "tasks/CF-model-security-report-word-output.md",
+    "modeling/diagram/diagram.go",
+    "modeling/diagram/diagram_test.go",
+    "modeling/diagram/securityreport/model.go",
+    "modeling/diagram/securityreport/render.go",
+    "modeling/diagram/securityreport/pdf.go",
+    "modeling/diagram/securityreport/report_test.go",
+    "modeling/diagram/securityreport/word.go",
+    "modeling/diagram/securityreport/word-styles.xml",
+    "modeling/diagram/SECURITY-REPORT.md",
+    "modeling/diagram/README.md",
+    "modeling/diagram/examples/remediation/README.md",
+    "modeling/profiles.json",
+    "modeling/foundrygen/README.md",
+    "quickstart.md",
+    "skills/security-report-writer/README.md",
+    "skills/security-report-writer/SKILL.md"
+  ]
+}
