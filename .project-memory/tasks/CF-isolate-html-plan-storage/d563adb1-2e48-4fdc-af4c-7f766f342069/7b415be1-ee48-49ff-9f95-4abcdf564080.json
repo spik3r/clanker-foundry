@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "7b415be1-ee48-49ff-9f95-4abcdf564080",
+  "runId": "d563adb1-2e48-4fdc-af4c-7f766f342069",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-isolate-html-plan-storage",
+    "path": "tasks/CF-isolate-html-plan-storage-plan-identity.md",
+    "revision": "b16a38176dd638a2f1f1ab45f2d5fcfb01ac902b",
+    "blob": "d9d7015ac9435419cadfb5fe8174c6a5106b6c01",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "4161b0d25486196b38ed3348ef645215c6ae949c1767d5a4deaf811423f4cb5b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/plan-identity-scoped",
+  "pullRequest": null,
+  "at": "2026-11-30T21:35:46.006Z",
+  "summary": "Scope per-plan persistence and its reviewed task record",
+  "next": "Apply and validate the narrow remedy",
+  "files": [
+    "skills/braindump-distiller/README.md",
+    "skills/braindump-distiller/SKILL.md",
+    "skills/braindump-distiller/assets/plan_template.html",
+    "tasks/CF-isolate-html-plan-storage-plan-identity.md"
+  ]
+}
