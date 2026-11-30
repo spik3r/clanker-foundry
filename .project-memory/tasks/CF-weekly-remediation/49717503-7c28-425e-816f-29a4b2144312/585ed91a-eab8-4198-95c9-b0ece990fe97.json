@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "585ed91a-eab8-4198-95c9-b0ece990fe97",
+  "runId": "49717503-7c28-425e-816f-29a4b2144312",
+  "kind": "complete",
+  "parents": [
+    "7f518c31-945a-460c-b56b-fe863dd64239"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-weekly-remediation",
+    "path": "tasks/CF-weekly-remediation-editable-report.md",
+    "revision": "41088a378b8fb7355ccf43145a900b61d291fe29",
+    "blob": "d6895c8de91ee6f897aad702d2a5ba9d38fc7d44",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "a4999e7b2fed0e60ce09b96520cc12ae4aa9ed32fe892247b29b73e74d474a68"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "docs/weekly-remediation-editable-report",
+  "pullRequest": null,
+  "at": "2026-11-30T03:31:08.051Z",
+  "summary": "Linked a fictional worked example from the existing editable progress templates",
+  "next": "Review exact hosted checks",
+  "files": [
+    "tasks/CF-weekly-remediation-editable-report.md",
+    "templates/progress-report/README.md",
+    "templates/progress-report/weekly-remediation-example.md"
+  ],
+  "validation": "scripts/validate.sh passed; fixture comparison checked all six sections against both pinned periods and rejected four drift cases; git diff --check passed",
+  "snapshot": {
+    "tasks/CF-weekly-remediation-editable-report.md": {
+      "blob": "d6895c8de91ee6f897aad702d2a5ba9d38fc7d44",
+      "mode": "100644"
+    },
+    "templates/progress-report/README.md": {
+      "blob": "94b1b8078ddc928c05d925bcc77b6e6712f814e8",
+      "mode": "100644"
+    },
+    "templates/progress-report/weekly-remediation-example.md": {
+      "blob": "8b29fbd9b83b0cd860f2f97e31a86029aba9c14f",
+      "mode": "100644"
+    }
+  }
+}

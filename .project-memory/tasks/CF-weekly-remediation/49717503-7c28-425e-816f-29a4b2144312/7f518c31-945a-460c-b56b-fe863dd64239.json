@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "7f518c31-945a-460c-b56b-fe863dd64239",
+  "runId": "49717503-7c28-425e-816f-29a4b2144312",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-weekly-remediation",
+    "path": "tasks/CF-weekly-remediation-editable-report.md",
+    "revision": "41088a378b8fb7355ccf43145a900b61d291fe29",
+    "blob": "d6895c8de91ee6f897aad702d2a5ba9d38fc7d44",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "a4999e7b2fed0e60ce09b96520cc12ae4aa9ed32fe892247b29b73e74d474a68"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "docs/weekly-remediation-editable-report",
+  "pullRequest": null,
+  "at": "2026-11-30T03:30:14.393Z",
+  "summary": "Show how to carry a reviewed aggregate snapshot into the existing editable report",
+  "next": "Compare both fixture periods and run repository validation",
+  "files": [
+    "tasks/CF-weekly-remediation-editable-report.md",
+    "templates/progress-report/README.md",
+    "templates/progress-report/weekly-remediation-example.md"
+  ]
+}

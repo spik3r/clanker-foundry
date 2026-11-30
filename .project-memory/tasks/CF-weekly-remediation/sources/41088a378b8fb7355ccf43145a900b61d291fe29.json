@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "41088a378b8fb7355ccf43145a900b61d291fe29",
+  "id": "CF-weekly-remediation",
+  "path": "tasks/CF-weekly-remediation-editable-report.md",
+  "blob": "d6895c8de91ee6f897aad702d2a5ba9d38fc7d44",
+  "record": "---\nid: CF-weekly-remediation\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Use the same reviewed remediation snapshot for an editable report\n\n## Implementation claim\n\nAdd one fictional, six-section worked example beside the existing progress\nreport templates. Link both pinned Tesserae weekly source periods and explain\nhow to use the existing Word or Google Docs template without using an older\ndraft as source. Preserve scope, missing values, and the distinction between\nverified closure and pending work. No generator, new format, real evidence,\npublication workflow, or native document changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-weekly-remediation-editable-report.md",
+        "id": "CF-weekly-remediation",
+        "blob": "d6895c8de91ee6f897aad702d2a5ba9d38fc7d44",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
