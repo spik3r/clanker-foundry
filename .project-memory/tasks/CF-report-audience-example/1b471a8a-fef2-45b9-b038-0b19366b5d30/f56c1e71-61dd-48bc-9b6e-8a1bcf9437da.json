@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "f56c1e71-61dd-48bc-9b6e-8a1bcf9437da",
+  "runId": "1b471a8a-fef2-45b9-b038-0b19366b5d30",
+  "kind": "complete",
+  "parents": [
+    "f249867d-e9b5-4902-837c-110ab2437bb9"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-audience-example",
+    "path": "tasks/CF-report-audience-example-evidence-boundary.md",
+    "revision": "0d348d1005ee8a1e254a73959ad0c73dde2647bd",
+    "blob": "6995beccb43d5044c4230edea8e7e323fc5d489e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5e49b8797fc022a67b0bbce5aa7257266824dc2f29b25eb98c71ba2cfcfdf5b0"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/report-audience-example",
+  "pullRequest": null,
+  "at": "2026-11-30T09:36:02.310Z",
+  "summary": "Demonstrated the summary, internal brief and private draft from one fictional source, including a withheld internal claim.",
+  "next": "Review the published exact tree and check hosted CI.",
+  "files": [
+    "tasks/CF-report-audience-example-evidence-boundary.md",
+    "skills/braindump-distiller/assets/notes-to-draft-example.md"
+  ],
+  "validation": "Pack validator, 47 model-map checks, 92 path checks and the independent Markdown audience comparison passed.",
+  "snapshot": {
+    "tasks/CF-report-audience-example-evidence-boundary.md": {
+      "blob": "6995beccb43d5044c4230edea8e7e323fc5d489e",
+      "mode": "100644"
+    },
+    "skills/braindump-distiller/assets/notes-to-draft-example.md": {
+      "blob": "c0919c892946c6596649fd99918bac80df0e667f",
+      "mode": "100644"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "0d348d1005ee8a1e254a73959ad0c73dde2647bd",
+  "id": "CF-report-audience-example",
+  "path": "tasks/CF-report-audience-example-evidence-boundary.md",
+  "blob": "6995beccb43d5044c4230edea8e7e323fc5d489e",
+  "record": "---\nid: CF-report-audience-example\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Demonstrate audience-specific handling in the standalone distiller example\n\n## Implementation claim\n\nUpdate the existing fictional notes-to-draft example so the same rough\nnotes demonstrate the internal brief as well as the external draft and\nshort summary. Include a bounded internal-only item to show that both\nits reference and dependent claim are withheld from the external draft.\nLeave the distiller instructions, runtime, disclosure format and real\ndata untouched. Verify the example by comparing all three outputs against\nthe input and keep the example usable without the separate template pack.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-report-audience-example-evidence-boundary.md",
+        "id": "CF-report-audience-example",
+        "blob": "6995beccb43d5044c4230edea8e7e323fc5d489e",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
