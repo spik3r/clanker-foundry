@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "758f04ec-8fd8-40d4-b885-9270c58c362b",
+  "runId": "0f09837e-da5a-41e7-8e58-e6c3b3362704",
+  "kind": "complete",
+  "parents": [
+    "15e192cf-ab12-40e9-be71-c24ac0cb484b"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-exception-v1",
+    "path": "tasks/CF-vuln-exception-v1-policy-decisions.md",
+    "revision": "eb76483a352b1dc1041028c1437376b268694597",
+    "blob": "afbbfe00c9d65c84751e94eb59eff755ad119076",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9d444db6d33c955e673371b4ccb5a7581d4d91af09c3e6ce5c6db15ac9b050f2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/scoped-exception-replay",
+  "pullRequest": null,
+  "at": "2026-11-30T11:33:14.737Z",
+  "summary": "Added snapshot-bound offline scoped exception replay",
+  "next": "External acceptance and qualification.",
+  "files": [
+    "tasks/CF-vuln-exception-v1-policy-decisions.md",
+    "examples/security-evidence/exception_replay.py",
+    "examples/security-evidence/test_exception_replay.py",
+    "examples/security-evidence/EXCEPTIONS.md"
+  ],
+  "validation": "19 unit tests including 14 exception policy literals, CLI and snapshot tamper; six fixture controls, pack and whitespace passed.",
+  "snapshot": {
+    "tasks/CF-vuln-exception-v1-policy-decisions.md": {
+      "blob": "afbbfe00c9d65c84751e94eb59eff755ad119076",
+      "mode": "100644"
+    },
+    "examples/security-evidence/exception_replay.py": {
+      "blob": "a181cb86baf2400dbfebb0f899febe29604274f6",
+      "mode": "100644"
+    },
+    "examples/security-evidence/test_exception_replay.py": {
+      "blob": "2608a9e8de686150e5221090413fd34b72f5caa1",
+      "mode": "100644"
+    },
+    "examples/security-evidence/EXCEPTIONS.md": {
+      "blob": "3d059311fa5aea4d642b039495e34dee92cf742f",
+      "mode": "100644"
+    }
+  }
+}
