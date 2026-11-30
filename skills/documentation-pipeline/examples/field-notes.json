@@ -3,6 +3,7 @@
   "audience": "Field coordinators who send the weekly trail status update",
   "readerTasks": [
     "Choose the status for each trail based on a verified observation.",
+    "Look up the status visitors currently see.",
     "Send the weekly update and check that it is visible on the public map."
   ],
   "pages": [
@@ -23,6 +24,15 @@
                 ["Closed", "The trail is unsafe or access is prohibited."],
                 ["Unknown", "There is no current observation for the trail."]
               ]
+            }
+          ]
+        },
+        {
+          "heading": "Where do I check the published status?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Open a trail on the public map. The trail details show its published status and update time."
             }
           ]
         },
@@ -57,7 +67,7 @@
           ]
         },
         {
-          "heading": "How do I publish and verify the update?",
+          "heading": "How do I publish this week’s update?",
           "blocks": [
             {
               "type": "steps",
@@ -65,8 +75,17 @@
                 "Open This week in Field Notes.",
                 "Set the status and observation date for each trail.",
                 "Select Preview and check each restriction against the field observation.",
-                "Select Publish. Open the public map and check that the affected trail shows the new status."
+                "Select Publish."
               ]
+            }
+          ]
+        },
+        {
+          "heading": "How do I check that the update is live?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Open an affected trail on the public map. Its status and update time match the published update in Field Notes."
             }
           ]
         },
@@ -75,7 +94,7 @@
           "blocks": [
             {
               "type": "text",
-              "text": "Refresh the map and compare its update time with the published update. If the map is still stale, give the published update time and trail name to the duty coordinator."
+              "text": "Refresh the map. If it still shows the old status, give the trail name and the time you published the update to the duty coordinator."
             }
           ]
         }
@@ -88,7 +107,7 @@
       "summary": "The public map reads published updates from Field Notes. Field observations and drafts stay in the workspace.",
       "sections": [
         {
-          "heading": "Where does the map get its status?",
+          "heading": "How does an observation reach the public map?",
           "blocks": [
             {
               "type": "figure",
@@ -100,11 +119,11 @@
           ]
         },
         {
-          "heading": "Why does a trail show as unknown?",
+          "heading": "Why do drafts stay in Field Notes?",
           "blocks": [
             {
               "type": "text",
-              "text": "Unknown tells visitors that the team has no current observation. It keeps an older status from appearing current."
+              "text": "Keeping drafts in the workspace lets coordinators correct a restriction in Preview before visitors see it."
             }
           ]
         }

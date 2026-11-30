@@ -1,0 +1,97 @@
+{
+  "formatVersion": 2,
+  "eventId": "2e9322c0-ae2f-4c6c-9edc-d64b3dc9524f",
+  "runId": "83d86386-dedd-4c5d-bb50-77a7b5f5b56b",
+  "kind": "complete",
+  "parents": [
+    "b5dea539-fae3-4751-83bb-0ef941cd6b7c"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-pipeline",
+    "path": "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "revision": "15b57dd80a87bd514bb46d1bdb0ec955ddff6ede",
+    "blob": "9f49a42a671d246e7f80333bf6264a9abd4b862e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e4bab40a754e80913684d5cc9360dd0fd78bc0f8eea67fb751ffdce06ccf44af"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/documentation-pipeline",
+  "pullRequest": null,
+  "at": "2026-11-30T23:20:47.497Z",
+  "summary": "Updated the model starter, authoring workflow and Field Notes example to lead with recurring operational questions and link to procedure and design rationale",
+  "next": "Review the updated documentation pipeline branch",
+  "files": [
+    ".github/workflows/validate.yml",
+    "docs/skills.md",
+    "templates/docs/README.md",
+    "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "skills/documentation-pipeline/SKILL.md",
+    "skills/documentation-pipeline/README.md",
+    "skills/documentation-pipeline/assets/model.json",
+    "skills/documentation-pipeline/assets/page.md.tmpl",
+    "skills/documentation-pipeline/assets/blog.css",
+    "skills/documentation-pipeline/examples/field-notes.json",
+    "skills/documentation-pipeline/examples/status-flow.png",
+    "skills/documentation-pipeline/scripts/docgen.py",
+    "skills/documentation-pipeline/tests/test_docgen.py"
+  ],
+  "validation": "Eight documentation pipeline tests and the repository validator passed. The starter validated and generated a linked Markdown reference, procedure and rationale. The revised example built in Markdown, HTML, DOCX and PDF. Checked lookup and child-page placement, internal page links and embedded media, and visually reviewed both pages of Word and PDF.",
+  "snapshot": {
+    ".github/workflows/validate.yml": {
+      "blob": "4658899feab84c9551e4862d716c78d957b10022",
+      "mode": "100644"
+    },
+    "docs/skills.md": {
+      "blob": "ed6a54bda5ac1452c6124fdd1f097c9f7c51df6e",
+      "mode": "100644"
+    },
+    "templates/docs/README.md": {
+      "blob": "dbb99cae5dd6e86880e1190d8f7431b3d89b2e00",
+      "mode": "100644"
+    },
+    "tasks/CF-documentation-pipeline-model-and-templates.md": {
+      "blob": "9f49a42a671d246e7f80333bf6264a9abd4b862e",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/SKILL.md": {
+      "blob": "f38aeca562ee050e652477c9fc04d5fb25378f2b",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/README.md": {
+      "blob": "d243f7724c2192a8a08c2ac111fc91298cb1afe1",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/assets/model.json": {
+      "blob": "007f94429381472bb892b9ae06946b13ac96963c",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/assets/page.md.tmpl": {
+      "blob": "dbbb430fabb0936fb8a538b2ac4f967f69d7d353",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/assets/blog.css": {
+      "blob": "a19b1d8738d365408b0ba3d7d3d2a2022cc607cf",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/examples/field-notes.json": {
+      "blob": "89ab1cfe7cd315d6f22c01c1623219ac12464234",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/examples/status-flow.png": {
+      "blob": "7bae7624dec76003a182bd337b765eb702b5cafc",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/scripts/docgen.py": {
+      "blob": "cedae3d2c409ab73d97660368adc26dc76b8022e",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen.py": {
+      "blob": "e783e178b865d7825d0b435f0aa5ff7bd3f0aa45",
+      "mode": "100644"
+    }
+  }
+}

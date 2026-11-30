@@ -1,8 +1,8 @@
 # Documentation pipeline
 
-Write a practical guide for one audience in JSON. Generate linked Markdown or
-HTML pages, or collect those pages into one editable Word document or printable
-PDF. Use the [authoring workflow](SKILL.md) to plan and review the content.
+Write the operational reference one audience returns to when they use or change
+a system. Keep the source in JSON. Generate linked Markdown or HTML pages, or
+collect the pages into one editable Word document or printable PDF.
 
 ## Try the example
 
@@ -41,9 +41,15 @@ published page preview. [Confluence Cloud Markdown shortcuts](https://support.at
 
 ## Author a model
 
-Copy the [starter model](assets/model.json). The fictional
-[Field Notes guide](examples/field-notes.json) shows an operational reference
-that links to a procedure and a background page.
+Copy the [starter model](assets/model.json). It starts with the questions a
+reader asks during routine work and links to a procedure and a design rationale.
+Replace the bracketed prompts and sample IDs with the terms readers use.
+Keep the pages and sections that serve their tasks.
+
+The [Field Notes example](examples/field-notes.json) shows how a coordinator
+looks up trail status, publishes a change and finds out why drafts stay in the
+workspace. Use the [authoring workflow](SKILL.md) to check relevance, chunking,
+labelling and presentation before publishing.
 
 - Set **profileVersion** to documentation/v1, **audience** to the reader role,
   and **readerTasks** to the jobs the guide covers. Audience and tasks stay in
