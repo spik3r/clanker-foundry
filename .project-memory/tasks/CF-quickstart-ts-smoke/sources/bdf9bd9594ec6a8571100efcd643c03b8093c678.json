@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "bdf9bd9594ec6a8571100efcd643c03b8093c678",
+  "id": "CF-quickstart-ts-smoke",
+  "path": "tasks/CF-quickstart-ts-smoke-generated-consumer.md",
+  "blob": "a6968d36bd2acb8347b40c3e1c5fc64ce3531969",
+  "record": "---\nid: CF-quickstart-ts-smoke\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Execute generated TypeScript from the Quickstart scratch phases\n\n## Implementation claim\n\nAdd an optional Node 24 command to the existing Quickstart behavioural exercise using exact generated TypeScript from its three existing scratch phases, independent literal decoded-value cases, and no additional dependencies. Preserve the normal Go route and one model. No production interface, parser, CLI, workflow, schema, approval or deployment changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-ts-smoke-generated-consumer.md",
+        "id": "CF-quickstart-ts-smoke",
+        "blob": "a6968d36bd2acb8347b40c3e1c5fc64ce3531969",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
