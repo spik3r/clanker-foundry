@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "6bffc891bda8df7a392640466e6ebf35cae05154",
+  "id": "CF-vuln-snapshot-v1",
+  "path": "tasks/CF-vuln-snapshot-v1-dependency-evidence.md",
+  "blob": "9613ffee83f90394213152612663d9690ed98e34",
+  "record": "---\nid: CF-vuln-snapshot-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Normalize a dependency vulnerability snapshot\n\n**Priority P0 · Size M.** Part of the [security and GitOps plan](../docs/security-gitops-pipeline-plan.md).\n\nBuild a bounded offline adapter for the JSON output of one pinned\n[OSV-Scanner release](https://google.github.io/osv-scanner/output/#return-codes)\nand one npm lockfile format. Pair the export with a collector record that names\nthe consumer revision, lockfile digest, scanner binary, protected scan\nconfiguration and advisory database identity, coverage, collection time and\nresult. Emit a versioned JSON snapshot with canonical ordering, exact package\nversions, advisory IDs, occurrences, coverage status and safe evidence\nreferences. Preserve raw input hashes beside\nthe canonical hash. Keep package scopes distinct across services or lockfiles.\n\nAcceptance:\n\n- Two record orders produce equivalent canonical facts. Duplicate observations\n  collapse while different dependency occurrences and evidence references remain.\n- An unresolved alias collision, unknown input version or unrecognized severity\n  is surfaced without silently deleting findings or reducing severity.\n- Fixtures distinguish a completed scan with findings, a complete in-scope\n  zero-finding scan, no packages found, and collection errors. Absent,\n  truncated, partial or stale evidence cannot imply zero. Candidate/base\n  mismatch has an explicit reason.\n- Malformed, duplicate-key and oversized fixtures are refused with safe errors.\n  Fixtures use synthetic advisories and contain only the declared fields.\n\nThe adapter consumes captured files. Scanner provisioning and shared CI logs\nbelong to the consumer. SARIF and additional ecosystems can follow a real need.\n\n## Implementation claim\n\nDeliver the bounded synthetic first slice: pinned source evidence for OSV-Scanner v2.7.1, a paired npm v3 lockfile and JSON captures, and tests of fixture integrity and the distinction between measured zero and no/packages or collection failure. Do not add a production normalizer, live scans or workflows in this slice. Remaining alias, completeness and policy acceptance stay open.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-vuln-snapshot-v1-dependency-evidence.md",
+        "id": "CF-vuln-snapshot-v1",
+        "blob": "9613ffee83f90394213152612663d9690ed98e34",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "fixtureOnly": true,
+  "scannerSource": "02f96a40691c2d155fdda799af436e111231e365",
+  "lockSHA256": "348e4946de06bd45af1d80a7b73f2100ba526629c4e42e361882419500d9df05",
+  "cases": [
+    {
+      "id": "one-finding",
+      "exitCode": 1,
+      "stdout": {
+        "results": [
+          {
+            "source": {
+              "path": "/fixture/package-lock.json",
+              "type": "lockfile"
+            },
+            "packages": [
+              {
+                "package": {
+                  "name": "fixture-dep",
+                  "version": "1.2.3",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/fixture-dep@1.2.3?source=LOCAL"
+                },
+                "vulnerabilities": [
+                  {
+                    "id": "FIXTURE-0001"
+                  }
+                ],
+                "groups": [
+                  {
+                    "ids": [
+                      "FIXTURE-0001"
+                    ],
+                    "aliases": [
+                      "FIXTURE-0001"
+                    ],
+                    "max_severity": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "experimental_config": {
+          "licenses": {
+            "summary": false,
+            "allowlist": null
+          }
+        }
+      },
+      "expectedCount": 1
+    },
+    {
+      "id": "measured-zero",
+      "exitCode": 0,
+      "stdout": {
+        "results": [
+          {
+            "source": {
+              "path": "/fixture/package-lock.json",
+              "type": "lockfile"
+            },
+            "packages": [
+              {
+                "package": {
+                  "name": "fixture-dep",
+                  "version": "1.2.3",
+                  "ecosystem": "npm",
+                  "purl": "pkg:npm/fixture-dep@1.2.3?source=LOCAL"
+                }
+              }
+            ]
+          }
+        ],
+        "experimental_config": {
+          "licenses": {
+            "summary": false,
+            "allowlist": null
+          }
+        }
+      },
+      "expectedCount": 0
+    },
+    {
+      "id": "success-without-inventory",
+      "exitCode": 0,
+      "stdout": {
+        "results": [],
+        "experimental_config": {
+          "licenses": {
+            "summary": false,
+            "allowlist": null
+          }
+        }
+      },
+      "expectedCount": null
+    },
+    {
+      "id": "no-packages",
+      "exitCode": 128,
+      "stdout": null,
+      "expectedCount": null
+    },
+    {
+      "id": "api-failure",
+      "exitCode": 129,
+      "stdout": null,
+      "expectedCount": null
+    },
+    {
+      "id": "invalid-config",
+      "exitCode": 130,
+      "stdout": null,
+      "expectedCount": null
+    }
+  ]
+}

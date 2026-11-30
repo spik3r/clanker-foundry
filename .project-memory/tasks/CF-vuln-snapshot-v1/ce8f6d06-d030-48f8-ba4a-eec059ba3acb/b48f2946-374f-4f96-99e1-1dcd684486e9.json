@@ -1,0 +1,57 @@
+{
+  "formatVersion": 2,
+  "eventId": "b48f2946-374f-4f96-99e1-1dcd684486e9",
+  "runId": "ce8f6d06-d030-48f8-ba4a-eec059ba3acb",
+  "kind": "complete",
+  "parents": [
+    "cbdce805-7d84-4cb0-87b2-e7827f9fdd5f"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-snapshot-v1",
+    "path": "tasks/CF-vuln-snapshot-v1-dependency-evidence.md",
+    "revision": "6bffc891bda8df7a392640466e6ebf35cae05154",
+    "blob": "9613ffee83f90394213152612663d9690ed98e34",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "94444f79cc3be2bb76714dfcc619d344ae8634ba10d350af39baf673b0dfb589"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/osv-evidence-fixtures",
+  "pullRequest": null,
+  "at": "2026-11-30T11:11:33.513Z",
+  "summary": "Added pinned synthetic capture corpus and offline integrity check",
+  "next": "Review fixtures; separately implement collector evidence contract and normalizer.",
+  "files": [
+    "tasks/CF-vuln-snapshot-v1-dependency-evidence.md",
+    "examples/security-evidence/README.md",
+    "examples/security-evidence/lock.json",
+    "examples/security-evidence/captures.json",
+    "examples/security-evidence/verify.mjs"
+  ],
+  "validation": "Fixture check passed six cases; pack validation and diff check passed.",
+  "snapshot": {
+    "tasks/CF-vuln-snapshot-v1-dependency-evidence.md": {
+      "blob": "9613ffee83f90394213152612663d9690ed98e34",
+      "mode": "100644"
+    },
+    "examples/security-evidence/README.md": {
+      "blob": "d2b5fc79c7a9835a001a4a38239e97cb2c610343",
+      "mode": "100644"
+    },
+    "examples/security-evidence/lock.json": {
+      "blob": "b57ccfe6f9470fa59a096a3ade91a11853075239",
+      "mode": "100644"
+    },
+    "examples/security-evidence/captures.json": {
+      "blob": "0ffe74a023ee2f061665437b9e2c4f346d03db39",
+      "mode": "100644"
+    },
+    "examples/security-evidence/verify.mjs": {
+      "blob": "fc4bc8a390314a7c72c800e80263468c72e877d4",
+      "mode": "100644"
+    }
+  }
+}
