@@ -122,6 +122,16 @@ If the affected text is purely decorative, a reviewer may approve an explicit
 model edit and regenerate. That changes the reviewed source; it is not a
 verbatim fallback.
 
+## Choose a format for the reader
+
+The generated PDF has selectable text but is not tagged: it does not identify
+headings and tables for assistive technology. If the reader needs to navigate
+the report by headings or inspect table contents, offer a separately reviewed
+Word or Markdown file. The Word output has native headings and editable tables
+with a marked header row. How navigation and tables work depends on the
+reader's editor, viewer and assistive technology. Check the exact file with
+the tools the reader uses rather than assuming accessibility compliance.
+
 ## Share only the reviewed report
 
 Create a separate reviewed model for the intended audience. Before sharing,

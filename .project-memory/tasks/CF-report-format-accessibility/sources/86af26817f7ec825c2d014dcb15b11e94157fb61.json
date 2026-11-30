@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "86af26817f7ec825c2d014dcb15b11e94157fb61",
+  "id": "CF-report-format-accessibility",
+  "path": "tasks/CF-report-format-accessibility-guidance.md",
+  "blob": "f87c6d8e19b6738185454b46a869f4061d6f1414",
+  "record": "---\nid: CF-report-format-accessibility\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Clarify format accessibility in the security report guide\n\n## Implementation claim\n\nDocument generated PDF as selectable but not tagged, and the separately reviewed editable Word or Markdown alternatives. Qualify actual reader compatibility and avoid accessibility promises without testing. One guide change only; no new output, tooling, tagging, template, layout, external conversion, publication or deploy.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-report-format-accessibility-guidance.md",
+        "id": "CF-report-format-accessibility",
+        "blob": "f87c6d8e19b6738185454b46a869f4061d6f1414",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
