@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "7ab8fe58-c358-4a07-a490-10ed2af82b72",
+  "runId": "a9a6d781-4fa6-40b2-bab8-f33168855923",
+  "kind": "complete",
+  "parents": [
+    "da1050a3-27f4-43a4-bd08-7f5c967e6ad7"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-exception-v1",
+    "path": "tasks/CF-vuln-exception-v1-policy-decisions.md",
+    "revision": "eb76483a352b1dc1041028c1437376b268694597",
+    "blob": "afbbfe00c9d65c84751e94eb59eff755ad119076",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9d444db6d33c955e673371b4ccb5a7581d4d91af09c3e6ce5c6db15ac9b050f2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/scoped-exception-replay",
+  "pullRequest": null,
+  "at": "2026-11-30T11:36:04.960Z",
+  "summary": "Omit unreviewed finding scope on digest mismatch",
+  "next": "Independent and exact hosted rerun.",
+  "files": [
+    "tasks/CF-vuln-exception-v1-policy-decisions.md",
+    "examples/security-evidence/exception_replay.py",
+    "examples/security-evidence/test_exception_replay.py",
+    "examples/security-evidence/EXCEPTIONS.md"
+  ],
+  "validation": "19 unit methods, exact refusal assertion, six fixture controls, pack and whitespace passed.",
+  "snapshot": {
+    "tasks/CF-vuln-exception-v1-policy-decisions.md": {
+      "blob": "afbbfe00c9d65c84751e94eb59eff755ad119076",
+      "mode": "100644"
+    },
+    "examples/security-evidence/exception_replay.py": {
+      "blob": "30ca6689068f429b4b5c1516d8a4652f6d9fd499",
+      "mode": "100644"
+    },
+    "examples/security-evidence/test_exception_replay.py": {
+      "blob": "5f07da8477b317f447c8b26efde14e2b873f6bcd",
+      "mode": "100644"
+    },
+    "examples/security-evidence/EXCEPTIONS.md": {
+      "blob": "73cbea711f21cd13263850382a4e0bfb7a025af9",
+      "mode": "100644"
+    }
+  }
+}

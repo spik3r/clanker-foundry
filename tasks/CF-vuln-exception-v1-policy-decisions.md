@@ -1,6 +1,7 @@
 ---
 id: CF-vuln-exception-v1
-status: proposed
+status: in-progress
+owner: Byte
 repositories: [spik3r/clanker-foundry]
 ---
 
@@ -30,3 +31,7 @@ Acceptance:
 - The same inputs and UTC clock produce stable verdicts and reason codes.
   The independent Go and TypeScript cases agree on admitted and refused
   summary shapes.
+
+## Implementation claim
+
+Document and test one synthetic offline exception replay. Evaluate exact advisory/package/service/environment scope, an independently supplied selected authority record, fixed clock, and current exact control evidence. Never mutate a finding or promote. This slice is not the maintained Go policy adapter, authenticated authority, production CI gate or Go/TypeScript parity.

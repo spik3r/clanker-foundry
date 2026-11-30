@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "15e192cf-ab12-40e9-be71-c24ac0cb484b",
+  "runId": "0f09837e-da5a-41e7-8e58-e6c3b3362704",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-exception-v1",
+    "path": "tasks/CF-vuln-exception-v1-policy-decisions.md",
+    "revision": "eb76483a352b1dc1041028c1437376b268694597",
+    "blob": "afbbfe00c9d65c84751e94eb59eff755ad119076",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9d444db6d33c955e673371b4ccb5a7581d4d91af09c3e6ce5c6db15ac9b050f2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/scoped-exception-replay",
+  "pullRequest": null,
+  "at": "2026-11-30T11:32:06.844Z",
+  "summary": "Replay one exact synthetic exception without mutating a finding",
+  "next": "Exercise CLI literals and independent comparison.",
+  "files": [
+    "tasks/CF-vuln-exception-v1-policy-decisions.md",
+    "examples/security-evidence/exception_replay.py",
+    "examples/security-evidence/test_exception_replay.py",
+    "examples/security-evidence/EXCEPTIONS.md"
+  ]
+}
