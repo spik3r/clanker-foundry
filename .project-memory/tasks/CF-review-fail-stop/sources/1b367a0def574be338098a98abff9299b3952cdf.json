@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "1b367a0def574be338098a98abff9299b3952cdf",
+  "id": "CF-review-fail-stop",
+  "path": "tasks/CF-review-fail-stop-native-prefix.md",
+  "blob": "d2b124eb66e7778383488406ec02a7b92184af74",
+  "record": "---\nid: CF-review-fail-stop\ncategory: modeling\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\ndepends_on: []\ncredentials: GitHub repository write access for pull requests\n---\n\n# Show native fail-stop replay in offline acceptance review\n\n## Implementation claim\n\nByte owns the bounded offline lifecycle tutorial handoff. Render the executed\nprefix in a well-bound native replay receipt that ends at its first mismatch;\nshow the observed mismatch as divergent and the unexecuted suffix as not-run.\nPreserve strict source, model, manifest and literal binding and reject invalid\nprefixes. Validate both tutorial revisions, including an actual disposable\nrunner that diverges, and leave the generic consumer packet, renderer schema,\nworkflow and deployment unchanged. This does not authenticate execution or\nauthorize promotion.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-review-fail-stop-native-prefix.md",
+        "id": "CF-review-fail-stop",
+        "blob": "d2b124eb66e7778383488406ec02a7b92184af74",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

@@ -298,3 +298,90 @@ func TestProcessDetailsReflectEachRevision(t *testing.T) {
 		t.Fatal("repeated tutorial is not byte-identical", err)
 	}
 }
+
+func TestTutorialNativeFailStop(t *testing.T) {
+	t.Chdir("../..")
+	before, err := loadDemo(1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	full, err := acceptanceauthor.Check([]byte(before.Manifest), []byte(before.Model), []byte(before.Suite), "replay")
+	if err != nil || full.Replay != "matched" {
+		t.Fatalf("baseline replay: %s, %v", full.Replay, err)
+	}
+	path := filepath.Join(t.TempDir(), "receipt.json")
+	for _, tc := range []struct {
+		name   string
+		prefix int
+		change string
+	}{
+		{"first_mismatch", 1, ""},
+		{"matched_prefix_then_mismatch", 2, ""},
+		{"truncated_matching", 2, "truncated"},
+		{"entries_after_mismatch", 2, "extra"},
+		{"reordered_prefix", 2, "reorder"},
+		{"impossible_completion_count", 2, "count"},
+		{"mismatch_marked_as_matching", 2, "comparison"},
+		{"invalid_difference", 2, "difference"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var raw map[string]any
+			if err := json.Unmarshal(full.ScenarioReport, &raw); err != nil {
+				t.Fatal(err)
+			}
+			all := raw["entries"].([]any)
+			entries := all[:tc.prefix]
+			receipt := full
+			if tc.change != "truncated" {
+				raw["matched"] = false
+				receipt.Replay = "mismatched"
+				fail := entries[tc.prefix-1].(map[string]any)
+				fail["actual"].(map[string]any)["task"].(map[string]any)["outcome"] = "Unexpected outcome"
+				fail["matched"] = false
+				fail["differences"] = []string{"task"}
+				raw["casesCompleted"] = tc.prefix - 1
+			} else {
+				raw["casesCompleted"] = tc.prefix
+			}
+			switch tc.change {
+			case "extra":
+				entries = all
+			case "reorder":
+				entries[0], entries[1] = entries[1], entries[0]
+			case "count":
+				raw["casesCompleted"] = tc.prefix
+			case "comparison":
+				entries[tc.prefix-1].(map[string]any)["matched"] = true
+			case "difference":
+				entries[tc.prefix-1].(map[string]any)["differences"] = []string{"ok"}
+			}
+			raw["entries"], raw["stepsExecuted"] = entries, len(entries)
+			receipt.ScenarioReport = json.RawMessage(toJSON(raw))
+			if err := os.WriteFile(path, []byte(toJSON(receipt)), 0600); err != nil {
+				t.Fatal(err)
+			}
+			html, err := tutorial([]string{path, "-"}, appearance{Theme: "slate", Mode: "auto"})
+			if tc.change != "" {
+				if err == nil || len(html) != 0 {
+					t.Fatalf("invalid receipt rendered (error=%v)", err)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			for i, name := range []string{"blank actor", "named actor", "unknown command"} {
+				status := "not-run"
+				if i+1 < tc.prefix {
+					status = "matching"
+				} else if i+1 == tc.prefix {
+					status = "divergent"
+				}
+				want := "Lifecycle revision 1 / " + name + " · " + status + "</h3>"
+				if !strings.Contains(string(html), want) {
+					t.Fatalf("missing %q in review", want)
+				}
+			}
+		})
+	}
+}
