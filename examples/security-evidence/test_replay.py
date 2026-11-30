@@ -94,6 +94,32 @@ class Binding(unittest.TestCase):
                 self.assertEqual(result.returncode, 2, output)
                 self.assertIsNone(json.loads(result.stdout)['count'], output)
 
+    def test_projection_expansion_boundaries(self):
+        for n, extra, expected in ((98, '', 100), (99, '', None), (98, 'x' * 100, None)):
+            sized_lock = {'lockfileVersion': 3, 'packages': {
+                f'node_modules/w{i}{extra}/node_modules/codec': {'version': '1.2.3'}
+                for i in range(n)}}
+            findings = [{'id': f'FA-{i}'} for i in range(100)]
+            source = response(findings)
+            source['results'][0]['packages'].pop()
+            context, raw_env, _, raw = self.fixture(source)
+            raw_lock = encode(sized_lock)
+            env = json.loads(raw_env)
+            env.update(lock=digest(raw_lock), exit=1)
+            raw_env = encode(env)
+            context.update(lock=digest(raw_lock), envelope=digest(raw_env))
+            out = bound_project(context, raw_env, raw_lock, raw)
+            self.assertEqual(out['count'], expected)
+            self.assertEqual(out['status'], 'reconciled' if expected else 'projection budget exceeded')
+
+    def test_group_alias_expansion_before_materialization(self):
+        findings = [{'id': f'FA-{i}'} for i in range(110)]
+        source = response(findings)
+        ids = [finding['id'] for finding in findings]
+        source['results'][0]['packages'][0]['groups'] = [{'ids': ids, 'aliases': ids}]
+        self.assertEqual(bound_project(*self.fixture(source)),
+                         {'status': 'projection budget exceeded', 'count': None})
+
     def test_group_alias_and_orphan(self):
         source = response([{'id': 'FA-01'}])
         package = source['results'][0]['packages'][0]

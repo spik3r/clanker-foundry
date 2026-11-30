@@ -1,0 +1,33 @@
+{
+  "formatVersion": 2,
+  "eventId": "5413a782-f1ce-4ad9-b84e-312c15a9e727",
+  "runId": "c8eeca3f-63a5-4862-ad01-e8a37ccda334",
+  "kind": "start",
+  "parents": [
+    "f8174359-f484-4936-88bb-08d0f29e0d90"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-bound-projection",
+    "path": "tasks/CF-vuln-bound-projection-offline-replay.md",
+    "revision": "285ee40824b5f939d226fd58ef2d671ed05ef2bf",
+    "blob": "ae4e1d932557e3296cffddbd50e3038291353bc5",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d88fc306ba08948d15e126bb4dfe74d77fdb3769194c4eb7e1f604b42f3e45cc"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/replay-structural-review",
+  "pullRequest": null,
+  "at": "2026-11-30T11:24:24.411Z",
+  "summary": "Cap projection expansion before materializing repeated facts",
+  "next": "Qualify positive boundary and conservative refusal",
+  "files": [
+    "tasks/CF-vuln-bound-projection-offline-replay.md",
+    "examples/security-evidence/README.md",
+    "examples/security-evidence/replay.py",
+    "examples/security-evidence/test_replay.py"
+  ]
+}

@@ -39,7 +39,23 @@ def advisory_ids(values):
     return set(ids)
 
 
+MAX_PROJECTED_VALUES = 10_000
+MAX_PROJECTED_BYTES = 1_000_000
+
+
+class ProjectionBudgetExceeded(ValueError):
+    pass
+
+
+def charge(total, amount, cap):
+    total += amount
+    if total > cap:
+        raise ProjectionBudgetExceeded
+    return total
+
+
 def observations(entry):
+    alias_work = 0
     findings = defaultdict(set)
     for finding in array(entry.get('vulnerabilities', [])):
         vid = obj(finding)['id']
@@ -47,7 +63,7 @@ def observations(entry):
             advisory_ids(finding.get('aliases', [])) | {vid})
     if 'groups' not in entry:
         for vid, aliases in findings.items():
-            yield vid, aliases, (vid,)
+            yield vid, aliases, vid
         return
     covered = set()
     for group in array(entry['groups']):
@@ -57,8 +73,11 @@ def observations(entry):
         if not members or not members <= findings.keys() or covered & members or not members <= aliases:
             raise ValueError('inconsistent advisory group membership')
         covered |= members
+        # Precharge group expansion before copying aliases into member facts.
+        alias_work = charge(alias_work, len(aliases) * len(members), MAX_PROJECTED_VALUES)
+        group_id = digest(json.dumps(sorted(members)).encode())
         for vid in members:
-            yield vid, aliases | findings[vid], tuple(sorted(members))
+            yield vid, aliases | findings[vid], group_id
     if covered != findings.keys():
         raise ValueError('incomplete advisory group membership')
 
@@ -76,20 +95,21 @@ def project(lock, captured):
         obj(entry)
         if path == '':
             continue
+        # Walk by index, not pop(0), so path depth does not cause quadratic copying.
         components = path.split('/')
         names = []
-        while components and components[0] == 'node_modules':
-            components.pop(0)
-            if not components:
-                break
-            name = components.pop(0)
-            if name.startswith('@') and components:
-                name += '/' + components.pop(0)
+        index = 0
+        while index + 1 < len(components) and components[index] == 'node_modules':
+            name = components[index + 1]
+            index += 2
+            if name.startswith('@') and index < len(components):
+                name += '/' + components[index]
+                index += 1
             names.append(name)
         inferred = names[-1] if names else ''
         version = entry.get('version')
         # Workspaces and aliases are unsupported for this first projection.
-        if (not names or components or any(not NAME.fullmatch(v) for v in names)
+        if (not names or index != len(components) or any(not NAME.fullmatch(v) for v in names)
                 or path != '/node_modules/'.join(['node_modules/' + names[0], *names[1:]])
                 or entry.get('link') or entry.get('name', inferred) != inferred
                 or not isinstance(version, str) or not VERSION.fullmatch(version)
@@ -100,6 +120,7 @@ def project(lock, captured):
     observed = defaultdict(set)
     obligations = defaultdict(set)
     alias_owners = defaultdict(set)
+    alias_work = 0
     results = array(captured['results'])
     if len(results) > 1:
         raise ValueError('unexpected source scope')
@@ -114,14 +135,31 @@ def project(lock, captured):
                 raise ValueError('unattributed package tuple')
             observed.setdefault(tuple_key, set())
             for vid, aliases, group in observations(entry):
+                alias_work = charge(alias_work, len(aliases), MAX_PROJECTED_VALUES)
                 observed[tuple_key].add(vid)
                 for alias in aliases:
                     alias_owners[(tuple_key, alias)].add(group)
                 obligations[(tuple_key, vid)].update(aliases)
-    facts = [{'name': k[0], 'version': k[1], 'id': vid,
-              'aliases': sorted(aliases), 'instances': sorted(inventory[k])}
-             for (k, vid), aliases in sorted(obligations.items())]
+    locations = {}
+    location_cost = {}
+    values = 0
+    # All emitted identifiers and paths have ASCII allowlists. Reserve for
+    # JSON delimiters, fixed keys, digests and the largest status message.
+    output_bytes = 1024
+    for (key, vid), aliases in obligations.items():
+        if key not in locations:
+            locations[key] = sorted(inventory[key])
+            location_cost[key] = sum(len(path) + 4 for path in locations[key])
+        values = charge(values, 1 + len(aliases) + len(locations[key]), MAX_PROJECTED_VALUES)
+        cost = 80 + len(key[0]) + len(key[1]) + len(vid) + location_cost[key]
+        cost += sum(len(alias) + 4 for alias in aliases)
+        output_bytes = charge(output_bytes, cost, MAX_PROJECTED_BYTES)
     collisions = sorted({alias for (_, alias), owners in alias_owners.items() if len(owners) > 1})
+    for alias in collisions:
+        output_bytes = charge(output_bytes, len(alias) + 4, MAX_PROJECTED_BYTES)
+    facts = [{'name': k[0], 'version': k[1], 'id': vid,
+              'aliases': sorted(aliases), 'instances': locations[k]}
+             for (k, vid), aliases in sorted(obligations.items())]
     covered = bool(inventory and not ambiguous_inventory
                    and set(inventory) == set(observed))
     return {'facts': facts, 'aliasCollisions': collisions,
@@ -189,6 +227,8 @@ def bound_project(context, envelope_bytes, lock_bytes, stdout_bytes):
         out['canonicalSha256'] = digest(json.dumps(out['facts'], sort_keys=True,
                                                    separators=(',', ':')).encode())
         return out
+    except ProjectionBudgetExceeded:
+        return invalid('projection budget exceeded')
     except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
         return invalid('invalid capture input')
 

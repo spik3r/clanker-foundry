@@ -63,3 +63,10 @@ Consumed JSON containers are type-checked. Where OSV groups are supplied, group
 IDs must partition the observed IDs for that package and be present among the
 group aliases. Orphan groups cannot certify zero; supported group-only aliases
 are preserved. Distinct groups claiming the same alias withhold a complete count.
+
+The replay reads at most 1,000,000 bytes per file. Before constructing output,
+it caps alias propagation at 10,000 operations and caps projection at 10,000
+combined facts, repeated aliases and repeated occurrence paths and at a
+conservative 1,000,000-byte serialized-output estimate. An exceeded budget
+returns exit 2, status `projection budget exceeded` and a null count, with no
+partial facts. The cap cannot turn incomplete evidence into measured zero.
