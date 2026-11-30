@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "19ee2ffdac35d99f0759ee06b7223c02daac2040",
+  "id": "CF-review-not-run-note",
+  "path": "tasks/CF-review-not-run-note-acceptance-handoff.md",
+  "blob": "1eba4d8041046a15b121384177babe224f59d0b8",
+  "record": "---\nid: CF-review-not-run-note\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Document a not run reviewer handoff\n\n## Implementation claim\n\nAdd one concise fictional reviewer note in the existing lifecycle acceptance HTML guide. Bind the note to a tutorial model and suite digest and case, and distinguish it from executable evidence. No schema, CLI, model, verification policy or deployment changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-review-not-run-note-acceptance-handoff.md",
+        "id": "CF-review-not-run-note",
+        "blob": "1eba4d8041046a15b121384177babe224f59d0b8",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

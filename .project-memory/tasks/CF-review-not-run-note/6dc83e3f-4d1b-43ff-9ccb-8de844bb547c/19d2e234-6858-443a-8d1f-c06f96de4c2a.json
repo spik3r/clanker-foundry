@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "19d2e234-6858-443a-8d1f-c06f96de4c2a",
+  "runId": "6dc83e3f-4d1b-43ff-9ccb-8de844bb547c",
+  "kind": "complete",
+  "parents": [
+    "f596a623-1ba9-4910-a661-6f04b958504c"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-not-run-note",
+    "path": "tasks/CF-review-not-run-note-acceptance-handoff.md",
+    "revision": "19ee2ffdac35d99f0759ee06b7223c02daac2040",
+    "blob": "1eba4d8041046a15b121384177babe224f59d0b8",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c21ecfdcd66ffb9fb8f2ae4ca90f1cb1d5af93828e1791a59252413732cec8c3"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/not-run-review-note",
+  "pullRequest": null,
+  "at": "2026-11-30T13:22:33.948Z",
+  "summary": "Added a concrete reviewer-side explanation for not-run acceptance",
+  "next": "Independent docs and hosted review",
+  "files": [
+    "tasks/CF-review-not-run-note-acceptance-handoff.md",
+    "modeling/lifecycle/revisionreview/README.md"
+  ],
+  "validation": "On pinned Go 1.27.3, native check-only HTML shows exact scenario not-run; executable replay shows matching; suite file SHA/model digest and displayed scenario verified; two Go suites, pack and whitespace passed",
+  "snapshot": {
+    "tasks/CF-review-not-run-note-acceptance-handoff.md": {
+      "blob": "1eba4d8041046a15b121384177babe224f59d0b8",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/revisionreview/README.md": {
+      "blob": "b3ae55f95edcf97b24d723757ebd87bbd90aa641",
+      "mode": "100644"
+    }
+  }
+}
