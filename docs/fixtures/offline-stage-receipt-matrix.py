@@ -8,6 +8,8 @@ EXPECTED = {stage: {field: f'expected-{stage}-{field}' for field in FIELDS}
             for stage in ('generate', 'acceptance')}
 
 def verify(expected, observed):
+    if type(expected) is not dict or not expected:
+        raise ValueError('expected stage inventory must be a nonempty mapping')
     seen = set()
     rows = {}
     for s in observed:
@@ -30,6 +32,12 @@ def verify(expected, observed):
                  for r in rows.values()) else 'not-qualified'), 'promotion-not-evaluated'
 
 def run():
+    try:
+        verify({}, [])
+    except ValueError as error:
+        assert 'nonempty mapping' in str(error)
+    else:
+        raise AssertionError('empty expected inventory must be refused')
     good = [dict(stage=k, identity=deepcopy(v), outcome='passed', exit=0)
             for k,v in EXPECTED.items()]
     assert verify(EXPECTED,good)[1:] == ('offline-match','promotion-not-evaluated')
@@ -50,7 +58,7 @@ def run():
         try: verify(EXPECTED,case)
         except ValueError: pass
         else: raise AssertionError(case)
-    print('PASS: positive, 15 identity negatives, failed, skipped, missing and 6 malformed cases')
+    print('PASS: positive, empty expected inventory, 15 identity negatives, failed, skipped, missing and 6 malformed cases')
 
 if __name__ == '__main__':
     run()

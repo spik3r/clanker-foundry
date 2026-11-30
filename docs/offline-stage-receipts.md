@@ -7,7 +7,8 @@ for promotion. This proposal adds no runtime schema, check or policy.
 ## Inputs and decisions
 
 - Freeze **expected** candidate identity and required stage inventory outside
-  the packet under review. Derive repository, object format, head, base and
+  the packet under review. Refuse an empty trusted stage inventory. Derive
+  repository, object format, head, base and
   tested commit/tree from the selected candidate. For a synthetic merge, record
   the exact tested merge commit and tree separately, independently bound to
   the expected head and base. The source head, a matching tree alone or a
