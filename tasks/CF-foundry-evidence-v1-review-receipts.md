@@ -37,3 +37,6 @@ model. Treat platform signing and promotion as a separately reviewed adoption.
 ## Implementation claim
 
 Byte is preparing only the offline evidence receipt design and synthetic acceptance fixture. No runtime schema, maintained parser, renderer, CI/check setting, authentication or promotion implementation is claimed.
+
+The [offline receipt review proposal](../docs/offline-stage-receipts.md) and its
+synthetic cases exercise the decision boundaries before runtime implementation.
