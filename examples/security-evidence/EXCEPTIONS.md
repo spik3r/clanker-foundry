@@ -4,14 +4,27 @@ This Python 3 example evaluates one fictional, already reviewed dependency
 finding. It does not perform a scan, rewrite the finding, record a verified
 closure, authenticate approval or authorize deployment.
 
+From the repository root, run one active example and one refused change:
+
 ```sh
-cd examples/security-evidence
-python3 -B -m unittest -v test_exception_replay
-python3 -B exception_replay.py EXPECTED.json CANDIDATE.json
+(
+  set -eu
+  cd examples/security-evidence
+  python3 -B -m unittest -v test_exception_replay
+  demo="$(mktemp -d)/exception"
+  python3 -B write_demo_inputs.py exception "$demo"
+  python3 -B exception_replay.py "$demo/expected.json" "$demo/candidate.json"
+  # Only the candidate changes here; keep the reviewed snapshot digest fixed.
+  python3 -B exception_replay.py "$demo/expected.json" "$demo/changed-candidate.json"
+)
 ```
 
-The test module shows both inputs. Keep the expected file independent of the
-candidate. It supplies the fixed UTC clock, policy version, selected review
+Look for `exceptionApplied: true` and then `false` with reason
+`snapshot_mismatch`. Both evaluations exit 0 and leave the finding unresolved;
+the refused result withholds the unreviewed scope. The writer only copies
+synthetic test definitions into a new directory. Both files are educational
+fixtures, not protected CI inputs or authenticated approval. Outside the
+example, keep the expected file independent of the candidate. It supplies the fixed UTC clock, policy version, selected review
 revision, protected approval records, maximum control age, observed control and
 the reviewed snapshot SHA-256. The digest is over UTF-8 Python JSON with sorted
 keys, ASCII escaping, compact separators and no trailing newline. Pin it from
