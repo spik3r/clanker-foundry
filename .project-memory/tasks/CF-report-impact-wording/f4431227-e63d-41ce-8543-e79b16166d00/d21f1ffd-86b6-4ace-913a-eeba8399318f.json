@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "d21f1ffd-86b6-4ace-913a-eeba8399318f",
+  "runId": "f4431227-e63d-41ce-8543-e79b16166d00",
+  "kind": "complete",
+  "parents": [
+    "d9afc85b-fbb4-41b1-9f3a-89c146cc4baf"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-impact-wording",
+    "path": "tasks/CF-report-impact-wording-pre-send-calibration.md",
+    "revision": "3b420731208882d69c3954d1cad74f96482110fa",
+    "blob": "12780b4cf6d8dbca7745224847e9475ad79a1c36",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "2dfcca095910f3a3d4e0cb35cfc2b68ef3376e66aa6abad77bae2453ab674049"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/calibrate-private-impact",
+  "pullRequest": null,
+  "at": "2026-11-30T11:39:55.606Z",
+  "summary": "Added compact unsupported-impact wording correction",
+  "next": "Review exact published change.",
+  "files": [
+    "tasks/CF-report-impact-wording-pre-send-calibration.md",
+    "templates/security-reporting/pre-send-review.md"
+  ],
+  "validation": "Pack/link and whitespace pass; manually verified bounded zero and restricted-evidence branch.",
+  "snapshot": {
+    "tasks/CF-report-impact-wording-pre-send-calibration.md": {
+      "blob": "12780b4cf6d8dbca7745224847e9475ad79a1c36",
+      "mode": "100644"
+    },
+    "templates/security-reporting/pre-send-review.md": {
+      "blob": "e8ca43cb15a85f0a098cd8f5ea3d17aead458443",
+      "mode": "100644"
+    }
+  }
+}
