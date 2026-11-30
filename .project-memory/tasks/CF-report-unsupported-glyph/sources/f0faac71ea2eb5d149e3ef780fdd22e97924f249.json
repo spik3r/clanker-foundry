@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "f0faac71ea2eb5d149e3ef780fdd22e97924f249",
+  "id": "CF-report-unsupported-glyph",
+  "path": "tasks/CF-report-unsupported-glyph-manual-draft.md",
+  "blob": "aa2ae0f64bd9b90fda8beb8af7621c08e650efda",
+  "record": "---\nid: CF-report-unsupported-glyph\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Document the manual draft option when the bundled PDF font refuses exact text\n\n## Implementation claim\n\nChange only the security report guide to explain that a bundled PDF glyph refusal stops the deterministic report bundle; preserve exact approved names and quotes and use independently reviewed manual Word or Markdown from the existing masters. No font, schema, renderer, template or runtime change, no conversion, disclosure or deployment.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-report-unsupported-glyph-manual-draft.md",
+        "id": "CF-report-unsupported-glyph",
+        "blob": "aa2ae0f64bd9b90fda8beb8af7621c08e650efda",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

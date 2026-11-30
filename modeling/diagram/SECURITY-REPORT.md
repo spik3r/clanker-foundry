@@ -102,7 +102,25 @@ comparison rules, single-line report text and font coverage.
 Use plain text for observations and evidence references. The renderer prints the
 text and never follows links or loads attachments. Keep sensitive evidence in its
 approved private record. The PDF supports glyphs in the embedded Go fonts and
-refuses text it cannot show.
+refuses text it cannot show. An unsupported glyph stops the whole generated
+bundle, including Word and Markdown. A previous output can still be present;
+do not use it as the current report.
+
+### Preserve required exact text
+
+For an approved name or verbatim quote, keep the exact text in the reviewed
+model. Do not silently substitute or transliterate it. If the report is needed
+before the font can represent the text, copy an existing
+[blank Word or Markdown master](../../skills/security-report-writer/README.md)
+into the approved private workspace and prepare a separate **Manual draft for
+review**. Compare its text with the approved evidence and check how it displays
+in your local editor with a font that supports it. Keep the draft outside the
+generated output folder and have the exact file reviewed for the intended
+reader. It is not a Foundry-generated or drift-checked report.
+
+If the affected text is purely decorative, a reviewer may approve an explicit
+model edit and regenerate. That changes the reviewed source; it is not a
+verbatim fallback.
 
 ## Share only the reviewed report
 

@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "178996d4-0d03-498c-b6b2-b86e1d5efd64",
+  "runId": "9f6a084d-3a49-4014-8a9f-db6fc0b7b1f5",
+  "kind": "complete",
+  "parents": [
+    "be4d91d8-46a7-4ff3-95d2-bf6e65125834"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-unsupported-glyph",
+    "path": "tasks/CF-report-unsupported-glyph-manual-draft.md",
+    "revision": "f0faac71ea2eb5d149e3ef780fdd22e97924f249",
+    "blob": "aa2ae0f64bd9b90fda8beb8af7621c08e650efda",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "b35439bfcff44de264c1a97c10043c19d2c8c63d2e6e6981ce7816987c7b9138"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/manual-report-exact-text",
+  "pullRequest": null,
+  "at": "2026-11-30T12:32:18.605Z",
+  "summary": "Documented refusal and independently reviewed exact-text manual fallback",
+  "next": "Review exact published head and hosted checks.",
+  "files": [
+    "tasks/CF-report-unsupported-glyph-manual-draft.md",
+    "modeling/diagram/SECURITY-REPORT.md"
+  ],
+  "validation": "Pinned Go 1.27.4 exact direct glyph refusal exit 2/no output; independent Mac CLI and local master fidelity completed; pack/link and whitespace passed.",
+  "snapshot": {
+    "tasks/CF-report-unsupported-glyph-manual-draft.md": {
+      "blob": "aa2ae0f64bd9b90fda8beb8af7621c08e650efda",
+      "mode": "100644"
+    },
+    "modeling/diagram/SECURITY-REPORT.md": {
+      "blob": "7d32aaa4dbb69efeda7e028afc4db41a0669967a",
+      "mode": "100644"
+    }
+  }
+}
