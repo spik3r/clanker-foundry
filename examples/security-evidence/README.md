@@ -35,14 +35,28 @@ they are not recordings of an executed scanner. The paired lock is never install
 
 Python 3, standard library only. No scanner, package install or network.
 
+From the repository root, run both the successful and refused examples:
+
 ```sh
-cd examples/security-evidence
-python3 -B -m unittest -v test_replay
-python3 -B replay.py EXPECTED.json ENVELOPE.json LOCK.json STDOUT.json
+(
+  set -eu
+  cd examples/security-evidence
+  python3 -B -m unittest -v test_replay
+  demo="$(mktemp -d)/snapshot"
+  python3 -B write_demo_inputs.py snapshot "$demo"
+  python3 -B replay.py "$demo/expected.json" "$demo/envelope.json" "$demo/lock.json" "$demo/stdout.json"
+  # Only the captured bytes change here; do not refresh either expectation.
+  status=0
+  python3 -B replay.py "$demo/expected.json" "$demo/envelope.json" "$demo/lock.json" "$demo/changed-stdout.json" || status=$?
+  test "$status" -eq 2
+)
 ```
 
-The test suite constructs complete examples from literal fictional observations.
-Supply the four files independently. The expected object contains lower-case
+The first replay returns `reconciled` with a measured zero for fictional scope.
+The second returns `stdout digest mismatch` and a null count. The writer only
+copies synthetic test definitions into a new directory. Both the expected and
+captured inputs are educational fixtures, not protected CI inputs or proof of
+authority. Outside the example, supply the four files independently. The expected object contains lower-case
 hex Git commit/tree, scanner/config/database and lock/envelope SHA-256 fields,
 scope `package-lock.json`, UTC second `asOf` and integer `maxAgeSeconds` (up to
 86400). The collector envelope contains the same commit/tree/scanner/config/

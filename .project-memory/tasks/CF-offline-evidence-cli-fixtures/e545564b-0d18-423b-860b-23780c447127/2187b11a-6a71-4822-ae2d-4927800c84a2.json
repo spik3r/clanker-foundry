@@ -1,0 +1,33 @@
+{
+  "formatVersion": 2,
+  "eventId": "2187b11a-6a71-4822-ae2d-4927800c84a2",
+  "runId": "e545564b-0d18-423b-860b-23780c447127",
+  "kind": "start",
+  "parents": [
+    "61f1b7c6-28e9-483f-bb41-1075317ff553"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-offline-evidence-cli-fixtures",
+    "path": "tasks/CF-offline-evidence-cli-fixtures-clean-replay.md",
+    "revision": "fc0662dc9dec3749863e95b3d14fc676e7efa969",
+    "blob": "9866276948315343aed9fbf99b1fd2fac4827023",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "467c2fd20d1da1d4ac4098a8a88e1c11a91df3f3fafed241e216ccc159317a08"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/demo-single-scope",
+  "pullRequest": null,
+  "at": "2026-11-30T12:06:39.840Z",
+  "summary": "Make the negative demo change only the candidate snapshot scope",
+  "next": "Check the two emitted candidate packets differ at exactly one leaf and rerun docs",
+  "files": [
+    "tasks/CF-offline-evidence-cli-fixtures-clean-replay.md",
+    "examples/security-evidence/README.md",
+    "examples/security-evidence/EXCEPTIONS.md",
+    "examples/security-evidence/write_demo_inputs.py"
+  ]
+}

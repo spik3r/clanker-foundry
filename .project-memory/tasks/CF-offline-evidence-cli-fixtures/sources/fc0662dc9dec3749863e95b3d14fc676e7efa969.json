@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "fc0662dc9dec3749863e95b3d14fc676e7efa969",
+  "id": "CF-offline-evidence-cli-fixtures",
+  "path": "tasks/CF-offline-evidence-cli-fixtures-clean-replay.md",
+  "blob": "9866276948315343aed9fbf99b1fd2fac4827023",
+  "record": "---\nid: CF-offline-evidence-cli-fixtures\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Replay both offline CLI examples from a clean checkout\n\n## Implementation claim\n\nMake the evidence and exception CLI examples runnable with a small fictional fixture writer that reuses test definitions. Document a positive and a refused replay for each, with no scanner, production input, CI/workflow, permissions, authentication or policy change. Do not modify the evaluators or other reporting guides.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-offline-evidence-cli-fixtures-clean-replay.md",
+        "id": "CF-offline-evidence-cli-fixtures",
+        "blob": "9866276948315343aed9fbf99b1fd2fac4827023",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
