@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "f8174359-f484-4936-88bb-08d0f29e0d90",
+  "runId": "30e6869a-bebd-490a-bc51-9f888f15efaa",
+  "kind": "complete",
+  "parents": [
+    "8aea1934-8336-431e-ab5c-0ae7be56208c"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-bound-projection",
+    "path": "tasks/CF-vuln-bound-projection-offline-replay.md",
+    "revision": "285ee40824b5f939d226fd58ef2d671ed05ef2bf",
+    "blob": "ae4e1d932557e3296cffddbd50e3038291353bc5",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d88fc306ba08948d15e126bb4dfe74d77fdb3769194c4eb7e1f604b42f3e45cc"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/replay-structural-review",
+  "pullRequest": null,
+  "at": "2026-11-30T11:22:48.794Z",
+  "summary": "Validated group membership before counting and included group-only aliases",
+  "next": "Independent rerun against fixed branch.",
+  "files": [
+    "tasks/CF-vuln-bound-projection-offline-replay.md",
+    "examples/security-evidence/README.md",
+    "examples/security-evidence/replay.py",
+    "examples/security-evidence/test_replay.py"
+  ],
+  "validation": "14 replay tests including CLI malformed values and group controls, six original fixtures, pack passed.",
+  "snapshot": {
+    "tasks/CF-vuln-bound-projection-offline-replay.md": {
+      "blob": "ae4e1d932557e3296cffddbd50e3038291353bc5",
+      "mode": "100644"
+    },
+    "examples/security-evidence/README.md": {
+      "blob": "09256005ee3692513c315f09011dce462f659b0e",
+      "mode": "100644"
+    },
+    "examples/security-evidence/replay.py": {
+      "blob": "1feadb4374d8d1094f4c254128fa46b7a62b31d5",
+      "mode": "100644"
+    },
+    "examples/security-evidence/test_replay.py": {
+      "blob": "40d90ccac157ea2085676779c5a2e30692fa5d60",
+      "mode": "100644"
+    }
+  }
+}
