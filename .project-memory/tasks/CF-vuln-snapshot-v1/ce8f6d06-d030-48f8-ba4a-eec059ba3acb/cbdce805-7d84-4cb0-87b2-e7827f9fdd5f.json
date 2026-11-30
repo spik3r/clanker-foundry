@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "cbdce805-7d84-4cb0-87b2-e7827f9fdd5f",
+  "runId": "ce8f6d06-d030-48f8-ba4a-eec059ba3acb",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-snapshot-v1",
+    "path": "tasks/CF-vuln-snapshot-v1-dependency-evidence.md",
+    "revision": "6bffc891bda8df7a392640466e6ebf35cae05154",
+    "blob": "9613ffee83f90394213152612663d9690ed98e34",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "94444f79cc3be2bb76714dfcc619d344ae8634ba10d350af39baf673b0dfb589"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/osv-evidence-fixtures",
+  "pullRequest": null,
+  "at": "2026-11-30T11:10:46.569Z",
+  "summary": "Supply pinned synthetic npm and OSV evidence fixtures; no runtime adapter",
+  "next": "Run offline fixture entrypoint and validate repository.",
+  "files": [
+    "tasks/CF-vuln-snapshot-v1-dependency-evidence.md",
+    "examples/security-evidence/README.md",
+    "examples/security-evidence/lock.json",
+    "examples/security-evidence/captures.json",
+    "examples/security-evidence/verify.mjs"
+  ]
+}

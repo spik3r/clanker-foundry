@@ -1,6 +1,7 @@
 ---
 id: CF-vuln-snapshot-v1
-status: proposed
+status: in-progress
+owner: Byte
 repositories: [spik3r/clanker-foundry]
 ---
 
@@ -33,3 +34,7 @@ Acceptance:
 
 The adapter consumes captured files. Scanner provisioning and shared CI logs
 belong to the consumer. SARIF and additional ecosystems can follow a real need.
+
+## Implementation claim
+
+Deliver the bounded synthetic first slice: pinned source evidence for OSV-Scanner v2.7.1, a paired npm v3 lockfile and JSON captures, and tests of fixture integrity and the distinction between measured zero and no/packages or collection failure. Do not add a production normalizer, live scans or workflows in this slice. Remaining alias, completeness and policy acceptance stay open.

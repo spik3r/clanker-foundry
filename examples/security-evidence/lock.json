@@ -1,0 +1,18 @@
+{
+  "name": "foundry-fixture",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "foundry-fixture",
+      "version": "1.0.0",
+      "dependencies": {
+        "fixture-dep": "1.2.3"
+      }
+    },
+    "node_modules/fixture-dep": {
+      "version": "1.2.3"
+    }
+  }
+}
