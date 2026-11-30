@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "2d050b5caa78c665ad14d0a658b2eebd305b162e",
+  "id": "CF-quickstart-output-path",
+  "path": "tasks/CF-quickstart-output-path-navigation.md",
+  "blob": "dcde4153e0ba5865367c4a29f0f9653114278319",
+  "record": "---\nid: CF-quickstart-output-path\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Route Quickstart readers to the output they need\n\n## Implementation claim\n\nAdd only a compact output chooser and Go/TypeScript smoke link wording to quickstart.md. Link existing predicate, lifecycle, read-only terminal package and report paths, with HTML identified as a review view rather than an application. Leave commands, pins, models, suites, scope, runtime and workflows unchanged. No deployment.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-output-path-navigation.md",
+        "id": "CF-quickstart-output-path",
+        "blob": "dcde4153e0ba5865367c4a29f0f9653114278319",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

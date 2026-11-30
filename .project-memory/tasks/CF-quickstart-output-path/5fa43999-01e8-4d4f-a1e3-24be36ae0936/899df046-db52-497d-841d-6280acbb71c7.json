@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "899df046-db52-497d-841d-6280acbb71c7",
+  "runId": "5fa43999-01e8-4d4f-a1e3-24be36ae0936",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-output-path",
+    "path": "tasks/CF-quickstart-output-path-navigation.md",
+    "revision": "2d050b5caa78c665ad14d0a658b2eebd305b162e",
+    "blob": "dcde4153e0ba5865367c4a29f0f9653114278319",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3d5400cf9aa1e444052c46071538020c1f1262cced25a44204ebe2bc27b3cb3c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-output-chooser",
+  "pullRequest": null,
+  "at": "2026-11-30T14:47:08.956Z",
+  "summary": "Link supported generator paths by desired output",
+  "next": "Verify targets, anchors and unchanged code/versions.",
+  "files": [
+    "tasks/CF-quickstart-output-path-navigation.md",
+    "quickstart.md"
+  ]
+}
