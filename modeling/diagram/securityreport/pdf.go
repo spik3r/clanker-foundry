@@ -209,7 +209,10 @@ func (p *pdfReport) writeRow(row pdfRow, t *table, header, shaded bool) {
 		p.SetFillColor(243, 246, 249)
 	}
 	for i, lines := range row.lines {
-		width := t.widths[i] * textWidth
+		// Round the width before x += width. The explicit conversion prevents
+		// a fused multiply-add from changing PDF centipoint rounding.
+		// See https://go.dev/ref/spec#Floating-point_operators.
+		width := float64(t.widths[i] * textWidth)
 		p.Rect(x, y, width, row.height, "DF")
 		p.SetY(y + (row.height-float64(len(lines))*tableLeading)/2)
 		alignment := "L"
