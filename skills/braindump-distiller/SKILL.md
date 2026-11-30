@@ -1,6 +1,6 @@
 ---
 name: braindump-distiller
-description: Distil rough notes, pasted requirements, or transcripts into an actionable plan, a concise professional summary, or a private defensive disclosure draft from already-collected observations. Use the requested format; default to a Markdown plan only when no other format is requested. Do not use to run an investigation or submit a report.
+description: Distil rough notes, pasted requirements, or transcripts into an actionable plan, a concise professional summary, an internal security triage brief, or a private defensive disclosure draft from already-collected observations. Use the requested format; default to a Markdown plan only when no other format is requested. Do not use to run an investigation or submit a report.
 ---
 
 # Brain-dump Distiller
@@ -9,11 +9,14 @@ description: Distil rough notes, pasted requirements, or transcripts into an act
 
 Turn scattered notes into the document the user needs. Choose one mode:
 
+- **Internal security brief** when the user asks for a security or vulnerability
+  report for an internal team or decision-maker. An explicit internal audience
+  takes precedence over generic wording such as “vulnerability report.”
 - **Summary** when asked for a concise update, handoff, or professional summary.
 - **Disclosure draft** only when asked for a bug bounty or vulnerability report.
 - **Plan** when asked what to do or when no format was requested.
 
-For Summary or Disclosure draft, follow the document modes below and stop.
+For all three writing modes, follow the document modes below and stop.
 For Plan, use the planning workflow and output contract that follow.
 
 ## Use when
@@ -96,10 +99,26 @@ the user requests.
 3. Remove credentials, tokens, personal data, raw requests, and operational
    exploit details from the draft. Use redacted descriptions and private
    evidence labels; do not copy raw artifacts or turn them into instructions.
-4. Use the requested shape:
+4. Apply the recipient boundary before drafting. Use only evidence cleared for
+   the intended recipient. In an external disclosure draft, omit internal-only
+   and unapproved references, contents, and claims that rely solely on them.
+   If approval is unknown, flag a generic evidence-sharing gap without naming
+   the withheld item. Approval to share a reference does not verify the contents
+   of an unavailable attachment. For internal drafts, include only details
+   appropriate for the stated internal audience; keep raw evidence restricted.
+5. Use the requested shape:
    - **Summary:** One short paragraph on what was checked and what came out of
      it. Add up to three bullets for important evidence, unknowns, or next
      decisions only when needed.
+   - **Internal security brief:** Aim for one page. Use a neutral title,
+     **Status**, **Owner**, **Next update**, and **Decision requested**, then
+     **What we know** and **Response**. Distinguish confirmed impact from
+     potential exposure and unknowns. Give a safe fix acceptance criterion,
+     next action and any missing verification. Use “Unassigned,” “Not agreed,”
+     or “Pending triage” rather than guessing an owner, date, or priority.
+     Do not mark closed from incomplete evidence. Use the repository's
+     internal triage template if available; this outline is the standalone
+     fallback.
    - **Disclosure draft:** Start with a specific neutral title and label it
      a private draft. Use **Scope**, **Summary**, **Observed evidence**,
      **Impact**, and **Open items**. Contrast expected and observed behaviour
@@ -109,7 +128,7 @@ the user requests.
      supported. Mark missing scope or evidence rather than claiming the
      finding is ready to submit. The repository's disclosure template is an
      optional fuller layout when it is available.
-5. Check every material claim against the supplied notes, including qualifiers.
+6. Check every material claim against the supplied notes, including qualifiers.
    If the draft remains useful, deliver it with missing details grouped at the
    end rather than stopping for questions. Ask one focused question only if
    it is impossible to tell what was observed.
