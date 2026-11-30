@@ -1,6 +1,7 @@
 ---
 id: CF-foundry-evidence-v1
-status: proposed
+status: in-progress
+owner: Byte
 repositories: [spik3r/clanker-foundry]
 ---
 
@@ -32,3 +33,7 @@ Acceptance:
 
 Scope the first implementation to typed offline receipts and a consumer threat
 model. Treat platform signing and promotion as a separately reviewed adoption.
+
+## Implementation claim
+
+Byte is preparing only the offline evidence receipt design and synthetic acceptance fixture. No runtime schema, maintained parser, renderer, CI/check setting, authentication or promotion implementation is claimed.
