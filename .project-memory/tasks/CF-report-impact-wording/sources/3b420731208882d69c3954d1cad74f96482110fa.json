@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "3b420731208882d69c3954d1cad74f96482110fa",
+  "id": "CF-report-impact-wording",
+  "path": "tasks/CF-report-impact-wording-pre-send-calibration.md",
+  "blob": "12780b4cf6d8dbca7745224847e9475ad79a1c36",
+  "record": "---\nid: CF-report-impact-wording\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Calibrate impact wording during private pre-send review\n\n## Implementation claim\n\nAdd a compact fictional before-and-after impact edit to the pre-send checklist only. Separate observed display, unverified delivery and a share-approved measured zero with explicitly complete bounded scope. State evidence needed to resolve the claim without targeting or reproduction. No edits to the audience examples, runtime or report submission.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-report-impact-wording-pre-send-calibration.md",
+        "id": "CF-report-impact-wording",
+        "blob": "12780b4cf6d8dbca7745224847e9475ad79a1c36",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
