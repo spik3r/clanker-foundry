@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "f249867d-e9b5-4902-837c-110ab2437bb9",
+  "runId": "1b471a8a-fef2-45b9-b038-0b19366b5d30",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-audience-example",
+    "path": "tasks/CF-report-audience-example-evidence-boundary.md",
+    "revision": "0d348d1005ee8a1e254a73959ad0c73dde2647bd",
+    "blob": "6995beccb43d5044c4230edea8e7e323fc5d489e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5e49b8797fc022a67b0bbce5aa7257266824dc2f29b25eb98c71ba2cfcfdf5b0"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/report-audience-example",
+  "pullRequest": null,
+  "at": "2026-11-30T09:35:24.856Z",
+  "summary": "Demonstrate the three writing modes from one fictional input with a bounded audience-specific evidence item.",
+  "next": "Write and compare the three drafts.",
+  "files": [
+    "tasks/CF-report-audience-example-evidence-boundary.md",
+    "skills/braindump-distiller/assets/notes-to-draft-example.md"
+  ]
+}
