@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "563e89b8-994a-43d8-b4b4-807e14a735d2",
+  "runId": "e4fb0810-e2fe-4005-806d-be7ef0893730",
+  "kind": "complete",
+  "parents": [
+    "459f114e-c547-4801-a060-1e820b59ba4f"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-fail-stop",
+    "path": "tasks/CF-review-fail-stop-native-prefix.md",
+    "revision": "1b367a0def574be338098a98abff9299b3952cdf",
+    "blob": "d2b124eb66e7778383488406ec02a7b92184af74",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8dc0876501f00fd0e9e5a39f244efc8ccbe40d22ef3cac2fcfb802fefd748193"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/review-fail-stop-native-prefix",
+  "pullRequest": null,
+  "at": "2026-11-30T16:54:19.506Z",
+  "summary": "Render the stable actual first-divergence prefix and mark subsequent cases not-run",
+  "next": "Run independent exact source macOS and hosted qualification.",
+  "files": [
+    "tasks/CF-review-fail-stop-native-prefix.md",
+    "modeling/lifecycle/cmd/foundryreview/tutorial.go",
+    "modeling/lifecycle/cmd/foundryreview/main_test.go",
+    "modeling/lifecycle/revisionreview/README.md"
+  ],
+  "validation": "Pinned Go 1.27.3 lifecycle race suite: all packages passed with VCS-clean TMPDIR rerun for reproducibility; vet, actual native v1/v2 fail-stop plus normal matched CLI, eight focused tests, pack links, whitespace and 219 memory tests passed.",
+  "snapshot": {
+    "tasks/CF-review-fail-stop-native-prefix.md": {
+      "blob": "d2b124eb66e7778383488406ec02a7b92184af74",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/cmd/foundryreview/tutorial.go": {
+      "blob": "9b305474d7bd21f9bb84357b398ea6df7f26e55e",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/cmd/foundryreview/main_test.go": {
+      "blob": "bd7a260b0ac936b88fdd1235dd759f8991025191",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/revisionreview/README.md": {
+      "blob": "b1211febbce78391cc87ec1e0616737ae46119ae",
+      "mode": "100644"
+    }
+  }
+}

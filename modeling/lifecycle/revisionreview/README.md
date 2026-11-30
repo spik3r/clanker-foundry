@@ -138,7 +138,12 @@ the original independent literals with revision-bound native reducers in a
 disposable directory and passes their replay receipts to the renderer.
 `foundryreview --tutorial` checks supplied receipts against the tutorial
 fixtures; it does not execute the reducers. Neither command changes the
-checked-in model, suites or manifests.
+checked-in model, suites or manifests. If a native replay exits 1 with a
+well-bound `mismatched` receipt, retain that receipt and pass it to
+`foundryreview --tutorial BEFORE_RECEIPT AFTER_RECEIPT` (use `-` for a side
+without a receipt). In this view, only the executed prefix appears as matching
+or divergent; the cases after the first mismatch stay not-run. This does not
+turn a failed replay into a successful test run.
 Open the resulting HTML directly. The report contains the two process
 projections, the native v3 change/trace/suite evidence with digests, and
 baseline/candidate acceptance examples. UR-101 stays **unlinked** even when

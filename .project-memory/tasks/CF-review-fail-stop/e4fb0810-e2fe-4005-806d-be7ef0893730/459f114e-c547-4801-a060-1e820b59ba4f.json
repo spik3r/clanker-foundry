@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "459f114e-c547-4801-a060-1e820b59ba4f",
+  "runId": "e4fb0810-e2fe-4005-806d-be7ef0893730",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-fail-stop",
+    "path": "tasks/CF-review-fail-stop-native-prefix.md",
+    "revision": "1b367a0def574be338098a98abff9299b3952cdf",
+    "blob": "d2b124eb66e7778383488406ec02a7b92184af74",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8dc0876501f00fd0e9e5a39f244efc8ccbe40d22ef3cac2fcfb802fefd748193"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/review-fail-stop-native-prefix",
+  "pullRequest": null,
+  "at": "2026-11-30T16:49:58.578Z",
+  "summary": "Show the well-bound native fail-stop execution prefix and untouched suffix in offline tutorial review",
+  "next": "Test partial native receipt controls and both real tutorial revisions",
+  "files": [
+    "tasks/CF-review-fail-stop-native-prefix.md",
+    "modeling/lifecycle/cmd/foundryreview/tutorial.go",
+    "modeling/lifecycle/cmd/foundryreview/main_test.go",
+    "modeling/lifecycle/revisionreview/README.md"
+  ]
+}
