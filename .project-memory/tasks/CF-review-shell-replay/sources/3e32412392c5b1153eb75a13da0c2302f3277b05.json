@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "3e32412392c5b1153eb75a13da0c2302f3277b05",
+  "id": "CF-review-shell-replay",
+  "path": "tasks/CF-review-shell-replay-receipt.md",
+  "blob": "ec437dbf6c92c952a43e3b249e7cd3efc39b3058",
+  "record": "---\nid: CF-review-shell-replay\ncategory: modeling\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\ndepends_on: [CF-review-fail-stop]\ncredentials: GitHub repository write access for pull requests\n---\n\n# Retain reviewed failure HTML from the offline tutorial command\n\n## Implementation claim\n\nByte owns the offline tutorial shell and accompanying reviewer guidance.\nRetain a complete HTML page when a native replay exits with a usable negative\nreceipt, without changing the nonzero verdict. Do not render hard or invalid\ninputs, and clean up intermediate receipts on exit. Prove unchanged happy\noutput, real failure output and process diagnostics with the existing fictional\ntutorial on the pinned toolchain. Renderer, model, runner, schema, workflow,\nauthentication, deployment and promotion remain outside the change.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-review-shell-replay-receipt.md",
+        "id": "CF-review-shell-replay",
+        "blob": "ec437dbf6c92c952a43e3b249e7cd3efc39b3058",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

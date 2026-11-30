@@ -28,9 +28,27 @@ manifest, model, suite = (pathlib.Path(p).read_bytes().decode("utf-8") for p in 
 print(json.dumps(dict(formatVersion="lifecycle-acceptance-authoring-request/v1", mode="replay", manifest=manifest, model=model, suite=suite)))
 PY
 }
-request tutorial/manifest-v1.json examples/lifecycle.json tutorial/suite-v1.json |
- "$scratch/acceptance-v1" > "$scratch/before.json"
-request tutorial/manifest-v2.json tutorial/model-v2.json tutorial/suite-v2.json |
- "$scratch/acceptance-v2" > "$scratch/after.json"
+replay_status=0
+replay() {
+ local runner=$1 output=$2 status
+ shift 2
+ request "$@" > "$scratch/request.json"
+ if "$runner" < "$scratch/request.json" > "$output"; then
+  return 0
+ else
+  status=$?
+ fi
+ # Native exit 1 carries a stale or mismatched report, not a pass.
+ if [ "$status" -ne 1 ]; then
+  return "$status"
+ fi
+ replay_status=1
+}
+replay "$scratch/acceptance-v1" "$scratch/before.json" \
+ tutorial/manifest-v1.json examples/lifecycle.json tutorial/suite-v1.json
+replay "$scratch/acceptance-v2" "$scratch/after.json" \
+ tutorial/manifest-v2.json tutorial/model-v2.json tutorial/suite-v2.json
 cd "$root"
-"$scratch/foundryreview" --tutorial "$scratch/before.json" "$scratch/after.json"
+"$scratch/foundryreview" --tutorial "$scratch/before.json" "$scratch/after.json" > "$scratch/review.html"
+cat -- "$scratch/review.html"
+exit "$replay_status"

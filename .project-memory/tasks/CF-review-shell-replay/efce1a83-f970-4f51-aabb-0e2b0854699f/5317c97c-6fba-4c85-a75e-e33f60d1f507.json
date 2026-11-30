@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "5317c97c-6fba-4c85-a75e-e33f60d1f507",
+  "runId": "efce1a83-f970-4f51-aabb-0e2b0854699f",
+  "kind": "complete",
+  "parents": [
+    "cce61b86-a40f-462c-8aaf-8e8543bbda26"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-shell-replay",
+    "path": "tasks/CF-review-shell-replay-receipt.md",
+    "revision": "3e32412392c5b1153eb75a13da0c2302f3277b05",
+    "blob": "ec437dbf6c92c952a43e3b249e7cd3efc39b3058",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3698a5d11f0dd61f407fee7ccdd43c968d56310b4289a9f3ac125724ef7dfde2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/tutorial-shell-replay-receipt",
+  "pullRequest": null,
+  "at": "2026-11-30T17:05:25.380Z",
+  "summary": "Preserved reviewed HTML on native exit 1 while retaining the failing replay status and private scratch cleanup",
+  "next": "Independent exact PR replay and hosted qualification.",
+  "files": [
+    "tasks/CF-review-shell-replay-receipt.md",
+    "modeling/lifecycle/revisionreview/acceptance-html.sh",
+    "modeling/lifecycle/revisionreview/README.md"
+  ],
+  "validation": "Bash syntax, pack/link validation, unchanged 135986-byte happy HTML, true v1 fail-stop/v2 match on exit 1, native hard 2, invalid and missing receipts, failed request creation and /dev/full nonzero; all clean private TMPDIR.",
+  "snapshot": {
+    "tasks/CF-review-shell-replay-receipt.md": {
+      "blob": "ec437dbf6c92c952a43e3b249e7cd3efc39b3058",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/revisionreview/acceptance-html.sh": {
+      "blob": "e10f7c24e09836edb6c644b3d368c37a3a4b6a40",
+      "mode": "100755"
+    },
+    "modeling/lifecycle/revisionreview/README.md": {
+      "blob": "ea1bb440f24cc21c39f2484b00f15be57c96663e",
+      "mode": "100644"
+    }
+  }
+}
