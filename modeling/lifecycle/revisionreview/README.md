@@ -159,6 +159,22 @@ against that build. Matching receipt bytes do not establish that the
 application behaved as expected. If the behaviour check was unavailable, do
 not report a passing result.
 
+If a scenario was not run, keep its reason in the existing
+[review notes](../../../docs/model-driven-current-workflow.md), beside the HTML
+rather than in its observation. For example, an accompanying note for the
+fictional check-only run above could say:
+
+- Candidate model digest: `c9bd33388e7595872bfab1f33edf905e232243f21f252bf3672fad4d340df1b8`.
+- Scenario suite file SHA-256: `149aeb2ebe4ebbaea661ae944a7b30f083be406d97394189c2049d82b351baaf`.
+- Scenario: `v2.blank_actor.blank_prepare`; status: `not-run`.
+- Reason: the check-only command did not execute the reducer.
+- Next action: the reviewer runs `./revisionreview/acceptance-html.sh` on the
+  pinned input and retains the actual result.
+
+Compare the IDs and digests before reusing the note. The review CLI does not
+read or verify these notes. They explain a gap; they are not a test result or
+an approval.
+
 The lifecycle fixture displays revision-bound SVG projections as inert images.
 Text, including source refs and embedded native reports, is HTML-escaped. The
 view runs no JavaScript and loads no remote resources.
