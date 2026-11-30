@@ -30,3 +30,31 @@ Run `node examples/security-evidence/verify.mjs` from the repository root.
 This is a fixture consistency check, not an adapter or coverage attestation.
 The captures are handwritten with fictional advisory IDs and package names;
 they are not recordings of an executed scanner. The paired lock is never installed.
+
+## Replay supplied synthetic evidence
+
+Python 3, standard library only. No scanner, package install or network.
+
+```sh
+cd examples/security-evidence
+python3 -B -m unittest -v test_replay
+python3 -B replay.py EXPECTED.json ENVELOPE.json LOCK.json STDOUT.json
+```
+
+The test suite constructs complete examples from literal fictional observations.
+Supply the four files independently. The expected object contains lower-case
+hex Git commit/tree, scanner/config/database and lock/envelope SHA-256 fields,
+scope `package-lock.json`, UTC second `asOf` and integer `maxAgeSeconds` (up to
+86400). The collector envelope contains the same commit/tree/scanner/config/
+database/scope, exact lock/stdout SHA-256, contract
+`osv-scanner/v2.7.1+npm-lock/v3`, UTC second `collectedAt` and integer `exit`.
+The captured scanner's source path must match the fixture's canonical absolute
+path `/fixture/package-lock.json`. See `test_replay.py` for the full shape.
+
+Exit 0 and status `reconciled` mean the fixture's inputs agree and the supported
+inventory reconciles; evidence missing, inconsistent or ambiguous returns exit 2
+and no complete count. A reconciled count can be nonzero. Neither proves a clean
+system or scanner execution. Protect expected inputs separately from candidate
+data; deriving expectations from the candidate invalidates the check. A digest
+does not authenticate the collector, parse the protected scanner configuration,
+or sign a promotion decision. This is synthetic replay, not a production adapter.

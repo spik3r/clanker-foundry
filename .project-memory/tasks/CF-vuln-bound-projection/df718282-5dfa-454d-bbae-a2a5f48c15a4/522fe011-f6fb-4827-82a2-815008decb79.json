@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "522fe011-f6fb-4827-82a2-815008decb79",
+  "runId": "df718282-5dfa-454d-bbae-a2a5f48c15a4",
+  "kind": "complete",
+  "parents": [
+    "e896c657-44dc-44cb-89aa-427ce11a5117"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-bound-projection",
+    "path": "tasks/CF-vuln-bound-projection-offline-replay.md",
+    "revision": "285ee40824b5f939d226fd58ef2d671ed05ef2bf",
+    "blob": "ae4e1d932557e3296cffddbd50e3038291353bc5",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d88fc306ba08948d15e126bb4dfe74d77fdb3769194c4eb7e1f604b42f3e45cc"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/offline-verified-dependency-evidence",
+  "pullRequest": null,
+  "at": "2026-11-30T11:19:44.485Z",
+  "summary": "Added digest-bound synthetic replay",
+  "next": "Independent acceptance and hosted qualification.",
+  "files": [
+    "tasks/CF-vuln-bound-projection-offline-replay.md",
+    "examples/security-evidence/replay.py",
+    "examples/security-evidence/test_replay.py",
+    "examples/security-evidence/README.md"
+  ],
+  "validation": "11 Python controls including actual user CLI, six Node fixture cases, pack and whitespace check.",
+  "snapshot": {
+    "tasks/CF-vuln-bound-projection-offline-replay.md": {
+      "blob": "ae4e1d932557e3296cffddbd50e3038291353bc5",
+      "mode": "100644"
+    },
+    "examples/security-evidence/replay.py": {
+      "blob": "c670da5599322f1f2a6025b7007ec993fddc5522",
+      "mode": "100644"
+    },
+    "examples/security-evidence/test_replay.py": {
+      "blob": "ea36a54e3ca71b3d5dd32dcdffb862228b5af90c",
+      "mode": "100644"
+    },
+    "examples/security-evidence/README.md": {
+      "blob": "96588660496572f68d9f7c50f799feda9015a37f",
+      "mode": "100644"
+    }
+  }
+}
