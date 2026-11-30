@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "7217ec4b-c45a-4e37-b9b4-21b75c6fba16",
+  "runId": "ac8dadde-32e5-40f8-abc9-a054c87cd669",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tui-package-parent",
+    "path": "tasks/CF-tui-package-parent-clean-host.md",
+    "revision": "274ea65c34c968ffcca9ddd284e0c0fd1fe3d7fd",
+    "blob": "90eb0d3aa0de6a8b7d84cdb861fdf7a0a98cd271",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "03f721d913b2c22740e230a89c2dc23ca155b8e5a57674d94f07b143465f7e62"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/tui-clean-host-parent-doc",
+  "pullRequest": null,
+  "at": "2026-11-30T13:33:46.760Z",
+  "summary": "Document output-parent prerequisite for clean Go host",
+  "next": "Validate exact wording, guide links and lifecycle record.",
+  "files": [
+    "tasks/CF-tui-package-parent-clean-host.md",
+    "modeling/tui/README.md"
+  ]
+}

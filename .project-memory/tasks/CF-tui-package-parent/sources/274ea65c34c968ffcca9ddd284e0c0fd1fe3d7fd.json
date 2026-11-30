@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "274ea65c34c968ffcca9ddd284e0c0fd1fe3d7fd",
+  "id": "CF-tui-package-parent",
+  "path": "tasks/CF-tui-package-parent-clean-host.md",
+  "blob": "90eb0d3aa0de6a8b7d84cdb861fdf7a0a98cd271",
+  "record": "---\nid: CF-tui-package-parent\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Clarify the package output parent for a clean external Go host\n\n## Implementation claim\n\nAdd only the prerequisite for a new host's output directory parent in the existing TUI package guide. Preserve output creation by the generator and the independently tested Mac command behaviour. No runtime, import, dependency, template, workflow, publication or deployment changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-tui-package-parent-clean-host.md",
+        "id": "CF-tui-package-parent",
+        "blob": "90eb0d3aa0de6a8b7d84cdb861fdf7a0a98cd271",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
