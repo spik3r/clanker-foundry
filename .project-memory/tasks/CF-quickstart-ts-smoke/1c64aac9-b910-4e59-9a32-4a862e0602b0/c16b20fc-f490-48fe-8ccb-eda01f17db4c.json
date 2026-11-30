@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "c16b20fc-f490-48fe-8ccb-eda01f17db4c",
+  "runId": "1c64aac9-b910-4e59-9a32-4a862e0602b0",
+  "kind": "checkpoint",
+  "parents": [
+    "45e642d1-87ef-436a-8144-0b91153b9ce3"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-ts-smoke",
+    "path": "tasks/CF-quickstart-ts-smoke-generated-consumer.md",
+    "revision": "bdf9bd9594ec6a8571100efcd643c03b8093c678",
+    "blob": "a6968d36bd2acb8347b40c3e1c5fc64ce3531969",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8c160d6cb56f800d49f78fb43c3a58f29d1aa4033b3505c21ed0d75999d5cd3c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-ts-smoke",
+  "pullRequest": null,
+  "at": "2026-11-30T13:35:10.642Z",
+  "summary": "Use one inline optional command so older pinned tool checkouts need no helper file",
+  "next": "Verify unchanged Go and optional Node commands",
+  "files": [
+    "tasks/CF-quickstart-ts-smoke-generated-consumer.md",
+    "examples/quickstart-behaviour/README.md"
+  ]
+}

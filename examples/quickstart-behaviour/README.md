@@ -21,6 +21,7 @@ runs only local fictional data and needs no credentials.
   export GOCACHE="$work/go-cache"
   cp "$PROJECT/rule.json" "$PROJECT/foundry.json" "$work/"
   cd "$work"
+  mkdir generated-typescript
   cat > go.mod <<'MOD'
 module fictional.example/quickstart-consumer
 
@@ -58,6 +59,7 @@ GO
 
   # The old artifact compiles but fails the acceptance for the changed rule.
   "$cli" generate --project . --foundry "$FOUNDRY"
+  cp generated/validator.ts generated-typescript/old.ts
   if go test -count=1 . > baseline.log; then exit 1; fi
   grep -F -- '--- FAIL: TestReviewedAndAcknowledged/ack_missing' baseline.log
 
@@ -76,6 +78,7 @@ PY
   "$cli" plan --project . --foundry "$FOUNDRY"
   "$cli" generate --project . --foundry "$FOUNDRY"
   "$cli" check --project . --foundry "$FOUNDRY"
+  cp generated/validator.ts generated-typescript/right.ts
   go test -count=1 -v .
 
   # Negative control: faithfully generate from the wrong rule in scratch.
@@ -89,6 +92,7 @@ p.write_text(json.dumps(model, indent=2) + "\n", encoding="utf-8")
 PY
   "$cli" generate --project . --foundry "$FOUNDRY"
   "$cli" check --project . --foundry "$FOUNDRY"
+  cp generated/validator.ts generated-typescript/wrong.ts
   if go test -count=1 . > wrong-rule.log; then exit 1; fi
   grep -F -- '--- FAIL: TestReviewedAndAcknowledged/ack_false' wrong-rule.log
   printf 'Scratch sources and logs: %s\n' "$work"
@@ -98,6 +102,49 @@ PY
 Expect a baseline assertion to fail, a `replace` plan and all five cases to
 pass after regeneration. The intentionally wrong rule also passes drift
 checking because its files match that model, but fails the unchanged assertions.
-This runs the Go output only; it does not verify TypeScript behaviour, approval,
-human acceptance or other integration requirements. The final scratch model
+The first block executes Go only. It does not verify approval, human acceptance
+or other integration requirements. The final scratch model
 is deliberately wrong. Do not copy it or its outputs back into the project.
+
+## Optional TypeScript smoke check
+
+With Node 24 (tested on 24.22.3), set `SMOKE` to the absolute scratch path
+printed above. Run the three generated TypeScript copies with the same model
+variants, no package installation or transpiler. Use only the files generated
+by your own trusted scratch run because this command executes their code.
+
+```bash
+node --input-type=module - "${SMOKE:?Set SMOKE to the printed scratch path}" <<'JS'
+import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const cases = [
+  ['both_true', '{"editoriallyReviewed":true,"policyAcknowledged":true}', true],
+  ['review_string', '{"editoriallyReviewed":"true","policyAcknowledged":true}', false],
+  ['ack_string', '{"editoriallyReviewed":true,"policyAcknowledged":"true"}', false],
+  ['array', '[true,true]', false],
+  ['review_missing', '{"policyAcknowledged":true}', false],
+  ['ack_missing', '{"editoriallyReviewed":true}', false],
+  ['ack_false', '{"editoriallyReviewed":true,"policyAcknowledged":false}', false],
+  ['null', 'null', false],
+  ['extra', '{"editoriallyReviewed":true,"policyAcknowledged":true,"privateNote":"fictional"}', false],
+];
+for (const [phase, expectedFailures] of [
+  ['old', ['both_true', 'ack_missing']],
+  ['right', []],
+  ['wrong', ['both_true', 'ack_false']],
+]) {
+  const path = resolve(process.argv[2], 'generated-typescript', phase + '.ts');
+  const { validate } = await import(pathToFileURL(path));
+  const failures = cases.filter(([, raw, expected]) => validate(JSON.parse(raw)) !== expected);
+  assert.deepEqual(failures.map(([id]) => id), expectedFailures);
+  console.log(phase + ': ' + (cases.length - failures.length) + '/' + cases.length);
+}
+JS
+```
+
+Expect `old: 7/9`, `right: 9/9` and `wrong: 7/9`. These literal checks
+exercise ordinary decoded JSON values, not a transport or a complete
+application. Parsed values and matching test outcomes do not establish
+authentication, approval or acceptance of the design.
