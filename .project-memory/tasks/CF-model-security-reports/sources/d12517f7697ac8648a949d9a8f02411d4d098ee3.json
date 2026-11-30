@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d12517f7697ac8648a949d9a8f02411d4d098ee3",
+  "id": "CF-model-security-reports",
+  "path": "tasks/CF-model-security-reports-export.md",
+  "blob": "ef50e4d6c58c3f438e21ad5f5ee96ac8e75a366b",
+  "record": "---\nid: CF-model-security-reports\nstatus: in-progress\nowner: Codex\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Generate security reports in Markdown and PDF\n\n## Implementation claim\n\nAdd matching Markdown and PDF references to the existing security report\nmasters. Register a fixed report profile with the Foundry generator pipeline\nfor dependency remediation progress and individual vulnerability findings.\nUse reviewed JSON as the input for both generated formats and exercise fresh\ngeneration and drift checks with fictional data. Preserve existing dashboard\nand Word outputs. Report only supplied defensive facts. Keep private examples,\nraw evidence, payloads, reproduction material and report submission out of scope.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-model-security-reports-export.md",
+        "id": "CF-model-security-reports",
+        "blob": "ef50e4d6c58c3f438e21ad5f5ee96ac8e75a366b",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

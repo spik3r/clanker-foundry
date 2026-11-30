@@ -1,0 +1,38 @@
+{
+  "formatVersion": 2,
+  "eventId": "547af150-eb86-4c0b-b5de-a03cce584499",
+  "runId": "5aeef8fc-1cc9-4537-ac91-d54f6521ba37",
+  "kind": "start",
+  "parents": [
+    "e795be05-a6b4-4d9a-888c-79617f56fbdc"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-word-templates",
+    "path": "tasks/CF-security-word-templates-masters.md",
+    "revision": "efedd5b32cba806e520a0036bd64727c968b9e7d",
+    "blob": "05f8e6a6335ee60d0edc0e121e15e1be935cc9a7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d8c1968c98a750f6b3f458a349429aa78785e1e260f49068f5dc23e50b41266f"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/security-word-templates",
+  "pullRequest": null,
+  "at": "2026-11-30T07:58:32.137Z",
+  "summary": "Correct the recorded scope to list each changed file and revalidate final report templates",
+  "next": "Check the reuse prompt and verify all final files",
+  "files": [
+    "quickstart.md",
+    "skills/security-report-writer/README.md",
+    "skills/security-report-writer/SKILL.md",
+    "skills/security-report-writer/assets/dependency-progress-report.docx",
+    "skills/security-report-writer/assets/vulnerability-report.docx",
+    "tasks/CF-security-word-templates-masters.md",
+    "templates/README.md",
+    "templates/progress-report/README.md",
+    "templates/security-reporting/README.md"
+  ]
+}

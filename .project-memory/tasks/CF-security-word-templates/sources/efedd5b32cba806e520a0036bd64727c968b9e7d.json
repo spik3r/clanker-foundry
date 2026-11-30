@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "efedd5b32cba806e520a0036bd64727c968b9e7d",
+  "id": "CF-security-word-templates",
+  "path": "tasks/CF-security-word-templates-masters.md",
+  "blob": "05f8e6a6335ee60d0edc0e121e15e1be935cc9a7",
+  "record": "---\nid: CF-security-word-templates\nstatus: in-progress\nowner: Codex\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Give recurring security reports a common Word layout\n\n## Implementation claim\n\nAdd two blank, editable Word masters and a reusable drafting skill for dependency\nremediation progress and individual vulnerability findings. Link them from the\nexisting template guides. Preserve the current Markdown and general progress\ntemplates. Use only generic prompts and fictional validation data. Keep private\nreferences and completed work reports outside the repository. No investigation,\nexploit or reproduction material, report submission, or publication.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-security-word-templates-masters.md",
+        "id": "CF-security-word-templates",
+        "blob": "05f8e6a6335ee60d0edc0e121e15e1be935cc9a7",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

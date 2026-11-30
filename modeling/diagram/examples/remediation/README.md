@@ -41,3 +41,8 @@ For a new period, start with the current reviewed aggregate facts, not a prior
 output. Replace the full payload and keep the hash of the exact reviewed model
 bytes. The [binding guide](../../REPORT-BINDING.md) explains which changes
 require a new pin. Keep raw evidence in the approved restricted record.
+
+The [security report profile](../../SECURITY-REPORT.md) generates a Word report,
+Markdown brief and PDF. Its [progress example](../security-reports/progress.json)
+uses the same reviewed fictional snapshots and records why the period counts
+cannot be compared.

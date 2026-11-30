@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "83a4b25f64136b1e4267e235d54180dcd6ab572b",
+  "id": "CF-model-security-report-word",
+  "path": "tasks/CF-model-security-report-word-output.md",
+  "blob": "b208ea2605c7653692c3659bf22538092d1c0228",
+  "record": "---\nid: CF-model-security-report-word\nstatus: in-progress\nowner: Codex\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Generate editable Word from the security report model\n\n## Implementation claim\n\nAdd an editable Word file to the existing security report profile and pipeline.\nUse the same approved facts and section layout as Markdown and PDF, and reuse\nthe styles from the blank Word masters. Record and check the Word file in the\ngenerator manifest. Preserve the existing JSON schema, report text and unrelated\ndiagram outputs. Use only fictional validation inputs and existing defensive\nreporting data. Keep raw security evidence and report submission out of scope.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-model-security-report-word-output.md",
+        "id": "CF-model-security-report-word",
+        "blob": "b208ea2605c7653692c3659bf22538092d1c0228",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

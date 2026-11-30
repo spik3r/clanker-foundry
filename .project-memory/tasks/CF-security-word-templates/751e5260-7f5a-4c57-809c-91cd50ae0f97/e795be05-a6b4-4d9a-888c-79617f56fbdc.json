@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "e795be05-a6b4-4d9a-888c-79617f56fbdc",
+  "runId": "751e5260-7f5a-4c57-809c-91cd50ae0f97",
+  "kind": "complete",
+  "parents": [
+    "6fb153f3-302a-417b-b42f-b022156991fc"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-word-templates",
+    "path": "tasks/CF-security-word-templates-masters.md",
+    "revision": "efedd5b32cba806e520a0036bd64727c968b9e7d",
+    "blob": "05f8e6a6335ee60d0edc0e121e15e1be935cc9a7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d8c1968c98a750f6b3f458a349429aa78785e1e260f49068f5dc23e50b41266f"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/security-word-templates",
+  "pullRequest": null,
+  "at": "2026-11-30T07:57:48.218Z",
+  "summary": "Added editable dependency progress and vulnerability Word masters with one shared style and a reusable drafting guide",
+  "next": "Ready for local use and repository review",
+  "files": [
+    "skills/security-report-writer/SKILL.md,skills/security-report-writer/README.md,skills/security-report-writer/assets/dependency-progress-report.docx,skills/security-report-writer/assets/vulnerability-report.docx,templates/README.md,templates/progress-report/README.md,templates/security-reporting/README.md,quickstart.md,tasks/CF-security-word-templates-masters.md"
+  ],
+  "validation": "scripts/validate.sh and git diff --check passed. Both blank Word files reopened and rendered cleanly. Filled fictional reports stayed editable and rendered on one page each. An 18-row evidence table continued onto a second page with its headers and page number intact. Package checks found no private source references or embedded evidence.",
+  "snapshot": {
+    "skills/security-report-writer/SKILL.md,skills/security-report-writer/README.md,skills/security-report-writer/assets/dependency-progress-report.docx,skills/security-report-writer/assets/vulnerability-report.docx,templates/README.md,templates/progress-report/README.md,templates/security-reporting/README.md,quickstart.md,tasks/CF-security-word-templates-masters.md": {
+      "blob": null,
+      "mode": null
+    }
+  }
+}

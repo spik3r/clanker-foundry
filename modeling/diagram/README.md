@@ -11,6 +11,8 @@ Six profiles exist. The generator picks one by the model's `profileVersion`:
   tasks, events and gateways, as SVG and BPMN XML.
 - [`dashboard/v1`](DASHBOARD.md): stat tiles, bar and line charts and tables
   over small embedded datasets, as one self-contained HTML file.
+- [`security-report/v1`](SECURITY-REPORT.md): dependency remediation progress
+  or one vulnerability finding, as Word, Markdown and PDF.
 - [`sequence-diagram/v1`](SEQUENCE.md): a UML-style sequence diagram of
   participants, messages, notes and alt, opt and loop frames, as SVG.
 - [`class-diagram/v1`](CLASS.md): a UML-style class diagram of classes,
@@ -28,6 +30,8 @@ For a new diagram, copy a [reviewed starter](../../templates/diagrams/README.md)
 
 For recurring reports, [reuse a reviewed dashboard with fresh data](REPORT-BINDING.md)
 using `diagramgen bind TEMPLATE DATA` before generation.
+For printable remediation updates or vulnerability findings, the
+[security report profile](SECURITY-REPORT.md) generates Word, Markdown and PDF together.
 
 Model JSON requires valid UTF-8 and paired Unicode surrogate escapes in keys
 and values. The shared scanner refuses lone or broken surrogate escapes before
