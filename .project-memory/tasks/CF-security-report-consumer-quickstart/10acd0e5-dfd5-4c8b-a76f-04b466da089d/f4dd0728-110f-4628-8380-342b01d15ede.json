@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "f4dd0728-110f-4628-8380-342b01d15ede",
+  "runId": "10acd0e5-dfd5-4c8b-a76f-04b466da089d",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-report-consumer-quickstart",
+    "path": "tasks/CF-security-report-consumer-quickstart-copyable-project.md",
+    "revision": "59f3885d4921d94ca169763aa5d639428bf56fca",
+    "blob": "f7482210570d88942bac8405e133c23dfa9eba21",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "081284738f9a7f4876792101b4c94414a0f908127719dba09db6c73e78630588"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/security-report-consumer-quickstart",
+  "pullRequest": null,
+  "at": "2026-11-30T11:13:45.209Z",
+  "summary": "Document a copyable security report consumer",
+  "next": "Run both reports and drift control from a clean project",
+  "files": [
+    "tasks/CF-security-report-consumer-quickstart-copyable-project.md",
+    "modeling/diagram/SECURITY-REPORT.md",
+    "quickstart.md"
+  ]
+}
