@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "59f3885d4921d94ca169763aa5d639428bf56fca",
+  "id": "CF-security-report-consumer-quickstart",
+  "path": "tasks/CF-security-report-consumer-quickstart-copyable-project.md",
+  "blob": "f7482210570d88942bac8405e133c23dfa9eba21",
+  "record": "---\nid: CF-security-report-consumer-quickstart\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Copyable security report consumer project\n\n## Implementation claim\n\nAdd and validate an opt-in docs-only setup in `modeling/diagram/SECURITY-REPORT.md` and link it from `quickstart.md`. Use existing fictional fixtures and the selected checkout pin so no model copy is maintained in this repository. Verify generated output and drift via the project CLI without adding commands or changing generator, models, workflow, or deployments.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-security-report-consumer-quickstart-copyable-project.md",
+        "id": "CF-security-report-consumer-quickstart",
+        "blob": "f7482210570d88942bac8405e133c23dfa9eba21",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

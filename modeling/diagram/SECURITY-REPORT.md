@@ -28,28 +28,55 @@ archive retention issue with a restricted evidence record identifier.
 
 ## Use the project pipeline
 
-The existing `diagramgen` entry handles these models. Declare each report as an
-output in your project's `foundry.json`, alongside any dashboard or application
-outputs. Pin the Foundry checkout that contains this profile.
+To try both reports in a separate project, set `FOUNDRY` to the absolute path
+of a clean Foundry checkout that has this guide and the report examples. Use Go
+1.27.4 on your PATH. The first build of `diagramgen` may need network access to
+download the Go modules pinned by the checkout.
 
-```json
+```sh
+(
+  set -eu
+  : "${FOUNDRY:?Set FOUNDRY to the absolute path of your checkout}"
+  test -z "$(git -C "$FOUNDRY" status --porcelain)" ||
+    { echo "Use a clean Foundry checkout" >&2; exit 2; }
+  revision="$(git -C "$FOUNDRY" rev-parse HEAD)"
+  demo="$(mktemp -d)"
+  mkdir -p "$demo/project/reports"
+  for kind in progress finding; do
+    cp "$FOUNDRY/modeling/diagram/examples/security-reports/$kind.json" \
+      "$demo/project/reports/$kind.json"
+  done
+  cat > "$demo/project/foundry.json" <<JSON
 {
   "projectVersion": "foundry-project/v1",
-  "foundry": {"revision": "0123456789abcdef0123456789abcdef01234567"},
+  "foundry": {"revision": "$revision"},
   "outputs": [
     {"generator": "diagramgen", "model": "reports/progress.json", "out": "generated/progress"},
     {"generator": "diagramgen", "model": "reports/finding.json", "out": "generated/finding"}
   ]
 }
+JSON
+  go -C "$FOUNDRY/modeling/foundrygen" build -o "$demo/foundrygen" ./cmd/foundrygen
+  for command in plan generate check; do
+    "$demo/foundrygen" "$command" --project "$demo/project" --foundry "$FOUNDRY"
+  done
+  printf 'Project: %s\n' "$demo/project"
+)
 ```
 
-Replace the example revision with your checked-out Foundry commit. Run
-`foundrygen plan`, `foundrygen generate` or `foundrygen check` using the same project and checkout
-arguments described in the [project pipeline guide](../foundrygen/README.md).
-`check` detects changes to any of the three formats and to the retained model.
-Edit the reviewed JSON and regenerate when facts change. To add Word to an
-existing project output, update the Foundry revision and regenerate. The report
-manifest records diagramgen version 1.5.0.
+Expect `create` for both outputs in the first plan, then `generated` and `ok`.
+The copies under `reports/` are the editable, reviewed inputs. Open the Word,
+Markdown or PDF files under either `generated/` subdirectory. To verify drift
+detection, edit a generated `report.md` in this disposable project and rerun
+`check`. It reports the modified file without repairing it. Rerun `generate`
+to restore the report, or edit the reviewed JSON to change the underlying facts.
+
+For an existing project, add report entries to your own `foundry.json` rather
+than replacing it. See [the project pipeline guide](../foundrygen/README.md) for
+pinning and output paths. `check` detects changes to any of the report formats
+and the retained model. To add Word to older security report outputs, upgrade
+the Foundry pin and regenerate. The version that introduced Word records
+diagramgen 1.5.0 in the report manifest.
 
 ## Author a model
 
