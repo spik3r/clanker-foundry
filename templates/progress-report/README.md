@@ -11,3 +11,13 @@
 Use one report per period. Lead with a short status summary, separate verified
 outcomes from next work, and put an owner and due date beside each ask. Replace
 unused prompts with “None” or omit the section if the audience does not need it.
+
+## Turn a remediation snapshot into an editable update
+
+See the [fictional weekly remediation example](weekly-remediation-example.md)
+for a filled-in report. Start from the same reviewed snapshot used for the HTML
+report, not from last week’s draft. Copy the Word or Google Docs template above,
+then carry over the current period, queue coverage, verified outcomes and
+decisions. Link the reviewed snapshots for provenance; use the earlier one only
+for explicitly labelled comparisons. Leave unknown values unknown and keep a
+measured zero distinct from a missing count.
