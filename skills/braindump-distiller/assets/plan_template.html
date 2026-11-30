@@ -22,6 +22,7 @@
 <body>
   <header><p>PLAN &amp; CHECKLIST</p><h1 id="title"></h1><p class="goal" id="goal"></p></header>
   <p><strong id="progress"></strong> <button id="print">Print / Save as PDF</button></p>
+  <div id="storage-status" role="status"></div>
   <section id="questions-section"><h2>Before you start</h2><ul id="questions"></ul></section>
   <section id="considerations-section"><h2>Considerations</h2><ul id="considerations"></ul></section>
   <main id="phases"></main>
@@ -40,7 +41,37 @@ const PLAN = {
 };
 
 const key = `braindump-plan:${PLAN.title || "untitled"}`;
-const state = JSON.parse(localStorage.getItem(key) || '{"checks":{},"notes":""}');
+const state = { checks: Object.create(null), notes: "" };
+let canPersist = true;
+const useSessionOnly = () => {
+  if (!canPersist) return;
+  canPersist = false;
+  const status = document.querySelector("#storage-status");
+  status.textContent = "Progress and notes are session-only in this view. Changes won’t be saved.";
+};
+const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+try {
+  const raw = localStorage.getItem(key);
+  if (raw !== null) {
+    const saved = JSON.parse(raw);
+    if (!isRecord(saved)) {
+      useSessionOnly();
+    } else {
+      if (isRecord(saved.checks)) {
+        for (const [id, checked] of Object.entries(saved.checks)) {
+          if (typeof checked === "boolean") state.checks[id] = checked;
+          else useSessionOnly();
+        }
+      } else {
+        useSessionOnly();
+      }
+      if (typeof saved.notes === "string") state.notes = saved.notes;
+      else useSessionOnly();
+    }
+  }
+} catch {
+  useSessionOnly();
+}
 const boxes = [];
 const make = (tag, text) => { const node = document.createElement(tag); if (text) node.textContent = text; return node; };
 const addList = (id, items, section) => {
@@ -61,7 +92,14 @@ const addTask = (parent, text, id, questions, isSubtask = false) => {
   checkbox.addEventListener("change", () => { state.checks[id] = checkbox.checked; save(); refresh(); });
   boxes.push({ checkbox, row }); addQuestions(parent, questions);
 };
-const save = () => localStorage.setItem(key, JSON.stringify(state));
+const save = () => {
+  if (!canPersist) return;
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {
+    useSessionOnly();
+  }
+};
 const refresh = () => {
   const done = boxes.filter(({ checkbox }) => checkbox.checked).length;
   boxes.forEach(({ checkbox, row }) => row.classList.toggle("done", checkbox.checked));

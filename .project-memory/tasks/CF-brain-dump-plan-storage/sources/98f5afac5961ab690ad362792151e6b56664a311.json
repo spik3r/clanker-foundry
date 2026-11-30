@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "98f5afac5961ab690ad362792151e6b56664a311",
+  "id": "CF-brain-dump-plan-storage",
+  "path": "tasks/CF-brain-dump-plan-storage-resilience.md",
+  "blob": "34450afeb47dd0ff2aa95afe061d8c457c925464",
+  "record": "---\nid: CF-brain-dump-plan-storage\ncategory: skills\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\ndepends_on: []\ncredentials: GitHub repository write access for pull requests\n---\n\n# Keep brain-dump plan content visible without browser storage\n\n## Implementation claim\n\nByte owns the existing optional standalone HTML plan template and its\npersistence guidance. Treat browser storage as optional and malformed data as\ndegraded while continuing to render the supplied plan, questions and tasks.\nPreserve well-formed checklist and note fields independently, make in-memory\nfallback explicit and do not automatically overwrite old stored values.\nVerify actual local browser behavior with fictional plan inputs. Do not change\nwritten summaries, browser permissions, workflows, remote behavior or deployment.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-brain-dump-plan-storage-resilience.md",
+        "id": "CF-brain-dump-plan-storage",
+        "blob": "34450afeb47dd0ff2aa95afe061d8c457c925464",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

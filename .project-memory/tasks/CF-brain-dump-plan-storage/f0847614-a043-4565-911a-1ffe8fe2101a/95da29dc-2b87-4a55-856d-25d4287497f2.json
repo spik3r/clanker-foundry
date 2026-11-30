@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "95da29dc-2b87-4a55-856d-25d4287497f2",
+  "runId": "f0847614-a043-4565-911a-1ffe8fe2101a",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-brain-dump-plan-storage",
+    "path": "tasks/CF-brain-dump-plan-storage-resilience.md",
+    "revision": "98f5afac5961ab690ad362792151e6b56664a311",
+    "blob": "34450afeb47dd0ff2aa95afe061d8c457c925464",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d6fb315cc523263cac573e2ec9b255f6c736c0975eb1627477dab86e9b9f6c56"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/brain-dump-plan-storage",
+  "pullRequest": null,
+  "at": "2026-11-30T18:34:16.950Z",
+  "summary": "Keep authored plan and open questions usable without optional local browser storage",
+  "next": "Validate real blocked/corrupt/normal storage in locally cached browser",
+  "files": [
+    "tasks/CF-brain-dump-plan-storage-resilience.md",
+    "skills/braindump-distiller/assets/plan_template.html",
+    "skills/braindump-distiller/README.md"
+  ]
+}
