@@ -1,0 +1,95 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "dashboard/v1",
+  "id": "RemediationSnapshot",
+  "title": "Weekly remediation snapshot",
+  "subtitle": "Fictional example for internal readers",
+  "datasets": [
+    {
+      "id": "Queues",
+      "columns": [
+        {
+          "id": "Queue",
+          "label": "Queue",
+          "type": "text"
+        },
+        {
+          "id": "Pending",
+          "label": "Fixes awaiting verification",
+          "type": "text"
+        },
+        {
+          "id": "Status",
+          "label": "Status",
+          "type": "text"
+        }
+      ],
+      "rows": [
+        [
+          "Platform",
+          "2",
+          "Awaiting reviewer"
+        ],
+        [
+          "Documentation",
+          "0",
+          "No pending verification"
+        ]
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "Period",
+      "value": "2026-11-22",
+      "note": "Fictional Platform and Documentation queues only",
+      "kind": "stat",
+      "label": "Period ending (UTC)"
+    },
+    {
+      "id": "Verified",
+      "value": "0",
+      "kind": "stat",
+      "label": "Verified closures this period"
+    },
+    {
+      "id": "Overdue",
+      "value": "Unknown",
+      "kind": "stat",
+      "label": "Overdue items"
+    },
+    {
+      "id": "Decision",
+      "value": "Assign a reviewer",
+      "note": "Assign a reviewer to the Platform verification queue before the next update.",
+      "kind": "stat",
+      "label": "Decision needed"
+    },
+    {
+      "id": "QueueSummary",
+      "kind": "table",
+      "title": "Queue summary",
+      "dataset": "Queues",
+      "columns": [
+        "Queue",
+        "Pending",
+        "Status"
+      ]
+    }
+  ],
+  "layout": [
+    [
+      "Period"
+    ],
+    [
+      "Verified",
+      "Overdue"
+    ],
+    [
+      "Decision"
+    ],
+    [
+      "QueueSummary"
+    ]
+  ]
+}

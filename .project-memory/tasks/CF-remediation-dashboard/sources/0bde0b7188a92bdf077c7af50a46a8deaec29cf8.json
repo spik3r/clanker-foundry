@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "0bde0b7188a92bdf077c7af50a46a8deaec29cf8",
+  "id": "CF-remediation-dashboard",
+  "path": "tasks/CF-remediation-dashboard-example.md",
+  "blob": "7f2ee4e0366cb84f255273ca57598f577a118823",
+  "record": "---\nid: CF-remediation-dashboard\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Reuse one reviewed model for a weekly remediation report\n\n## Implementation claim\n\nAdd a fictional two-period example of the existing dashboard binder beside the\ncurrent reporting templates. Use the pinned Tesserae example facts, keep a\nstable layout and put dates in the bound data. Verify the real CLI and test\nthe public waterfall from binding through generation and checks with controls\nfor stale state and incomplete data. Do not change renderer behavior, add a\nschema, touch another repository, publish real evidence or claim token savings.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-remediation-dashboard-example.md",
+        "id": "CF-remediation-dashboard",
+        "blob": "7f2ee4e0366cb84f255273ca57598f577a118823",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

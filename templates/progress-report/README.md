@@ -21,3 +21,6 @@ then carry over the current period, queue coverage, verified outcomes and
 decisions. Link the reviewed snapshots for provenance; use the earlier one only
 for explicitly labelled comparisons. Leave unknown values unknown and keep a
 measured zero distinct from a missing count.
+
+For a model-driven HTML version of the same two fictional periods, see the
+[Foundry dashboard example](../../modeling/diagram/examples/remediation/README.md).

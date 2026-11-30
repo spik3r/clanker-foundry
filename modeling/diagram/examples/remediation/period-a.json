@@ -1,0 +1,41 @@
+{
+  "dataVersion": "dashboard-data/v1",
+  "templateSHA256": "f44c94081974371c794e87f6719adb396d1637e090251c0196f17aff33db80a7",
+  "datasets": [
+    {
+      "id": "Queues",
+      "rows": [
+        [
+          "Platform",
+          "2",
+          "Awaiting reviewer"
+        ],
+        [
+          "Documentation",
+          "0",
+          "No pending verification"
+        ]
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "id": "Period",
+      "value": "2026-11-22",
+      "note": "Fictional Platform and Documentation queues only"
+    },
+    {
+      "id": "Verified",
+      "value": "0"
+    },
+    {
+      "id": "Overdue",
+      "value": "Unknown"
+    },
+    {
+      "id": "Decision",
+      "value": "Assign a reviewer",
+      "note": "Assign a reviewer to the Platform verification queue before the next update."
+    }
+  ]
+}
