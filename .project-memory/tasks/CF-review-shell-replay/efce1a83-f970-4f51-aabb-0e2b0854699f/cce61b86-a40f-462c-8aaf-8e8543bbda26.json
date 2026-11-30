@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "cce61b86-a40f-462c-8aaf-8e8543bbda26",
+  "runId": "efce1a83-f970-4f51-aabb-0e2b0854699f",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-shell-replay",
+    "path": "tasks/CF-review-shell-replay-receipt.md",
+    "revision": "3e32412392c5b1153eb75a13da0c2302f3277b05",
+    "blob": "ec437dbf6c92c952a43e3b249e7cd3efc39b3058",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3698a5d11f0dd61f407fee7ccdd43c968d56310b4289a9f3ac125724ef7dfde2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/tutorial-shell-replay-receipt",
+  "pullRequest": null,
+  "at": "2026-11-30T17:04:37.341Z",
+  "summary": "Preserve offline failure HTML without hiding the native replay exit",
+  "next": "Run exact tutorial and disposable shell status controls",
+  "files": [
+    "tasks/CF-review-shell-replay-receipt.md",
+    "modeling/lifecycle/revisionreview/acceptance-html.sh",
+    "modeling/lifecycle/revisionreview/README.md"
+  ]
+}
