@@ -1,0 +1,67 @@
+{
+  "formatVersion": 2,
+  "eventId": "f6bf489a-00c0-4a3f-b276-d476e070e258",
+  "runId": "d00d7ce1-700b-4618-aee3-2bfb7f86f341",
+  "kind": "complete",
+  "parents": [
+    "57a3d351-41fc-45c6-80bb-1e5248f8cb88"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-remediation-dashboard",
+    "path": "tasks/CF-remediation-dashboard-example.md",
+    "revision": "0bde0b7188a92bdf077c7af50a46a8deaec29cf8",
+    "blob": "7f2ee4e0366cb84f255273ca57598f577a118823",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "2491c514209b0d823ed8935013178cd1dedb6c230038d5fa5275885c5e159ebd"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "docs/model-driven-remediation-example",
+  "pullRequest": null,
+  "at": "2026-11-30T05:39:32.783Z",
+  "summary": "Added two fictional reporting periods reusing the same reviewed model; no generator changes",
+  "next": "Review exact hosted CI",
+  "files": [
+    "tasks/CF-remediation-dashboard-example.md",
+    "modeling/diagram/examples/remediation/README.md",
+    "modeling/diagram/examples/remediation/template.json",
+    "modeling/diagram/examples/remediation/period-a.json",
+    "modeling/diagram/examples/remediation/period-b.json",
+    "modeling/diagram/cmd/diagramgen/remediation_example_test.go",
+    "templates/progress-report/README.md"
+  ],
+  "validation": "Go 1.27.4 diagram race suite and vet passed; exact documented CLI commands reproduced both dashboards; deterministic repeat, stale prior output, stale model pin, and incomplete payload controls passed; localhost-free Chromium 390 and 1280 visual checks; scripts/validate.sh and git diff --check passed",
+  "snapshot": {
+    "tasks/CF-remediation-dashboard-example.md": {
+      "blob": "7f2ee4e0366cb84f255273ca57598f577a118823",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/remediation/README.md": {
+      "blob": "b7b5e95c542a2ce65768d7d4b6199cd66030f0bd",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/remediation/template.json": {
+      "blob": "494915b580df3a234920aa41714958fb238dd656",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/remediation/period-a.json": {
+      "blob": "0c4d3a7f2419be7aa3021cdfca0424445929a814",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/remediation/period-b.json": {
+      "blob": "d87438a015e07b0e9c36d500fcf9ef924927c4e0",
+      "mode": "100644"
+    },
+    "modeling/diagram/cmd/diagramgen/remediation_example_test.go": {
+      "blob": "48272c43ffa3a28964fae7983269694f70f0aa61",
+      "mode": "100644"
+    },
+    "templates/progress-report/README.md": {
+      "blob": "ffc76d27e736a08a42c35ed8ae749440aca6f1f5",
+      "mode": "100644"
+    }
+  }
+}

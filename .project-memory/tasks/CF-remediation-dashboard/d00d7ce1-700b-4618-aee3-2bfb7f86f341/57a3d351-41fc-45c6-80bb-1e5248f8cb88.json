@@ -1,0 +1,34 @@
+{
+  "formatVersion": 2,
+  "eventId": "57a3d351-41fc-45c6-80bb-1e5248f8cb88",
+  "runId": "d00d7ce1-700b-4618-aee3-2bfb7f86f341",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-remediation-dashboard",
+    "path": "tasks/CF-remediation-dashboard-example.md",
+    "revision": "0bde0b7188a92bdf077c7af50a46a8deaec29cf8",
+    "blob": "7f2ee4e0366cb84f255273ca57598f577a118823",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "2491c514209b0d823ed8935013178cd1dedb6c230038d5fa5275885c5e159ebd"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "docs/model-driven-remediation-example",
+  "pullRequest": null,
+  "at": "2026-11-30T05:37:36.328Z",
+  "summary": "Apply the existing deterministic reporting pipeline to two reviewed fictional weekly summaries",
+  "next": "Run real CLI and literal checks, then publish the scoped example",
+  "files": [
+    "tasks/CF-remediation-dashboard-example.md",
+    "modeling/diagram/examples/remediation/README.md",
+    "modeling/diagram/examples/remediation/template.json",
+    "modeling/diagram/examples/remediation/period-a.json",
+    "modeling/diagram/examples/remediation/period-b.json",
+    "modeling/diagram/cmd/diagramgen/remediation_example_test.go",
+    "templates/progress-report/README.md"
+  ]
+}
