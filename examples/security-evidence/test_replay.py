@@ -72,6 +72,44 @@ class Binding(unittest.TestCase):
             self.assertEqual(refused.returncode, 2)
             self.assertIsNone(json.loads(refused.stdout)['count'])
 
+    def test_cli_refuses_malformed_bound_structures(self):
+        invalid_outputs = []
+        for bad in ('', {}, 0, None):
+            output = response()
+            output['results'][0]['packages'][0]['vulnerabilities'] = bad
+            invalid_outputs.append(output)
+        output = response([{'id': 'FA-01', 'aliases': 'ABC'}])
+        invalid_outputs.append(output)
+        invalid_outputs.extend([{'results': {}}, {'results': [None]},
+                                {'results': [{'source': {'path': '/fixture/package-lock.json',
+                                  'type': 'lockfile'}, 'packages': {}}]}])
+        with tempfile.TemporaryDirectory() as root:
+            paths = [Path(root) / name for name in ('expected', 'envelope', 'lock', 'stdout')]
+            for output in invalid_outputs:
+                context, *data = self.fixture(output)
+                for path, raw in zip(paths, (encode(context), *data)):
+                    path.write_bytes(raw)
+                result = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name(
+                    'replay.py')), *paths], capture_output=True, check=False)
+                self.assertEqual(result.returncode, 2, output)
+                self.assertIsNone(json.loads(result.stdout)['count'], output)
+
+    def test_group_alias_and_orphan(self):
+        source = response([{'id': 'FA-01'}])
+        package = source['results'][0]['packages'][0]
+        package['groups'] = [{'ids': ['FA-01'], 'aliases': ['FA-01', 'FA-02']}]
+        self.assertEqual(project(lock, source)['facts'][0]['aliases'], ['FA-01', 'FA-02'])
+        del package['vulnerabilities']
+        self.assertIsNone(bound_project(*self.fixture(source))['count'])
+
+    def test_noncanonical_date_and_occurrence(self):
+        self.assertIsNone(bound_project(*self.fixture(age='2026-11-30T09:5:00Z'))['count'])
+        for path in ('node_modules/wrapper//node_modules/codec',
+                     'node_modules/wrappernode_modules/codec'):
+            malformed = copy.deepcopy(lock)
+            malformed['packages'][path] = {'version': '1.2.3'}
+            self.assertIsNone(project(malformed, response())['count'])
+
     def test_wrong_envelope(self):
         a=self.fixture(); a[1]+=b' '
         self.assertEqual(bound_project(*a)['status'],'unexpected envelope bytes')

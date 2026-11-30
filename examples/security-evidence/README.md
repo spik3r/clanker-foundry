@@ -58,3 +58,8 @@ system or scanner execution. Protect expected inputs separately from candidate
 data; deriving expectations from the candidate invalidates the check. A digest
 does not authenticate the collector, parse the protected scanner configuration,
 or sign a promotion decision. This is synthetic replay, not a production adapter.
+
+Consumed JSON containers are type-checked. Where OSV groups are supplied, group
+IDs must partition the observed IDs for that package and be present among the
+group aliases. Orphan groups cannot certify zero; supported group-only aliases
+are preserved. Distinct groups claiming the same alias withhold a complete count.

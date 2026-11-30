@@ -20,22 +20,77 @@ def parse(data):
         raise ValueError('non-JSON constant')
     return json.loads(data.decode('utf-8'), object_pairs_hook=object_pairs, parse_constant=invalid)
 
+def obj(value):
+    if not isinstance(value, dict):
+        raise ValueError('expected JSON object')
+    return value
+
+
+def array(value):
+    if not isinstance(value, list):
+        raise ValueError('expected JSON array')
+    return value
+
+
+def advisory_ids(values):
+    ids = array(values)
+    if not all(isinstance(value, str) and ID.fullmatch(value) for value in ids):
+        raise ValueError('invalid advisory ID')
+    return set(ids)
+
+
+def observations(entry):
+    findings = defaultdict(set)
+    for finding in array(entry.get('vulnerabilities', [])):
+        vid = obj(finding)['id']
+        findings[next(iter(advisory_ids([vid])))].update(
+            advisory_ids(finding.get('aliases', [])) | {vid})
+    if 'groups' not in entry:
+        for vid, aliases in findings.items():
+            yield vid, aliases, (vid,)
+        return
+    covered = set()
+    for group in array(entry['groups']):
+        obj(group)
+        members = advisory_ids(group['ids'])
+        aliases = advisory_ids(group['aliases'])
+        if not members or not members <= findings.keys() or covered & members or not members <= aliases:
+            raise ValueError('inconsistent advisory group membership')
+        covered |= members
+        for vid in members:
+            yield vid, aliases | findings[vid], tuple(sorted(members))
+    if covered != findings.keys():
+        raise ValueError('incomplete advisory group membership')
+
+
 def project(lock, captured):
     """Group advisory observations per tuple and attach exact lockfile occurrence paths.
     """
+    obj(lock)
+    obj(captured)
     if type(lock['lockfileVersion']) is not int or lock['lockfileVersion'] != 3:
         raise ValueError('unsupported lock format')
     inventory = defaultdict(set)
     ambiguous_inventory = False
-    for path, entry in lock['packages'].items():
+    for path, entry in obj(lock['packages']).items():
+        obj(entry)
         if path == '':
             continue
-        components = path.split('node_modules/')
-        inferred = components[-1]
+        components = path.split('/')
+        names = []
+        while components and components[0] == 'node_modules':
+            components.pop(0)
+            if not components:
+                break
+            name = components.pop(0)
+            if name.startswith('@') and components:
+                name += '/' + components.pop(0)
+            names.append(name)
+        inferred = names[-1] if names else ''
         version = entry.get('version')
         # Workspaces and aliases are unsupported for this first projection.
-        if (not path.startswith('node_modules/') or any(not NAME.fullmatch(v.rstrip('/'))
-                for v in components[1:]) or not NAME.fullmatch(inferred)
+        if (not names or components or any(not NAME.fullmatch(v) for v in names)
+                or path != '/node_modules/'.join(['node_modules/' + names[0], *names[1:]])
                 or entry.get('link') or entry.get('name', inferred) != inferred
                 or not isinstance(version, str) or not VERSION.fullmatch(version)
                 or entry.get('inBundle')):
@@ -45,26 +100,23 @@ def project(lock, captured):
     observed = defaultdict(set)
     obligations = defaultdict(set)
     alias_owners = defaultdict(set)
-    results = captured['results']
+    results = array(captured['results'])
     if len(results) > 1:
         raise ValueError('unexpected source scope')
     for source in results:
-        if source['source'] != {'path':'/fixture/package-lock.json','type':'lockfile'}:
+        obj(source)
+        if obj(source['source']) != {'path':'/fixture/package-lock.json','type':'lockfile'}:
             raise ValueError('wrong source scope')
-        for entry in source['packages']:
-            pkg = entry['package']
+        for entry in array(source['packages']):
+            pkg = obj(obj(entry)['package'])
             tuple_key = (pkg['name'], pkg['version'])
             if pkg['ecosystem'] != 'npm' or tuple_key not in inventory:
                 raise ValueError('unattributed package tuple')
             observed.setdefault(tuple_key, set())
-            for finding in entry.get('vulnerabilities', ()):
-                vid = finding['id']
-                aliases = set(finding.get('aliases', ())) | {vid}
-                if not all(isinstance(a, str) and ID.fullmatch(a) for a in aliases):
-                    raise ValueError('invalid advisory ID')
+            for vid, aliases, group in observations(entry):
                 observed[tuple_key].add(vid)
                 for alias in aliases:
-                    alias_owners[(tuple_key, alias)].add(vid)
+                    alias_owners[(tuple_key, alias)].add(group)
                 obligations[(tuple_key, vid)].update(aliases)
     facts = [{'name': k[0], 'version': k[1], 'id': vid,
               'aliases': sorted(aliases), 'instances': sorted(inventory[k])}
@@ -92,6 +144,8 @@ def digest(raw):
     return sha256(raw).hexdigest()
 
 def utc(value):
+    if not isinstance(value, str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', value):
+        raise ValueError('expected canonical UTC second')
     return datetime.strptime(value, '%Y-%m-%dT%H:%M:%SZ')
 
 def bound_project(context, envelope_bytes, lock_bytes, stdout_bytes):

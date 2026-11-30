@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "0f330c7f-c862-432d-81ec-98ba528d8f9b",
+  "runId": "fb48c688-b593-4ad1-873b-71b0c0522bc8",
+  "kind": "complete",
+  "parents": [
+    "ddeaf554-5265-48cd-a91e-41a5448c073b"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-vuln-bound-projection",
+    "path": "tasks/CF-vuln-bound-projection-offline-replay.md",
+    "revision": "285ee40824b5f939d226fd58ef2d671ed05ef2bf",
+    "blob": "ae4e1d932557e3296cffddbd50e3038291353bc5",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d88fc306ba08948d15e126bb4dfe74d77fdb3769194c4eb7e1f604b42f3e45cc"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/replay-structural-review",
+  "pullRequest": null,
+  "at": "2026-11-30T11:22:15.632Z",
+  "summary": "Rejected malformed bound inputs before complete counts",
+  "next": "Independent rerun against updated head.",
+  "files": [
+    "examples/security-evidence/replay.py",
+    "examples/security-evidence/test_replay.py"
+  ],
+  "validation": "13 replay tests including 8 malformed public CLI cases, six original fixture checks, pack and whitespace checks.",
+  "snapshot": {
+    "examples/security-evidence/replay.py": {
+      "blob": "7ed8ca1bdab480a5fa1f3946a1cc53d8c77f8cca",
+      "mode": "100644"
+    },
+    "examples/security-evidence/test_replay.py": {
+      "blob": "d0995d8ccae302b14e481a0806dab90c7f409df8",
+      "mode": "100644"
+    }
+  }
+}
