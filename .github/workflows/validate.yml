@@ -21,6 +21,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y stow
       - name: Run pack validator
         run: bash scripts/validate.sh
+      - name: Test the documentation pipeline
+        run: python3 -B -m unittest discover -s skills/documentation-pipeline/tests
       - name: Run pack validator regression tests
         run: bash tests/test-validate.sh
       - name: Run installer regression tests

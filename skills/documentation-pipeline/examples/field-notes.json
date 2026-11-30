@@ -1,0 +1,114 @@
+{
+  "profileVersion": "documentation/v1",
+  "audience": "Field coordinators who send the weekly trail status update",
+  "readerTasks": [
+    "Choose the status for each trail based on a verified observation.",
+    "Send the weekly update and check that it is visible on the public map."
+  ],
+  "pages": [
+    {
+      "id": "trail-status",
+      "title": "Weekly trail status",
+      "summary": "Use Field Notes to record trail conditions and share the latest verified status with visitors.",
+      "sections": [
+        {
+          "heading": "Which status do I choose?",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": ["Status", "When to use it"],
+              "rows": [
+                ["Open", "The trail is passable with no reported access restrictions."],
+                ["Restricted", "The trail is partly passable and the update names the affected segment."],
+                ["Closed", "The trail is unsafe or access is prohibited."],
+                ["Unknown", "There is no current observation for the trail."]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "What do I record for each trail?",
+          "blocks": [
+            {
+              "type": "bullets",
+              "items": [
+                "Trail name and status.",
+                "Date of the field observation.",
+                "Affected segment and the reason for any restriction or closure."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "send-update",
+      "parent": "trail-status",
+      "title": "Send the weekly trail update",
+      "summary": "Publish the verified observations for this week and check what visitors see.",
+      "sections": [
+        {
+          "heading": "What do I need before I start?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Have the latest field observations and access to the Field Notes workspace."
+            }
+          ]
+        },
+        {
+          "heading": "How do I publish and verify the update?",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Open This week in Field Notes.",
+                "Set the status and observation date for each trail.",
+                "Select Preview and check each restriction against the field observation.",
+                "Select Publish. Open the public map and check that the affected trail shows the new status."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "What if the map still shows the old status?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Refresh the map and compare its update time with the published update. If the map is still stale, give the published update time and trail name to the duty coordinator."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-status-reaches-the-map",
+      "parent": "trail-status",
+      "title": "How trail status reaches the map",
+      "summary": "The public map reads published updates from Field Notes. Field observations and drafts stay in the workspace.",
+      "sections": [
+        {
+          "heading": "Where does the map get its status?",
+          "blocks": [
+            {
+              "type": "figure",
+              "kind": "diagram",
+              "path": "status-flow.png",
+              "alt": "Field Notes collects field observations and sends a published update to the public map.",
+              "caption": "Trail status moves from the field observation to the public map after publication."
+            }
+          ]
+        },
+        {
+          "heading": "Why does a trail show as unknown?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Unknown tells visitors that the team has no current observation. It keeps an older status from appearing current."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

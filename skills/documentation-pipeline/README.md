@@ -1,0 +1,79 @@
+# Documentation pipeline
+
+Write a practical guide for one audience in JSON. Generate linked Markdown or
+HTML pages, or collect those pages into one editable Word document or printable
+PDF. Use the [authoring workflow](SKILL.md) to plan and review the content.
+
+## Try the example
+
+Use Python 3.10 or later. Markdown needs only Python. HTML and Word also need
+[Pandoc](https://pandoc.org/installing.html) on your PATH. PDF additionally needs
+[Typst](https://github.com/typst/typst#installation). The sample has been checked
+with Pandoc 3.14 and Typst 0.15.1. Keep converter and font versions consistent
+when comparing exports across machines.
+
+From the repository root, run:
+
+~~~sh
+skill=skills/documentation-pipeline
+python3 "$skill/scripts/docgen.py" validate "$skill/examples/field-notes.json"
+python3 "$skill/scripts/docgen.py" build "$skill/examples/field-notes.json" \
+  --out ./trail-status-preview
+~~~
+
+| Destination | Output |
+| --- | --- |
+| Code repository | Open the root page under the output's *markdown* folder. Keep the child Markdown files and *assets* beside it so relative links resolve. |
+| Confluence | Use the Markdown pages as a handoff. Copy the content using the site's Markdown importer if available, or paste from a rendered preview. Create the matching child pages, attach the figures, and replace relative links with Confluence page links. |
+| Blog | Open the root page in the *html* folder. Each page embeds its styles and figures. Keep sibling filenames together or update their links for the blog's routes. |
+| Microsoft Word | Open *publication.docx*. The root and child pages form one editable document with headings, lists, tables and internal links. |
+| PDF | Open *publication.pdf*. The root and child pages form one A4 document. |
+
+Repeat --format to select outputs. For example,
+--format markdown --format html builds those two only. The four values are
+markdown, html, docx, and pdf. Choose a new output directory for each build.
+The renderer validates the full model and prepares the selected exports before
+making the directory available. It does not publish to a destination.
+
+Confluence's editor supports Markdown shortcuts. The paste and import options
+depend on the editor and site, so check the links, tables and figures in the
+published page preview. [Confluence Cloud Markdown shortcuts](https://support.atlassian.com/confluence-cloud/docs/available-markdown-commands/)
+
+## Author a model
+
+Copy the [starter model](assets/model.json). The fictional
+[Field Notes guide](examples/field-notes.json) shows an operational reference
+that links to a procedure and a background page.
+
+- Set **profileVersion** to documentation/v1, **audience** to the reader role,
+  and **readerTasks** to the jobs the guide covers. Audience and tasks stay in
+  the source for author review. Optional **language** defaults to en.
+- Give **pages** a single root. Every page has an **id**, **title**, one-sentence
+  **summary** and **sections**. IDs are lowercase slugs such as send-update.
+  Use **parent** on each child to name its parent ID. Order siblings as you want
+  them to appear in navigation and the Word/PDF publication.
+- Each section has a **heading** and **blocks**. Headings must be distinct within
+  the page. The renderer supplies the Related pages heading for navigation.
+- Keep figures beside the model or in a subdirectory. Treat page and asset
+  paths as part of the source, since other project material may link to them.
+
+| Block type | Fields beyond type | Use |
+| --- | --- | --- |
+| text | text | One paragraph or fact. |
+| steps | items, an array of strings | An ordered procedure. |
+| bullets | items, an array of strings | A collection without a fixed order. |
+| table | columns and rows, with one string per cell | Comparable fields and decision rules. |
+| code | language and code | A command or configuration example, reproduced as a fenced block. |
+| figure | kind, path, alt and caption | A diagram, chart or image. Use a local lowercase PNG or JPEG path. |
+| links | items, each with a label and an absolute HTTP(S) url | Named reader resources. |
+
+Each collection must have at least one entry. Model text fields accept plain
+text. Use separate blocks to signal structure. Keep code in code blocks and
+store figures as images with alternative text and a visible caption. The
+renderer checks structure, page relationships and media. Editorial review checks
+the facts, wording and fit for the audience.
+
+The shared [page template](assets/page.md.tmpl) controls title, summary, sections
+and navigation. The [blog stylesheet](assets/blog.css) controls the HTML layout.
+Change the model for content updates, and change the shared templates for
+layout updates. Word and PDF use the converter's native document styles.

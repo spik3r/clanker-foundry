@@ -1,0 +1,35 @@
+{
+  "profileVersion": "documentation/v1",
+  "audience": "Name one reader role",
+  "readerTasks": ["State the job this reader needs to complete"],
+  "pages": [
+    {
+      "id": "replace-with-page-id",
+      "title": "Name the task or thing the reader looks for",
+      "summary": "Describe what the reader can do with this page in one sentence.",
+      "sections": [
+        {
+          "heading": "What do I need before I start?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "State the prerequisites the reader can verify."
+            }
+          ]
+        },
+        {
+          "heading": "How do I complete the task?",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Write the first observable action.",
+                "Write the check that confirms the expected result."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

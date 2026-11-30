@@ -1,0 +1,28 @@
+{
+  "formatVersion": 2,
+  "eventId": "fe9d4303-3f80-49fa-8670-3a8cd18abad3",
+  "runId": "f76fa726-bcb7-4ec4-9eca-6cda54a8025a",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-pipeline",
+    "path": "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "revision": "15b57dd80a87bd514bb46d1bdb0ec955ddff6ede",
+    "blob": "9f49a42a671d246e7f80333bf6264a9abd4b862e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e4bab40a754e80913684d5cc9360dd0fd78bc0f8eea67fb751ffdce06ccf44af"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/documentation-pipeline",
+  "pullRequest": null,
+  "at": "2026-11-30T10:51:41.524Z",
+  "summary": "Implement a reusable documentation model, authoring workflow and local multi-format renderer",
+  "next": "Build and verify the formats using a fictional operational reference",
+  "files": [
+    ".github/workflows/validate.yml,docs/skills.md,templates/docs/README.md,tasks/CF-documentation-pipeline-model-and-templates.md,skills/documentation-pipeline/SKILL.md,skills/documentation-pipeline/README.md,skills/documentation-pipeline/assets/model.json,skills/documentation-pipeline/assets/page.md.tmpl,skills/documentation-pipeline/assets/blog.css,skills/documentation-pipeline/examples/field-notes.json,skills/documentation-pipeline/examples/status-flow.png,skills/documentation-pipeline/scripts/docgen.py,skills/documentation-pipeline/tests/test_docgen.py"
+  ]
+}
