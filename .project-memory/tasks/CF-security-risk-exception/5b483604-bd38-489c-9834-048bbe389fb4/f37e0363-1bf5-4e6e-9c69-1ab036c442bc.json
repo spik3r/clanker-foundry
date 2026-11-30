@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "f37e0363-1bf5-4e6e-9c69-1ab036c442bc",
+  "runId": "5b483604-bd38-489c-9834-048bbe389fb4",
+  "kind": "complete",
+  "parents": [
+    "978955fa-b580-4919-8b79-60a8ab6f664c"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-risk-exception",
+    "path": "tasks/CF-security-risk-exception-decision-record.md",
+    "revision": "c8b9302ca472552f877792e0e11a245c67c2823a",
+    "blob": "eeab6e546a6300f02dd4e2f790c8759fedd5de18",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "64d716546b8c8c916e7f6de2303784b2c39b84f9772dd2e225630bc6ae7256ab"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/security-risk-exception",
+  "pullRequest": null,
+  "at": "2026-11-30T08:46:31.924Z",
+  "summary": "Added a restricted, time-limited exception decision template and one fictional deferral case without touching the private disclosure example.",
+  "next": "Review the published tree and hosted CI.",
+  "files": [
+    "tasks/CF-security-risk-exception-decision-record.md",
+    "templates/security-reporting/README.md",
+    "templates/security-reporting/risk-exception.md",
+    "templates/security-reporting/worked-example.md"
+  ],
+  "validation": "Pack validator and 47 model map plus 92 path checks passed. Reviewed scope, evidence-only references, conditional approval, fallback and expiry; original example sections unchanged.",
+  "snapshot": {
+    "tasks/CF-security-risk-exception-decision-record.md": {
+      "blob": "eeab6e546a6300f02dd4e2f790c8759fedd5de18",
+      "mode": "100644"
+    },
+    "templates/security-reporting/README.md": {
+      "blob": "2ea8295f5e8ca1f9d70035a1a18949039eb539ee",
+      "mode": "100644"
+    },
+    "templates/security-reporting/risk-exception.md": {
+      "blob": "af84557ac6ca9c0710d5db3a308a4dbdc205f279",
+      "mode": "100644"
+    },
+    "templates/security-reporting/worked-example.md": {
+      "blob": "47fa5286ce0b8c113d5902a5ef1c495449b496dd",
+      "mode": "100644"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "c8b9302ca472552f877792e0e11a245c67c2823a",
+  "id": "CF-security-risk-exception",
+  "path": "tasks/CF-security-risk-exception-decision-record.md",
+  "blob": "eeab6e546a6300f02dd4e2f790c8759fedd5de18",
+  "record": "---\nid: CF-security-risk-exception\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Add a time-boxed security exception decision record\n\n## Implementation claim\n\nExtend the existing security reporting kit with one internal template that\nrecords a decision when remediation or verification cannot finish by the agreed\ndate. Add a short fictional example to teach the difference between a request,\nan approved exception and verified closure. Preserve the evidence intake as\nthe source of truth. Limit this to the security reporting index, new template,\nexisting worked example and this claim. Do not change workflows, runtime,\nexternal disclosure formats or live settings. No real evidence or approvals.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-security-risk-exception-decision-record.md",
+        "id": "CF-security-risk-exception",
+        "blob": "eeab6e546a6300f02dd4e2f790c8759fedd5de18",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
