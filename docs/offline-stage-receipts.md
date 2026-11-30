@@ -9,7 +9,9 @@ for promotion. This proposal adds no runtime schema, check or policy.
 - Freeze **expected** candidate identity and required stage inventory outside
   the packet under review. Derive repository, object format, head, base and
   tested commit/tree from the selected candidate. For a synthetic merge, record
-  the tested merge separately; a source head is not a substitute. Bind stage
+  the exact tested merge commit and tree separately, independently bound to
+  the expected head and base. The source head, a matching tree alone or a
+  self-reported parent list does not prove which merge was tested. Bind stage
   producer, Foundry revision, executable and actual toolchain, model, manifest,
   suite, policy and built artifact digests as applicable. Compare independently
   frozen bytes rather than copying hashes from the packet.
@@ -26,8 +28,12 @@ for promotion. This proposal adds no runtime schema, check or policy.
   match is still unauthenticated and promotion remains not evaluated.
 
 The existing [receipt verifier](consumer-pipeline-gates.md#reject-a-passing-receipt-from-the-wrong-build)
-continues to check independent byte inventories. A later parser must define
-strict input bounds, version handling and per-stage field applicability. A
+continues to check independent byte inventories. It accepts a correctly hashed
+nonempty log whether it records success, failure or skip. Its exit status is
+not the stage outcome, and unlisted neighboring files satisfy no evidence
+requirement. A typed v1 packet must supply an explicit stage outcome and exit
+and refuse unknown packet fields. A later parser must define strict input
+bounds, version handling and per-stage field applicability. A
 separately approved signing and promotion policy must bind signer, workflow,
 subject, source and policy freshness. No renderer projection is specified here.
 
