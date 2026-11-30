@@ -131,3 +131,29 @@ Share the approved file, not the generated directory. Keep the source model,
 retained `model.json`, `foundry-manifest.json`, sibling formats and other
 evidence internal by default. If the approved file changes, review the new
 bytes and stage a fresh copy. `cmp` checks the copy, not the approval.
+
+## Review exercise: conflicting evidence and missing chronology
+
+In the [fictional catalogue model](examples/security-reports/chronology.json),
+a screenshot records a blank owner in one demonstration row on 22 November.
+Two notes dated 22 November disagree: one says “resolved”; the other records
+a draft correction and no verification. The notes lack comparable times and
+time zones, so their order cannot be inferred. A separate 24 November review
+sheet records verification **not run**, not a failed test or a verified fix.
+
+From `modeling/diagram`, use a built `diagramgen`:
+
+```sh
+REPORTS="$(mktemp -d)"
+diagramgen generate examples/security-reports/chronology.json "$REPORTS/chronology"
+diagramgen check examples/security-reports/chronology.json "$REPORTS/chronology"
+```
+
+Compare the report with these four approved observations before sharing.
+Expect one reported display issue, both accounts explicitly attributed, and
+verification pending. Keep unapproved appendix references and dependent
+claims out of the model, including free text and metadata. Ask the owner
+to reconcile the notes and identify any approved change; record verification
+only when evidence supports it. To check the review boundary, imagine a
+drift-clean report that instead says “first the issue was resolved” or
+“verification passed.” Neither is supported, even if the bytes verify.

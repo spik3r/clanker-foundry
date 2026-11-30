@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "24d66121a3667f5c61b67f9f1e0f35b0bd2911f1",
+  "id": "CF-report-chronology-review",
+  "path": "tasks/CF-report-chronology-review-fictional-exercise.md",
+  "blob": "038da09f02653feafce68b1bf86782b211487afe",
+  "record": "---\nid: CF-report-chronology-review\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Review uncertain chronology in a fictional security report\n\n## Implementation claim\n\nAdd one scoped exercise and reviewed fictional model to the existing report guide. Show contradictory resolution records, unavailable ordering/timezone evidence, a later verification-not-run observation, and restricted metadata exclusion; verify existing Word/PDF/Markdown generation and independent literal adverse controls. Do not add a renderer, schema, intake automation, target action, disclosure or deployment.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-report-chronology-review-fictional-exercise.md",
+        "id": "CF-report-chronology-review",
+        "blob": "038da09f02653feafce68b1bf86782b211487afe",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

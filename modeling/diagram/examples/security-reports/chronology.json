@@ -1,0 +1,43 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "security-report/v1",
+  "id": "TrainingCatalogueOwnerField",
+  "title": "Catalogue reconciliation showed a blank owner",
+  "finding": {
+    "record": "Fictional catalogue review",
+    "status": "Verification pending",
+    "severity": "Pending triage",
+    "affectedScope": "One row in the demonstration training catalogue",
+    "observedOn": "22 November 2026",
+    "summary": "The weekly reconciliation view showed one catalogue row without an owner. Same-day notes disagree on resolution. The 24 November review sheet marks verification not run.",
+    "expected": "The reconciliation view lists an owner for the selected training row.",
+    "observed": "The training row's owner field was blank in the weekly reconciliation view.",
+    "evidence": [
+      {
+        "id": "F-01",
+        "observation": "Weekly reconciliation screenshot showed a blank owner field on 22 November.",
+        "reference": "Approved reference in the fictional owner's review pack"
+      },
+      {
+        "id": "F-02",
+        "observation": "Same-day note describes the issue as resolved; sequence and meaning are not established.",
+        "reference": "Approved status note"
+      },
+      {
+        "id": "F-03",
+        "observation": "Same-day note reports a draft correction and no verification; sequence is not established.",
+        "reference": "Approved correction note"
+      },
+      {
+        "id": "F-04",
+        "observation": "The 24 November review sheet lists owner-field verification as not run.",
+        "reference": "Approved verification record"
+      }
+    ],
+    "confirmed": "One training row displayed a blank owner field on 22 November.",
+    "unknown": "The order of the same-day notes, their time zones, whether an approved change was applied, and any wider effect are not established.",
+    "recommendedFix": "Ask the catalogue owner to reconcile the contradictory notes and identify the approved change, if any.",
+    "fixAcceptance": "Record approved verification that the selected training row consistently displays its owner. Current verification is not run.",
+    "ownerAndTarget": "Catalogue owner to confirm; date not agreed."
+  }
+}
