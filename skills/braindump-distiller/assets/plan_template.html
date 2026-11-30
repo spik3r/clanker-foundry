@@ -30,9 +30,10 @@
 
   <script>
 /* Edit only this object. The code below renders and saves the checklist.
-   Schema: { title, goal, upfrontQuestions, considerations,
+   Schema: { planId, title, goal, upfrontQuestions, considerations,
    phases: [{ name, summary, tasks: [{ text, questions?, subtasks? }]}] } */
 const PLAN = {
+  planId: "",
   title: "Plan title",
   goal: "A short outcome-focused goal.",
   upfrontQuestions: [],
@@ -40,7 +41,9 @@ const PLAN = {
   phases: []
 };
 
-const key = `braindump-plan:${PLAN.title || "untitled"}`;
+const validPlanId = typeof PLAN.planId === "string" && PLAN.planId.length === 36 &&
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(PLAN.planId);
+const key = validPlanId ? `braindump-plan-id:v1:${PLAN.planId}` : null;
 const state = { checks: Object.create(null), notes: "" };
 let canPersist = true;
 const useSessionOnly = () => {
@@ -50,27 +53,31 @@ const useSessionOnly = () => {
   status.textContent = "Progress and notes are session-only in this view. Changes won’t be saved.";
 };
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
-try {
-  const raw = localStorage.getItem(key);
-  if (raw !== null) {
-    const saved = JSON.parse(raw);
-    if (!isRecord(saved)) {
-      useSessionOnly();
-    } else {
-      if (isRecord(saved.checks)) {
-        for (const [id, checked] of Object.entries(saved.checks)) {
-          if (typeof checked === "boolean") state.checks[id] = checked;
-          else useSessionOnly();
-        }
-      } else {
-        useSessionOnly();
-      }
-      if (typeof saved.notes === "string") state.notes = saved.notes;
-      else useSessionOnly();
-    }
-  }
-} catch {
+if (key === null) {
   useSessionOnly();
+} else {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw !== null) {
+      const saved = JSON.parse(raw);
+      if (!isRecord(saved)) {
+        useSessionOnly();
+      } else {
+        if (isRecord(saved.checks)) {
+          for (const [id, checked] of Object.entries(saved.checks)) {
+            if (typeof checked === "boolean") state.checks[id] = checked;
+            else useSessionOnly();
+          }
+        } else {
+          useSessionOnly();
+        }
+        if (typeof saved.notes === "string") state.notes = saved.notes;
+        else useSessionOnly();
+      }
+    }
+  } catch {
+    useSessionOnly();
+  }
 }
 const boxes = [];
 const make = (tag, text) => { const node = document.createElement(tag); if (text) node.textContent = text; return node; };

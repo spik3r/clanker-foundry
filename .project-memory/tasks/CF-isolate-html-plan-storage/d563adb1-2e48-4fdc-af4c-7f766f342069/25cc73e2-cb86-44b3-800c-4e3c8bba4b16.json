@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "25cc73e2-cb86-44b3-800c-4e3c8bba4b16",
+  "runId": "d563adb1-2e48-4fdc-af4c-7f766f342069",
+  "kind": "complete",
+  "parents": [
+    "7b415be1-ee48-49ff-9f95-4abcdf564080"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-isolate-html-plan-storage",
+    "path": "tasks/CF-isolate-html-plan-storage-plan-identity.md",
+    "revision": "b16a38176dd638a2f1f1ab45f2d5fcfb01ac902b",
+    "blob": "d9d7015ac9435419cadfb5fe8174c6a5106b6c01",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "4161b0d25486196b38ed3348ef645215c6ae949c1767d5a4deaf811423f4cb5b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/plan-identity-scoped",
+  "pullRequest": null,
+  "at": "2026-11-30T21:35:48.205Z",
+  "summary": "Use separately named opaque plan storage and preserve honest fallback",
+  "next": "Normal exact-head review",
+  "files": [
+    "skills/braindump-distiller/README.md",
+    "skills/braindump-distiller/SKILL.md",
+    "skills/braindump-distiller/assets/plan_template.html",
+    "tasks/CF-isolate-html-plan-storage-plan-identity.md"
+  ],
+  "validation": "scripts/validate.sh passed; eight isolated controls and independent offline Chromium verified exact HTML blob 5a83826234f3959136983b3eb602ebda970d3de6",
+  "snapshot": {
+    "skills/braindump-distiller/README.md": {
+      "blob": "8d2d214aac18662610a042b9f4fd51938ebf25ca",
+      "mode": "100644"
+    },
+    "skills/braindump-distiller/SKILL.md": {
+      "blob": "2a372020c83af70fdba9ed360f4f0e3047cfb25f",
+      "mode": "100644"
+    },
+    "skills/braindump-distiller/assets/plan_template.html": {
+      "blob": "5a83826234f3959136983b3eb602edba970d3de6",
+      "mode": "100644"
+    },
+    "tasks/CF-isolate-html-plan-storage-plan-identity.md": {
+      "blob": "d9d7015ac9435419cadfb5fe8174c6a5106b6c01",
+      "mode": "100644"
+    }
+  }
+}

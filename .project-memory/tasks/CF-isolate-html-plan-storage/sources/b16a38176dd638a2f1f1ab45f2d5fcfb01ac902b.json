@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "b16a38176dd638a2f1f1ab45f2d5fcfb01ac902b",
+  "id": "CF-isolate-html-plan-storage",
+  "path": "tasks/CF-isolate-html-plan-storage-plan-identity.md",
+  "blob": "d9d7015ac9435419cadfb5fe8174c6a5106b6c01",
+  "record": "---\nid: CF-isolate-html-plan-storage\ncategory: skills\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\ndepends_on: []\ncredentials: GitHub repository write access for pull requests\n---\n\n# Isolate optional HTML plan persistence\n\n## Implementation claim\n\nScope: the braindump-distiller README, skill instructions and standalone HTML\ntemplate. Assign a fresh opaque per-plan ID at authoring; preserve it only on\nexplicit regeneration of the same plan. Isolate browser persistence by plan ID,\ndecline ambiguous title-keyed migration and retain a session-only fallback.\nValidate using fictional local inputs only. Do not change storage permissions,\nreport generation, workflow configuration, or deployment.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-isolate-html-plan-storage-plan-identity.md",
+        "id": "CF-isolate-html-plan-storage",
+        "blob": "d9d7015ac9435419cadfb5fe8174c6a5106b6c01",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
