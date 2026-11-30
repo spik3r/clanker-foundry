@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "8bc41061-05b2-42e2-a022-0da5eb5e2b67",
+  "runId": "2d18d920-98d1-418e-b7bc-92b6140f2aab",
+  "kind": "complete",
+  "parents": [
+    "8f6ae752-f1be-4c99-af02-5065a37be1d1"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-report-pdf",
+    "path": "tasks/CF-security-report-pdf-width-rounding.md",
+    "revision": "e6fe2c69c66890c240d719839e7587a5e7ce80d1",
+    "blob": "0e45bfa6a4147b6b7188dee0668be5a6fd5b2fe7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8e6d7ff456d2b2923a056903c578e7bb2f62582441b5442fdaec52afff44edc2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/stable-report-pdf-width",
+  "pullRequest": null,
+  "at": "2026-11-30T15:37:08.383Z",
+  "summary": "Fixed native PDF coordinate drift with an explicit float64 width rounding boundary",
+  "next": "Review hosted checks and replay exact head on native Mac.",
+  "files": [
+    "tasks/CF-security-report-pdf-width-rounding.md",
+    "modeling/diagram/securityreport/pdf.go",
+    "modeling/diagram/securityreport/report_test.go"
+  ],
+  "validation": "Go1.27.4 exact three text coordinates; full diagram race/vet; three output fixture bundles byte-identical to Linux baseline; Mac scratch correction matches Linux; altered PDF refused; pack and whitespace pass.",
+  "snapshot": {
+    "tasks/CF-security-report-pdf-width-rounding.md": {
+      "blob": "0e45bfa6a4147b6b7188dee0668be5a6fd5b2fe7",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/pdf.go": {
+      "blob": "d203c545addbb2f74f06178d442b290dd04a10e5",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/report_test.go": {
+      "blob": "597635e4712758baa98bbd2eaba05b6acd8242d9",
+      "mode": "100644"
+    }
+  }
+}

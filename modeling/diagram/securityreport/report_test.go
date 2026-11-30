@@ -3,6 +3,7 @@ package securityreport
 import (
 	"archive/zip"
 	"bytes"
+	"compress/zlib"
 	"encoding/xml"
 	"errors"
 	"fmt"
@@ -241,6 +242,53 @@ func checkWord(t *testing.T, data []byte, d document) {
 		bytes.Count(body, []byte(`<w:tblHeader/>`)) != tables ||
 		!bytes.Contains(parts["word/footer1.xml"], []byte(`w:instr="PAGE"`)) {
 		t.Error("missing native Word headings, repeating table headers or page field")
+	}
+}
+
+func TestProgressPDFCenteredHeaderPositions(t *testing.T) {
+	m, err := decode(testModel(t, "progress"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	pdf, err := renderPDF(m.document())
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The first stream in this one-page fixture is the page content,
+	// before FPDF writes its font streams.
+	_, stream, ok := bytes.Cut(pdf, []byte("\nstream\n"))
+	if !ok {
+		t.Fatal("missing progress page stream")
+	}
+	reader, err := zlib.NewReader(bytes.NewReader(stream))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reader.Close()
+	page, err := io.ReadAll(reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, header := range []struct{ label, x string }{
+		{"Current", "320.71"},
+		{"Previous", "395.71"},
+		{"Change", "489.27"},
+	} {
+		// Header labels are ASCII text encoded as UTF-16BE in the PDF.
+		marker := []byte(" Td (")
+		for _, ch := range []byte(header.label) {
+			marker = append(marker, 0, ch)
+		}
+		marker = append(marker, ')')
+		i := bytes.Index(page, marker)
+		if i < 0 {
+			t.Fatalf("missing PDF header %q", header.label)
+		}
+		line := page[bytes.LastIndexByte(page[:i], '\n')+1 : i]
+		fields := bytes.Fields(line)
+		if len(fields) < 3 || string(fields[len(fields)-3]) != "BT" || string(fields[len(fields)-2]) != header.x {
+			t.Errorf("PDF header %q: want x = %s, got %q", header.label, header.x, line)
+		}
 	}
 }
 
