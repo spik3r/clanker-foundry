@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "2f76bf9d-0ebd-4be0-ac7a-5b70c6728ccf",
+  "runId": "28f8577f-6207-4e89-b636-f6f06a7ba52e",
+  "kind": "start",
+  "parents": [
+    "609fd088-6c31-458f-ab6f-7bc1d366f2b6"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-report-audience-handoff",
+    "path": "tasks/CF-security-report-audience-handoff-single-file.md",
+    "revision": "1dfc9648b2de1a07900c14a0b33c35b05150b5d6",
+    "blob": "40955a8dcb3627c01ce1c5c4acc41b62c65eb1f3",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "dde83d307eac443bb46ab8e612392a7952dc85ec1647fbeeabe65994bc4440c9"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/integrated-reporting-closeout",
+  "pullRequest": null,
+  "at": "2026-11-30T11:47:56.348Z",
+  "summary": "Record PR 221 integrated and retire only the bounded claim",
+  "next": "Verify merged identity and preserve previous lifecycle",
+  "files": [
+    "tasks/CF-security-report-audience-handoff-single-file.md"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "fb638b99-05b5-4e9d-b819-e2b117b96022",
+  "runId": "3975d80c-a2b2-4c3e-ac49-cdabf5aa7941",
+  "kind": "start",
+  "parents": [
+    "d21f1ffd-86b6-4ace-913a-eeba8399318f"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-impact-wording",
+    "path": "tasks/CF-report-impact-wording-pre-send-calibration.md",
+    "revision": "1dfc9648b2de1a07900c14a0b33c35b05150b5d6",
+    "blob": "69b28a8398d6eca0bbd08abfbf81a0d8c05b1d34",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "335d0195899ee4f8b7293abd34a19f9554b1076ff5bd132168ff2ec028fb9597"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/integrated-reporting-closeout",
+  "pullRequest": null,
+  "at": "2026-11-30T11:47:58.774Z",
+  "summary": "Record PR 223 integrated and retire only the bounded claim",
+  "next": "Verify merged identity and preserve previous lifecycle",
+  "files": [
+    "tasks/CF-report-impact-wording-pre-send-calibration.md"
+  ]
+}

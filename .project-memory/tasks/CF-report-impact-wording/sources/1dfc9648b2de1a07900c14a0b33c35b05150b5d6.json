@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "1dfc9648b2de1a07900c14a0b33c35b05150b5d6",
+  "id": "CF-report-impact-wording",
+  "path": "tasks/CF-report-impact-wording-pre-send-calibration.md",
+  "blob": "69b28a8398d6eca0bbd08abfbf81a0d8c05b1d34",
+  "record": "---\nid: CF-report-impact-wording\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Calibrate impact wording during private pre-send review\n\n## Implementation claim\n\nAdd a compact fictional before-and-after impact edit to the pre-send checklist only. Separate observed display, unverified delivery and a share-approved measured zero with explicitly complete bounded scope. State evidence needed to resolve the claim without targeting or reproduction. No edits to the audience examples, runtime or report submission.\n\n## Integration closeout claim\n\nOwner: Byte. Record only the merged, bounded implementation from PR #223 as completed in this canonical task record. Keep every original claim, event and source snapshot. This metadata-only claim leaves product code, policy and all other tasks untouched; it does not close any parent acceptance or confer approval, production readiness or release authority.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-report-impact-wording-pre-send-calibration.md",
+        "id": "CF-report-impact-wording",
+        "blob": "69b28a8398d6eca0bbd08abfbf81a0d8c05b1d34",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
