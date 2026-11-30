@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "31893294-ddd5-4d7b-a026-a14b32f66605",
+  "runId": "5fa43999-01e8-4d4f-a1e3-24be36ae0936",
+  "kind": "complete",
+  "parents": [
+    "899df046-db52-497d-841d-6280acbb71c7"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-output-path",
+    "path": "tasks/CF-quickstart-output-path-navigation.md",
+    "revision": "2d050b5caa78c665ad14d0a658b2eebd305b162e",
+    "blob": "dcde4153e0ba5865367c4a29f0f9653114278319",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3d5400cf9aa1e444052c46071538020c1f1262cced25a44204ebe2bc27b3cb3c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-output-chooser",
+  "pullRequest": null,
+  "at": "2026-11-30T14:47:11.450Z",
+  "summary": "Added one destination chooser and accurate Go/TypeScript link label",
+  "next": "Review exact hosted checks without runtime or scope changes.",
+  "files": [
+    "tasks/CF-quickstart-output-path-navigation.md",
+    "quickstart.md"
+  ],
+  "validation": "Verified path and anchors, exact fenced blocks and pins unchanged, pack/link and whitespace passed.",
+  "snapshot": {
+    "tasks/CF-quickstart-output-path-navigation.md": {
+      "blob": "dcde4153e0ba5865367c4a29f0f9653114278319",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "2d2130985e58ecbc085423b39366de4d51fdeb89",
+      "mode": "100644"
+    }
+  }
+}
