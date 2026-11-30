@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "4dd0a646-f8f7-4ae9-afa6-71505ccc632f",
+  "runId": "3f04a7c4-1320-4256-a618-a3bdb921d17f",
+  "kind": "start",
+  "parents": [
+    "a6221457-0720-429e-85a9-d1f915d5e349"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-report-consumer-quickstart",
+    "path": "tasks/CF-security-report-consumer-quickstart-copyable-project.md",
+    "revision": "1dfc9648b2de1a07900c14a0b33c35b05150b5d6",
+    "blob": "8f1b947da20f9bf4a28bb0e3a8569dae473b7bf6",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "715204b3ae052036dd802f61dcf8796736983bb091134fafb0f00784ddc68468"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/integrated-reporting-closeout",
+  "pullRequest": null,
+  "at": "2026-11-30T11:47:55.010Z",
+  "summary": "Record PR 218 integrated and retire only the bounded claim",
+  "next": "Verify merged identity and preserve previous lifecycle",
+  "files": [
+    "tasks/CF-security-report-consumer-quickstart-copyable-project.md"
+  ]
+}

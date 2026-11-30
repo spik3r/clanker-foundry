@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "1dfc9648b2de1a07900c14a0b33c35b05150b5d6",
+  "id": "CF-vuln-bound-projection",
+  "path": "tasks/CF-vuln-bound-projection-offline-replay.md",
+  "blob": "ff06a69c3d9e63db70fda17f670a929e2e2fe7a1",
+  "record": "---\nid: CF-vuln-bound-projection\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Bind supplied dependency evidence before projecting\n\n## Implementation claim\n\nAdd the offline synthetic replay of pinned npm v3 and OSV data. Verify exact supplied envelope and input digests plus independent context and age; produce bounded facts and refuse complete counts on ambiguity or gaps. No scanner execution, package installation, promotion gate, trusted execution assertion or CI workflow.\n\n## Integration closeout claim\n\nOwner: Byte. Record only the merged, bounded implementation from PR #220 as completed in this canonical task record. Keep every original claim, event and source snapshot. This metadata-only claim leaves product code, policy and all other tasks untouched; it does not close any parent acceptance or confer approval, production readiness or release authority.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-vuln-bound-projection-offline-replay.md",
+        "id": "CF-vuln-bound-projection",
+        "blob": "ff06a69c3d9e63db70fda17f670a929e2e2fe7a1",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
