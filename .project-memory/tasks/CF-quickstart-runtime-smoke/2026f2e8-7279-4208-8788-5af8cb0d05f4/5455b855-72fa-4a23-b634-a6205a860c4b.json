@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "5455b855-72fa-4a23-b634-a6205a860c4b",
+  "runId": "2026f2e8-7279-4208-8788-5af8cb0d05f4",
+  "kind": "complete",
+  "parents": [
+    "97a685c0-34f5-4e34-800b-7cb51607edff"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-runtime-smoke",
+    "path": "tasks/CF-quickstart-runtime-smoke-generated-consumer.md",
+    "revision": "47180cac0e2616a5154f1d973d89965f92964919",
+    "blob": "7af10e4fae7cbc72956bcdfe2684cfa9c7aa9a56",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "990224d110c7acbb344eb3be7712c0227b4da3b4f9bdb417b6a5e03c5816c9a8"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-runtime-smoke",
+  "pullRequest": null,
+  "at": "2026-11-30T13:27:52.447Z",
+  "summary": "Documented optional Go execution of independent literal checks against the Quickstart model",
+  "next": "Independent documentation replay and hosted qualification",
+  "files": [
+    "tasks/CF-quickstart-runtime-smoke-generated-consumer.md",
+    "quickstart.md",
+    "examples/quickstart-behaviour/README.md"
+  ],
+  "validation": "Exact original bootstrap and opt-in literal guide passed with Go 1.27.3, source and temp paths containing spaces; old artifact failed ack_missing, correct regenerated rule passed all five, wrong consistent model check passed but ack_false failed; original project hashes untouched; pack and whitespace passed",
+  "snapshot": {
+    "tasks/CF-quickstart-runtime-smoke-generated-consumer.md": {
+      "blob": "7af10e4fae7cbc72956bcdfe2684cfa9c7aa9a56",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "6b9f0a0e5933dd99a8ce7740427367f364d286c1",
+      "mode": "100644"
+    },
+    "examples/quickstart-behaviour/README.md": {
+      "blob": "53797be1c4d55377040d507fe881480ca319cda1",
+      "mode": "100644"
+    }
+  }
+}

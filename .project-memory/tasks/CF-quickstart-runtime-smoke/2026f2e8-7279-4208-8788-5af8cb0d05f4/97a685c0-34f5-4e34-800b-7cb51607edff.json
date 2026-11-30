@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "97a685c0-34f5-4e34-800b-7cb51607edff",
+  "runId": "2026f2e8-7279-4208-8788-5af8cb0d05f4",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-runtime-smoke",
+    "path": "tasks/CF-quickstart-runtime-smoke-generated-consumer.md",
+    "revision": "47180cac0e2616a5154f1d973d89965f92964919",
+    "blob": "7af10e4fae7cbc72956bcdfe2684cfa9c7aa9a56",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "990224d110c7acbb344eb3be7712c0227b4da3b4f9bdb417b6a5e03c5816c9a8"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-runtime-smoke",
+  "pullRequest": null,
+  "at": "2026-11-30T13:26:37.133Z",
+  "summary": "Add opt-in independent generated-consumer behaviour run",
+  "next": "Execute exact quickstart and optional docs with frozen literal cases",
+  "files": [
+    "tasks/CF-quickstart-runtime-smoke-generated-consumer.md",
+    "quickstart.md",
+    "examples/quickstart-behaviour/README.md"
+  ]
+}
