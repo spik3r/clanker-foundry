@@ -93,7 +93,8 @@ def evaluate(expected, candidate):
     if not isinstance(expected_digest, str) or not HASH.fullmatch(expected_digest):
         raise ValueError('invalid reviewed snapshot digest')
     if expected_digest != snapshot_digest(snapshot):
-        return result('snapshot_mismatch')
+        return {'exceptionApplied': False, 'reason': 'snapshot_mismatch',
+                'findingState': 'unresolved'}
     if snapshot['state'] != 'reconciled':
         return result('evidence_incomplete')
     if snapshot['unresolvedAliases']:

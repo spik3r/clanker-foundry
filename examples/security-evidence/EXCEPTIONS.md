@@ -32,7 +32,9 @@ Incomplete evidence and unresolved advisory aliases do not qualify either.
 
 Exit 0 means a decision was evaluated, not that a waiver was applied. The
 JSON provides the outcome, specific reason and the unchanged unresolved
-finding scope. Exit 2 means malformed input. The local fixture accepts no
+finding scope when the reviewed snapshot matches. A digest mismatch withholds
+the unreviewed scope; do not project refusals into authoritative reports. Exit 2
+means malformed input. The local fixture accepts no
 network input, uses a per-file cap of 1,000,000 bytes, bounds decision lists at
 100, and invokes no external process. A maintained policy adapter, independent
 review authentication and Go/TypeScript parity are future work.

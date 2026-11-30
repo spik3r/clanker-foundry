@@ -49,8 +49,11 @@ class ExceptionReplay(unittest.TestCase):
                     exceptionApplied=False,reason=reason,findingScope=SCOPE,findingState='unresolved'))
 
     def test_snapshot_tamper(self):
-        self.assertEqual(evaluate(dict(EXPECTED,snapshotSha256='a'*64), CANDIDATE)['reason'],
-                         'snapshot_mismatch')
+        candidate = copy.deepcopy(CANDIDATE)
+        candidate['snapshot']['scope'] = [*SCOPE[:-1], 'unreviewed-scope']
+        result = evaluate(EXPECTED, candidate)
+        self.assertEqual(result, {'exceptionApplied': False, 'reason': 'snapshot_mismatch',
+                                  'findingState': 'unresolved'})
 
     def test_public_cli(self):
         with tempfile.TemporaryDirectory() as root:
