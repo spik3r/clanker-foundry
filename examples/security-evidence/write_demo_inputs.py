@@ -24,7 +24,7 @@ def main(args):
         }
     else:
         modified = deepcopy(CANDIDATE)
-        modified['snapshot']['scope'][-1] = 'different-training-environment'
+        modified['snapshot']['scope'] = [*CANDIDATE['snapshot']['scope'][:-1], 'different-training-environment']
         files = {name: json.dumps(record, sort_keys=True).encode()
                  for name, record in [('expected.json', EXPECTED),
                                       ('candidate.json', CANDIDATE),
