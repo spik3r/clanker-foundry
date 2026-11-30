@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "06aa85af-f56e-4473-bcd9-efd733734c55",
+  "runId": "9850d0ef-507d-4b73-8d99-e94c5958191c",
+  "kind": "start",
+  "parents": [
+    "19d2e234-6858-443a-8d1f-c06f96de4c2a"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-not-run-note",
+    "path": "tasks/CF-review-not-run-note-acceptance-handoff.md",
+    "revision": "d567d89a19f2f68316be35ffe532d1decd918e6e",
+    "blob": "9cb53209d0815075c1333202c134ddaac1671899",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "255ebba609cadd53e5864c75828e4770115dc57a962d69398375236d69108086"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/close-integrated-quickstart-guides",
+  "pullRequest": null,
+  "at": "2026-11-30T14:02:09.474Z",
+  "summary": "Record PR 229 integrated and close only its bounded claim",
+  "next": "Verify merged ancestry and preserve original lifecycle.",
+  "files": [
+    "tasks/CF-review-not-run-note-acceptance-handoff.md"
+  ]
+}

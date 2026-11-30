@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d567d89a19f2f68316be35ffe532d1decd918e6e",
+  "id": "CF-review-not-run-note",
+  "path": "tasks/CF-review-not-run-note-acceptance-handoff.md",
+  "blob": "9cb53209d0815075c1333202c134ddaac1671899",
+  "record": "---\nid: CF-review-not-run-note\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Document a not run reviewer handoff\n\n## Implementation claim\n\nAdd one concise fictional reviewer note in the existing lifecycle acceptance HTML guide. Bind the note to a tutorial model and suite digest and case, and distinguish it from executable evidence. No schema, CLI, model, verification policy or deployment changes.\n\n## Integration closeout claim\n\nOwner: Byte. Record only the merged, bounded implementation from PR #229 as completed in this canonical task record. Keep every original claim, event and source snapshot. This metadata-only claim leaves product code, policy and all other tasks untouched; it does not close any parent acceptance or confer approval, production readiness or release authority.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-review-not-run-note-acceptance-handoff.md",
+        "id": "CF-review-not-run-note",
+        "blob": "9cb53209d0815075c1333202c134ddaac1671899",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

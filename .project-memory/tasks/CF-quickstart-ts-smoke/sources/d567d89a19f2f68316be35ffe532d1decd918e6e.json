@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d567d89a19f2f68316be35ffe532d1decd918e6e",
+  "id": "CF-quickstart-ts-smoke",
+  "path": "tasks/CF-quickstart-ts-smoke-generated-consumer.md",
+  "blob": "aed50c8d953c0172b7a8b46dc9b32194b518d5fc",
+  "record": "---\nid: CF-quickstart-ts-smoke\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Execute generated TypeScript from the Quickstart scratch phases\n\n## Implementation claim\n\nAdd an optional Node 24 command to the existing Quickstart behavioural exercise using exact generated TypeScript from its three existing scratch phases, independent literal decoded-value cases, and no additional dependencies. Preserve the normal Go route and one model. No production interface, parser, CLI, workflow, schema, approval or deployment changes.\n\n## Integration closeout claim\n\nOwner: Byte. Record only the merged, bounded implementation from PR #232 as completed in this canonical task record. Keep every original claim, event and source snapshot. This metadata-only claim leaves product code, policy and all other tasks untouched; it does not close any parent acceptance or confer approval, production readiness or release authority.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-ts-smoke-generated-consumer.md",
+        "id": "CF-quickstart-ts-smoke",
+        "blob": "aed50c8d953c0172b7a8b46dc9b32194b518d5fc",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "28de76c0-cb24-4297-995f-40d259a994ef",
+  "runId": "6913f77c-acde-4ad2-95c3-321f9a3ed587",
+  "kind": "complete",
+  "parents": [
+    "94cc1a32-91f7-471b-930e-ea5676b41c42"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-runtime-smoke",
+    "path": "tasks/CF-quickstart-runtime-smoke-generated-consumer.md",
+    "revision": "d567d89a19f2f68316be35ffe532d1decd918e6e",
+    "blob": "defcde481b7f458d0128d4eada37a7d8d3ab0b09",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "3e4757437ad80c28f5b7b08012abeab3516c2d7f2fafaca9c0afa742aa067bb5"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/close-integrated-quickstart-guides",
+  "pullRequest": null,
+  "at": "2026-11-30T14:02:16.064Z",
+  "summary": "Recorded merged PR 230 and completed only its bounded implementation claim",
+  "next": "Keep original history; no further work in this closed scope.",
+  "files": [
+    "tasks/CF-quickstart-runtime-smoke-generated-consumer.md"
+  ],
+  "validation": "Exact merge ancestor of observed main; pack/link and whitespace pass; no runtime or evidence execution.",
+  "snapshot": {
+    "tasks/CF-quickstart-runtime-smoke-generated-consumer.md": {
+      "blob": "1f4c5cd23ce2f29e0e1145f6f14f2b25a043ed30",
+      "mode": "100644"
+    }
+  }
+}

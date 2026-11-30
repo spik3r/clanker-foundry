@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d567d89a19f2f68316be35ffe532d1decd918e6e",
+  "id": "CF-report-format-accessibility",
+  "path": "tasks/CF-report-format-accessibility-guidance.md",
+  "blob": "49f0d2a252ace3f50e3739aa4eaf9c4dd3070276",
+  "record": "---\nid: CF-report-format-accessibility\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Clarify format accessibility in the security report guide\n\n## Implementation claim\n\nDocument generated PDF as selectable but not tagged, and the separately reviewed editable Word or Markdown alternatives. Qualify actual reader compatibility and avoid accessibility promises without testing. One guide change only; no new output, tooling, tagging, template, layout, external conversion, publication or deploy.\n\n## Integration closeout claim\n\nOwner: Byte. Record only the merged, bounded implementation from PR #228 as completed in this canonical task record. Keep every original claim, event and source snapshot. This metadata-only claim leaves product code, policy and all other tasks untouched; it does not close any parent acceptance or confer approval, production readiness or release authority.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-report-format-accessibility-guidance.md",
+        "id": "CF-report-format-accessibility",
+        "blob": "49f0d2a252ace3f50e3739aa4eaf9c4dd3070276",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
