@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d567d89a19f2f68316be35ffe532d1decd918e6e",
+  "id": "CF-quickstart-runtime-smoke",
+  "path": "tasks/CF-quickstart-runtime-smoke-generated-consumer.md",
+  "blob": "defcde481b7f458d0128d4eada37a7d8d3ab0b09",
+  "record": "---\nid: CF-quickstart-runtime-smoke\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Exercise the generated Quickstart consumer with independent literals\n\n## Implementation claim\n\nAdd an opt-in guide linked from the Quickstart. In scratch only, copy the same reviewed validator model, exercise literal independent Go inputs before and after one model edit, and reject a self-consistent but wrong model through runtime tests. Keep default bootstrap and existing builder example unchanged. No new schema, product, runtime engine, workflow, deployment or approval claims.\n\n## Integration closeout claim\n\nOwner: Byte. Record only the merged, bounded implementation from PR #230 as completed in this canonical task record. Keep every original claim, event and source snapshot. This metadata-only claim leaves product code, policy and all other tasks untouched; it does not close any parent acceptance or confer approval, production readiness or release authority.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-runtime-smoke-generated-consumer.md",
+        "id": "CF-quickstart-runtime-smoke",
+        "blob": "defcde481b7f458d0128d4eada37a7d8d3ab0b09",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
