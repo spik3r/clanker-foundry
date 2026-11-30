@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "45436c4e-0495-484f-95c4-aa930cf8f2ed",
+  "runId": "44d2c731-85cc-4bf0-89c2-2765e52e836f",
+  "kind": "complete",
+  "parents": [
+    "19ea31a7-e7bb-470b-8bcf-1b58af75b591"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-foundry-evidence-v1",
+    "path": "tasks/CF-foundry-evidence-v1-review-receipts.md",
+    "revision": "bda36a715c4d249f3b24197afbe3b37b6ffcc5a0",
+    "blob": "fe3ad2e61e0fcaadb7469652597d3a9e04fee600",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "7e27578730dec6d0afc3ccaea38b5b7fc06bf891a24dc7e70380425176a2244b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/evidence-nonempty-stage",
+  "pullRequest": null,
+  "at": "2026-11-30T11:29:07.745Z",
+  "summary": "Added explicit empty trusted stage inventory refusal to fixture and docs",
+  "next": "Independent exact-head review; keep draft",
+  "files": [
+    "docs/offline-stage-receipts.md",
+    "docs/fixtures/offline-stage-receipt-matrix.py",
+    "tasks/CF-foundry-evidence-v1-review-receipts.md"
+  ],
+  "validation": "Synthetic matrix including empty expected inventory passed, full diff whitespace and repository pack passed",
+  "snapshot": {
+    "docs/offline-stage-receipts.md": {
+      "blob": "423028154860fce573088908106078dfa100f17d",
+      "mode": "100644"
+    },
+    "docs/fixtures/offline-stage-receipt-matrix.py": {
+      "blob": "4432dbb130813c5b6ac128d721c7cdb84d221ee6",
+      "mode": "100644"
+    },
+    "tasks/CF-foundry-evidence-v1-review-receipts.md": {
+      "blob": "a52642b821da1ca433d6761bd0bef2ab00c439da",
+      "mode": "100644"
+    }
+  }
+}

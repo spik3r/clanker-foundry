@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "bda36a715c4d249f3b24197afbe3b37b6ffcc5a0",
+  "id": "CF-foundry-evidence-v1",
+  "path": "tasks/CF-foundry-evidence-v1-review-receipts.md",
+  "blob": "fe3ad2e61e0fcaadb7469652597d3a9e04fee600",
+  "record": "---\nid: CF-foundry-evidence-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Bind review receipts to the candidate and verified evidence\n\n**Priority P0 · Size M.** Part of the [security and GitOps plan](../docs/security-gitops-pipeline-plan.md).\nThe trusted CI adapter uses [isolated replay](CF-foundry-replay-v1-isolated-ci.md).\n\nStart with the [existing receipt verifier](../docs/consumer-pipeline-gates.md#reject-a-passing-receipt-from-the-wrong-build).\nDefine a thin versioned record and verifier for actual stage observations:\nconsumer repository and tested revision, head and base as applicable, Foundry\nrevision, executable and actual toolchain identities, input, manifest, suite,\npolicy and built artifact digests, plus outcome and evidence source. Record\nexpected identity separately from the observed packet. Keep the generator\nmanifest as the file inventory. Project verified stage results into the existing\n[review renderer input](../modeling/lifecycle/revisionreview/README.md#offline-acceptance-review).\n\nAcceptance:\n\n- Matching bytes and independent identity expectations pass the offline check.\n  A mismatched declared producer, head, base, tested tree, executable,\n  artifact, policy or suite is refused even when the recorded behaviour passed.\n- A skipped or missing stage cannot count as passing. Keep stage execution\n  outcomes, evidence authentication and the policy verdict separately\n  inspectable. Refuse duplicate, unsupported and inconsistent stage records.\n- The offline verifier labels unsigned receipts as unauthenticated. If the\n  consumer later adopts authenticated promotion, add refusal fixtures with\n  wrong signer, workflow, subject, source revision and stale policy evidence.\n\nScope the first implementation to typed offline receipts and a consumer threat\nmodel. Treat platform signing and promotion as a separately reviewed adoption.\n\n## Implementation claim\n\nByte is preparing only the offline evidence receipt design and synthetic acceptance fixture. No runtime schema, maintained parser, renderer, CI/check setting, authentication or promotion implementation is claimed.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-foundry-evidence-v1-review-receipts.md",
+        "id": "CF-foundry-evidence-v1",
+        "blob": "fe3ad2e61e0fcaadb7469652597d3a9e04fee600",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

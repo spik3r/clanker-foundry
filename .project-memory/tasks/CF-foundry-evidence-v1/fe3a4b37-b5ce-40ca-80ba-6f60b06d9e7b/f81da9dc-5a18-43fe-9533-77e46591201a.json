@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "f81da9dc-5a18-43fe-9533-77e46591201a",
+  "runId": "fe3a4b37-b5ce-40ca-80ba-6f60b06d9e7b",
+  "kind": "complete",
+  "parents": [
+    "245a25b4-2291-4be0-8b70-409d66c9597a"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-foundry-evidence-v1",
+    "path": "tasks/CF-foundry-evidence-v1-review-receipts.md",
+    "revision": "bda36a715c4d249f3b24197afbe3b37b6ffcc5a0",
+    "blob": "fe3ad2e61e0fcaadb7469652597d3a9e04fee600",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "7e27578730dec6d0afc3ccaea38b5b7fc06bf891a24dc7e70380425176a2244b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/offline-evidence-design",
+  "pullRequest": null,
+  "at": "2026-11-30T11:18:20.755Z",
+  "summary": "Documented offline stage receipt decisions and a synthetic refusal matrix",
+  "next": "Review as proposal only; leave runtime, signing and promotion out of scope",
+  "files": [
+    "tasks/CF-foundry-evidence-v1-review-receipts.md",
+    "docs/offline-stage-receipts.md",
+    "docs/fixtures/offline-stage-receipt-matrix.py"
+  ],
+  "validation": "Python synthetic fixture passed one positive, 15 identity negatives, failed skipped missing and 6 malformed controls. Repository validator and whitespace checks passed.",
+  "snapshot": {
+    "tasks/CF-foundry-evidence-v1-review-receipts.md": {
+      "blob": "a52642b821da1ca433d6761bd0bef2ab00c439da",
+      "mode": "100644"
+    },
+    "docs/offline-stage-receipts.md": {
+      "blob": "a941d3737bf8fa3d095a499c145555b720a44bfa",
+      "mode": "100644"
+    },
+    "docs/fixtures/offline-stage-receipt-matrix.py": {
+      "blob": "1bf4bde9caa00160ea509717c270d61fc18976cb",
+      "mode": "100644"
+    }
+  }
+}
