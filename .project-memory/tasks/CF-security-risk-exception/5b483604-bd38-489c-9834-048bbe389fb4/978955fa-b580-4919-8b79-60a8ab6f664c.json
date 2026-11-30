@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "978955fa-b580-4919-8b79-60a8ab6f664c",
+  "runId": "5b483604-bd38-489c-9834-048bbe389fb4",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-risk-exception",
+    "path": "tasks/CF-security-risk-exception-decision-record.md",
+    "revision": "c8b9302ca472552f877792e0e11a245c67c2823a",
+    "blob": "eeab6e546a6300f02dd4e2f790c8759fedd5de18",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "64d716546b8c8c916e7f6de2303784b2c39b84f9772dd2e225630bc6ae7256ab"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/security-risk-exception",
+  "pullRequest": null,
+  "at": "2026-11-30T08:45:16.256Z",
+  "summary": "Add an internal format for a time-limited exception request and verified decision.",
+  "next": "Write the template and fictional review and run the pack validator.",
+  "files": [
+    "tasks/CF-security-risk-exception-decision-record.md",
+    "templates/security-reporting/README.md",
+    "templates/security-reporting/risk-exception.md",
+    "templates/security-reporting/worked-example.md"
+  ]
+}

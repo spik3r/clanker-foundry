@@ -45,3 +45,21 @@ The reviewed sandbox build omitted the label (E-03). Preservation of all
 required fields was not recorded. Keep the finding open pending that check
 and confirmation of the applicable production versions. Do not describe
 E-03 as a production verification or share it in the private draft.
+
+## Time-limited exception decision
+
+The next training session needs a decision before required-field testing is
+finished. **Request:** Defer sandbox verification until 2026-12-04 16:00 UTC.
+Keep the export disabled for training users in the meantime. Production and
+all other roles are out of scope. E-03 shows the label was omitted; complete
+required-field preservation is still unknown. Alternatives: delay the session
+or run it without exports.
+
+**Decision:** Pending until the Reporting owner confirms the export is
+disabled and Training Security records approval. In this fictional example
+those conditions are then met and the approval is recorded on 2026-12-01 UTC.
+Reporting checks the control on 2026-12-03 UTC. If the hold fails, Reporting
+pauses the session and restores the hold. If the exception expires before
+verification, Reporting leaves the export disabled. In either case, Reporting
+escalates to Training Security. The finding stays open until the required
+fields and applicable scope have been verified. No automatic renewal.
