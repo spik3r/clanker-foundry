@@ -15,11 +15,12 @@ index in an appendix or its approved system of record.
 In a Foundry checkout, point Codex at `skills/security-report-writer/SKILL.md`.
 If you [install the skill](../../docs/getting-started.md), you can tag
 `$security-report-writer` directly. Attach the source notes or point Codex at
-their approved private location. Use either of these requests:
+their approved private location.
 
 > Use $security-report-writer to create this week’s dependency vulnerability
-> progress report in Word. Use the attached snapshot and the prior snapshot
-> for comparisons. The audience is engineering and security leads.
+> progress report in Word for engineering and security leads. Use the attached
+> snapshot. If I have also supplied a prior snapshot, compare counts wherever
+> coverage and counting rules match.
 
 > Use $security-report-writer to create a Word vulnerability report for the
 > application owner from these observations and evidence references.

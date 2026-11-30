@@ -1,0 +1,77 @@
+{
+  "formatVersion": 2,
+  "eventId": "7edb4cd5-426e-41cb-9e08-e0236e4be7d5",
+  "runId": "5aeef8fc-1cc9-4537-ac91-d54f6521ba37",
+  "kind": "complete",
+  "parents": [
+    "547af150-eb86-4c0b-b5de-a03cce584499"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-word-templates",
+    "path": "tasks/CF-security-word-templates-masters.md",
+    "revision": "efedd5b32cba806e520a0036bd64727c968b9e7d",
+    "blob": "05f8e6a6335ee60d0edc0e121e15e1be935cc9a7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d8c1968c98a750f6b3f458a349429aa78785e1e260f49068f5dc23e50b41266f"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/security-word-templates",
+  "pullRequest": null,
+  "at": "2026-11-30T07:59:13.871Z",
+  "summary": "Recorded the nine intended paths individually and clarified the progress prompt for reports with one snapshot",
+  "next": "Ready for local use and repository review",
+  "files": [
+    "quickstart.md",
+    "skills/security-report-writer/README.md",
+    "skills/security-report-writer/SKILL.md",
+    "skills/security-report-writer/assets/dependency-progress-report.docx",
+    "skills/security-report-writer/assets/vulnerability-report.docx",
+    "tasks/CF-security-word-templates-masters.md",
+    "templates/README.md",
+    "templates/progress-report/README.md",
+    "templates/security-reporting/README.md"
+  ],
+  "validation": "scripts/validate.sh and Git whitespace checks passed. Reopened and filled both clean Word masters. Visually checked one-page reports, a two-column single-snapshot report, and an 18-row evidence table over two pages. The continued table repeats its header and both pages display their page number.",
+  "snapshot": {
+    "quickstart.md": {
+      "blob": "1289c6c65c78eb4d84d87044a2a5d9825375ac66",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/README.md": {
+      "blob": "96b595d1ba475735be9c35e92f60766a67d4fe53",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/SKILL.md": {
+      "blob": "e97835b0ccb426e71fc21265f02f2a0040d9e657",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/assets/dependency-progress-report.docx": {
+      "blob": "06fd709c30521d8e510aa3ddf80f173bf91659cc",
+      "mode": "100644"
+    },
+    "skills/security-report-writer/assets/vulnerability-report.docx": {
+      "blob": "e75dc1dcfc8f906671b1a7265149c0c27472c0ab",
+      "mode": "100644"
+    },
+    "tasks/CF-security-word-templates-masters.md": {
+      "blob": "05f8e6a6335ee60d0edc0e121e15e1be935cc9a7",
+      "mode": "100644"
+    },
+    "templates/README.md": {
+      "blob": "7a8aee57073c64fd803359d3cbbfae51c8329194",
+      "mode": "100644"
+    },
+    "templates/progress-report/README.md": {
+      "blob": "fa8376cdf8f0dfd006a6947e94c2849ef2949445",
+      "mode": "100644"
+    },
+    "templates/security-reporting/README.md": {
+      "blob": "ead7f590acf3a0f3275cda9f469da6a242035df0",
+      "mode": "100644"
+    }
+  }
+}
