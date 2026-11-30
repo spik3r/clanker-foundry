@@ -34,6 +34,8 @@ reproducing the generator tutorial; it has the older, plan-only skill.
 
 For structured intake, a one-page internal triage brief, or a fix verification
 note, see the [security reporting kit](templates/security-reporting/README.md).
+For an editable Word vulnerability report or dependency remediation update,
+use the [Security Report Writer](skills/security-report-writer/README.md).
 
 ## 1. Try a review before changing your project
 

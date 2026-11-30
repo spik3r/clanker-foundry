@@ -10,6 +10,7 @@ same detail.
 | --- | --- |
 | Private bug bounty intake | [Disclosure report](../bug-bounty/disclosure-report.md) and [pre-send review](pre-send-review.md) |
 | Internal owner or decision-maker | [One-page triage brief](internal-triage.md) |
+| Reader who needs a full Word report or recurring dependency update | [Security report Word masters](../../skills/security-report-writer/README.md) |
 | Engineering or security reviewer closing a fix | [Fix verification](fix-verification.md) |
 | Anyone learning the workflow | [One fictional case in all three formats](worked-example.md) |
 
