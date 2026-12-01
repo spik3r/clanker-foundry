@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "c41bf268-b4b5-4a9a-980b-0d38c501345a",
+  "runId": "82d355b4-6cb5-4145-8a8a-190762032ae1",
+  "kind": "complete",
+  "parents": [
+    "3d2a2ad9-b692-4a95-a396-17be4fdaf932"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-pipeline",
+    "path": "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "revision": "15b57dd80a87bd514bb46d1bdb0ec955ddff6ede",
+    "blob": "9f49a42a671d246e7f80333bf6264a9abd4b862e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e4bab40a754e80913684d5cc9360dd0fd78bc0f8eea67fb751ffdce06ccf44af"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/documentation-pipeline",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/241",
+  "at": "2026-12-01T03:02:03.546Z",
+  "summary": "Preserve canonical validation and make a separate read-only job verify native documentation exports",
+  "next": "Review exact commit and hosted checks on PR 241",
+  "files": [
+    ".github/workflows/validate.yml"
+  ],
+  "validation": "Pack validator passed; Project Memory suites passed; both upstream archive SHA-256 digests matched and the exact workflow ran eight documentation tests, zero skips, including native Word/HTML and PDF. Removing Typst from PATH failed the proposed job as expected.",
+  "snapshot": {
+    ".github/workflows/validate.yml": {
+      "blob": "856f0e676f7bbe0feddf73b1c403957d69968638",
+      "mode": "100644"
+    }
+  }
+}
