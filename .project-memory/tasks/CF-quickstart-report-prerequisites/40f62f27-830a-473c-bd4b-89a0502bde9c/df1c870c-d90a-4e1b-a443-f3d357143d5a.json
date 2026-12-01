@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "df1c870c-d90a-4e1b-a443-f3d357143d5a",
+  "runId": "40f62f27-830a-473c-bd4b-89a0502bde9c",
+  "kind": "complete",
+  "parents": [
+    "9e07d3b0-ba25-4334-a7c3-d07343644a78"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-report-prerequisites",
+    "path": "tasks/CF-quickstart-report-prerequisites-separate-validator-pin.md",
+    "revision": "9960f3421d47f10a84a553afa97a249f26dd9ee0",
+    "blob": "250eaf3536842a2c20f9a0e1ff04ecd41939ec52",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "1d8a92b3857fb7986ac8546a8d6cbcb34236b537fcc3b0285fc7fd3880d53f2b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/clarify-quickstart-report-prerequisites",
+  "pullRequest": null,
+  "at": "2026-12-01T22:39:36.729Z",
+  "summary": "Clarified the separate report starter requirements in one Quickstart sentence",
+  "next": "Independent exact-head review",
+  "files": [
+    "quickstart.md,tasks/CF-quickstart-report-prerequisites-separate-validator-pin.md"
+  ],
+  "validation": "scripts/validate.sh passed (optional skills-ref absent); git diff --check passed; exact prose-only diff preserves guide link, anchor and command blocks; checked guide requires Go 1.27.4 and the validator-pin path is absent in GitHub contents; no report runtime or generation run",
+  "snapshot": {
+    "quickstart.md,tasks/CF-quickstart-report-prerequisites-separate-validator-pin.md": {
+      "blob": null,
+      "mode": null
+    }
+  }
+}

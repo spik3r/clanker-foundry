@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "9960f3421d47f10a84a553afa97a249f26dd9ee0",
+  "id": "CF-quickstart-report-prerequisites",
+  "path": "tasks/CF-quickstart-report-prerequisites-separate-validator-pin.md",
+  "blob": "250eaf3536842a2c20f9a0e1ff04ecd41939ec52",
+  "record": "---\nid: CF-quickstart-report-prerequisites\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Separate report starter prerequisites from the validator pin\n\n## Implementation claim\n\nChange only `quickstart.md` and additive Project Memory records for this task.\nIn section 2, add one sentence after the linked report alternative explaining\nthat the report starter needs a separate clean Foundry checkout containing the\nlinked guide and examples, with Go 1.27.4 on PATH. The older checkout and\nGo 1.27.3 apply to the validator tutorial. Keep the existing link, commands,\npins, guide content, templates, generator and workflows unchanged.\n\nCheck the existing link and anchor against the report guide, confirm the linked\nguide is absent at the validator pin, and verify a one-sentence prose diff.\nRun the repository pack validator and verify exact committed coverage.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-report-prerequisites-separate-validator-pin.md",
+        "id": "CF-quickstart-report-prerequisites",
+        "blob": "250eaf3536842a2c20f9a0e1ff04ecd41939ec52",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
