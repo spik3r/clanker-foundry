@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "0c3e28cb-2532-4a3a-845b-8b90505ffc80",
+  "runId": "76edcb59-1541-437c-80f4-cef4999a05d2",
+  "kind": "start",
+  "parents": [
+    "c41bf268-b4b5-4a9a-980b-0d38c501345a"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-pipeline",
+    "path": "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "revision": "15b57dd80a87bd514bb46d1bdb0ec955ddff6ede",
+    "blob": "9f49a42a671d246e7f80333bf6264a9abd4b862e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e4bab40a754e80913684d5cc9360dd0fd78bc0f8eea67fb751ffdce06ccf44af"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/documentation-pipeline",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/241",
+  "at": "2026-12-01T03:02:34.058Z",
+  "summary": "Revalidate final full documentation PR scope after the isolated CI fix; earlier narrow completion did not cover inherited outputs",
+  "next": "Verify all tracked outputs and qualify the complete scope without changing prior source",
+  "files": [
+    ".github/workflows/validate.yml",
+    "docs/skills.md",
+    "skills/documentation-pipeline/README.md",
+    "skills/documentation-pipeline/SKILL.md",
+    "skills/documentation-pipeline/assets/blog.css",
+    "skills/documentation-pipeline/assets/model.json",
+    "skills/documentation-pipeline/assets/page.md.tmpl",
+    "skills/documentation-pipeline/examples/field-notes.json",
+    "skills/documentation-pipeline/examples/status-flow.png",
+    "skills/documentation-pipeline/scripts/docgen.py",
+    "skills/documentation-pipeline/tests/test_docgen.py",
+    "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "templates/docs/README.md"
+  ]
+}
