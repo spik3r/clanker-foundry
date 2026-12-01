@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "55d18ffa-20c2-4772-8b86-b5e73ba616d5",
+  "runId": "d1df05a4-a31d-4905-9bc7-8346c2c7c9be",
+  "kind": "start",
+  "parents": [
+    "41c93d6c-6fac-42d8-96d4-c0e4e0e9df95"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-december-consumer-roadmap",
+    "path": "tasks/CF-december-consumer-roadmap-current-direction.md",
+    "revision": "0dd00cafb59174529edf2af8b4c80f7ec3dea34e",
+    "blob": "6a604cc13e0ae89d053d7f3b1beb3ff10a09c71f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "010a810ae7554fb856c0ab3e9976e430d466a3451d601b7df965cea57b747ce7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/foundry-consumer-roadmap-december",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/244",
+  "at": "2026-12-01T07:16:59.354Z",
+  "summary": "Clarify exact evidence support in the public homepage runner",
+  "next": "Reread native evidence and record the qualified stage checks",
+  "files": [
+    "docs/current-direction.md"
+  ]
+}

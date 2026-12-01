@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "daeb7f81-5544-42c0-8a77-d96894f2a3b0",
+  "runId": "61fa61f7-671f-4887-90a4-dab59bddc639",
+  "kind": "complete",
+  "parents": [
+    "5eab9432-3d29-45cd-8b1d-ac95dc9c2a0f"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-december-consumer-roadmap",
+    "path": "tasks/CF-december-consumer-roadmap-current-direction.md",
+    "revision": "0dd00cafb59174529edf2af8b4c80f7ec3dea34e",
+    "blob": "6a604cc13e0ae89d053d7f3b1beb3ff10a09c71f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "010a810ae7554fb856c0ab3e9976e430d466a3451d601b7df965cea57b747ce7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/foundry-consumer-roadmap-december",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/244",
+  "at": "2026-12-01T07:17:55.329Z",
+  "summary": "Final roadmap and scope record both distinguish available native evidence from unsupported exact-build checks",
+  "next": "Independent exact-head review and hosted checks",
+  "files": [
+    "docs/current-direction.md",
+    "tasks/CF-december-consumer-roadmap-current-direction.md"
+  ],
+  "validation": "scripts/validate.sh passed (optional skills-ref unavailable), git diff --check origin/main passed, inspected exact homepage main e9eead35f95487967773d2137cd3a7ab088d9f00 runner and model docs. No downstream execution.",
+  "snapshot": {
+    "docs/current-direction.md": {
+      "blob": "6c657fca7e56b0cd32c818b8da6eb3eb7bda5041",
+      "mode": "100644"
+    },
+    "tasks/CF-december-consumer-roadmap-current-direction.md": {
+      "blob": "934f99a6d4de1eb009cdbef27d578883c7fa73fa",
+      "mode": "100644"
+    }
+  }
+}
