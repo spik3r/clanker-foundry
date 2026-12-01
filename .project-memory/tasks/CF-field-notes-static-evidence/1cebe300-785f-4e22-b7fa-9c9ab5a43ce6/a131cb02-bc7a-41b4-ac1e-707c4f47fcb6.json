@@ -1,0 +1,28 @@
+{
+  "formatVersion": 2,
+  "eventId": "a131cb02-bc7a-41b4-ac1e-707c4f47fcb6",
+  "runId": "1cebe300-785f-4e22-b7fa-9c9ab5a43ce6",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-field-notes-static-evidence",
+    "path": "tasks/CF-field-notes-static-evidence-receipt.md",
+    "revision": "720d1f713ec7ecb6d9b612435406cc1add55c149",
+    "blob": "a16384cde6ae38f36b21d49b59d559771d503950",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "24330bacd29353141645f0d2c2a01d7b3c6e27a8b770c2cab04ee903a1baff7b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-static-evidence",
+  "pullRequest": null,
+  "at": "2026-12-01T13:54:16.456Z",
+  "summary": "Record the static Field Notes comparison under the reviewed claim",
+  "next": "Add the static evidence receipt and validate",
+  "files": [
+    "docs/field-notes-static-evidence.md,tasks/CF-field-notes-static-evidence-receipt.md"
+  ]
+}

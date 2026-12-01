@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "720d1f713ec7ecb6d9b612435406cc1add55c149",
+  "id": "CF-field-notes-static-evidence",
+  "path": "tasks/CF-field-notes-static-evidence-receipt.md",
+  "blob": "a16384cde6ae38f36b21d49b59d559771d503950",
+  "record": "---\nid: CF-field-notes-static-evidence\nstatus: in-progress\nowner: Byte (Field Notes evidence worker)\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Record static Field Notes export portability evidence\n\n## Implementation claim\n\nRecord the scratch comparison of the canonical three-page fictional Field Notes\nexport with a Tesserae token-only overlay. The sole implementation path is\n`docs/field-notes-static-evidence.md`, plus immutable Project Memory files.\nNo stylesheet, fixture, generator, dependency, roadmap, Tesserae repository,\nlive site, deployment, release, browser task, or runtime change is in scope.\n\n## Exit checks\n\nRecord exact input revisions, export commands, and tool versions. Show the\npristine repeat is byte-identical and the overlay preserves the Markdown,\nnon-style HTML, local navigation, caption, and exact embedded image bytes.\nRecord rejection of independent link, caption, and image mutations. Mark browser\nbehaviour, focus, contrast, narrow layouts, and print not run. This receipt\ndoes not complete the optional portability track or approve theme adoption.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-field-notes-static-evidence-receipt.md",
+        "id": "CF-field-notes-static-evidence",
+        "blob": "a16384cde6ae38f36b21d49b59d559771d503950",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
