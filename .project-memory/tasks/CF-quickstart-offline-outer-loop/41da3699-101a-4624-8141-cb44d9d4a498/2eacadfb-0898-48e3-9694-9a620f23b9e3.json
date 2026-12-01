@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "2eacadfb-0898-48e3-9694-9a620f23b9e3",
+  "runId": "41da3699-101a-4624-8141-cb44d9d4a498",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-offline-outer-loop",
+    "path": "tasks/CF-quickstart-offline-outer-loop-runner.md",
+    "revision": "d67987600f06ac6206fb63f035480223dd092b4a",
+    "blob": "07c08940bcb9668ac6874130a49b8b01607a003d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8c6a929dfa98a56dec3564b8b7b71a76d54448081302beeca3ea8fcd84dc0158"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-offline-outer-loop",
+  "pullRequest": null,
+  "at": "2026-12-01T17:20:03.274Z",
+  "summary": "Move the fictional Quickstart behaviour checks into one explicit offline runner.",
+  "next": "Implement the two-path scope and verify exact toolchain controls.",
+  "files": [
+    "examples/quickstart-behaviour/README.md",
+    "examples/quickstart-behaviour/run-offline.sh"
+  ]
+}

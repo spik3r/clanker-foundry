@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "61de942c-22fc-4d45-9c7d-19a8f2819040",
+  "runId": "ab8979a7-f84b-4968-9da2-434a56ad487b",
+  "kind": "start",
+  "parents": [
+    "d0f7958e-d1dc-4c1a-9825-089c3ff0b09f"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-offline-outer-loop",
+    "path": "tasks/CF-quickstart-offline-outer-loop-runner.md",
+    "revision": "d67987600f06ac6206fb63f035480223dd092b4a",
+    "blob": "07c08940bcb9668ac6874130a49b8b01607a003d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8c6a929dfa98a56dec3564b8b7b71a76d54448081302beeca3ea8fcd84dc0158"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-offline-outer-loop",
+  "pullRequest": null,
+  "at": "2026-12-01T17:37:39.119Z",
+  "summary": "Apply independent review: build only from committed pinned source materialized in runner-owned scratch.",
+  "next": "Replay exact runtimes, verify hidden worktree edits are never executed, and update the open PR.",
+  "files": [
+    "tasks/CF-quickstart-offline-outer-loop-runner.md",
+    "examples/quickstart-behaviour/README.md",
+    "examples/quickstart-behaviour/run-offline.sh"
+  ]
+}
