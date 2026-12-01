@@ -1,6 +1,6 @@
 ---
 id: CF-documentation-pipeline
-status: in-progress
+status: completed
 owner: Codex
 repositories: [spik3r/clanker-foundry]
 ---
@@ -25,3 +25,12 @@ canonical task, then mark the bounded implementation completed. Add one chooser
 item in quickstart.md linking the existing Field Notes example. Keep the
 original claim and every historical source and event. No renderer, workflow,
 publishing, or release changes.
+
+## Integration closeout
+
+[PR #241](https://github.com/spik3r/clanker-foundry/pull/241) merged as
+`4abeddd84a3727aa1ea6c5a2875606c38d69b035`. The
+[hosted export job](https://github.com/spik3r/clanker-foundry/actions/runs/46565954311/job/142364811582)
+passed all eight tests at the reviewed head, including HTML and Word structure
+and PDF export. The bounded implementation is complete. This closeout does not
+publish generated documentation.

@@ -24,6 +24,7 @@ scenarios separate so they can catch a wrong rule as well as wrong code.
 - A finite workflow in Go: [use the lifecycle generator](modeling/lifecycle/README.md).
 - A read-only record browser for a Go terminal app: [use the TUI generator](modeling/tui/README.md).
 - Word, Markdown and PDF from reviewed report facts: [use the security report model](modeling/diagram/SECURITY-REPORT.md).
+- Operational documentation in Markdown, blog HTML, Word and PDF: [try the Field Notes example](skills/documentation-pipeline/README.md#try-the-example).
 
 See the [modeling index](modeling/README.md) for supported outputs and limits.
 [Review HTML](#1-try-a-review-before-changing-your-project) presents the model

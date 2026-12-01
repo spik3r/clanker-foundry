@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "36fa81b7-afb1-4775-b505-d65b151e5110",
+  "runId": "77421747-1b64-4121-828b-9caf62154ed1",
+  "kind": "start",
+  "parents": [
+    "76db60d6-c55d-4240-b57a-67d350245a3f"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-pipeline",
+    "path": "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "revision": "d767960ad9a8cfdab4c1ea34171273e7d95c9d13",
+    "blob": "d829c836a05754d0552ee7eaaef3a8ca06be1dab",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "532911da3252fd9c38bf375cc750bb938635dfa3ebbaf1c2c19b7f131383c261"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/foundry-docs-close-and-discover",
+  "pullRequest": null,
+  "at": "2026-12-01T05:30:05.980Z",
+  "summary": "Close the verified documentation pipeline implementation and link its existing example from Quickstart",
+  "next": "Record the verified receipt and check the Quickstart entry point",
+  "files": [
+    "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "quickstart.md"
+  ]
+}
