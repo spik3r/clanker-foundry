@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "2d9459b9-1064-45d6-9502-b887994319b5",
+  "runId": "d1df05a4-a31d-4905-9bc7-8346c2c7c9be",
+  "kind": "complete",
+  "parents": [
+    "55d18ffa-20c2-4772-8b86-b5e73ba616d5"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-december-consumer-roadmap",
+    "path": "tasks/CF-december-consumer-roadmap-current-direction.md",
+    "revision": "0dd00cafb59174529edf2af8b4c80f7ec3dea34e",
+    "blob": "6a604cc13e0ae89d053d7f3b1beb3ff10a09c71f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "010a810ae7554fb856c0ab3e9976e430d466a3451d601b7df965cea57b747ce7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/foundry-consumer-roadmap-december",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/244",
+  "at": "2026-12-01T07:17:01.476Z",
+  "summary": "Qualified the real homepage runner packet and separated reference receipt pattern from present build binding",
+  "next": "Independent exact-head review and hosted checks",
+  "files": [
+    "docs/current-direction.md"
+  ],
+  "validation": "scripts/validate.sh passed; git diff --check origin/main passed. Reviewed spik3r/website main e9eead35f95487967773d2137cd3a7ab088d9f00 model guide and review-homepage.mjs; it labels commits and hashes model and suite bytes but does not emit a build manifest. Browser not run for this docs review.",
+  "snapshot": {
+    "docs/current-direction.md": {
+      "blob": "829e5f4a463a1b74862b9e749e293a4808c54131",
+      "mode": "100644"
+    }
+  }
+}
