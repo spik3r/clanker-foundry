@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "f3afef54-d9d3-4d1e-b9ee-301c054d222b",
+  "runId": "1cebe300-785f-4e22-b7fa-9c9ab5a43ce6",
+  "kind": "complete",
+  "parents": [
+    "a131cb02-bc7a-41b4-ac1e-707c4f47fcb6"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-field-notes-static-evidence",
+    "path": "tasks/CF-field-notes-static-evidence-receipt.md",
+    "revision": "720d1f713ec7ecb6d9b612435406cc1add55c149",
+    "blob": "a16384cde6ae38f36b21d49b59d559771d503950",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "24330bacd29353141645f0d2c2a01d7b3c6e27a8b770c2cab04ee903a1baff7b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-static-evidence",
+  "pullRequest": null,
+  "at": "2026-12-01T13:55:19.892Z",
+  "summary": "Recorded the canonical three-page static comparison and limits",
+  "next": "Review the docs-only PR",
+  "files": [
+    "docs/field-notes-static-evidence.md,tasks/CF-field-notes-static-evidence-receipt.md"
+  ],
+  "validation": "scripts/validate.sh and project-memory unit/workflow tests passed; static comparison rejected link, caption and image mutations; browser/print not run",
+  "snapshot": {
+    "docs/field-notes-static-evidence.md,tasks/CF-field-notes-static-evidence-receipt.md": {
+      "blob": null,
+      "mode": null
+    }
+  }
+}
