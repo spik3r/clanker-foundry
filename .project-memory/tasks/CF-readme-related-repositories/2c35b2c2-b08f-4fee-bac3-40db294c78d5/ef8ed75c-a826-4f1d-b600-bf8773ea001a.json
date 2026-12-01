@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "ef8ed75c-a826-4f1d-b600-bf8773ea001a",
+  "runId": "2c35b2c2-b08f-4fee-bac3-40db294c78d5",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-readme-related-repositories",
+    "path": "tasks/CF-readme-related-repositories-integration-index.md",
+    "revision": "8b7b1d6c3e2470e160f49415c8e62ca701e48edc",
+    "blob": "6d0a06804a20b09b6c27c4d0654f540bb8d68bb8",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "b102bdc006629ab98cb8959b43d335f6127d17ccc3ceb8c9c28944e77c985bfa"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/foundry-related-repositories",
+  "pullRequest": null,
+  "at": "2026-12-01T05:53:57.137Z",
+  "summary": "Document selected external integrations and downstream consumer projects in the README",
+  "next": "Verify canonical URLs and feature boundaries, then validate README links",
+  "files": [
+    "tasks/CF-readme-related-repositories-integration-index.md",
+    "README.md"
+  ]
+}

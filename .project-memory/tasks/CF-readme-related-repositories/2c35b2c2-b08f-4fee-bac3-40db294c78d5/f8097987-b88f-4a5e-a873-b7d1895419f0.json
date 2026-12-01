@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "f8097987-b88f-4a5e-a873-b7d1895419f0",
+  "runId": "2c35b2c2-b08f-4fee-bac3-40db294c78d5",
+  "kind": "complete",
+  "parents": [
+    "ef8ed75c-a826-4f1d-b600-bf8773ea001a"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-readme-related-repositories",
+    "path": "tasks/CF-readme-related-repositories-integration-index.md",
+    "revision": "8b7b1d6c3e2470e160f49415c8e62ca701e48edc",
+    "blob": "6d0a06804a20b09b6c27c4d0654f540bb8d68bb8",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "b102bdc006629ab98cb8959b43d335f6127d17ccc3ceb8c9c28944e77c985bfa"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/foundry-related-repositories",
+  "pullRequest": null,
+  "at": "2026-12-01T05:54:38.664Z",
+  "summary": "Added a README index that separates optional Foundry integrations from two downstream examples",
+  "next": "Normal PR review and hosted validation",
+  "files": [
+    "tasks/CF-readme-related-repositories-integration-index.md",
+    "README.md"
+  ],
+  "validation": "git diff --check and scripts/validate.sh passed (optional skills-ref unavailable). Authenticated GitHub repository metadata confirmed all eight links are public and canonical. Cross-checked exact renderer docs and manifests, embedded styling, optional BPMN checker, and both consumer pilot records.",
+  "snapshot": {
+    "tasks/CF-readme-related-repositories-integration-index.md": {
+      "blob": "95296dced567b2139a3df78c99e339c26e1bbbac",
+      "mode": "100644"
+    },
+    "README.md": {
+      "blob": "ffecf82e12111a54980662725424c60771579c65",
+      "mode": "100644"
+    }
+  }
+}
