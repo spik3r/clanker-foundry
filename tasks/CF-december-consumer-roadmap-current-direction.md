@@ -1,6 +1,6 @@
 ---
 id: CF-december-consumer-roadmap
-status: in-progress
+status: completed
 owner: Foundry roadmap contributor
 repositories: [spik3r/clanker-foundry]
 ---

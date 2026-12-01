@@ -3,6 +3,28 @@
 The [vulnerability management and GitOps roadmap](security-gitops-pipeline-plan.md)
 proposes a separate consumer pilot and implementation backlog.
 
+## Next work, 1 December 2026
+
+Reviewed against main `21419d57323f04f64b95fb9b9ef587032cf8b1a9`.
+The [README](../README.md) now identifies the public consumer examples and
+optional integrations. The [Quickstart](../quickstart.md) includes the
+lifecycle review and the general documentation example. These are entry points:
+a bundled replay or an export that builds does not show that another operator
+can make and review a real change.
+
+| Order | Bounded next task | Acceptance and stop rule |
+| --- | --- | --- |
+| 1 | Reproduce the public homepage Blog-link check from a clean, pinned checkout using the existing consumer runner. Record the exact consumer and Foundry revisions, toolchain, model, separately reviewed BDD fixture and tested build. | An operator who did not write the adapter can run the documented path. The correct build passes; a local-only hidden-link or wrong-destination change fails the pertinent scenario even when output drift checks pass. A missing browser leaves that case not run. Record the command, elapsed setup time and any manual intervention. If a required pin or prerequisite cannot be established, record the gap instead of choosing a different fixture. |
+| 2 | After step 1, rehearse one owner-approved, unmet homepage requirement that fits the existing model. Keep the model as the one source for generated content and freeze the expected behaviour separately before editing it. | Run the old and new builds against the reviewed expectations, with the existing consumer checks and the [receipt identity check](consumer-pipeline-gates.md#reject-a-passing-receipt-from-the-wrong-build). Confirm that a receipt from the other build is refused and that the offline review names the divergent case. Record model, adapter and test edits separately. If the need does not fit or the owner has not picked one, stop at the baseline; do not add a profile or runner to make the trial pass. |
+| Parallel, optional | Compare the [Field Notes HTML](../skills/documentation-pipeline/README.md) with a scratch version using pinned Tesserae tokens or scoped prose CSS. | Compare the same fictional pages for offline rendering, local links, visible focus, narrow code/tables and print. Keep captions, structure and navigation intact; distinguish checks in a browser from structural tests. Keep Markdown, Word and PDF conversion unchanged. Do not adopt the stylesheet or change either repository's rendering contract without separate review. |
+
+For steps 1 and 2, compare observed setup and review effort with the ordinary
+consumer workflow before extending the approach. Keep pass, diverged, stale and
+not-run outcomes distinct. Preserve the current implementation and activation
+holds. This road map reserves no downstream task and does not authorise a site
+release, a toolchain migration or a change of task ownership. Canonical records
+govern any work claimed after this plan merges.
+
 ## Consumer update, 28 November 2026
 
 The [personal homepage and blog case study](https://blog.kaitait.com/dev/thoughts/2026/11/28/i-only-wanted-to-add-a-link.html)

@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "0dd00cafb59174529edf2af8b4c80f7ec3dea34e",
+  "id": "CF-december-consumer-roadmap",
+  "path": "tasks/CF-december-consumer-roadmap-current-direction.md",
+  "blob": "6a604cc13e0ae89d053d7f3b1beb3ff10a09c71f",
+  "record": "---\nid: CF-december-consumer-roadmap\nstatus: in-progress\nowner: Foundry roadmap contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Order the next Foundry consumer checks\n\n## Implementation claim\n\nWrite a dated road map update in docs/current-direction.md, scoped to small\nproposed consumer and presentation checks. Check the current default branch,\nthe open pull request inventory and relevant task records. Use one reviewed\nmodel and separately authored expectations; distinguish saved examples from\nrepeatable consumer evidence. Preserve dated decisions, existing ownership and\nrollout holds. This claim allows only the road map, this task record and new\nimmutable Project Memory files. It does not authorise downstream changes,\nruntime activation, public site deployment or work on any held task.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-december-consumer-roadmap-current-direction.md",
+        "id": "CF-december-consumer-roadmap",
+        "blob": "6a604cc13e0ae89d053d7f3b1beb3ff10a09c71f",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "41c93d6c-6fac-42d8-96d4-c0e4e0e9df95",
+  "runId": "e212d79e-ee38-4cd6-9798-a78d038ff936",
+  "kind": "complete",
+  "parents": [
+    "0c688891-2843-4514-937e-a2bbbcff85cd"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-december-consumer-roadmap",
+    "path": "tasks/CF-december-consumer-roadmap-current-direction.md",
+    "revision": "0dd00cafb59174529edf2af8b4c80f7ec3dea34e",
+    "blob": "6a604cc13e0ae89d053d7f3b1beb3ff10a09c71f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "010a810ae7554fb856c0ab3e9976e430d466a3451d601b7df965cea57b747ce7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/foundry-consumer-roadmap-december",
+  "pullRequest": null,
+  "at": "2026-12-01T07:13:18.699Z",
+  "summary": "Added a dated sequence for a clean consumer baseline, requirement change and an optional styling comparison",
+  "next": "Independent review and hosted checks",
+  "files": [
+    "docs/current-direction.md",
+    "tasks/CF-december-consumer-roadmap-current-direction.md"
+  ],
+  "validation": "git diff --check origin/main and scripts/validate.sh passed. Read exact main documents, relevant ownership records and open PR inventory. No consumer replay, rendering trial or runtime check performed; this is a plan.",
+  "snapshot": {
+    "docs/current-direction.md": {
+      "blob": "e625e23bcb91b940c5b523209cc6f9b70e8e59e7",
+      "mode": "100644"
+    },
+    "tasks/CF-december-consumer-roadmap-current-direction.md": {
+      "blob": "c470ad936633d01a85a1126648e79b24d3841eda",
+      "mode": "100644"
+    }
+  }
+}

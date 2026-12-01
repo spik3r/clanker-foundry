@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "0c688891-2843-4514-937e-a2bbbcff85cd",
+  "runId": "e212d79e-ee38-4cd6-9798-a78d038ff936",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-december-consumer-roadmap",
+    "path": "tasks/CF-december-consumer-roadmap-current-direction.md",
+    "revision": "0dd00cafb59174529edf2af8b4c80f7ec3dea34e",
+    "blob": "6a604cc13e0ae89d053d7f3b1beb3ff10a09c71f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "010a810ae7554fb856c0ab3e9976e430d466a3451d601b7df965cea57b747ce7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/foundry-consumer-roadmap-december",
+  "pullRequest": null,
+  "at": "2026-12-01T07:12:42.840Z",
+  "summary": "Order the next verifiable consumer and presentation checks",
+  "next": "Edit the current direction, then validate the public-safe roadmap",
+  "files": [
+    "docs/current-direction.md",
+    "tasks/CF-december-consumer-roadmap-current-direction.md"
+  ]
+}
