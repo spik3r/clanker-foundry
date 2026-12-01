@@ -11,6 +11,11 @@ placeholder, then remove optional sections that do not apply.
 | [Troubleshooting](troubleshooting.md) | Recover from a specific symptom |
 | [Release note](release-note.md) | Know what changed and whether they need to act |
 
+For an operational reference that readers use repeatedly, copy the
+[reference model](../../skills/documentation-pipeline/assets/model.json).
+The [documentation pipeline](../../skills/documentation-pipeline/README.md)
+renders it as Markdown, blog HTML, Word or PDF.
+
 For a new repository, begin with the
 [project README starter](../project/project-readme.md) and add only the blocks
 you need. Keep requirements in the requirements document, design choices in an

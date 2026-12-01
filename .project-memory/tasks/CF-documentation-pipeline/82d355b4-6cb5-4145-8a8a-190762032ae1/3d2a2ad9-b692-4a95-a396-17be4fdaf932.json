@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "3d2a2ad9-b692-4a95-a396-17be4fdaf932",
+  "runId": "82d355b4-6cb5-4145-8a8a-190762032ae1",
+  "kind": "start",
+  "parents": [
+    "2e9322c0-ae2f-4c6c-9edc-d64b3dc9524f"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-pipeline",
+    "path": "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "revision": "15b57dd80a87bd514bb46d1bdb0ec955ddff6ede",
+    "blob": "9f49a42a671d246e7f80333bf6264a9abd4b862e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e4bab40a754e80913684d5cc9360dd0fd78bc0f8eea67fb751ffdce06ccf44af"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/documentation-pipeline",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/241",
+  "at": "2026-12-01T02:59:45.225Z",
+  "summary": "Restore the validation contract and verify documentation exports with pinned tools in a separate job",
+  "next": "Exercise both native formats and missing-tool failure before review",
+  "files": [
+    ".github/workflows/validate.yml"
+  ]
+}

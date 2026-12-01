@@ -22,6 +22,7 @@ on modes, behaviour, output, and example invocations.
 | [`project-memory`](../skills/project-memory/README.md) | Record immutable v2 task/run history and verify fresh committed-change evidence | Records local implementation evidence; keeps ownership in canonical task records |
 | [`model-driven-design`](../skills/model-driven-design/README.md) | Turn an idea into a strict model proposal and independent acceptance handoff | Clarifies by default; authorized drafts and review preparation only |
 | [`braindump-distiller`](../skills/braindump-distiller/README.md) | Turn unstructured ideas into a phased plan or interactive checklist | Read-only unless asked to save a plan |
+| [`documentation-pipeline`](../skills/documentation-pipeline/README.md) | Generate practical documentation as Markdown, blog HTML, Word or PDF | Authors and validates a model for one audience |
 | [`knowledge-note`](../skills/knowledge-note/README.md) | Create or update connected notes in a knowledge base or vault | Edits only the named vault |
 | [`orchestrator`](../skills/orchestrator/README.md) | Coordinate scoped subagents, current plans, ownership, and independent review | Delegates only when the task benefits from orchestration |
 | [`ui-verification`](../skills/ui-verification/README.md) | Verify visible browser behaviour and relevant repeated or interrupted flows | Verifies within the approved environment; reports browser checks separately from fallbacks |

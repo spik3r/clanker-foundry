@@ -64,3 +64,35 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y shellcheck
       - name: Check scripts
         run: shellcheck scripts/*.sh global-agents/*.sh tests/*.sh
+
+  documentation-exports:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install verified export tools
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 --output pandoc.tar.gz https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz
+          curl --fail --silent --show-error --location --retry 3 --output typst.tar.xz https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz
+          echo 'c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8  pandoc.tar.gz' | sha256sum --check
+          echo 'a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c  typst.tar.xz' | sha256sum --check
+          mkdir doc-tools
+          tar -xzf pandoc.tar.gz --strip-components=2 -C doc-tools pandoc-3.14/bin/pandoc
+          tar -xJf typst.tar.xz --strip-components=1 -C doc-tools typst-x86_64-unknown-linux-musl/typst
+          echo "$RUNNER_TEMP/doc-tools" >> "$GITHUB_PATH"
+      - name: Require native HTML, Word and PDF integration tests
+        run: |
+          pandoc --version
+          typst --version
+          python3 -B - <<'PY'
+          import sys
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("skills/documentation-pipeline/tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          sys.exit(not (result.testsRun and result.wasSuccessful() and not result.skipped))
+          PY

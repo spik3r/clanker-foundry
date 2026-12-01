@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "15b57dd80a87bd514bb46d1bdb0ec955ddff6ede",
+  "id": "CF-documentation-pipeline",
+  "path": "tasks/CF-documentation-pipeline-model-and-templates.md",
+  "blob": "9f49a42a671d246e7f80333bf6264a9abd4b862e",
+  "record": "---\nid: CF-documentation-pipeline\nstatus: in-progress\nowner: Codex\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Generate practical documentation from a model\n\n## Implementation claim\n\nBuild a documentation authoring skill and local renderer for one audience at a\ntime. Provide reusable model and publication templates, a fictional reference\nwith linked child pages, and an editorial review procedure. Render Markdown\nfor repositories and Confluence handoff, HTML for a blog, editable Word and\nPDF. Keep the source and example public-safe. Scope the change to the new\nskill, the documentation template index, the skill catalog, the pack validation\nworkflow and this task. Verify model errors, cross-page navigation, media and\nall output formats locally. Publishing is outside this claim.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-documentation-pipeline-model-and-templates.md",
+        "id": "CF-documentation-pipeline",
+        "blob": "9f49a42a671d246e7f80333bf6264a9abd4b862e",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

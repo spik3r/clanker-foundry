@@ -1,0 +1,133 @@
+{
+  "profileVersion": "documentation/v1",
+  "audience": "Field coordinators who send the weekly trail status update",
+  "readerTasks": [
+    "Choose the status for each trail based on a verified observation.",
+    "Look up the status visitors currently see.",
+    "Send the weekly update and check that it is visible on the public map."
+  ],
+  "pages": [
+    {
+      "id": "trail-status",
+      "title": "Weekly trail status",
+      "summary": "Use Field Notes to record trail conditions and share the latest verified status with visitors.",
+      "sections": [
+        {
+          "heading": "Which status do I choose?",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": ["Status", "When to use it"],
+              "rows": [
+                ["Open", "The trail is passable with no reported access restrictions."],
+                ["Restricted", "The trail is partly passable and the update names the affected segment."],
+                ["Closed", "The trail is unsafe or access is prohibited."],
+                ["Unknown", "There is no current observation for the trail."]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Where do I check the published status?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Open a trail on the public map. The trail details show its published status and update time."
+            }
+          ]
+        },
+        {
+          "heading": "What do I record for each trail?",
+          "blocks": [
+            {
+              "type": "bullets",
+              "items": [
+                "Trail name and status.",
+                "Date of the field observation.",
+                "Affected segment and the reason for any restriction or closure."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "send-update",
+      "parent": "trail-status",
+      "title": "Send the weekly trail update",
+      "summary": "Publish the verified observations for this week and check what visitors see.",
+      "sections": [
+        {
+          "heading": "What do I need before I start?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Have the latest field observations and access to the Field Notes workspace."
+            }
+          ]
+        },
+        {
+          "heading": "How do I publish this week’s update?",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Open This week in Field Notes.",
+                "Set the status and observation date for each trail.",
+                "Select Preview and check each restriction against the field observation.",
+                "Select Publish."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "How do I check that the update is live?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Open an affected trail on the public map. Its status and update time match the published update in Field Notes."
+            }
+          ]
+        },
+        {
+          "heading": "What if the map still shows the old status?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Refresh the map. If it still shows the old status, give the trail name and the time you published the update to the duty coordinator."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-status-reaches-the-map",
+      "parent": "trail-status",
+      "title": "How trail status reaches the map",
+      "summary": "The public map reads published updates from Field Notes. Field observations and drafts stay in the workspace.",
+      "sections": [
+        {
+          "heading": "How does an observation reach the public map?",
+          "blocks": [
+            {
+              "type": "figure",
+              "kind": "diagram",
+              "path": "status-flow.png",
+              "alt": "Field Notes collects field observations and sends a published update to the public map.",
+              "caption": "Trail status moves from the field observation to the public map after publication."
+            }
+          ]
+        },
+        {
+          "heading": "Why do drafts stay in Field Notes?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Keeping drafts in the workspace lets coordinators correct a restriction in Preview before visitors see it."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

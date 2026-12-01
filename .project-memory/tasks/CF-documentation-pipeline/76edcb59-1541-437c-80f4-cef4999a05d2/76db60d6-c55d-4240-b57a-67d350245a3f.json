@@ -1,0 +1,97 @@
+{
+  "formatVersion": 2,
+  "eventId": "76db60d6-c55d-4240-b57a-67d350245a3f",
+  "runId": "76edcb59-1541-437c-80f4-cef4999a05d2",
+  "kind": "complete",
+  "parents": [
+    "0c3e28cb-2532-4a3a-845b-8b90505ffc80"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-pipeline",
+    "path": "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "revision": "15b57dd80a87bd514bb46d1bdb0ec955ddff6ede",
+    "blob": "9f49a42a671d246e7f80333bf6264a9abd4b862e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e4bab40a754e80913684d5cc9360dd0fd78bc0f8eea67fb751ffdce06ccf44af"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/documentation-pipeline",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/241",
+  "at": "2026-12-01T03:02:39.252Z",
+  "summary": "Verified final complete PR scope; all inherited model, template and renderer files are byte-identical to reviewed PR head",
+  "next": "Inspect hosted jobs before any merge",
+  "files": [
+    ".github/workflows/validate.yml",
+    "docs/skills.md",
+    "skills/documentation-pipeline/README.md",
+    "skills/documentation-pipeline/SKILL.md",
+    "skills/documentation-pipeline/assets/blog.css",
+    "skills/documentation-pipeline/assets/model.json",
+    "skills/documentation-pipeline/assets/page.md.tmpl",
+    "skills/documentation-pipeline/examples/field-notes.json",
+    "skills/documentation-pipeline/examples/status-flow.png",
+    "skills/documentation-pipeline/scripts/docgen.py",
+    "skills/documentation-pipeline/tests/test_docgen.py",
+    "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "templates/docs/README.md"
+  ],
+  "validation": "All eight native format and model tests passed without skips with Pandoc 3.14 and Typst 0.15.1; pack validator and receipt binding tests passed, and final scope outside workflow and lifecycle history is unchanged against the original PR head.",
+  "snapshot": {
+    ".github/workflows/validate.yml": {
+      "blob": "856f0e676f7bbe0feddf73b1c403957d69968638",
+      "mode": "100644"
+    },
+    "docs/skills.md": {
+      "blob": "ed6a54bda5ac1452c6124fdd1f097c9f7c51df6e",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/README.md": {
+      "blob": "d243f7724c2192a8a08c2ac111fc91298cb1afe1",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/SKILL.md": {
+      "blob": "f38aeca562ee050e652477c9fc04d5fb25378f2b",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/assets/blog.css": {
+      "blob": "a19b1d8738d365408b0ba3d7d3d2a2022cc607cf",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/assets/model.json": {
+      "blob": "007f94429381472bb892b9ae06946b13ac96963c",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/assets/page.md.tmpl": {
+      "blob": "dbbb430fabb0936fb8a538b2ac4f967f69d7d353",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/examples/field-notes.json": {
+      "blob": "89ab1cfe7cd315d6f22c01c1623219ac12464234",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/examples/status-flow.png": {
+      "blob": "7bae7624dec76003a182bd337b765eb702b5cafc",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/scripts/docgen.py": {
+      "blob": "cedae3d2c409ab73d97660368adc26dc76b8022e",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen.py": {
+      "blob": "e783e178b865d7825d0b435f0aa5ff7bd3f0aa45",
+      "mode": "100644"
+    },
+    "tasks/CF-documentation-pipeline-model-and-templates.md": {
+      "blob": "9f49a42a671d246e7f80333bf6264a9abd4b862e",
+      "mode": "100644"
+    },
+    "templates/docs/README.md": {
+      "blob": "dbb99cae5dd6e86880e1190d8f7431b3d89b2e00",
+      "mode": "100644"
+    }
+  }
+}

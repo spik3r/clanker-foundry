@@ -1,0 +1,95 @@
+{
+  "profileVersion": "documentation/v1",
+  "audience": "[Reader role responsible for the task]",
+  "readerTasks": [
+    "Look up the current [status or setting].",
+    "Choose a [status or setting] for a specific situation.",
+    "Make a [routine change] and check that it takes effect."
+  ],
+  "pages": [
+    {
+      "id": "reference",
+      "title": "[System or feature] reference",
+      "summary": "Use [system or feature] to [outcome this reader returns for].",
+      "sections": [
+        {
+          "heading": "Where do I check the current [status or setting]?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "[Screen, field or command] shows [current value and when it changes]."
+            }
+          ]
+        },
+        {
+          "heading": "Which [status or setting] do I choose?",
+          "blocks": [
+            {
+              "type": "table",
+              "columns": ["[Status or setting]", "When to use it"],
+              "rows": [
+                ["[First value]", "Use it when [first condition]."],
+                ["[Second value]", "Use it when [second condition]."]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "make-change",
+      "parent": "reference",
+      "title": "Change [status or setting]",
+      "summary": "Change [value] in [location] and confirm [observable result].",
+      "sections": [
+        {
+          "heading": "What do I need before making the change?",
+          "blocks": [
+            {
+              "type": "bullets",
+              "items": ["[Required access]", "[Input or state to check]"]
+            }
+          ]
+        },
+        {
+          "heading": "How do I change [status or setting]?",
+          "blocks": [
+            {
+              "type": "steps",
+              "items": [
+                "Open [screen, file or command].",
+                "Set [field] to [value] and apply the change."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "How do I check that the change takes effect?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "[Screen, field or command] shows [expected result]. If it shows [common failure], [recovery action]."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design-rationale",
+      "parent": "reference",
+      "title": "Why [system or feature] uses [rule or design choice]",
+      "summary": "[Rule or design choice] protects [operational property] when [condition].",
+      "sections": [
+        {
+          "heading": "What led to [rule or design choice]?",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "[Brief background, including the constraint or decision that explains the current behaviour.]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
