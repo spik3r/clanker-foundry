@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "111e019f-c45e-42ca-bf7d-406526010d59",
+  "runId": "2bf0ce5a-2f59-4c4e-af78-ae1a36425f6a",
+  "kind": "complete",
+  "parents": [
+    "fd1e3766-04ba-4292-a2e1-4c086910b743"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-field-notes-static-evidence",
+    "path": "tasks/CF-field-notes-static-evidence-receipt.md",
+    "revision": "720d1f713ec7ecb6d9b612435406cc1add55c149",
+    "blob": "a16384cde6ae38f36b21d49b59d559771d503950",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "24330bacd29353141645f0d2c2a01d7b3c6e27a8b770c2cab04ee903a1baff7b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-static-evidence",
+  "pullRequest": null,
+  "at": "2026-12-01T13:55:58.392Z",
+  "summary": "Verified exact receipt and bootstrap claim paths with unchanged contents",
+  "next": "Review docs-only PR",
+  "files": [
+    "docs/field-notes-static-evidence.md",
+    "tasks/CF-field-notes-static-evidence-receipt.md"
+  ],
+  "validation": "scripts/validate.sh passed; 219 project-memory tests passed for this unchanged checkout content; static checks and mutations as documented",
+  "snapshot": {
+    "docs/field-notes-static-evidence.md": {
+      "blob": "0e6f3a5a56a704a1c3519b97910a299fd600fce6",
+      "mode": "100644"
+    },
+    "tasks/CF-field-notes-static-evidence-receipt.md": {
+      "blob": "a16384cde6ae38f36b21d49b59d559771d503950",
+      "mode": "100644"
+    }
+  }
+}

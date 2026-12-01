@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "fd1e3766-04ba-4292-a2e1-4c086910b743",
+  "runId": "2bf0ce5a-2f59-4c4e-af78-ae1a36425f6a",
+  "kind": "start",
+  "parents": [
+    "f3afef54-d9d3-4d1e-b9ee-301c054d222b"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-field-notes-static-evidence",
+    "path": "tasks/CF-field-notes-static-evidence-receipt.md",
+    "revision": "720d1f713ec7ecb6d9b612435406cc1add55c149",
+    "blob": "a16384cde6ae38f36b21d49b59d559771d503950",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "24330bacd29353141645f0d2c2a01d7b3c6e27a8b770c2cab04ee903a1baff7b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-static-evidence",
+  "pullRequest": null,
+  "at": "2026-12-01T13:55:56.495Z",
+  "summary": "Correct literal file arguments after committed diff validation rejected comma-joined scope",
+  "next": "Revalidate unchanged receipt and canonical task coverage",
+  "files": [
+    "docs/field-notes-static-evidence.md",
+    "tasks/CF-field-notes-static-evidence-receipt.md"
+  ]
+}
