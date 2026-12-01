@@ -145,7 +145,7 @@ exercise proves generation and drift checking, not application acceptance.
 on a scratch copy. A wrong model can generate cleanly and still fail these
 checks.
 
-For a report instead of a validator, [try the security report starter](modeling/diagram/SECURITY-REPORT.md#use-the-project-pipeline). It creates a separate project with fictional progress and finding models, then generates Word, Markdown and PDF.
+For a report instead of a validator, [try the security report starter](modeling/diagram/SECURITY-REPORT.md#use-the-project-pipeline). It creates a separate project with fictional progress and finding models, then generates Word, Markdown and PDF. Use a separate clean Foundry checkout containing the linked guide and examples with Go 1.27.4 on your PATH, rather than reusing the validator checkout and Go 1.27.3 above.
 
 **Optional:** [run the parcel rehearsal](https://github.com/spik3r/clanker-foundry/blob/d5f848b736fd616b016de79e057252bf92a2c348/modeling/lifecycle/mergerehearsal/README.md)
 from the same pinned checkout. It runs compiled Go generated from an invented

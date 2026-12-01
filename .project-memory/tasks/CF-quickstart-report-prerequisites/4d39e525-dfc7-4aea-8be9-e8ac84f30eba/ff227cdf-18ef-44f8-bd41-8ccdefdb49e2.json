@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "ff227cdf-18ef-44f8-bd41-8ccdefdb49e2",
+  "runId": "4d39e525-dfc7-4aea-8be9-e8ac84f30eba",
+  "kind": "complete",
+  "parents": [
+    "d2f2c481-5c98-4fa9-a2c6-316f5ceb3428"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-report-prerequisites",
+    "path": "tasks/CF-quickstart-report-prerequisites-separate-validator-pin.md",
+    "revision": "9960f3421d47f10a84a553afa97a249f26dd9ee0",
+    "blob": "250eaf3536842a2c20f9a0e1ff04ecd41939ec52",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "1d8a92b3857fb7986ac8546a8d6cbcb34236b537fcc3b0285fc7fd3880d53f2b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/clarify-quickstart-report-prerequisites",
+  "pullRequest": null,
+  "at": "2026-12-01T22:40:23.483Z",
+  "summary": "Recorded exact coverage for the Quickstart clarification and its claim",
+  "next": "Independent exact-head review",
+  "files": [
+    "quickstart.md",
+    "tasks/CF-quickstart-report-prerequisites-separate-validator-pin.md"
+  ],
+  "validation": "Pack validator and full whitespace check passed; linked guide requires Go 1.27.4 and validator pin lacks it; no runtime run",
+  "snapshot": {
+    "quickstart.md": {
+      "blob": "47b8c5cee242d4a56b080321ff5bf493a25fb072",
+      "mode": "100644"
+    },
+    "tasks/CF-quickstart-report-prerequisites-separate-validator-pin.md": {
+      "blob": "250eaf3536842a2c20f9a0e1ff04ecd41939ec52",
+      "mode": "100644"
+    }
+  }
+}

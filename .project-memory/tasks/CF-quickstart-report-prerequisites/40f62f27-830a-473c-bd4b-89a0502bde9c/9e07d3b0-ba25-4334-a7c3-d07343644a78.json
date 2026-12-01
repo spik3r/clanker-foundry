@@ -1,0 +1,28 @@
+{
+  "formatVersion": 2,
+  "eventId": "9e07d3b0-ba25-4334-a7c3-d07343644a78",
+  "runId": "40f62f27-830a-473c-bd4b-89a0502bde9c",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-report-prerequisites",
+    "path": "tasks/CF-quickstart-report-prerequisites-separate-validator-pin.md",
+    "revision": "9960f3421d47f10a84a553afa97a249f26dd9ee0",
+    "blob": "250eaf3536842a2c20f9a0e1ff04ecd41939ec52",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "1d8a92b3857fb7986ac8546a8d6cbcb34236b537fcc3b0285fc7fd3880d53f2b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/clarify-quickstart-report-prerequisites",
+  "pullRequest": null,
+  "at": "2026-12-01T22:39:22.653Z",
+  "summary": "Clarify the separate report starter requirements in one Quickstart sentence",
+  "next": "Verify guide, existing commands and exact prose difference",
+  "files": [
+    "quickstart.md,tasks/CF-quickstart-report-prerequisites-separate-validator-pin.md"
+  ]
+}
