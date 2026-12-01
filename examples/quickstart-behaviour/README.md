@@ -15,9 +15,12 @@ bash examples/quickstart-behaviour/run-offline.sh --foundry "$FOUNDRY" --project
 Set `PROJECT` to the absolute project path printed by step 2. The runner
 requires Foundry revision `d5f848b736fd616b016de79e057252bf92a2c348`, and
 checks the copied initial inputs before building. Use only a trusted prepared
-checkout. It runs from disposable scratch, removes its temporary files on exit,
-and does not edit the supplied checkout or project. Go toolchain selection and
-module downloads are disabled; provisioning the source and tools is separate.
+checkout with the complete pinned objects available locally. The runner
+materializes the commit in disposable scratch from those Git objects and builds
+there, never from the supplied working tree. It removes its temporary files on
+exit and does not edit the supplied checkout or project. Git transports, Go
+toolchain downloads and module downloads are disabled during replay;
+provisioning the source and tools is separate.
 If a required tool or pin is unavailable, the replay reports **NOT RUN** and
 exits nonzero instead of claiming a partial acceptance pass.
 

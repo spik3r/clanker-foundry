@@ -17,32 +17,41 @@ for tool in git python3 go node; do
 done
 export GOTOOLCHAIN=local GOWORK=off GOPROXY=off GOSUMDB=off GOFLAGS= GOENV=off
 export GIT_OPTIONAL_LOCKS=0 GIT_NO_REPLACE_OBJECTS=1 GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=
-unset NODE_OPTIONS
+export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+unset NODE_OPTIONS GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_INDEX_FILE
+unset GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_CONFIG_COUNT GIT_CONFIG_PARAMETERS
 go_version=$(go env GOVERSION 2>/dev/null) || not_run 'Cannot identify the Go toolchain.'
 [[ "$go_version" == go1.27.3 ]] || not_run "Expected go1.27.3, found $go_version."
 node_version=$(node --version 2>/dev/null) || not_run 'Cannot identify the Node runtime.'
 case "$node_version" in v24.*) ;; *) not_run "Expected Node 24, found $node_version." ;; esac
 
 readonly revision=d5f848b736fd616b016de79e057252bf92a2c348
-FOUNDRY=$(cd -- "$2" && pwd -P) || not_run 'The staged Foundry checkout directory is unavailable.'
+source=$(cd -- "$2" && pwd -P) || not_run 'The staged Foundry checkout directory is unavailable.'
 project=$(cd -- "$4" && pwd -P) || not_run 'The staged Quickstart project directory is unavailable.'
-top=$(git -C "$FOUNDRY" rev-parse --show-toplevel 2>/dev/null) ||
+top=$(git -C "$source" rev-parse --show-toplevel 2>/dev/null) ||
   not_run 'Provide the root of the staged Foundry checkout.'
-[[ "$top" == "$FOUNDRY" ]] || not_run 'Provide the root of the staged Foundry checkout.'
-head=$(git -C "$FOUNDRY" rev-parse HEAD 2>/dev/null) || not_run 'Cannot read staged Foundry HEAD.'
+[[ "$top" == "$source" ]] || not_run 'Provide the root of the staged Foundry checkout.'
+head=$(git -C "$source" rev-parse HEAD 2>/dev/null) || not_run 'Cannot read staged Foundry HEAD.'
 [[ "$head" == "$revision" ]] || not_run "Expected Foundry $revision, found $head."
-if git -C "$FOUNDRY" symbolic-ref -q HEAD >/dev/null; then
+if git -C "$source" symbolic-ref -q HEAD >/dev/null; then
   not_run 'The staged Foundry checkout must be detached.'
 fi
-checkout_status=$(git -C "$FOUNDRY" status --porcelain --untracked-files=all --ignored=matching) ||
+checkout_status=$(git -C "$source" -c core.fsmonitor=false status --porcelain --untracked-files=all --ignored=matching) ||
   not_run 'Cannot inspect the staged Foundry checkout.'
 [[ -z "$checkout_status" ]] || not_run 'The staged Foundry checkout must be clean.'
 
+objects=$(git -C "$source" rev-parse --path-format=absolute --git-path objects 2>/dev/null) ||
+  not_run 'Cannot locate the staged Git object store.'
+[[ "$objects" == /* && "$objects" != *$'\n'* && "$objects" != *$'\r'* && -d "$objects" ]] ||
+  not_run 'The staged Git object store path is unavailable.'
+
 umask 077
-work=$(mktemp -d)
-trap 'rm -rf -- "$work"' EXIT
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+work="$scratch/project"
+mkdir "$work"
 cd "$work"
-export GOCACHE="$work/go-cache"
+export GOCACHE="$scratch/go-cache"
 # Copy and validate the inputs actually consumed, without running project code.
 python3 - "$project" <<'PY_INPUT' || not_run 'Use the unchanged project from Quickstart step 2.'
 import hashlib
@@ -64,6 +73,17 @@ for name, sha in expected.items():
         raise SystemExit(1)
     Path(name).write_bytes(content)
 PY_INPUT
+
+# Materialize the pinned commit from the local Git objects, never from the
+# supplied worktree's bytes or checkout config. The alternate is read-only;
+# any unavailable object fails with Git transports disabled.
+FOUNDRY="$scratch/foundry"
+git init --quiet --template='' --object-format=sha1 "$FOUNDRY" ||
+  not_run 'Cannot initialize the isolated Foundry checkout.'
+mkdir -p "$FOUNDRY/.git/objects/info"
+printf '%s\n' "$objects" > "$FOUNDRY/.git/objects/info/alternates"
+git -C "$FOUNDRY" -c core.hooksPath=/dev/null checkout --quiet --detach "$revision" ||
+  not_run 'The pinned commit cannot be materialized from the local Git objects.'
 
 printf 'Foundry %s; Go %s; Node %s\n' "$revision" "$go_version" "$node_version"
 cli="$work/foundrygen"

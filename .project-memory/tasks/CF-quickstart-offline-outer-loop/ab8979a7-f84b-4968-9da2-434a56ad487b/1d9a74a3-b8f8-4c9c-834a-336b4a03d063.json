@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "1d9a74a3-b8f8-4c9c-834a-336b4a03d063",
+  "runId": "ab8979a7-f84b-4968-9da2-434a56ad487b",
+  "kind": "complete",
+  "parents": [
+    "61de942c-22fc-4d45-9c7d-19a8f2819040"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-offline-outer-loop",
+    "path": "tasks/CF-quickstart-offline-outer-loop-runner.md",
+    "revision": "d67987600f06ac6206fb63f035480223dd092b4a",
+    "blob": "07c08940bcb9668ac6874130a49b8b01607a003d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8c6a929dfa98a56dec3564b8b7b71a76d54448081302beeca3ea8fcd84dc0158"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-offline-outer-loop",
+  "pullRequest": null,
+  "at": "2026-12-01T17:40:51.293Z",
+  "summary": "Build the pinned generator in a fresh scratch checkout materialized from local Git objects, not the supplied worktree.",
+  "next": "Independent review of exact amended PR head and ordinary hosted gates.",
+  "files": [
+    "tasks/CF-quickstart-offline-outer-loop-runner.md",
+    "examples/quickstart-behaviour/README.md",
+    "examples/quickstart-behaviour/run-offline.sh"
+  ],
+  "validation": "Go 1.27.3 and Node 24.15.0 replay passed against exact d5f848b7 for ordinary input and disposable checkout with separately hidden assume-unchanged and skip-worktree compile-invalid files. Git status was empty for the hidden fixture; the two full replays matched selected plans, model identities, named Go failures and TypeScript 7/9, 9/9, 7/9; hidden source bytes and input hashes remained unchanged. All five toolchain, revision and input-file mismatch controls still exit 2. Bash syntax, pack validation (optional skills-ref absent), whitespace and final committed coverage checks.",
+  "snapshot": {
+    "tasks/CF-quickstart-offline-outer-loop-runner.md": {
+      "blob": "07c08940bcb9668ac6874130a49b8b01607a003d",
+      "mode": "100644"
+    },
+    "examples/quickstart-behaviour/README.md": {
+      "blob": "bd4612bfddf36573fe8f6edd2ed01353efa32930",
+      "mode": "100644"
+    },
+    "examples/quickstart-behaviour/run-offline.sh": {
+      "blob": "402ffce90e731686f3b55eeae54de4b24f6689ff",
+      "mode": "100755"
+    }
+  }
+}
