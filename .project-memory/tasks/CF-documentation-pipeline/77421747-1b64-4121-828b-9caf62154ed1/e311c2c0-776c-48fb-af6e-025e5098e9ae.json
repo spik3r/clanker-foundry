@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "e311c2c0-776c-48fb-af6e-025e5098e9ae",
+  "runId": "77421747-1b64-4121-828b-9caf62154ed1",
+  "kind": "complete",
+  "parents": [
+    "36fa81b7-afb1-4775-b505-d65b151e5110"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-pipeline",
+    "path": "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "revision": "d767960ad9a8cfdab4c1ea34171273e7d95c9d13",
+    "blob": "d829c836a05754d0552ee7eaaef3a8ca06be1dab",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "532911da3252fd9c38bf375cc750bb938635dfa3ebbaf1c2c19b7f131383c261"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/foundry-docs-close-and-discover",
+  "pullRequest": null,
+  "at": "2026-12-01T05:30:31.379Z",
+  "summary": "Closed the bounded #241 implementation with the verified merge and export receipt; linked Field Notes from Quickstart",
+  "next": "Review the exact-head PR and normal hosted checks",
+  "files": [
+    "tasks/CF-documentation-pipeline-model-and-templates.md",
+    "quickstart.md"
+  ],
+  "validation": "git diff --check and scripts/validate.sh passed (optional skills-ref unavailable). Quickstart target validated and produced three Markdown and three HTML pages plus a Word document locally. Local PDF was not run (Typst unavailable); reviewed #241 hosted export job 142364811582 passed eight tests, including PDF.",
+  "snapshot": {
+    "tasks/CF-documentation-pipeline-model-and-templates.md": {
+      "blob": "bf582defb7f65f7d729962868da15c760bdbdb00",
+      "mode": "100644"
+    },
+    "quickstart.md": {
+      "blob": "3047facdcd6dfbba703b355e3d3017f8a8bde7f2",
+      "mode": "100644"
+    }
+  }
+}
