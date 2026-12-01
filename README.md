@@ -81,6 +81,29 @@ requirements are correct or the change is approved.
 - [Generation commands](modeling/foundrygen/README.md): see how to plan, generate
   and check declared outputs with a pinned Foundry revision.
 
+## Related repositories
+
+These integrations are used by specific Foundry workflows, not by the core
+skill pack:
+
+- [Flexgo](https://github.com/spik3r/flexgo) provides the layout for the
+  [generated Go record browser](modeling/tui/README.md). The generated app
+  uses [Bubble Tea](https://github.com/charmbracelet/bubbletea) for interaction
+  and [Lip Gloss](https://github.com/charmbracelet/lipgloss) for terminal styling.
+- [Tesserae](https://github.com/spik3r/tesserae) supplies the embedded theme
+  tokens for the [offline lifecycle review](modeling/lifecycle/revisionreview/README.md).
+  The optional [dashboard export](modeling/diagram/TESSERAE.md) produces a
+  Tesserae presentation model for a separate renderer.
+- [Solid](https://github.com/solidjs/solid) is an optional target for generated
+  [dashboard and research-page components](modeling/diagram/README.md).
+  [bpmn-moddle](https://github.com/bpmn-io/bpmn-moddle) is used by the separate,
+  opt-in [BPMN import check](modeling/diagram/verify/README.md).
+
+**Downstream examples:** [Mement0rq](https://github.com/spik3r/mement0rq-website)
+uses Foundry in its article-route pilot. [Kai's homepage](https://github.com/spik3r/website)
+is a separate pilot for selected homepage content and blog navigation. These
+are consumer projects, not dependencies.
+
 ## Install agent skills
 
 The recommended install uses Git, Bash and GNU Stow. Keep the clone in a permanent

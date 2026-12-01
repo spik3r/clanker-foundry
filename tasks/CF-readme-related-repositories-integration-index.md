@@ -1,6 +1,6 @@
 ---
 id: CF-readme-related-repositories
-status: in-progress
+status: completed
 owner: Byte
 repositories: [spik3r/clanker-foundry]
 ---

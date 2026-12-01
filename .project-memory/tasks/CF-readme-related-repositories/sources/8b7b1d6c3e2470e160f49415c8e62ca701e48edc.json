@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "8b7b1d6c3e2470e160f49415c8e62ca701e48edc",
+  "id": "CF-readme-related-repositories",
+  "path": "tasks/CF-readme-related-repositories-integration-index.md",
+  "blob": "6d0a06804a20b09b6c27c4d0654f540bb8d68bb8",
+  "record": "---\nid: CF-readme-related-repositories\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Explain which repositories connect to Foundry\n\n## Implementation claim\n\nAdd a short README index linking the verified public projects used by\nFoundry's focused paths and the documented sites that consume Foundry.\nDistinguish build dependencies, vendored assets, output targets and examples\nfrom requirements for the core pack. Record completion in this task after\nchecking the public links and the claims against shipped sources. No generator,\nworkflow, dependency version or consumer repository changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-readme-related-repositories-integration-index.md",
+        "id": "CF-readme-related-repositories",
+        "blob": "6d0a06804a20b09b6c27c4d0654f540bb8d68bb8",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
