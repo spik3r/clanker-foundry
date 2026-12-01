@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "372fe6578e4fbd553a22b532d4f486641bffaf79",
+  "id": "CF-progress-markdown-tables",
+  "path": "tasks/CF-progress-markdown-tables-render-action-rows.md",
+  "blob": "f2ea9d79fe896985ef3e140a3fb2af80f90b0cd9",
+  "record": "---\nid: CF-progress-markdown-tables\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Render progress report action rows as Markdown tables\n\n## Implementation claim\n\nChange only `templates/progress-report/progress-report.md`, with additive\nProject Memory records for this task. Replace the bare pipe-separated\nplaceholder lines in Next milestones, Risks and blockers, and Decisions\nneeded with valid GitHub-flavored Markdown tables. Keep the existing\nfill-in prompts and precede each with an explicit three-column header and\nseparator. Leave unrelated template content, examples, and Word and\nGoogle Docs assets unchanged. Do not modify the generator or workflows.\n\nVerify with the existing local Markdown parser that the base emits no\ntables and the candidate emits exactly three, each under its intended\nsection and with its expected ordered header and single placeholder row.\nReview the patch to confirm no other table syntax or template content\nchanges. Do not claim native document or browser validation.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-progress-markdown-tables-render-action-rows.md",
+        "id": "CF-progress-markdown-tables",
+        "blob": "f2ea9d79fe896985ef3e140a3fb2af80f90b0cd9",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

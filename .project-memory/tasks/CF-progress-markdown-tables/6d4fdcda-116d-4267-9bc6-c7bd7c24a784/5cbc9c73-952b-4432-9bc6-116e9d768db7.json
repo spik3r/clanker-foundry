@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "5cbc9c73-952b-4432-9bc6-116e9d768db7",
+  "runId": "6d4fdcda-116d-4267-9bc6-c7bd7c24a784",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-progress-markdown-tables",
+    "path": "tasks/CF-progress-markdown-tables-render-action-rows.md",
+    "revision": "372fe6578e4fbd553a22b532d4f486641bffaf79",
+    "blob": "f2ea9d79fe896985ef3e140a3fb2af80f90b0cd9",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9cefaf2004c3570f98d1b9acddced14265036d1c1c3d4f97a332f4b9a0c4f9dc"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/progress-markdown-tables",
+  "pullRequest": null,
+  "at": "2026-12-01T18:58:06.584Z",
+  "summary": "Render existing milestone, risk and decision prompts as GitHub Markdown tables.",
+  "next": "Verify against the exact base and retain only the scoped template change.",
+  "files": [
+    "templates/progress-report/progress-report.md",
+    "tasks/CF-progress-markdown-tables-render-action-rows.md"
+  ]
+}

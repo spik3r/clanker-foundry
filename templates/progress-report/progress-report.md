@@ -15,15 +15,21 @@
 
 ## Next milestones
 
-[Milestone or deliverable] | [Owner] | [Target date]
+| Milestone or deliverable | Owner | Target date |
+| --- | --- | --- |
+| [Milestone or deliverable] | [Owner] | [Target date] |
 
 ## Risks and blockers
 
-[Risk or blocker] | [Impact and mitigation] | [Owner and review date]
+| Risk or blocker | Impact and mitigation | Owner and review date |
+| --- | --- | --- |
+| [Risk or blocker] | [Impact and mitigation] | [Owner and review date] |
 
 ## Decisions needed
 
-[Decision or approval needed] | [Decision owner] | [Needed by]
+| Decision or approval needed | Decision owner | Needed by |
+| --- | --- | --- |
+| [Decision or approval needed] | [Decision owner] | [Needed by] |
 
 ## Links and evidence
 
