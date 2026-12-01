@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "5644f784-efaa-4bd5-93fe-51600468daf7",
+  "runId": "41da3699-101a-4624-8141-cb44d9d4a498",
+  "kind": "complete",
+  "parents": [
+    "2eacadfb-0898-48e3-9694-9a620f23b9e3"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-offline-outer-loop",
+    "path": "tasks/CF-quickstart-offline-outer-loop-runner.md",
+    "revision": "d67987600f06ac6206fb63f035480223dd092b4a",
+    "blob": "07c08940bcb9668ac6874130a49b8b01607a003d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8c6a929dfa98a56dec3564b8b7b71a76d54448081302beeca3ea8fcd84dc0158"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-offline-outer-loop",
+  "pullRequest": null,
+  "at": "2026-12-01T17:24:03.497Z",
+  "summary": "Offline runner reuses byte-identical Go and TypeScript literals and refuses wrong staged inputs before execution.",
+  "next": "Independent PR review and normal hosted gates.",
+  "files": [
+    "examples/quickstart-behaviour/README.md",
+    "examples/quickstart-behaviour/run-offline.sh"
+  ],
+  "validation": "Exact d5f848b736fd616b016de79e057252bf92a2c348 with Go 1.27.3 and Node 24.15.0: create and replace plans, three drift checks, five revised Go assertions, two named behavioural failures, TypeScript 7/9, 9/9, 7/9, stable selected evidence on rerun, unchanged supplied input hashes and clean pinned checkout. Wrong Node, Go, revision, descriptor and model each rejected before generation with exit 2. Bash syntax, pack validation (optional skills-ref absent), 310 Project Memory tests, and whitespace checks passed.",
+  "snapshot": {
+    "examples/quickstart-behaviour/README.md": {
+      "blob": "3d13877f8154280317bd0b4ff71f2654b32cf250",
+      "mode": "100644"
+    },
+    "examples/quickstart-behaviour/run-offline.sh": {
+      "blob": "9035aaeb8899d869e230dc247d573209fcf994d8",
+      "mode": "100755"
+    }
+  }
+}

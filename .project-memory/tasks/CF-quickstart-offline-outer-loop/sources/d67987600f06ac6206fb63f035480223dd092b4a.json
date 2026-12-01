@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d67987600f06ac6206fb63f035480223dd092b4a",
+  "id": "CF-quickstart-offline-outer-loop",
+  "path": "tasks/CF-quickstart-offline-outer-loop-runner.md",
+  "blob": "07c08940bcb9668ac6874130a49b8b01607a003d",
+  "record": "---\nid: CF-quickstart-offline-outer-loop\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Replay the Quickstart validator's existing independent checks offline\n\n## Implementation claim\n\nAdd an opt-in executable runner at `examples/quickstart-behaviour/run-offline.sh`\nand update `examples/quickstart-behaviour/README.md` to invoke it. Move the\nexisting fictional Go and TypeScript literal acceptance inputs and model-change\nsteps into the runner, preserving their meaning and avoiding duplicate copies.\nLeave the Quickstart's initial project walkthrough and model unchanged.\n\nRequire an already available, detached, clean Foundry checkout at\n`d5f848b736fd616b016de79e057252bf92a2c348`, Go 1.27.3, Node 24,\nand the existing fictional initial input. Refuse missing or mismatched\nprerequisites before executing generated code. Build only from the pinned local\nsource; run generation, drift checks and acceptance in disposable scratch with no\nfetch, install, credential, network requirement or edits to the supplied\ncheckout and inputs.\n\nThe unchanged old model and deliberately wrong revised model must each generate\nand pass drift checking, but fail the designated frozen behavioural expectations.\nThe correct model change must pass the existing Go and TypeScript checks.\nReport incomplete coverage honestly if a toolchain is unavailable; in particular,\nanother Node major is not a canonical TypeScript pass.\n\nNo generator, model profile, default Quickstart, hosted workflow, consumer site,\nbrowser, deployment, or runtime activation change. This is a fictional CLI\nexercise, not a product or human acceptance result.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-offline-outer-loop-runner.md",
+        "id": "CF-quickstart-offline-outer-loop",
+        "blob": "07c08940bcb9668ac6874130a49b8b01607a003d",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
