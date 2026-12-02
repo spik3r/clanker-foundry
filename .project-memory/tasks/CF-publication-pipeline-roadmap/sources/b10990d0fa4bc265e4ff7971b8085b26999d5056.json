@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "b10990d0fa4bc265e4ff7971b8085b26999d5056",
+  "id": "CF-publication-pipeline-roadmap",
+  "path": "tasks/CF-publication-pipeline-roadmap-consumer-sequence.md",
+  "blob": "7376612c498ddb17cc83b860ed753316621669b4",
+  "record": "---\nid: CF-publication-pipeline-roadmap\nstatus: in-progress\nowner: Foundry roadmap contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Plan a bounded publication pipeline across existing consumers\n\n## Implementation claim\n\nWrite docs/publication-pipeline-roadmap.md only,\nwith this task record and new immutable Project Memory files. Ground it in\nexisting website and blog checks, documentation and report exports, Tesserae\npresentation, and Flexgo terminal layout. Identify model ownership, pinned\nhandoffs, output ownership, independent acceptance and stop rules. Keep\nprevious evidence and decisions, active claims, production sites, renderers,\ntoolchain pins and runtime rollout unchanged. This plan grants no downstream\nclaim or permission to deploy.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-publication-pipeline-roadmap-consumer-sequence.md",
+        "id": "CF-publication-pipeline-roadmap",
+        "blob": "7376612c498ddb17cc83b860ed753316621669b4",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
