@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "9ea09b14-e0c8-45b5-9e77-9891de770f05",
+  "runId": "1236181a-4b37-4665-94a3-fe07c5c58a10",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-field-notes-quickstart",
+    "path": "tasks/CF-field-notes-quickstart-entrypoints.md",
+    "revision": "1ce8f39ef5bf021e3434b89947b075906b609158",
+    "blob": "f7aae1b3210f461f36fdd3736b43b23e0118eb0c",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "b6ed9063f72b16bab70e02dcdde9e8693a2b9cbc82146fce5287f1038f113dcc"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-quickstart-paths",
+  "pullRequest": null,
+  "at": "2026-12-02T17:37:32.533Z",
+  "summary": "Document verified Field Notes entry paths and HTML-only diagram preview",
+  "next": "Execute the exact example, inspect export and validate docs",
+  "files": [
+    "tasks/CF-field-notes-quickstart-entrypoints.md",
+    "skills/documentation-pipeline/README.md"
+  ]
+}
