@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "58dd255c44936055f48b09e4d9c44375fe4d6e26",
+  "id": "CF-doc-html-diagram-downloads",
+  "path": "tasks/CF-doc-html-diagram-downloads-offline-publication.md",
+  "blob": "d0b0984b5ae40840da58d71c187f97fa47ee2917",
+  "record": "---\nid: CF-doc-html-diagram-downloads\nstatus: in-progress\nowner: Foundry documentation contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Offer full-size diagrams in offline HTML\n\n## Implementation claim\n\nChange only skills/documentation-pipeline/scripts/docgen.py,\nskills/documentation-pipeline/tests/test_docgen.py and\nskills/documentation-pipeline/README.md, this claim and fresh Project Memory evidence.\nAdd a default-off HTML export option for native downloads of validated original\ndiagram bytes. Preserve preview, caption and navigation. Hide only the new links\nin browser print. Use the existing diagram kind, no model or other format change.\nRequire offline keyboard/download and exact image checks, record added size and\nbrowser limits. Do not edit site, Tesserae, book exporters or publication settings.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-doc-html-diagram-downloads-offline-publication.md",
+        "id": "CF-doc-html-diagram-downloads",
+        "blob": "d0b0984b5ae40840da58d71c187f97fa47ee2917",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

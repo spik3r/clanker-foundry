@@ -35,6 +35,15 @@ markdown, html, docx, and pdf. Choose a new output directory for each build.
 The renderer validates the full model and prepares the selected exports before
 making the directory available. It does not publish to a destination.
 
+For a diagram that is hard to read on a phone, include HTML and add
+`--html-diagram-downloads` to the build. Each diagram gets a link to its original
+PNG or JPEG. The page works offline and keeps its existing preview, description
+and caption. Links are hidden in browser print. Charts, images, default output
+and the Markdown, Word and PDF export paths are unchanged. Each download link
+adds a second base64 copy of the image (about one third larger than the binary
+file); leave the option off if page size matters more. Check downloads in the
+browser and hosting setup your readers use.
+
 Confluence's editor supports Markdown shortcuts. The paste and import options
 depend on the editor and site, so check the links, tables and figures in the
 published page preview. [Confluence Cloud Markdown shortcuts](https://support.atlassian.com/confluence-cloud/docs/available-markdown-commands/)

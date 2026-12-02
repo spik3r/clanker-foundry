@@ -1,3 +1,4 @@
+from base64 import b64decode
 import copy
 from html.parser import HTMLParser
 import json
@@ -187,6 +188,67 @@ class DocgenTests(unittest.TestCase):
                        for link in document.iter(f"{{{WORD}}}hyperlink")} - {None}
             self.assertEqual({bookmarks[anchor] for anchor in anchors},
                              {"Send the weekly trail update", "How trail status reaches the map"})
+
+    def test_diagram_download_option_requires_html(self):
+        result = subprocess.run(
+            [sys.executable, "-B", str(SKILL / "scripts" / "docgen.py"), "build",
+             str(EXAMPLE), "--out", str(self.output), "--format", "markdown",
+             "--html-diagram-downloads"],
+            capture_output=True, text=True, env={"PATH": ""}, check=False,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("requires HTML output", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    @unittest.skipUnless(shutil.which("pandoc"), "Pandoc is required for HTML export")
+    def test_opt_in_downloads_preserve_original_diagram_bytes(self):
+        original = (self.directory / "status-flow.png").read_bytes()
+        second = b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII="
+        )
+        nested = self.directory / "other"
+        nested.mkdir()
+        (nested / "status-flow.png").write_bytes(second)
+        blocks = self.model["pages"][2]["sections"][0]["blocks"]
+        diagram = blocks[0]
+        blocks += [
+            {**diagram, "alt": "Other [diagram] <literal>", "path": "other/status-flow.png"},
+            {**diagram, "kind": "chart"},
+            {**diagram, "kind": "image"},
+            {**diagram, "alt": "Repeated diagram"},
+        ]
+        data = self.load()
+        plain = self.directory / "plain"
+        docgen.build(data, plain, {"html", "markdown"})
+        result = subprocess.run(
+            [sys.executable, "-B", str(SKILL / "scripts" / "docgen.py"), "build",
+             str(self.input), "--out", str(self.output), "--format", "markdown",
+             "--format", "html", "--html-diagram-downloads"],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(sorted(x.relative_to(plain) for x in plain.rglob("*")),
+                         sorted(x.relative_to(self.output) for x in self.output.rglob("*")))
+        filename = "how-status-reaches-the-map.html"
+        for path in sorted(x.relative_to(plain) for x in plain.rglob("*") if x.is_file()):
+            if path.name != filename:
+                self.assertEqual((plain / path).read_bytes(), (self.output / path).read_bytes())
+        old = Tags(plain / "html" / filename)
+        new = Tags(self.output / "html" / filename)
+        self.assertEqual(old.attributes("img"), new.attributes("img"))
+        self.assertFalse(new.attributes("script"))
+        self.assertEqual([a for a in new.attributes("a") if "download" not in a], old.attributes("a"))
+        downloads = [a for a in new.attributes("a") if "download" in a]
+        self.assertEqual(len(downloads), 3)
+        for link, expected in zip(downloads, (original, second, original)):
+            self.assertEqual(link["download"], "status-flow.png")
+            scheme, encoded = link["href"].split(",", 1)
+            self.assertEqual(scheme, "data:image/png;base64")
+            self.assertEqual(b64decode(encoded, validate=True), expected)
+        markup = (self.output / "html" / filename).read_text(encoding="utf-8")
+        self.assertIn("Other [diagram] &lt;literal&gt;", markup)
+        self.assertIn("@media print { .diagram-download { display: none !important; } }", markup)
+        self.assertNotIn("diagram-download", (plain / "html" / filename).read_text(encoding="utf-8"))
 
     @unittest.skipUnless(shutil.which("pandoc") and shutil.which("typst"),
                          "Pandoc and Typst are required for PDF export")
