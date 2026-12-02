@@ -23,9 +23,9 @@ python3 "$skill/scripts/docgen.py" build "$skill/examples/field-notes.json" \
 
 | Destination | Output |
 | --- | --- |
-| Code repository | Open the root page under the output's *markdown* folder. Keep the child Markdown files and *assets* beside it so relative links resolve. |
+| Code repository | Open `trail-status-preview/markdown/trail-status.md`. Keep the child Markdown files and *assets* beside it so relative links resolve. |
 | Confluence | Use the Markdown pages as a handoff. Copy the content using the site's Markdown importer if available, or paste from a rendered preview. Create the matching child pages, attach the figures, and replace relative links with Confluence page links. |
-| Blog | Open the root page in the *html* folder. Each page embeds its styles and figures. Keep sibling filenames together or update their links for the blog's routes. |
+| Blog | Open `trail-status-preview/html/trail-status.html`. Each page embeds its styles and figures. Keep sibling filenames together or update their links for the blog's routes. |
 | Microsoft Word | Open *publication.docx*. The root and child pages form one editable document with headings, lists, tables and internal links. |
 | PDF | Open *publication.pdf*. The root and child pages form one A4 document. |
 
@@ -43,6 +43,17 @@ and the Markdown, Word and PDF export paths are unchanged. Each download link
 adds a second base64 copy of the image (about one third larger than the binary
 file); leave the option off if page size matters more. Check downloads in the
 browser and hosting setup your readers use.
+
+To try this without building Word or PDF, run from the repository root:
+
+~~~sh
+python3 skills/documentation-pipeline/scripts/docgen.py build \
+  skills/documentation-pipeline/examples/field-notes.json \
+  --format html --html-diagram-downloads --out ./trail-status-html
+~~~
+
+Open `trail-status-html/html/how-status-reaches-the-map.html` and select the
+link starting with **Download full-size diagram:** to save `status-flow.png`.
 
 Confluence's editor supports Markdown shortcuts. The paste and import options
 depend on the editor and site, so check the links, tables and figures in the

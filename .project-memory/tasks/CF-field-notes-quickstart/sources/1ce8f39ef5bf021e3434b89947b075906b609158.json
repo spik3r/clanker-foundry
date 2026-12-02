@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "1ce8f39ef5bf021e3434b89947b075906b609158",
+  "id": "CF-field-notes-quickstart",
+  "path": "tasks/CF-field-notes-quickstart-entrypoints.md",
+  "blob": "f7aae1b3210f461f36fdd3736b43b23e0118eb0c",
+  "record": "---\nid: CF-field-notes-quickstart\nstatus: in-progress\nowner: Foundry documentation contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Point readers to the Field Notes export entry pages\n\n## Implementation claim\n\nChange only skills/documentation-pipeline/README.md, this claim and fresh\nProject Memory evidence. Name the two default Field Notes entry pages and\nadd a runnable HTML-only example for the existing offline diagram-download\noption. Run the published command and check the linked output. Preserve the\nmodel, renderers, toolchain, site and publishing behavior.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-field-notes-quickstart-entrypoints.md",
+        "id": "CF-field-notes-quickstart",
+        "blob": "f7aae1b3210f461f36fdd3736b43b23e0118eb0c",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
