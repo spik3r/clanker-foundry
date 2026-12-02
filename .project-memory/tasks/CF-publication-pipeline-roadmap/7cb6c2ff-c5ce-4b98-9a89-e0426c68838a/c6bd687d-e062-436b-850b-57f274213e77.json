@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "c6bd687d-e062-436b-850b-57f274213e77",
+  "runId": "7cb6c2ff-c5ce-4b98-9a89-e0426c68838a",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-publication-pipeline-roadmap",
+    "path": "tasks/CF-publication-pipeline-roadmap-consumer-sequence.md",
+    "revision": "b10990d0fa4bc265e4ff7971b8085b26999d5056",
+    "blob": "7376612c498ddb17cc83b860ed753316621669b4",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e842ea4f73b47180d55eef07ef9e53814d66e3d55d81f68855a613b4b45f05a1"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/publication-pipeline-roadmap",
+  "pullRequest": null,
+  "at": "2026-12-02T10:54:25.281Z",
+  "summary": "Write and verify the bounded publication pipeline roadmap",
+  "next": "Independent exact-source review",
+  "files": [
+    "docs/publication-pipeline-roadmap.md",
+    "tasks/CF-publication-pipeline-roadmap-consumer-sequence.md"
+  ]
+}
