@@ -2,6 +2,7 @@
 """Validate a documentation model and render a local publication bundle."""
 
 import argparse
+from base64 import b64encode
 import json
 from pathlib import Path
 import re
@@ -210,7 +211,17 @@ def link(label, destination, image=False):
     return f"{marker}[{inline(label)}]({destination})"
 
 
-def render_block(block):
+def diagram_download(block, media):
+    source = block["path"]
+    subtype = "png" if source.endswith(".png") else "jpeg"
+    payload = b64encode(media[source]).decode("ascii")
+    target = f"data:image/{subtype};base64,{payload}"
+    label = "Download full-size diagram: " + block["alt"]
+    filename = Path(source).name
+    return f'::: {{.diagram-download}}\n{link(label, target)}{{download="{filename}"}}\n:::'
+
+
+def render_block(block, download_media=None):
     kind = block["type"]
     if kind == "text":
         return inline(block["text"])
@@ -233,13 +244,16 @@ def render_block(block):
         return f"{fence}{block['language']}\n{code}{fence}"
     if kind == "figure":
         picture = link(block["alt"], "assets/" + block["path"], image=True)
-        return f"{picture}\n\n*{inline(block['caption'])}*"
+        figure = f"{picture}\n\n*{inline(block['caption'])}*"
+        if download_media is not None and block["kind"] == "diagram":
+            figure += "\n\n" + diagram_download(block, download_media)
+        return figure
     if kind == "links":
         return "\n".join("- " + link(item["label"], f"<{item['url']}>") for item in block["items"])
     raise AssertionError(f"Unvalidated block type: {kind}")
 
 
-def render_page(page, pages, children, template, target):
+def render_page(page, pages, children, template, target, *, download_media=None):
     page_id = page["id"]
     is_book = target == "book"
     related = children.get(page_id, [])
@@ -265,7 +279,7 @@ def render_page(page, pages, children, template, target):
             list_type = {"steps": "ordered", "bullets": "unordered", "links": "unordered"}.get(block["type"])
             if list_type and list_type == previous_list:
                 parts.append("---")
-            parts.append(render_block(block))
+            parts.append(render_block(block, download_media))
             previous_list = list_type
         sections.append("\n\n".join(parts))
 
@@ -297,7 +311,9 @@ def convert(workdir, source, *arguments):
         raise ModelError(f"export failed: {result.stderr.strip() or result.returncode}")
 
 
-def build(data, destination, formats):
+def build(data, destination, formats, *, html_diagram_downloads=False):
+    if html_diagram_downloads and "html" not in formats:
+        raise ModelError("--html-diagram-downloads requires HTML output")
     if destination.exists() or destination.is_symlink():
         raise ModelError(f"output already exists: {destination}")
     required = []
@@ -333,10 +349,26 @@ def build(data, destination, formats):
             for page_id in order:
                 page = pages[page_id]
                 source = workdir / "page.md"
-                source.write_text(render_page(page, pages, children, template, ".html"), encoding="utf-8")
+                print_options = ()
+                downloads = None
+                if html_diagram_downloads and any(
+                    block["type"] == "figure" and block["kind"] == "diagram"
+                    for section in page["sections"] for block in section["blocks"]
+                ):
+                    downloads = media
+                    header = workdir / "diagram-download-print.html"
+                    header.write_text(
+                        "<style>@media print { .diagram-download { display: none !important; } }</style>\n",
+                        encoding="utf-8",
+                    )
+                    print_options = ("--include-in-header", str(header))
+                source.write_text(
+                    render_page(page, pages, children, template, ".html", download_media=downloads),
+                    encoding="utf-8",
+                )
                 convert(workdir, source, "--standalone", "--embed-resources", "--to=html5",
                         *lang, "--metadata", f"pagetitle={page['title']}",
-                        "--css", str(ASSETS / "blog.css"),
+                        "--css", str(ASSETS / "blog.css"), *print_options,
                         "--output", str(html / f"{page_id}.html"))
         if formats & {"docx", "pdf"}:
             book = workdir / "book.md"
@@ -365,12 +397,15 @@ def main(argv=None):
     generate.add_argument("--out", type=Path, required=True)
     generate.add_argument("--format", action="append", choices=FORMATS,
                           help="repeat to select formats (default: all)")
+    generate.add_argument("--html-diagram-downloads", action="store_true",
+                          help="add offline original-image downloads for diagrams in HTML")
     args = parser.parse_args(argv)
 
     try:
         data = load_model(args.model)
         if args.command == "build":
-            build(data, args.out.absolute(), set(args.format or FORMATS))
+            build(data, args.out.absolute(), set(args.format or FORMATS),
+                  html_diagram_downloads=args.html_diagram_downloads)
             print(f"Built {args.out}")
         else:
             print(f"Valid {args.model}")

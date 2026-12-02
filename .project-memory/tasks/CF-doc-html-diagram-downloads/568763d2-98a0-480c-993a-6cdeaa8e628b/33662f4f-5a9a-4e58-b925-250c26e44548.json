@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "33662f4f-5a9a-4e58-b925-250c26e44548",
+  "runId": "568763d2-98a0-480c-993a-6cdeaa8e628b",
+  "kind": "complete",
+  "parents": [
+    "bcc66be1-5b87-48c7-b7de-def0a2d1b1e9"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-doc-html-diagram-downloads",
+    "path": "tasks/CF-doc-html-diagram-downloads-offline-publication.md",
+    "revision": "58dd255c44936055f48b09e4d9c44375fe4d6e26",
+    "blob": "d0b0984b5ae40840da58d71c187f97fa47ee2917",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "84d8cbb3a7005beb810e5c97b3dba9af9a5193918f0047e94ce8a090bf9aa310"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-offline-diagram-downloads",
+  "pullRequest": null,
+  "at": "2026-12-02T13:39:13.875Z",
+  "summary": "Add original-image downloads only to opted-in HTML exports",
+  "next": "Check PR exact head gates",
+  "files": [
+    "tasks/CF-doc-html-diagram-downloads-offline-publication.md",
+    "skills/documentation-pipeline/scripts/docgen.py",
+    "skills/documentation-pipeline/tests/test_docgen.py",
+    "skills/documentation-pipeline/README.md"
+  ],
+  "validation": "All 10 tests passed on Pandoc 3.14 and Typst 0.15.1; pack validator and diff passed. Independent exact patch checks passed. Offline Chrome 159 at 320/390 px downloaded original PNG by keyboard, same URL, no HTTP, identical A4 browser raster. Safari/Firefox/hosted not run.",
+  "snapshot": {
+    "tasks/CF-doc-html-diagram-downloads-offline-publication.md": {
+      "blob": "d0b0984b5ae40840da58d71c187f97fa47ee2917",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/scripts/docgen.py": {
+      "blob": "fbae8b0bb487cbd5db4b8224a5f695f0769470f9",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen.py": {
+      "blob": "962a022b4e76f42f88f196a34bd1e7926d1ae245",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/README.md": {
+      "blob": "9f1a12b1f23a4df780aeda11dbf46e675153e5a3",
+      "mode": "100644"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "bcc66be1-5b87-48c7-b7de-def0a2d1b1e9",
+  "runId": "568763d2-98a0-480c-993a-6cdeaa8e628b",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-doc-html-diagram-downloads",
+    "path": "tasks/CF-doc-html-diagram-downloads-offline-publication.md",
+    "revision": "58dd255c44936055f48b09e4d9c44375fe4d6e26",
+    "blob": "d0b0984b5ae40840da58d71c187f97fa47ee2917",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "84d8cbb3a7005beb810e5c97b3dba9af9a5193918f0047e94ce8a090bf9aa310"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-offline-diagram-downloads",
+  "pullRequest": null,
+  "at": "2026-12-02T13:39:08.646Z",
+  "summary": "Apply reviewed opt-in downloads from canonical claim",
+  "next": "Validate exact export and browser behavior",
+  "files": [
+    "tasks/CF-doc-html-diagram-downloads-offline-publication.md",
+    "skills/documentation-pipeline/scripts/docgen.py",
+    "skills/documentation-pipeline/tests/test_docgen.py",
+    "skills/documentation-pipeline/README.md"
+  ]
+}
