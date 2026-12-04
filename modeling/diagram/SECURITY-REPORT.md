@@ -26,6 +26,51 @@ uses the same fictional snapshots as the [weekly remediation dashboard](examples
 The [finding example](examples/security-reports/finding.json) uses a fictional
 archive retention issue with a restricted evidence record identifier.
 
+## Review exercise: an intact but superseded report
+
+After the first example, compare **Overdue findings** against the two source
+snapshots. In Markdown, Word and PDF, expect `0 | Not reported | Not comparable`
+under Current, Previous and Change. Zero is a measured count; the previous
+count is missing and the snapshots cover different queues.
+
+Run this fictional correction from the same directory and shell, with Python 3
+and `shasum` available. It leaves the original report in `$REPORTS/progress`.
+
+```sh
+(
+  set -eu
+  original=examples/security-reports/progress.json
+  corrected="$REPORTS/progress-corrected.json"
+  python3 - "$original" "$corrected" <<'PY'
+import json, sys
+from pathlib import Path
+
+model = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+report = model["progress"]
+report["summary"] = "Fictional correction: the current overdue count is two."
+report["sources"] = ["Fictional correction for this exercise; not approved for sharing."]
+next(row for row in report["measures"] if row["name"] == "Overdue findings")["current"] = 2
+Path(sys.argv[2]).write_text(json.dumps(model) + "\n", encoding="utf-8")
+PY
+  shasum -a 256 "$REPORTS"/progress/* > "$REPORTS/progress.before.sha256"
+  "$REPORTS/diagramgen" check "$original" "$REPORTS/progress"
+  result=0
+  "$REPORTS/diagramgen" check "$corrected" "$REPORTS/progress" || result=$?
+  test "$result" -eq 3 || { echo "Expected report drift (exit 3); got $result" >&2; exit 1; }
+  shasum -a 256 "$REPORTS"/progress/* > "$REPORTS/progress.after.sha256"
+  cmp "$REPORTS/progress.before.sha256" "$REPORTS/progress.after.sha256"
+  "$REPORTS/diagramgen" generate "$corrected" "$REPORTS/progress-corrected"
+  "$REPORTS/diagramgen" check "$corrected" "$REPORTS/progress-corrected"
+)
+```
+
+The first check says the old report still matches its original input. The
+second rejects it against the correction without changing its files. In real
+work, get the current approved model and its expected SHA-256 from the review
+record, independently of the report folder. Compare `shasum -a 256` of the
+selected model with that expected digest before checking or regenerating.
+Neither a matching hash nor a drift check tells you which model was approved.
+
 ## Use the project pipeline
 
 To try both reports in a separate project, set `FOUNDRY` to the absolute path

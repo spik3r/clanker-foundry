@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "bfcf554a883906c6ce52dcadc1299c193a316c41",
+  "id": "CF-report-superseded",
+  "path": "tasks/CF-report-superseded-walkthrough.md",
+  "blob": "727d2325945bc06cf1f5c72850c8ec3b985d940c",
+  "record": "---\nid: CF-report-superseded\nstatus: in-progress\nowner: Foundry documentation contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Explain how to identify an intact but superseded report\n\n## Implementation claim\n\nOwn only modeling/diagram/SECURITY-REPORT.md, this task record and\nfresh Project Memory evidence. Add one runnable fictional exercise that\ncompares the same measure across generated formats, checks an existing bundle\nagainst an independently selected newer input, and keeps the previous bytes\nintact. Distinguish approval from source identity and report drift. No changes\nto models, templates, reusable generators, runtime, integrations, CI, sharing\npolicy or publication.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-report-superseded-walkthrough.md",
+        "id": "CF-report-superseded",
+        "blob": "727d2325945bc06cf1f5c72850c8ec3b985d940c",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
