@@ -1,0 +1,28 @@
+{
+  "formatVersion": 2,
+  "eventId": "aa24fad6-c5d3-49de-a1bd-a80ccf9d0f58",
+  "runId": "a0c58881-7dfc-4b79-99ad-3343de1f481a",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-project-memory-multi-file-scope",
+    "path": "tasks/CF-project-memory-multi-file-scope-guide.md",
+    "revision": "89f13d92cadcc60f5f48e70e62bf9b7914dcf588",
+    "blob": "37544b6edfbb456b47e36920b8ae262a40be93f4",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5bdd42e87bb52a7404b45578350205c8b1390e551ff0d7a6d7463d7486d52ae7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/project-memory-multi-file-scope",
+  "pullRequest": null,
+  "at": "2026-12-04T07:41:35.254Z",
+  "summary": "Document exact multi-file arguments and verify recorded scope",
+  "next": "Run the real helper witness and repository checks",
+  "files": [
+    "skills/project-memory/SKILL.md"
+  ]
+}

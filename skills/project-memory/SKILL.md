@@ -55,7 +55,10 @@ canonical record. A prose mention of another task is not its identity.
 
 Examples assume this skill is installed at `skills/project-memory`. For a global
 installation, use the installed script's full path inside the target repository.
-All `--files` values identify exact repository-root-relative files.
+All `--files` values identify exact repository-root-relative files. Use one
+`--files` flag and pass each path as a separate shell argument. Quote paths
+containing spaces. Do not join paths with commas: a comma within a single
+argument is part of that filename.
 
 1. Read the current canonical task, coordinate a bounded claim and commit that
    claim in its source repository before implementation.
@@ -66,7 +69,10 @@ All `--files` values identify exact repository-root-relative files.
 4. Inspect existing work:
    `node skills/project-memory/scripts/project-memory.mjs status`
 5. Record a genuine start before editing:
-   `node skills/project-memory/scripts/project-memory.mjs start --id CF-101 --repository example/application --files path/to/file --summary "Intended change" --next "Implement and validate"`
+   `node skills/project-memory/scripts/project-memory.mjs start --id CF-101 --repository example/application --files docs/first.md "docs/second file.md" --summary "Intended change" --next "Implement and validate"`
+6. Check the recorded scope before editing:
+   `node skills/project-memory/scripts/project-memory.mjs status --id CF-101`.
+   The active head's `files` should list both paths separately.
 
 `--source-repo` is a local Git checkout path. `--source-repository` is its
 `owner/repository` identity. The source identity may be inferred from a recognized
