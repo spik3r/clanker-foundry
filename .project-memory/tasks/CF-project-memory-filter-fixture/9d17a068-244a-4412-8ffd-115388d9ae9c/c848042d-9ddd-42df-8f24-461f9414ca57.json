@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "c848042d-9ddd-42df-8f24-461f9414ca57",
+  "runId": "9d17a068-244a-4412-8ffd-115388d9ae9c",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-project-memory-filter-fixture",
+    "path": "tasks/CF-project-memory-filter-fixture-normalization.md",
+    "revision": "8f609266fe7dcd8b7ff925cab4615e8e5647dc3c",
+    "blob": "f83c189807cce206e3b74cd79a9b4e0a11aeb148",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "04ab146263bfa6806a66c93c9deed0ef1ba372f5ed5e09e9a86ae3016ff8ea16"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/project-memory-filter-fixture",
+  "pullRequest": null,
+  "at": "2026-12-04T14:37:26.361Z",
+  "summary": "Normalize newly filtered fixture content explicitly without weakening the Git index check",
+  "next": "Prove clean and changed filtered bytes under both visibility flags",
+  "files": [
+    "tests/project-memory.test.mjs",
+    "tasks/CF-project-memory-filter-fixture-normalization.md"
+  ]
+}
