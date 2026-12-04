@@ -728,12 +728,19 @@ for (const flag of ['assume-unchanged', 'skip-worktree']) {
     assert.equal(f.git('ls-files', '-v'), flags);
     assert.equal(f.memory().events.length, 1);
   });
-  for (const scenario of ['clean', 'changed', 'deleted', 'crlf', 'filter', 'executable', 'ignored-mode', 'symlink-clean', 'symlink-changed', 'gitlink-clean', 'gitlink-changed', 'ignorestat', 'split', 'custom', 'sha256', 'literal']) {
+  for (const scenario of ['clean', 'changed', 'deleted', 'crlf', 'filter', 'filter-changed', 'executable', 'ignored-mode', 'symlink-clean', 'symlink-changed', 'gitlink-clean', 'gitlink-changed', 'ignorestat', 'split', 'custom', 'sha256', 'literal']) {
     test(`private completion check preserves Git semantics: ${flag}, ${scenario}`, (t) => {
       const path = scenario === 'literal' ? 'line\n雪\t[literal].txt' : 'file.txt';
       const f = cliFixture(t, { [path]: 'base\n' }, null, scenario === 'sha256' ? 'sha256' : 'sha1');
       if (scenario === 'crlf') { f.write('.gitattributes', `${path} text eol=lf\n`); f.write(path, 'base\r\n'); f.stage('.gitattributes', path); }
-      if (scenario === 'filter') { f.git('config', 'filter.fixture.clean', 'tr a-z A-Z'); f.write('.gitattributes', `${path} filter=fixture\n`); f.stage('.gitattributes', path); }
+      if (scenario === 'filter' || scenario === 'filter-changed') {
+        f.git('config', 'filter.fixture.clean', 'tr a-z A-Z');
+        f.write('.gitattributes', `${path} filter=fixture\n`);
+        f.stage('.gitattributes');
+        // An unchanged tracked file can keep its cached pre-filter blob on ordinary add.
+        f.git('add', '--renormalize', '--', path);
+        assert.equal(f.git('rev-parse', `:${path}`), f.git('hash-object', `--path=${path}`, path));
+      }
       if (scenario.startsWith('symlink')) { rmSync(join(f.cwd, path)); symlinkSync('target', join(f.cwd, path)); f.stage(path); }
       if (scenario.startsWith('gitlink')) {
         rmSync(join(f.cwd, path)); mkdirSync(join(f.cwd, path));
@@ -746,7 +753,7 @@ for (const flag of ['assume-unchanged', 'skip-worktree']) {
       if (scenario === 'split') f.git('update-index', '--split-index');
       f.git('update-index', `--${flag}`, '--', path);
       if (scenario === 'deleted') rmSync(join(f.cwd, path));
-      else if (['changed', 'ignorestat', 'split', 'custom', 'sha256', 'literal'].includes(scenario)) f.write(path, 'hidden change\n');
+      else if (['changed', 'filter-changed', 'ignorestat', 'split', 'custom', 'sha256', 'literal'].includes(scenario)) f.write(path, 'hidden change\n');
       else if (['executable', 'ignored-mode'].includes(scenario)) chmodSync(join(f.cwd, path), 0o755);
       else if (scenario === 'symlink-changed') { rmSync(join(f.cwd, path)); symlinkSync('different', join(f.cwd, path)); }
       else if (scenario === 'gitlink-changed') f.write(`${path}/untracked`, 'dirty');

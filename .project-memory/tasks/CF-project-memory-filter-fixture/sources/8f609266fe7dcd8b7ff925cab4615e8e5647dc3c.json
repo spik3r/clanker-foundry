@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "8f609266fe7dcd8b7ff925cab4615e8e5647dc3c",
+  "id": "CF-project-memory-filter-fixture",
+  "path": "tasks/CF-project-memory-filter-fixture-normalization.md",
+  "blob": "f83c189807cce206e3b74cd79a9b4e0a11aeb148",
+  "record": "---\nid: CF-project-memory-filter-fixture\nstatus: in-progress\nowner: Foundry lifecycle test contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Stage the normalized blob before the visibility test\n\n## Implementation claim\n\nOwn only tests/project-memory.test.mjs, this task record, and new\nProject Memory evidence. Make the clean-filter fixture explicitly stage\nand assert the filtered bytes before setting visibility flags. Cover a\nreal filtered worktree change without accepting unstaged content. Keep\nproduction code, existing checks, historical evidence, workflow\npermissions, and other pull requests unchanged.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-project-memory-filter-fixture-normalization.md",
+        "id": "CF-project-memory-filter-fixture",
+        "blob": "f83c189807cce206e3b74cd79a9b4e0a11aeb148",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
