@@ -30,6 +30,14 @@ the same components, columns, chart definitions and theme; only rows and stat
 values/notes differ. Check readability at phone and desktop widths and in light
 and dark themes. Automated structural checks do not establish visual usability.
 
+`check` verifies that the output matches the bound model, not that the payload
+matches the reviewed source. For the [weekly remediation example](examples/remediation/README.md),
+compare each queue's count and status with the pinned period B snapshot.
+Platform has 1 fix awaiting verification and status “Review scheduled”.
+Service Reliability has 0 and status “No pending verification”. Swapping the
+statuses leaves the totals unchanged, and the regenerated report can still pass
+`check`.
+
 ## Payload
 
 ```json
