@@ -1,5 +1,5 @@
 ---
-id: CF-consumer-receipt-local-files
+id: CF-consumer-receipt-local
 status: in-progress
 owner: Byte
 repositories: [spik3r/clanker-foundry]
