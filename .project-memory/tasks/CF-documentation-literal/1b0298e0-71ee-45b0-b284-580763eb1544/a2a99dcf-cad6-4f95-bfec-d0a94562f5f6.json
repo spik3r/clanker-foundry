@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "a2a99dcf-cad6-4f95-bfec-d0a94562f5f6",
+  "runId": "1b0298e0-71ee-45b0-b284-580763eb1544",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-literal",
+    "path": "tasks/CF-documentation-literal-headings.md",
+    "revision": "9566a4d14d3ef8c81f2d13ad5a291caa15cea875",
+    "blob": "e1ffdfaa8414f91f689b0202ad891deb84277762",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "b1ed7f137d182dc9e4f10fe0bcb7f4dab9326d38468b5a193f5fa2b351a4426b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/literal-document-headings",
+  "pullRequest": null,
+  "at": "2026-12-04T18:30:09.088Z",
+  "summary": "Preserve literal brace text in Markdown-based document exports so ordinary heading text is retained.",
+  "next": "Demonstrate pinned converter regression, including intact generated book anchors.",
+  "files": [
+    "skills/documentation-pipeline/scripts/docgen.py",
+    "skills/documentation-pipeline/tests/test_docgen.py",
+    "tasks/CF-documentation-literal-headings.md"
+  ]
+}

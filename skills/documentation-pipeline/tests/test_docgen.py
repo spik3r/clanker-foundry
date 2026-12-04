@@ -189,6 +189,35 @@ class DocgenTests(unittest.TestCase):
             self.assertEqual({bookmarks[anchor] for anchor in anchors},
                              {"Send the weekly trail update", "How trail status reaches the map"})
 
+    @unittest.skipUnless(shutil.which("pandoc"), "Pandoc is required for integration exports")
+    def test_author_braces_are_literal_in_document_headings(self):
+        title, heading = "Writing a CSS class {.draft}", "Use the revision label {.revision}"
+        self.model["pages"][0]["title"] = title
+        self.model["pages"][0]["sections"][0]["heading"] = heading
+        docgen.build(self.load(), self.output, {"html", "docx"})
+
+        html = self.output / "html"
+        page = html / "trail-status.html"
+        root = " ".join(page.read_text(encoding="utf-8").split())
+        self.assertIn(f">{title}</h1>", root)
+        self.assertIn(f">{heading}</h2>", root)
+        self.assertNotIn("draft", Tags(page).attributes("h1")[0].get("class", "").split())
+        self.assertIn(f' href="trail-status.html">Back to {title}</a>',
+                      " ".join((html / "send-update.html").read_text(encoding="utf-8").split()))
+
+        with ZipFile(self.output / "publication.docx") as publication:
+            doc = ET.fromstring(publication.read("word/document.xml"))
+        bookmarks = {
+            mark.get(f"{{{WORD}}}name"): "".join(paragraph.itertext())
+            for paragraph in doc.iter(f"{{{WORD}}}p")
+            for mark in paragraph.iter(f"{{{WORD}}}bookmarkStart")
+        }
+        anchors = {link.get(f"{{{WORD}}}anchor") for link in doc.iter(f"{{{WORD}}}hyperlink")} - {None}
+        self.assertIn(title, bookmarks.values())
+        self.assertIn(heading, bookmarks.values())
+        self.assertEqual({bookmarks[anchor] for anchor in anchors},
+                         {"Send the weekly trail update", "How trail status reaches the map"})
+
     def test_diagram_download_option_requires_html(self):
         result = subprocess.run(
             [sys.executable, "-B", str(SKILL / "scripts" / "docgen.py"), "build",

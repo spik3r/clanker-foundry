@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "9566a4d14d3ef8c81f2d13ad5a291caa15cea875",
+  "id": "CF-documentation-literal",
+  "path": "tasks/CF-documentation-literal-headings.md",
+  "blob": "e1ffdfaa8414f91f689b0202ad891deb84277762",
+  "record": "---\nid: CF-documentation-literal\nstatus: in-progress\nowner: Foundry documentation contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Preserve literal braces in generated documentation\n\n## Implementation claim\n\nOwn only the documentation-pipeline renderer, its existing tests, this\ntask record and fresh Project Memory evidence. Preserve literal braces\nin model text passed through Markdown, including page and section\nheadings. Prove the document still retains its generated links and\nbookmarks, and verify unchanged Field Notes artifacts for the stock\nmodel. Do not add raw markup support, change output routing or schema,\nor publish a consumer site.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-documentation-literal-headings.md",
+        "id": "CF-documentation-literal",
+        "blob": "e1ffdfaa8414f91f689b0202ad891deb84277762",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

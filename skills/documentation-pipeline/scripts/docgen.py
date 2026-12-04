@@ -201,7 +201,7 @@ def load_model(model_path):
 
 
 def inline(text):
-    escaped = re.sub(r'([\\*_#`\[\]<>|~$^@&])', r'\\\1', text)
+    escaped = re.sub(r'([\\*_#`\[\]{}<>|~$^@&])', r'\\\1', text)
     return re.sub(r'^(?:[-+:.=]|[0-9]+[.)](?=\s|$))',
                   lambda match: match[0][:-1] + "\\" + match[0][-1], escaped)
 

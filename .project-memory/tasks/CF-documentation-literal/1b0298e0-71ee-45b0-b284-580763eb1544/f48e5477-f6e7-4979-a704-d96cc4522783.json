@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "f48e5477-f6e7-4979-a704-d96cc4522783",
+  "runId": "1b0298e0-71ee-45b0-b284-580763eb1544",
+  "kind": "complete",
+  "parents": [
+    "a2a99dcf-cad6-4f95-bfec-d0a94562f5f6"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-literal",
+    "path": "tasks/CF-documentation-literal-headings.md",
+    "revision": "9566a4d14d3ef8c81f2d13ad5a291caa15cea875",
+    "blob": "e1ffdfaa8414f91f689b0202ad891deb84277762",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "b1ed7f137d182dc9e4f10fe0bcb7f4dab9326d38468b5a193f5fa2b351a4426b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/literal-document-headings",
+  "pullRequest": null,
+  "at": "2026-12-04T18:31:19.372Z",
+  "summary": "Escape literal braces in author inline text without touching generated structural markup.",
+  "next": "Obtain independent exact review; open normal PR and qualify hosted checks before integration.",
+  "files": [
+    "skills/documentation-pipeline/scripts/docgen.py",
+    "skills/documentation-pipeline/tests/test_docgen.py",
+    "tasks/CF-documentation-literal-headings.md"
+  ],
+  "validation": "Python 3.12.16 and checksum-pinned Pandoc 3.14/Typst 0.15.1: regression fails on unchanged renderer with lost literal page title; candidate passes all 11 tests, no skips, including section/link/Word bookmark assertions. Stock Field Notes local CLI builds produce 9 byte-identical files across all four formats under fixed SOURCE_DATE_EPOCH. Repository validation and git diff --check passed.",
+  "snapshot": {
+    "skills/documentation-pipeline/scripts/docgen.py": {
+      "blob": "04bdf26d8b6039f5f762e4b07e04c5d308032bf1",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen.py": {
+      "blob": "243b576a37824a66ef994e85740883606beed82e",
+      "mode": "100644"
+    },
+    "tasks/CF-documentation-literal-headings.md": {
+      "blob": "e1ffdfaa8414f91f689b0202ad891deb84277762",
+      "mode": "100644"
+    }
+  }
+}
