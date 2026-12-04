@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "ef46f469-aa64-4764-b0db-bc99e9fe6d02",
+  "runId": "601e6934-a3eb-46ce-852b-ec1051d55ee4",
+  "kind": "complete",
+  "parents": [
+    "496a884a-7bf6-480c-8b13-328c9436c99d"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-project-memory-multi-file-scope",
+    "path": "tasks/CF-project-memory-multi-file-scope-guide.md",
+    "revision": "d3cbbf68ed1c6edd901620d55d3d2a6676e01c6a",
+    "blob": "bc9e743523a685d785e2f68f749fdf2eff922c98",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "41fda2727c955d96537d14e7b12e2e9b9f1c30c2ee0c888af22c8d0e42a0af5a"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/project-memory-multi-file-scope",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/253",
+  "at": "2026-12-04T08:33:18.670Z",
+  "summary": "Moved the exact scope example into README and restored historical SKILL bytes",
+  "next": "Verify hosted exact-head checks and review",
+  "files": [
+    "skills/project-memory/README.md",
+    "skills/project-memory/SKILL.md",
+    "tasks/CF-project-memory-multi-file-scope-guide.md"
+  ],
+  "validation": "README shell block and four disposable Git controls passed; repository validator and 219 memory tests passed; official Go 1.27.3 race tests passed for 90 lifecycle packages with two no-test packages; remaining regeneration hit local synthetic Git ancestry and passed unchanged with isolated valid scratch parent; lifecycle vet, model validation and drift check passed",
+  "snapshot": {
+    "skills/project-memory/README.md": {
+      "blob": "2a13cd2f367a31ae65c6e5b09ef6fa777d2552ca",
+      "mode": "100644"
+    },
+    "skills/project-memory/SKILL.md": {
+      "blob": "f416fb2026f7e889be5e9db8752fb6d1dc35c7a0",
+      "mode": "100644"
+    },
+    "tasks/CF-project-memory-multi-file-scope-guide.md": {
+      "blob": "bc9e743523a685d785e2f68f749fdf2eff922c98",
+      "mode": "100644"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d3cbbf68ed1c6edd901620d55d3d2a6676e01c6a",
+  "id": "CF-project-memory-multi-file-scope",
+  "path": "tasks/CF-project-memory-multi-file-scope-guide.md",
+  "blob": "bc9e743523a685d785e2f68f749fdf2eff922c98",
+  "record": "---\nid: CF-project-memory-multi-file-scope\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Show an exact multi-file Project Memory scope\n\n## Implementation claim\n\nByte owns this task record, the Project Memory README, restoring the Project\nMemory SKILL file byte-for-byte to its reviewed base, and this task's genuine\nlifecycle events. The first candidate edited the pinned SKILL file; the\nmodel-builder demo correctly detected historical source drift. Keep that input\nand every historical manifest unchanged. Show one `--files` followed by two\nseparate shell arguments in the README, quote a path with a space, and show how\nto verify the recorded scope before editing. No helper, schema, workflow or\nconsumer changes.\n\nVerify the real helper in a disposable Git repository: the example validates\nboth changed paths, a comma-joined typo covers neither, a literal comma path\nremains valid, and a repeated flag is refused. Run repo validation and the pinned\nlifecycle demo checks. Verify committed coverage without editing prior records.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-project-memory-multi-file-scope-guide.md",
+        "id": "CF-project-memory-multi-file-scope",
+        "blob": "bc9e743523a685d785e2f68f749fdf2eff922c98",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
