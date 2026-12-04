@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "ac47a8b433f3a4d9456de13922ac90496106d97f",
+  "id": "CF-quickstart-direct-entry",
+  "path": "tasks/CF-quickstart-direct-entry-setup.md",
+  "blob": "a0b0ee5ade41a24cbfbe52a44144d7b3242846b7",
+  "record": "---\nid: CF-quickstart-direct-entry\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Show chooser readers the predicate setup\n\n## Implementation claim\n\nUpdate only the opening prose in section 2 of `quickstart.md` to link to the\npinned checkout block in section 1 and explain the shared Bash session.\nPin, commands, model, generated outputs, checked-in acceptance inputs and\nworkflows are unchanged. Verify the direct-entry failure, run the unchanged\nblocks consecutively at the documented pin, and run the repository validator.\nNo runtime, consumer repository, release or deployment changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-direct-entry-setup.md",
+        "id": "CF-quickstart-direct-entry",
+        "blob": "a0b0ee5ade41a24cbfbe52a44144d7b3242846b7",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
