@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "6a39a78d-0ce3-4e1b-abab-8b74ee6e34e2",
+  "runId": "6dc02b4b-de48-4101-91a0-73fe79c437ba",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-superseded",
+    "path": "tasks/CF-report-superseded-walkthrough.md",
+    "revision": "bfcf554a883906c6ce52dcadc1299c193a316c41",
+    "blob": "727d2325945bc06cf1f5c72850c8ec3b985d940c",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "195385bf942d99d53981c4ade7f88e458653eb490f23ff29d0ebf90c5d9ce7ef"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/report-superseded-walkthrough",
+  "pullRequest": null,
+  "at": "2026-12-04T13:27:44.227Z",
+  "summary": "Add one worked fictional example for distinguishing stale input from altered generated files",
+  "next": "Run copied snippet and independent output review",
+  "files": [
+    "modeling/diagram/SECURITY-REPORT.md",
+    "tasks/CF-report-superseded-walkthrough.md"
+  ]
+}
