@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "0fc71562-fee3-4d6b-a544-9b67df586a38",
+  "runId": "3db42aeb-871a-4e82-a4d3-dce586bf84eb",
+  "kind": "complete",
+  "parents": [
+    "131ed8b6-1d7f-4d75-a120-bc0df9cc2732"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-inventory-exit",
+    "path": "tasks/CF-consumer-inventory-exit-guide.md",
+    "revision": "d40d31a53f4fd9c85c8a1318427e380c273bb6d9",
+    "blob": "a363602342b16a2ebf2b11448ece4f7ed2351d07",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "372c005db7ec1d74615cebc59b3ceb55f99fedcb7763a708c97b358a0ef452ac"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/consumer-inventory-fail-closed",
+  "pullRequest": null,
+  "at": "2026-12-04T23:30:00.870Z",
+  "summary": "Require successful inventory captures before comparison and separate the browser verdict",
+  "next": "Open normal pull request and verify hosted checks",
+  "files": [
+    "docs/consumer-pipeline-gates.md",
+    "tasks/CF-consumer-inventory-exit-guide.md"
+  ],
+  "validation": "Executed exact old and new guide blocks in POSIX sh on synthetic builds. Old missing and empty controls returned 0; new matching pre and post returned 0, while missing and empty captures and added-file differences returned 1. No browser ran. Inventory and receipt suites 12 passed without skips, repository validator and diff check passed.",
+  "snapshot": {
+    "docs/consumer-pipeline-gates.md": {
+      "blob": "c14df6c259aff559a15c9ece3138d1f1c5b294c0",
+      "mode": "100644"
+    },
+    "tasks/CF-consumer-inventory-exit-guide.md": {
+      "blob": "a363602342b16a2ebf2b11448ece4f7ed2351d07",
+      "mode": "100644"
+    }
+  }
+}

@@ -139,32 +139,36 @@ receipt under review. Assemble the following facts in this order on each side:
   the accepted revision or use a previously independently frozen inventory.
   Do not hash the observed directory to establish the expected answer.
 
-Use the inventory helper on independently built and served directories:
+Before running the browser, capture and compare inventories from the independent
+build and the exact snapshot you will serve. Create fresh `expected/` and
+`evidence/` staging directories outside the builds.
 
 ```sh
-node /path/to/foundry/scripts/build-inventory.mjs expected-build/ > expected/build.sha256
-node /path/to/foundry/scripts/build-inventory.mjs served-build/ > evidence/build.sha256
+node /path/to/foundry/scripts/build-inventory.mjs expected-build/ > expected/build.sha256 &&
+node /path/to/foundry/scripts/build-inventory.mjs served-build/ > evidence/build.sha256 &&
 cmp expected/build.sha256 evidence/build.sha256
-# Run the pinned browser suite now and record its verdict separately.
-node /path/to/foundry/scripts/build-inventory.mjs served-build/ > evidence/build.after.sha256
+```
+
+Only proceed if the block succeeds. Run the pinned browser suite against that
+same served snapshot and record its actual exit separately. A missing browser
+or nonzero exit is not a behaviour pass. After the run, check the served
+inventory again:
+
+```sh
+node /path/to/foundry/scripts/build-inventory.mjs served-build/ > evidence/build.after.sha256 &&
 cmp evidence/build.sha256 evidence/build.after.sha256
 ```
 
-Stop if any command fails; do not stage a failed or empty inventory. Keep all
-inventory files outside the directories being scanned. Each regular file,
-including dotfiles, contributes its SHA-256 and slash-separated relative path;
-rows are sorted by path bytes. Components must use ASCII letters, digits,
-periods, underscores or hyphens. The helper refuses unsupported names, symlinks,
-special files and empty builds instead of skipping them. Full comparison catches
-additions that checking only the original list would miss. The endpoint
-snapshots are not per-response evidence; use a private snapshot with no other
-writers.
+Stop if either block fails; do not stage a failed or empty inventory. Each
+regular file, including dotfiles, contributes its SHA-256 and slash-separated
+relative path; rows are sorted by path bytes. Components must use ASCII letters,
+digits, periods, underscores or hyphens. The helper refuses unsupported names,
+symlinks, special files and empty builds instead of skipping them. Full
+comparison catches additions that checking only the original list would miss.
+The two inventories of the served snapshot are not per-response evidence; keep
+that snapshot private with no concurrent writers.
 
-Generate the observed inventory from the exact served snapshot, before
-running the browser. Keep the snapshot private with no concurrent writers and
-verify its checksum inventory again afterward. Record the browser's actual
-exit separately; neither a missing browser nor a nonzero exit counts as a
-behaviour pass. Copy the unchanged log to `acceptance.log` and append that
+Copy the unchanged log to `acceptance.log` and append that
 file's checksum to the observed list. For example, from the expected staging
 directory and the observed evidence directory respectively:
 
