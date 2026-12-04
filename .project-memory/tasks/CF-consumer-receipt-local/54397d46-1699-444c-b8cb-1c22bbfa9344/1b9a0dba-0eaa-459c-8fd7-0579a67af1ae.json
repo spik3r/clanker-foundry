@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "1b9a0dba-0eaa-459c-8fd7-0579a67af1ae",
+  "runId": "54397d46-1699-444c-b8cb-1c22bbfa9344",
+  "kind": "complete",
+  "parents": [
+    "b61b2a5e-5311-4038-9097-ab01b01ccc69"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-receipt-local",
+    "path": "tasks/CF-consumer-receipt-local-files.md",
+    "revision": "9f2e1eaa767fa04a853e0795819329ceb722996c",
+    "blob": "95560a8b17b5cc23e98257a48c67b70fd1ead5c5",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3154f5c9f787b016236f99fb5abaa8590e8513b55db24e8006478a085aaf1b0f"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/consumer-receipt-local-files",
+  "pullRequest": null,
+  "at": "2026-12-04T22:57:49.083Z",
+  "summary": "Observed evidence root and all required files are checked before reading",
+  "next": "Open normal pull request for independent exact-head review and hosted checks",
+  "files": [
+    "scripts/verify-consumer-receipt.mjs",
+    "tests/verify-consumer-receipt.test.mjs",
+    "docs/consumer-pipeline-gates.md",
+    "tasks/CF-consumer-receipt-local-files.md"
+  ],
+  "validation": "Node 24.22.3: original verifier 3 pass and 4 fail with the new receipt tests; updated verifier and inventory suites 12 pass and 0 fail, no skips. Directory, symlinks, and bounded FIFO refuse; copied receipt and linked independent expectation pass. Repository validator and diff check pass.",
+  "snapshot": {
+    "scripts/verify-consumer-receipt.mjs": {
+      "blob": "2f5dda9b35bbe8e92a719cb67ec527fca21f9c18",
+      "mode": "100644"
+    },
+    "tests/verify-consumer-receipt.test.mjs": {
+      "blob": "5b6422bf1c59b2e802fbc57b101b805db5a8ce7d",
+      "mode": "100644"
+    },
+    "docs/consumer-pipeline-gates.md": {
+      "blob": "8b6b859fb4dbd0e47f6d59e1207646b3519195b4",
+      "mode": "100644"
+    },
+    "tasks/CF-consumer-receipt-local-files.md": {
+      "blob": "95560a8b17b5cc23e98257a48c67b70fd1ead5c5",
+      "mode": "100644"
+    }
+  }
+}

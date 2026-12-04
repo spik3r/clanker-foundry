@@ -118,6 +118,10 @@ the consumer:
 node /path/to/foundry/scripts/verify-consumer-receipt.mjs expected.sha256 evidence/
 ```
 
+The observed root must be a directory, and every required receipt file must
+be a regular file, not a symbolic link. Verify only a stable copy with no
+concurrent writers.
+
 Use an independently prepared `expected.sha256`, never one copied from the
 receipt under review. Assemble the following facts in this order on each side:
 

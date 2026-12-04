@@ -1,12 +1,17 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { lstatSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 
 const facts = ["revision.txt", "model.json", "foundry-manifest.json", "suite.json", "build.sha256"];
 const outputs = [...facts, "acceptance.log"];
 
-function readSums(path, names) {
-  const text = readFileSync(path, "utf8");
+function readObserved(root, name, encoding) {
+  const path = join(root, name);
+  if (!lstatSync(path).isFile()) throw new Error("not a regular observed receipt file: " + name);
+  return readFileSync(path, encoding);
+}
+
+function parseSums(text, names) {
   if (!text.endsWith("\n")) throw new Error("missing final newline in checksum list");
   const rows = text.slice(0, -1).split("\n");
   if (rows.length !== names.length) throw new Error("missing or extra checksum entries");
@@ -20,13 +25,15 @@ function readSums(path, names) {
 try {
   const [expectedFile, observedDir] = process.argv.slice(2);
   if (process.argv.length !== 4) throw new Error("usage: verify-consumer-receipt.mjs EXPECTED.sha256 OBSERVED_DIR");
-  const expected = readSums(expectedFile, facts);
-  const recorded = readSums(join(observedDir, "receipt.sha256"), outputs);
+  const expected = parseSums(readFileSync(expectedFile, "utf8"), facts);
+  const observedRoot = resolve(observedDir);
+  if (!lstatSync(observedRoot).isDirectory()) throw new Error("observed receipt root must be a directory, not a symlink");
+  const recorded = parseSums(readObserved(observedRoot, "receipt.sha256", "utf8"), outputs);
   for (let i = 0; i < facts.length; i++) {
     if (expected[i] !== recorded[i]) throw new Error("different from independently expected " + facts[i]);
   }
   for (const [i, file] of outputs.entries()) {
-    const bytes = readFileSync(join(observedDir, file));
+    const bytes = readObserved(observedRoot, file);
     if (!bytes.length) throw new Error("empty recorded input " + file);
     const hash = createHash("sha256").update(bytes).digest("hex");
     if (hash !== recorded[i]) throw new Error("recorded bytes differ for " + file);

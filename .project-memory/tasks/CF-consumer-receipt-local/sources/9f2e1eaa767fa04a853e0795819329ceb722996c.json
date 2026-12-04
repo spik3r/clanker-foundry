@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "9f2e1eaa767fa04a853e0795819329ceb722996c",
+  "id": "CF-consumer-receipt-local",
+  "path": "tasks/CF-consumer-receipt-local-files.md",
+  "blob": "95560a8b17b5cc23e98257a48c67b70fd1ead5c5",
+  "record": "---\nid: CF-consumer-receipt-local\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Require local regular files for observed receipts\n\n## Implementation claim\n\nChange only `scripts/verify-consumer-receipt.mjs`,\n`tests/verify-consumer-receipt.test.mjs`, and\n`docs/consumer-pipeline-gates.md`. Refuse a linked or non-directory observed\nroot, and refuse linked or non-regular required receipt files before opening\nthem. Keep expected input handling, checksum order, output, and provenance\nlimits unchanged. The verifier still assumes no concurrent writers.\n\nExercise plain and relocated receipts plus synthetic file-type controls.\nRun the focused tests and the repository validator. Leave producers, other\nconsumers, deployment, verdict and provenance checks unchanged.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-consumer-receipt-local-files.md",
+        "id": "CF-consumer-receipt-local",
+        "blob": "95560a8b17b5cc23e98257a48c67b70fd1ead5c5",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
