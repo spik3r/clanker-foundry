@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "89f13d92cadcc60f5f48e70e62bf9b7914dcf588",
+  "id": "CF-project-memory-multi-file-scope",
+  "path": "tasks/CF-project-memory-multi-file-scope-guide.md",
+  "blob": "37544b6edfbb456b47e36920b8ae262a40be93f4",
+  "record": "---\nid: CF-project-memory-multi-file-scope\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Show an exact multi-file Project Memory scope\n\n## Implementation claim\n\nByte owns only `skills/project-memory/SKILL.md` and this task's genuine\nlifecycle evidence. Show one `--files` followed by two separate shell\narguments, quote a path with a space, and verify the recorded scope before\nediting. Keep exact paths, existing comma-containing filenames, deletion\nsemantics, and scope replacement on resume unchanged. No helper, schema,\nworkflow or consumer changes.\n\nVerify the real helper in a disposable Git repository: the two-file example\nvalidates both changed paths, a comma-joined typo covers neither, a real\ncomma-containing path remains valid, and repeating the flag is refused.\nRun repository validation and verify the committed lifecycle diff.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-project-memory-multi-file-scope-guide.md",
+        "id": "CF-project-memory-multi-file-scope",
+        "blob": "37544b6edfbb456b47e36920b8ae262a40be93f4",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

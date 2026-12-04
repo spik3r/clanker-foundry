@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "4288d5db-77f8-4a3d-b6b4-db5f18ca1448",
+  "runId": "724618cf-7d9b-4fe7-bf1d-7ae34a560445",
+  "kind": "start",
+  "parents": [
+    "ec46262f-5107-4426-98d2-b99a1701a935"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-project-memory-multi-file-scope",
+    "path": "tasks/CF-project-memory-multi-file-scope-guide.md",
+    "revision": "89f13d92cadcc60f5f48e70e62bf9b7914dcf588",
+    "blob": "37544b6edfbb456b47e36920b8ae262a40be93f4",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5bdd42e87bb52a7404b45578350205c8b1390e551ff0d7a6d7463d7486d52ae7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/project-memory-multi-file-scope",
+  "pullRequest": null,
+  "at": "2026-12-04T07:42:23.753Z",
+  "summary": "Validate the guide and its tracked canonical task together",
+  "next": "Rerun committed scope witness and repository validation",
+  "files": [
+    "skills/project-memory/SKILL.md",
+    "tasks/CF-project-memory-multi-file-scope-guide.md"
+  ]
+}

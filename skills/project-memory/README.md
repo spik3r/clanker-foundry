@@ -26,6 +26,26 @@ and replacement objects. Missing objects fail without fetching. Newer Git also
 suppresses lazy-fetch subprocesses. No package installation, credentials or
 repository write token is needed for validation.
 
+## Scope a change across multiple files
+
+After [registering the reviewed task](SKILL.md#register-and-start), run from the
+repository root. Use one `--files` flag and one argument per exact path. Quote
+paths with spaces. A comma within one argument is part of that filename, not
+a separator.
+
+```sh
+node skills/project-memory/scripts/project-memory.mjs start \
+  --id CF-101 --repository example/application \
+  --files docs/first.md "docs/second file.md" \
+  --summary "Update both docs" --next "Implement and validate"
+node skills/project-memory/scripts/project-memory.mjs status --id CF-101
+```
+
+Before editing, check that the active head's `files` lists both paths
+separately. On resume, supplying `--files` replaces the full list.
+
+## Verify the helper
+
 Run the tests:
 
 `node --test tests/project-memory.test.mjs tests/project-memory-workflow.test.mjs`
