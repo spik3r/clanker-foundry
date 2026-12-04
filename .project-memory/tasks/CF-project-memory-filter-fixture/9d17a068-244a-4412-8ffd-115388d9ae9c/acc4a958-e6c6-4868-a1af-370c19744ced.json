@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "acc4a958-e6c6-4868-a1af-370c19744ced",
+  "runId": "9d17a068-244a-4412-8ffd-115388d9ae9c",
+  "kind": "complete",
+  "parents": [
+    "c848042d-9ddd-42df-8f24-461f9414ca57"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-project-memory-filter-fixture",
+    "path": "tasks/CF-project-memory-filter-fixture-normalization.md",
+    "revision": "8f609266fe7dcd8b7ff925cab4615e8e5647dc3c",
+    "blob": "f83c189807cce206e3b74cd79a9b4e0a11aeb148",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "04ab146263bfa6806a66c93c9deed0ef1ba372f5ed5e09e9a86ae3016ff8ea16"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/project-memory-filter-fixture",
+  "pullRequest": null,
+  "at": "2026-12-04T14:38:14.431Z",
+  "summary": "Explicit renormalization establishes a clean staged fixture and both hidden-index modes reject later filtered changes",
+  "next": "Independent review and normal exact hosted gates",
+  "files": [
+    "tests/project-memory.test.mjs",
+    "tasks/CF-project-memory-filter-fixture-normalization.md"
+  ],
+  "validation": "Git 2.56.1 and Node 24.22.3: recreated exact diagnostic by settling the staged lower-case file before ordinary add; explicit renormalization matched normalized blob and clean private snapshot passed; later change refused. Four targeted tests, full Project Memory suite, repo validator and diff checks passed",
+  "snapshot": {
+    "tests/project-memory.test.mjs": {
+      "blob": "5f515746b91615db9744544fe42dc401ab1ba670",
+      "mode": "100644"
+    },
+    "tasks/CF-project-memory-filter-fixture-normalization.md": {
+      "blob": "f83c189807cce206e3b74cd79a9b4e0a11aeb148",
+      "mode": "100644"
+    }
+  }
+}
