@@ -91,9 +91,13 @@ approved the design.
 
 ## 2. Generate code in a throwaway project
 
-From the same Bash session, run this to make a scratch project. The example
-rule accepts an article only when `editoriallyReviewed` is literally
-`true`. Go and TypeScript are generated from the same JSON model.
+If you jumped here from the chooser, first run
+the [pinned checkout block in step 1](#1-try-a-review-before-changing-your-project). Keep the same Bash
+session so `FOUNDRY` still points to that checkout. Then run this block to make
+a scratch project.
+
+The example rule accepts an article only when `editoriallyReviewed` is
+literally `true`. Go and TypeScript are generated from the same JSON model.
 
 ```bash
 (

@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "5385b18b-f070-4f3d-8e91-874eba1dbfb0",
+  "runId": "8c213647-8f55-426d-b2f0-b75231de4864",
+  "kind": "complete",
+  "parents": [
+    "92b69ad0-4ba9-4134-82df-4bd68cb35c31"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-direct-entry",
+    "path": "tasks/CF-quickstart-direct-entry-setup.md",
+    "revision": "ac47a8b433f3a4d9456de13922ac90496106d97f",
+    "blob": "a0b0ee5ade41a24cbfbe52a44144d7b3242846b7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d86db4dfe01afe2a7b149727e2315cb5c5c306f15737b1d4a4fa24924c87ddfe"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-direct-entry",
+  "pullRequest": null,
+  "at": "2026-12-04T22:34:07.728Z",
+  "summary": "Linked the direct predicate entrance to its pinned checkout prerequisite",
+  "next": "Verify the published commit and hosted checks before merging",
+  "files": [
+    "quickstart.md",
+    "tasks/CF-quickstart-direct-entry-setup.md"
+  ],
+  "validation": "Fresh Bash step 2 exits 1 with FOUNDRY unbound; exact unchanged snippets executed consecutively in a clean disposable checkout from the cached pin with checksum-verified Go 1.27.3, produced review HTML, Go and TypeScript validators and a passing artefact check; all fences unchanged; scripts/validate.sh and git diff --check passed.",
+  "snapshot": {
+    "quickstart.md": {
+      "blob": "bde0f2b6b283439de97c3d55e60baa98ccb3766f",
+      "mode": "100644"
+    },
+    "tasks/CF-quickstart-direct-entry-setup.md": {
+      "blob": "a0b0ee5ade41a24cbfbe52a44144d7b3242846b7",
+      "mode": "100644"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "92b69ad0-4ba9-4134-82df-4bd68cb35c31",
+  "runId": "8c213647-8f55-426d-b2f0-b75231de4864",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-direct-entry",
+    "path": "tasks/CF-quickstart-direct-entry-setup.md",
+    "revision": "ac47a8b433f3a4d9456de13922ac90496106d97f",
+    "blob": "a0b0ee5ade41a24cbfbe52a44144d7b3242846b7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d86db4dfe01afe2a7b149727e2315cb5c5c306f15737b1d4a4fa24924c87ddfe"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-direct-entry",
+  "pullRequest": null,
+  "at": "2026-12-04T22:34:05.519Z",
+  "summary": "Clarify the pinned checkout prerequisite at the direct predicate entry point",
+  "next": "Verify the exact snippets and route from section 2 to section 1",
+  "files": [
+    "quickstart.md",
+    "tasks/CF-quickstart-direct-entry-setup.md"
+  ]
+}
