@@ -1,5 +1,5 @@
 ---
-id: CF-documentation-literal-headings
+id: CF-documentation-literal
 status: in-progress
 owner: Foundry documentation contributor
 repositories: [spik3r/clanker-foundry]
