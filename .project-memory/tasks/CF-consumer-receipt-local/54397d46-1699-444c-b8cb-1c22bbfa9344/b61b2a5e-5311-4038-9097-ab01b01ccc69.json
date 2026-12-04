@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "b61b2a5e-5311-4038-9097-ab01b01ccc69",
+  "runId": "54397d46-1699-444c-b8cb-1c22bbfa9344",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-receipt-local",
+    "path": "tasks/CF-consumer-receipt-local-files.md",
+    "revision": "9f2e1eaa767fa04a853e0795819329ceb722996c",
+    "blob": "95560a8b17b5cc23e98257a48c67b70fd1ead5c5",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3154f5c9f787b016236f99fb5abaa8590e8513b55db24e8006478a085aaf1b0f"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/consumer-receipt-local-files",
+  "pullRequest": null,
+  "at": "2026-12-04T22:57:21.837Z",
+  "summary": "Require ordinary required files in received consumer evidence",
+  "next": "Run old and new verification against synthetic file-type controls",
+  "files": [
+    "scripts/verify-consumer-receipt.mjs",
+    "tests/verify-consumer-receipt.test.mjs",
+    "docs/consumer-pipeline-gates.md",
+    "tasks/CF-consumer-receipt-local-files.md"
+  ]
+}
