@@ -1,0 +1,57 @@
+{
+  "formatVersion": 2,
+  "eventId": "4e48c849-1be7-4768-a495-7722031305b4",
+  "runId": "02c7cb2b-d924-4bea-a253-43a65495c20a",
+  "kind": "complete",
+  "parents": [
+    "c731b787-d3c1-400e-aac7-ebd93dc2c85b"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-hosted-filter-paste-v1",
+    "path": "tasks/CF-hosted-filter-paste-v1-shell-dispatch.md",
+    "revision": "89b7938761410889ca70091d2275d3b22afa88a6",
+    "blob": "84bee8d2767975bdb8622a330117a81f25b00765",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "bf9c953868c257d7d58d1d06383b9b8d3be6d54b24a453bedfde6f992d7ade73"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/hosted-filter-paste",
+  "pullRequest": null,
+  "at": "2026-12-04T06:23:29.280Z",
+  "summary": "Forwarded paste to open filter on active page; retained the returned model and command",
+  "next": "Independently review actual published tree and normal PR checks",
+  "files": [
+    "tasks/CF-hosted-filter-paste-v1-shell-dispatch.md",
+    "modeling/tui/README.md",
+    "modeling/tui/hosted_test.go",
+    "modeling/tui/acceptance/hosted_shell_main.go.txt",
+    "modeling/tui/acceptance/hosted_shell_test.go.txt"
+  ],
+  "validation": "Go 1.27.4: exact hosted negative failed on dropped active paste; pinned dependencies verified, offline go vet ./... and go test -race -count=1 -p=1 ./... passed all three TUI packages; scripts/validate.sh passed (optional skills-ref not installed), git diff --check passed",
+  "snapshot": {
+    "tasks/CF-hosted-filter-paste-v1-shell-dispatch.md": {
+      "blob": "84bee8d2767975bdb8622a330117a81f25b00765",
+      "mode": "100644"
+    },
+    "modeling/tui/README.md": {
+      "blob": "9c82c203e8fc7fd2012551c9cd86bd15f03df9ff",
+      "mode": "100644"
+    },
+    "modeling/tui/hosted_test.go": {
+      "blob": "1581119a3e9515879bc756a54eee30c64e1b4929",
+      "mode": "100644"
+    },
+    "modeling/tui/acceptance/hosted_shell_main.go.txt": {
+      "blob": "b960912c82824f249d37f7a4664e158b555a9441",
+      "mode": "100644"
+    },
+    "modeling/tui/acceptance/hosted_shell_test.go.txt": {
+      "blob": "62512d9b6f7d7ffd0b6efdd227eabac6e6d213ee",
+      "mode": "100644"
+    }
+  }
+}

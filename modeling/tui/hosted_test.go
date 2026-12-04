@@ -196,6 +196,9 @@ func TestHostedBrowserInsideApplicationShell(t *testing.T) {
 		return m
 	}
 	models := map[string]Model{
+		"filterbrowser": pkg("filterbrowser", func(m *Model) {
+			m.Embed, m.Filter = EmbedHosted, &Filter{Fields: []string{"Name"}}
+		}),
 		"hostedbrowser": pkg("hostedbrowser", func(m *Model) { m.Embed, m.DetailSpacing, m.DetailText = EmbedHosted, SpacingSpaced, TextWrap }),
 		"clipbrowser": pkg("clipbrowser", func(m *Model) {
 			// Four details: at the minimum body a clipped, spaced record scrolls.
@@ -217,6 +220,15 @@ func TestHostedBrowserInsideApplicationShell(t *testing.T) {
 		"main.go":       read("hosted_shell_main.go.txt"),
 		"shell_test.go": read("hosted_shell_test.go.txt"),
 	})
+	// Use the same shell around a filter-enabled package without changing the
+	// default browser's generic hint and layout fixtures.
+	filterHost := func(f string) []byte {
+		return bytes.Replace(read(f), []byte("/internal/hostedbrowser"), []byte("/internal/filterbrowser"), 1)
+	}
+	writeFiles(t, filepath.Join(host, "filterhost"), map[string][]byte{
+		"main.go":       filterHost("hosted_shell_main.go.txt"),
+		"shell_test.go": filterHost("hosted_shell_test.go.txt"),
+	})
 	for name, m := range models {
 		files, err := Compile(m)
 		if err != nil {
@@ -224,13 +236,17 @@ func TestHostedBrowserInsideApplicationShell(t *testing.T) {
 		}
 		out := filepath.Join(host, "internal", name)
 		writeFiles(t, out, files)
-		if m.Hosted() {
+		if m.Hosted() && name != "filterbrowser" {
 			raw := bytes.Replace(read("hosted_test.go.txt"), []byte("package recordbrowser\n"), []byte("package "+name+"\n"), 1)
 			writeFiles(t, out, map[string][]byte{"hosted_test.go": raw})
 		}
 	}
 	goIn(t, host, nil, "vet", "./...")
-	out := goIn(t, host, nil, "test", "-race", "-count=1", "-p=1", "-v", "./...")
+	out := goIn(t, host, nil, "test", "-race", "-count=1", "-p=1", "-skip", "^TestHostFilterPaste$", "-v", ".", "./internal/...")
+	filterOut := goIn(t, host, nil, "test", "-race", "-count=1", "-p=1", "-run", "^TestHostFilterPaste$", "-v", "./filterhost")
+	if !strings.Contains(filterOut, "--- PASS: TestHostFilterPaste") {
+		t.Fatalf("missing hosted filter paste acceptance in\n%s", filterOut)
+	}
 	for _, want := range []string{
 		"--- PASS: TestHostQuitsButBrowserDoesNot", "--- PASS: TestDigitsSwitchPagesUnlessBrowserCapturesKeys",
 		"--- PASS: TestBodyIsRenderedAtTheReducedSizeAndFitsTheShell", "--- PASS: TestWithColorsInsideTheShell",

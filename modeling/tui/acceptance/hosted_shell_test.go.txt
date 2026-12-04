@@ -100,6 +100,39 @@ func TestDigitsSwitchPagesUnlessBrowserCapturesKeys(t *testing.T) {
 	}
 }
 
+func TestHostFilterPaste(t *testing.T) {
+	s, _ := press(t, sized(t, 100, 20), "/")
+	if !s.browser.FilterOpen() || s.browser.Shown() != 30 {
+		t.Fatal("expected open, unfiltered browser")
+	}
+	paste := func(s shell, value string) shell {
+		t.Helper()
+		next, cmd := s.Update(tea.PasteMsg{Content: value})
+		if isQuit(cmd) {
+			t.Fatal("paste quit the host")
+		}
+		return next.(shell)
+	}
+
+	hidden := s
+	hidden.page = 1
+	hidden = paste(hidden, "Row-03")
+	if hidden.page != 1 || hidden.browser.FilterText() != "" || !hidden.browser.FilterOpen() || hidden.browser.Shown() != 30 {
+		t.Fatal("paste changed the inactive browser")
+	}
+
+	s = paste(s, "Row-02")
+	if s.page != 0 || !s.browser.FilterOpen() || s.browser.FilterText() != "Row-02" || s.browser.Shown() != 1 || s.browser.Selected() != "id-02" {
+		t.Fatalf("active paste: page=%d open=%t text=%q shown=%d selected=%q", s.page, s.browser.FilterOpen(), s.browser.FilterText(), s.browser.Shown(), s.browser.Selected())
+	}
+
+	s, _ = press(t, s, "enter")
+	s = paste(s, "Row-03")
+	if s.page != 0 || s.browser.FilterOpen() || s.browser.FilterText() != "Row-02" || s.browser.Shown() != 1 {
+		t.Fatal("paste changed a closed filter")
+	}
+}
+
 func TestBodyIsRenderedAtTheReducedSizeAndFitsTheShell(t *testing.T) {
 	for _, sz := range [][2]int{{100, 20}, {80, 14}, {80, 13}, {60, 12}, {30, 8}, {24, 8}, {24, 7}, {10, 4}} {
 		s := sized(t, sz[0], sz[1])
