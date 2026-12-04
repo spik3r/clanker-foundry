@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "89b7938761410889ca70091d2275d3b22afa88a6",
+  "id": "CF-hosted-filter-paste-v1",
+  "path": "tasks/CF-hosted-filter-paste-v1-shell-dispatch.md",
+  "blob": "84bee8d2767975bdb8622a330117a81f25b00765",
+  "record": "---\nid: CF-hosted-filter-paste-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Forward paste to an open hosted browser filter\n\n## Implementation claim\n\nByte owns this claim and the four files `modeling/tui/README.md`,\n`modeling/tui/hosted_test.go`, `modeling/tui/acceptance/hosted_shell_main.go.txt`,\nand `modeling/tui/acceptance/hosted_shell_test.go.txt`. Start a new validation\nrun from this committed claim before applying the previously reviewed paste\ndispatch. Forward paste only on the active browser page with its filter open;\nretain the returned child and command. Check visible rows, retained selection,\nclosed-filter and hidden-page behaviour, and a negative control without\ndispatch. Run pinned Go hosted acceptance, repository validation and committed\nlifecycle checks. Leave generators, dependencies, runtime APIs and other tasks\nunchanged.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-hosted-filter-paste-v1-shell-dispatch.md",
+        "id": "CF-hosted-filter-paste-v1",
+        "blob": "84bee8d2767975bdb8622a330117a81f25b00765",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

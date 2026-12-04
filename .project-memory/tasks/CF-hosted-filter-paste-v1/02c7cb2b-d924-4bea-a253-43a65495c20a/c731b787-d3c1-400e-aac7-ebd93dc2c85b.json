@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "c731b787-d3c1-400e-aac7-ebd93dc2c85b",
+  "runId": "02c7cb2b-d924-4bea-a253-43a65495c20a",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-hosted-filter-paste-v1",
+    "path": "tasks/CF-hosted-filter-paste-v1-shell-dispatch.md",
+    "revision": "89b7938761410889ca70091d2275d3b22afa88a6",
+    "blob": "84bee8d2767975bdb8622a330117a81f25b00765",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "bf9c953868c257d7d58d1d06383b9b8d3be6d54b24a453bedfde6f992d7ade73"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/hosted-filter-paste",
+  "pullRequest": null,
+  "at": "2026-12-04T06:19:40.942Z",
+  "summary": "Forward paste while the active browser filter is open",
+  "next": "Apply reviewed patch after start; reproduce negative and positive shell acceptance",
+  "files": [
+    "tasks/CF-hosted-filter-paste-v1-shell-dispatch.md",
+    "modeling/tui/README.md",
+    "modeling/tui/hosted_test.go",
+    "modeling/tui/acceptance/hosted_shell_main.go.txt",
+    "modeling/tui/acceptance/hosted_shell_test.go.txt"
+  ]
+}

@@ -291,6 +291,12 @@ func (s shell) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		next, cmd := s.browser.Update(body)
 		s.browser = next.(browserpkg.Model)
 		return s, cmd
+	case tea.PasteMsg:
+		if s.page == browserPage && s.browser.FilterOpen() {
+			next, cmd := s.browser.Update(msg)
+			s.browser = next.(browserpkg.Model)
+			return s, cmd
+		}
 	case tea.KeyPressMsg:
 		if !(s.page == browserPage && s.browser.CapturesKeys()) {
 			switch msg.String() {

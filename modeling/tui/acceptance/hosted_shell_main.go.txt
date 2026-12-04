@@ -43,6 +43,12 @@ func (s shell) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		next, cmd := s.browser.Update(tea.WindowSizeMsg{Width: w, Height: h})
 		s.browser = next.(hosted.Model)
 		return s, cmd
+	case tea.PasteMsg:
+		if s.page == 0 && s.browser.FilterOpen() {
+			next, cmd := s.browser.Update(msg)
+			s.browser = next.(hosted.Model)
+			return s, cmd
+		}
 	case tea.KeyPressMsg:
 		if !(s.page == 0 && s.browser.CapturesKeys()) {
 			switch msg.String() {
