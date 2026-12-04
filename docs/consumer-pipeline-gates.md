@@ -135,6 +135,27 @@ receipt under review. Assemble the following facts in this order on each side:
   the accepted revision or use a previously independently frozen inventory.
   Do not hash the observed directory to establish the expected answer.
 
+Use the inventory helper on independently built and served directories:
+
+```sh
+node /path/to/foundry/scripts/build-inventory.mjs expected-build/ > expected/build.sha256
+node /path/to/foundry/scripts/build-inventory.mjs served-build/ > evidence/build.sha256
+cmp expected/build.sha256 evidence/build.sha256
+# Run the pinned browser suite now and record its verdict separately.
+node /path/to/foundry/scripts/build-inventory.mjs served-build/ > evidence/build.after.sha256
+cmp evidence/build.sha256 evidence/build.after.sha256
+```
+
+Stop if any command fails; do not stage a failed or empty inventory. Keep all
+inventory files outside the directories being scanned. Each regular file,
+including dotfiles, contributes its SHA-256 and slash-separated relative path;
+rows are sorted by path bytes. Components must use ASCII letters, digits,
+periods, underscores or hyphens. The helper refuses unsupported names, symlinks,
+special files and empty builds instead of skipping them. Full comparison catches
+additions that checking only the original list would miss. The endpoint
+snapshots are not per-response evidence; use a private snapshot with no other
+writers.
+
 Generate the observed inventory from the exact served snapshot, before
 running the browser. Keep the snapshot private with no concurrent writers and
 verify its checksum inventory again afterward. Record the browser's actual

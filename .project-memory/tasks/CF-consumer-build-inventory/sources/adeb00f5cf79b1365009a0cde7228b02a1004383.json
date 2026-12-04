@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "adeb00f5cf79b1365009a0cde7228b02a1004383",
+  "id": "CF-consumer-build-inventory",
+  "path": "tasks/CF-consumer-build-inventory-offline-checksums.md",
+  "blob": "8824209a4e1108316ccc00fd472e4cc19b3268fa",
+  "record": "---\nid: CF-consumer-build-inventory\nstatus: in-progress\nowner: Foundry inventory contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Record deterministic consumer build checksums\n\n## Implementation claim\n\nOwn `scripts/build-inventory.mjs`, `tests/build-inventory.test.mjs`,\n`docs/consumer-pipeline-gates.md`, `.github/workflows/validate.yml`, this\ncanonical task record, and the new immutable Project Memory evidence only.\nEmit the existing build inventory format for a private, stable build\ndirectory. Check complete entries in global byte order, including files\nadded after the initial observation. Refuse unsupported paths and\nfilesystem entries without publishing a partial inventory. Document the\ncapture procedure and run the focused tests in existing validation.\n\nLeave the receipt verifier, evidence schema, models, generated source,\nconsumer repositories, runtime and deployments unchanged. A before/after\ninventory comparison is not provenance or per-response attestation.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-consumer-build-inventory-offline-checksums.md",
+        "id": "CF-consumer-build-inventory",
+        "blob": "8824209a4e1108316ccc00fd472e4cc19b3268fa",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
