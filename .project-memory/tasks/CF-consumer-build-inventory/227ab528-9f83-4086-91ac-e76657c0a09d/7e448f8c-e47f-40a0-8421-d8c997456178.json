@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "7e448f8c-e47f-40a0-8421-d8c997456178",
+  "runId": "227ab528-9f83-4086-91ac-e76657c0a09d",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-build-inventory",
+    "path": "tasks/CF-consumer-build-inventory-offline-checksums.md",
+    "revision": "adeb00f5cf79b1365009a0cde7228b02a1004383",
+    "blob": "8824209a4e1108316ccc00fd472e4cc19b3268fa",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "09f80fd0dd3d9023381d81d15af5f6d037da369e4e5d4029f920eedde3b4fcb8"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/consumer-build-inventory",
+  "pullRequest": null,
+  "at": "2026-12-04T10:31:59.931Z",
+  "summary": "Add deterministic inventory for the consumer build while preserving the existing receipt boundary",
+  "next": "Integrate reviewed helper, docs and CI; validate before requesting independent review",
+  "files": [
+    "scripts/build-inventory.mjs",
+    "tests/build-inventory.test.mjs",
+    "docs/consumer-pipeline-gates.md",
+    ".github/workflows/validate.yml",
+    "tasks/CF-consumer-build-inventory-offline-checksums.md"
+  ]
+}

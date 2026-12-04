@@ -1,0 +1,57 @@
+{
+  "formatVersion": 2,
+  "eventId": "9f697094-e7fb-4bfc-aa2e-1bde7e6ecd43",
+  "runId": "227ab528-9f83-4086-91ac-e76657c0a09d",
+  "kind": "complete",
+  "parents": [
+    "7e448f8c-e47f-40a0-8421-d8c997456178"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-build-inventory",
+    "path": "tasks/CF-consumer-build-inventory-offline-checksums.md",
+    "revision": "adeb00f5cf79b1365009a0cde7228b02a1004383",
+    "blob": "8824209a4e1108316ccc00fd472e4cc19b3268fa",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "09f80fd0dd3d9023381d81d15af5f6d037da369e4e5d4029f920eedde3b4fcb8"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/consumer-build-inventory",
+  "pullRequest": null,
+  "at": "2026-12-04T10:32:11.353Z",
+  "summary": "Build inventory hashes all regular files with global byte ordering and refuses unsupported entries before emitting rows",
+  "next": "Request independent review and verify hosted checks before merge",
+  "files": [
+    "scripts/build-inventory.mjs",
+    "tests/build-inventory.test.mjs",
+    "docs/consumer-pipeline-gates.md",
+    ".github/workflows/validate.yml",
+    "tasks/CF-consumer-build-inventory-offline-checksums.md"
+  ],
+  "validation": "Node 24.22.3: six receipt and inventory tests passed; scripts/validate.sh and git diff --check passed; GNU checksum oracle matched before and after addition; FIFO refusal emitted no rows",
+  "snapshot": {
+    "scripts/build-inventory.mjs": {
+      "blob": "bdbe4b2711da6465513657740b21a803d8b0a99e",
+      "mode": "100644"
+    },
+    "tests/build-inventory.test.mjs": {
+      "blob": "1c004e9615c419cbb6b85c8142077b67bbfb4b6f",
+      "mode": "100644"
+    },
+    "docs/consumer-pipeline-gates.md": {
+      "blob": "af461ca9d44d065a7dd94d444730bbadb9fc1bb4",
+      "mode": "100644"
+    },
+    ".github/workflows/validate.yml": {
+      "blob": "a6fa5ef6df1fdf726c8020cec044ffc07cce6197",
+      "mode": "100644"
+    },
+    "tasks/CF-consumer-build-inventory-offline-checksums.md": {
+      "blob": "8824209a4e1108316ccc00fd472e4cc19b3268fa",
+      "mode": "100644"
+    }
+  }
+}
