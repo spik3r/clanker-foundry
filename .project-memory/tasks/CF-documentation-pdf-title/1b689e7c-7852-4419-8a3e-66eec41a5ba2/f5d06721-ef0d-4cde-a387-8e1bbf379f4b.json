@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "f5d06721-ef0d-4cde-a387-8e1bbf379f4b",
+  "runId": "1b689e7c-7852-4419-8a3e-66eec41a5ba2",
+  "kind": "complete",
+  "parents": [
+    "49054ab4-70f1-45a3-aa4a-cc351b9ca9a8"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-pdf-title",
+    "path": "tasks/CF-documentation-pdf-title-metadata.md",
+    "revision": "9a4613427ffdbafd3d5b35ed1ea0d3b55a270c8b",
+    "blob": "86bd633e44bf309fa9621de798e8438e8be3df2f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "34b921d16f3f1d32ee142336f1608380769fd2bde44693342a5dd300f64d2aa2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-pdf-title",
+  "pullRequest": null,
+  "at": "2026-12-04T11:46:26.019Z",
+  "summary": "PDFs carry the existing root title as literal metadata without changing visible content or other exports",
+  "next": "Request independent review of exact tree and verify hosted checks",
+  "files": [
+    "skills/documentation-pipeline/scripts/docgen.py",
+    "skills/documentation-pipeline/tests/test_docgen.py",
+    "tasks/CF-documentation-pdf-title-metadata.md"
+  ],
+  "validation": "SHA-verified Pandoc 3.14 and Typst 0.15.1: 10/10 native documentation tests, exact baseline title negative; non-PDF bytes and PDF text/tags/page dimensions unchanged; validator and diff check passed",
+  "snapshot": {
+    "skills/documentation-pipeline/scripts/docgen.py": {
+      "blob": "b637d9a165959f6fb4cddb9d870f1280fadfdd9c",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen.py": {
+      "blob": "097746c03a660219fa4bec97b713a620255e75e0",
+      "mode": "100644"
+    },
+    "tasks/CF-documentation-pdf-title-metadata.md": {
+      "blob": "86bd633e44bf309fa9621de798e8438e8be3df2f",
+      "mode": "100644"
+    }
+  }
+}

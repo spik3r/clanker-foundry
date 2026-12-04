@@ -378,7 +378,12 @@ def build(data, destination, formats, *, html_diagram_downloads=False):
             if "docx" in formats:
                 convert(workdir, book, *lang, "--output", str(bundle / "publication.docx"))
             if "pdf" in formats:
+                # Set PDF metadata only; keep model text out of Typst source.
+                pdf_metadata = workdir / "title.typ"
+                pdf_metadata.write_text('#set document(title: sys.inputs.at("foundry-title"))\n', encoding="utf-8")
                 convert(workdir, book, *lang, "--pdf-engine=typst",
+                        "--include-before-body", str(pdf_metadata),
+                        f"--pdf-engine-opt=--input=foundry-title={pages[order[0]]['title']}",
                         "--variable=papersize:a4", "--variable=fontsize:12pt",
                         "--variable=linkcolor:185686", "--output", str(bundle / "publication.pdf"))
 

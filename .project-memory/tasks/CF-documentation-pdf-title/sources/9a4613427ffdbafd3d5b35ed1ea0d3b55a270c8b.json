@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "9a4613427ffdbafd3d5b35ed1ea0d3b55a270c8b",
+  "id": "CF-documentation-pdf-title",
+  "path": "tasks/CF-documentation-pdf-title-metadata.md",
+  "blob": "86bd633e44bf309fa9621de798e8438e8be3df2f",
+  "record": "---\nid: CF-documentation-pdf-title\nstatus: in-progress\nowner: Foundry documentation contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Set the document title on documentation-pipeline PDFs\n\n## Implementation claim\n\nOwn skills/documentation-pipeline/scripts/docgen.py and\nskills/documentation-pipeline/tests/test_docgen.py, plus this canonical task\nrecord and fresh Project Memory evidence. Reuse the existing model's root page\ntitle for PDF document metadata only. Pass the title as inert data, preserve\nvisible headings, layouts and other export formats, and exercise pinned\nPandoc/Typst with fictional titles. Existing language and tag structure stay\nunchanged. No source model, stylesheet, shared workflow, extra dependency,\nlive publishing, viewer behavior or accessibility conformance claim.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-documentation-pdf-title-metadata.md",
+        "id": "CF-documentation-pdf-title",
+        "blob": "86bd633e44bf309fa9621de798e8438e8be3df2f",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

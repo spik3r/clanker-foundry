@@ -252,8 +252,20 @@ class DocgenTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("pandoc") and shutil.which("typst"),
                          "Pandoc and Typst are required for PDF export")
-    def test_pdf_export(self):
+    def test_pdf_export_preserves_the_root_title_as_literal_metadata(self):
         self.model["language"] = "en-AU"
+        title = 'Trail "status" \\ path: café 日本語 😀 & <notes> = #panic("not Typst")'
+        root = self.model["pages"].pop(0)
+        root["title"] = title
+        self.model["pages"].append(root)
         docgen.build(self.load(), self.output, {"pdf"})
         self.assertEqual([entry.name for entry in self.output.iterdir()], ["publication.pdf"])
-        self.assertTrue((self.output / "publication.pdf").read_bytes().startswith(b"%PDF-"))
+        pdf = (self.output / "publication.pdf").read_bytes()
+        self.assertTrue(pdf.startswith(b"%PDF-"))
+        # The pinned Typst exporter writes an uncompressed XMP metadata packet.
+        start = pdf.index(b"<x:xmpmeta ")
+        end = pdf.index(b"</x:xmpmeta>", start) + len(b"</x:xmpmeta>")
+        metadata = ET.fromstring(pdf[start:end])
+        ns = {"dc": "http://purl.org/dc/elements/1.1/",
+              "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"}
+        self.assertEqual(metadata.findtext(".//dc:title/rdf:Alt/rdf:li", namespaces=ns), title)
