@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "e074f54c9fb38377d4899dcf0224f0d2f29a272d",
+  "id": "CF-dashboard-source-row",
+  "path": "tasks/CF-dashboard-source-row-review.md",
+  "blob": "0b960fa1436f742ab41e7294fde31fe0a3dbc1db",
+  "record": "---\nid: CF-dashboard-source-row\nstatus: in-progress\nowner: Foundry documentation contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Explain independent source review for a bound dashboard\n\n## Implementation claim\n\nOwn only modeling/diagram/REPORT-BINDING.md, this task record and fresh\nProject Memory evidence. Add a short explanation of the difference between\noutput integrity and matching the right value to the right row, using the\nexisting weekly remediation example and its pinned fictional source. Verify\nthe links and a deliberate status swap. Do not change the model, fixture,\ngenerator, consumer, workflow, or publishing path.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-dashboard-source-row-review.md",
+        "id": "CF-dashboard-source-row",
+        "blob": "0b960fa1436f742ab41e7294fde31fe0a3dbc1db",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

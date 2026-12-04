@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "c1aa5e17-8dba-434c-89d3-534052bc21cf",
+  "runId": "c5806e04-2b9a-4d8e-8669-409b9e9574b3",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-dashboard-source-row",
+    "path": "tasks/CF-dashboard-source-row-review.md",
+    "revision": "e074f54c9fb38377d4899dcf0224f0d2f29a272d",
+    "blob": "0b960fa1436f742ab41e7294fde31fe0a3dbc1db",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "26f5a73b4c272fcbd9de37576aa6980537f1b5d2d22917e07c5622f22e928577"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/dashboard-row-source-review",
+  "pullRequest": null,
+  "at": "2026-12-04T16:34:35.978Z",
+  "summary": "Explain why the rendered queue row must be checked against the source, separately from generated-file integrity.",
+  "next": "Verify the exact pinned example, source association and negative control.",
+  "files": [
+    "modeling/diagram/REPORT-BINDING.md",
+    "tasks/CF-dashboard-source-row-review.md"
+  ]
+}
