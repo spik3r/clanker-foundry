@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "49054ab4-70f1-45a3-aa4a-cc351b9ca9a8",
+  "runId": "1b689e7c-7852-4419-8a3e-66eec41a5ba2",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-documentation-pdf-title",
+    "path": "tasks/CF-documentation-pdf-title-metadata.md",
+    "revision": "9a4613427ffdbafd3d5b35ed1ea0d3b55a270c8b",
+    "blob": "86bd633e44bf309fa9621de798e8438e8be3df2f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "34b921d16f3f1d32ee142336f1608380769fd2bde44693342a5dd300f64d2aa2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-pdf-title",
+  "pullRequest": null,
+  "at": "2026-12-04T11:46:02.192Z",
+  "summary": "Bind only PDF metadata to the existing title using a constant Typst header and argv data",
+  "next": "Verify native title roundtrip and unchanged visible exports",
+  "files": [
+    "skills/documentation-pipeline/scripts/docgen.py",
+    "skills/documentation-pipeline/tests/test_docgen.py",
+    "tasks/CF-documentation-pdf-title-metadata.md"
+  ]
+}
