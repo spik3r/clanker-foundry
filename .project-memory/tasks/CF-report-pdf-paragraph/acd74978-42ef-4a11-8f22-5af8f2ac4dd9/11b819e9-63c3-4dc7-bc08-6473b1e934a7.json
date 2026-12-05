@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "11b819e9-63c3-4dc7-bc08-6473b1e934a7",
+  "runId": "acd74978-42ef-4a11-8f22-5af8f2ac4dd9",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-pdf-paragraph",
+    "path": "tasks/CF-report-pdf-paragraph-pagination.md",
+    "revision": "8ce1d576eec02365771f67b8e71cae7a26c7780a",
+    "blob": "c5f868a6cea4076f1f45ed982dd10aa5e708e980",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "b36d2ea91f929785916560721b1e84f7b7d8f06b63625665625c9751c602cbef"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/report-pdf-paragraph-pagination",
+  "pullRequest": null,
+  "at": "2026-12-05T05:38:23.920Z",
+  "summary": "Paginate long PDF paragraphs and keep a near-limit heading with its first line",
+  "next": "Prove exact red-green, visible PDF geometry, and artifact parity",
+  "files": [
+    "modeling/diagram/securityreport/pdf.go",
+    "modeling/diagram/securityreport/report_test.go",
+    "tasks/CF-report-pdf-paragraph-pagination.md"
+  ]
+}

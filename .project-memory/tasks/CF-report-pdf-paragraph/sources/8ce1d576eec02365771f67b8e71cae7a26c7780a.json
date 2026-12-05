@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "8ce1d576eec02365771f67b8e71cae7a26c7780a",
+  "id": "CF-report-pdf-paragraph",
+  "path": "tasks/CF-report-pdf-paragraph-pagination.md",
+  "blob": "c5f868a6cea4076f1f45ed982dd10aa5e708e980",
+  "record": "---\nid: CF-report-pdf-paragraph\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Keep long report paragraphs inside PDF pages\n\n## Implementation claim\n\nChange only `modeling/diagram/securityreport/pdf.go` and its focused regression\nin `report_test.go`. Paginate paragraphs taller than a page and keep the heading\nwith the first line if the first paragraph and heading cannot fit on one page.\nPreserve ordinary paragraph placement, labels, ordering, footer and table\nbehaviour.\n\nUse fictional report fixtures, rendered position and raster checks, and\ncompare stock, Word, Markdown and model bytes. No model, schema, emitter\ncontract, real data, browser, release or deployment changes.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-report-pdf-paragraph-pagination.md",
+        "id": "CF-report-pdf-paragraph",
+        "blob": "c5f868a6cea4076f1f45ed982dd10aa5e708e980",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

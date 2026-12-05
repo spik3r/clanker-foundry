@@ -15,13 +15,15 @@ import (
 )
 
 const (
-	margin       = 54.0
-	top          = 52.0
-	bottom       = 738.0
-	textWidth    = 504.0
-	tablePadX    = 6.0
-	tablePadY    = 5.0
-	tableLeading = 13.0
+	margin        = 54.0
+	top           = 52.0
+	bottom        = 738.0
+	textWidth     = 504.0
+	tablePadX     = 6.0
+	tablePadY     = 5.0
+	tableLeading  = 13.0
+	paragraphLead = 14.0
+	paragraphGap  = 6.0
 )
 
 type pdfReport struct {
@@ -96,13 +98,20 @@ func renderPDF(d document) ([]byte, error) {
 func (p *pdfReport) section(s section) {
 	const headingSpace = 32.0
 	required := headingSpace
+	splitFirst := false
 	if s.table != nil {
 		required += p.measureRow(s.table.headers, s.table.widths, true).height
 		required += p.measureRow(s.table.rows[0], s.table.widths, false).height
 	}
 	for _, paragraph := range s.paragraphs {
 		if paragraph.text != "" {
-			required += p.measureParagraph(paragraph).height
+			height := p.measureParagraph(paragraph).height
+			splitFirst = headingSpace+height > bottom-top
+			if splitFirst {
+				// The whole paragraph cannot fit with its heading, even on a fresh page.
+				height = paragraphLead
+			}
+			required += height
 			break
 		}
 	}
@@ -115,7 +124,8 @@ func (p *pdfReport) section(s section) {
 
 	for _, paragraph := range s.paragraphs {
 		if paragraph.text != "" {
-			p.writeParagraph(p.measureParagraph(paragraph))
+			p.writeParagraph(p.measureParagraph(paragraph), splitFirst)
+			splitFirst = false
 		}
 	}
 	if s.table != nil {
@@ -147,23 +157,40 @@ func (p *pdfReport) measureParagraph(paragraph paragraph) pdfParagraph {
 	}
 	p.SetFont("Go", "", 11)
 	r.lines = p.split(paragraph.text, textWidth-r.labelWidth, false)
-	r.height = float64(len(r.lines))*14 + 6
+	r.height = float64(len(r.lines))*paragraphLead + paragraphGap
 	return r
 }
 
-func (p *pdfReport) writeParagraph(paragraph pdfParagraph) {
-	p.reserve(paragraph.height)
+func (p *pdfReport) writeParagraph(paragraph pdfParagraph, keepWithHeading bool) {
+	paginate := keepWithHeading || paragraph.height > bottom-top
+	if paginate {
+		p.reserve(paragraphLead)
+	} else {
+		p.reserve(paragraph.height)
+	}
 	p.SetTextColor(0, 0, 0)
 	y := p.GetY()
 	if paragraph.labelWidth != 0 {
 		p.SetXY(margin, y)
 		p.SetFont("Go", "B", 11)
-		p.CellFormat(paragraph.labelWidth, 14, paragraph.label, "", 0, "L", false, 0, "")
+		p.CellFormat(paragraph.labelWidth, paragraphLead, paragraph.label, "", 0, "L", false, 0, "")
 	}
 	p.SetFont("Go", "", 11)
 	p.SetY(y)
-	p.lines(paragraph.lines, margin+paragraph.labelWidth, 14, textWidth-paragraph.labelWidth, "L")
-	p.Ln(6)
+	x, width := margin+paragraph.labelWidth, textWidth-paragraph.labelWidth
+	if paginate {
+		for _, line := range paragraph.lines {
+			if p.GetY()+paragraphLead > bottom {
+				p.AddPage()
+				p.SetFont("Go", "", 11)
+				p.SetTextColor(0, 0, 0)
+			}
+			p.lines([]string{line}, x, paragraphLead, width, "L")
+		}
+	} else {
+		p.lines(paragraph.lines, x, paragraphLead, width, "L")
+	}
+	p.Ln(paragraphGap)
 }
 
 type pdfRow struct {

@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -337,5 +338,114 @@ func TestEvidenceTablePaginates(t *testing.T) {
 	}
 	if bytes.Count(pdf, []byte("/Type /Page\n")) < 2 {
 		t.Fatal("long evidence table should span multiple pages")
+	}
+}
+
+type pdfTextPosition struct {
+	page int
+	y    float64
+}
+
+func pdfTextPositionFor(t *testing.T, pdf []byte, text string) pdfTextPosition {
+	t.Helper()
+	count := bytes.Count(pdf, []byte("/Type /Page\n"))
+	// FPDF writes the page-content streams before the font streams.
+	streams := bytes.SplitN(pdf, []byte("\nstream\n"), count+2)
+	if count == 0 || len(streams) <= count {
+		t.Fatal("missing PDF page streams")
+	}
+	var marker []byte
+	for _, ch := range []byte(text) {
+		marker = append(marker, 0, ch)
+	}
+	var positions []pdfTextPosition
+	for i := 1; i <= count; i++ {
+		reader, err := zlib.NewReader(bytes.NewReader(streams[i]))
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, err := io.ReadAll(reader)
+		reader.Close()
+		if err != nil {
+			t.Fatal(err)
+		}
+		for offset := 0; offset < len(body); {
+			hit := bytes.Index(body[offset:], marker)
+			if hit < 0 {
+				break
+			}
+			hit += offset
+			line := body[bytes.LastIndexByte(body[:hit], '\n')+1 : hit]
+			command := bytes.LastIndex(line, []byte(" Td ("))
+			if command < 0 {
+				t.Fatalf("no text coordinates for %q", text)
+			}
+			fields := bytes.Fields(line[:command])
+			if len(fields) < 3 || string(fields[len(fields)-3]) != "BT" {
+				t.Fatalf("unexpected text coordinates for %q", text)
+			}
+			y, err := strconv.ParseFloat(string(fields[len(fields)-1]), 64)
+			if err != nil {
+				t.Fatal(err)
+			}
+			positions = append(positions, pdfTextPosition{i, 792 - y})
+			offset = hit + len(marker)
+		}
+	}
+	if len(positions) != 1 {
+		t.Fatalf("wanted one visible-body text operator for %q, got %v", text, positions)
+	}
+	if pos := positions[0]; pos.y < top || pos.y > bottom {
+		t.Errorf("text %q outside body on page %d: y=%.2f", text, pos.page, pos.y)
+	}
+	return positions[0]
+}
+
+func TestFindingPDFPaginatesLongParagraphs(t *testing.T) {
+	for _, tc := range []struct {
+		name, label, tail string
+		lines, fill       int
+		keepHeading       bool
+	}{
+		{"long", "Owner and target date", "TAILVISIBLE927", 56, 18, false},
+		{"near47", "Recommended fix", "NEARTAIL847", 47, 20, true},
+		{"near48", "Recommended fix", "NEARTAIL848", 48, 20, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			model, err := decode(testModel(t, "finding"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			word := strings.Repeat("W", tc.fill)
+			tokens := make([]string, 0, tc.lines+1)
+			for i := 1; i <= tc.lines; i++ {
+				tokens = append(tokens, fmt.Sprintf("%s%02d", word, i))
+			}
+			paragraph := strings.Join(append(tokens, tc.tail), " ")
+			if tc.keepHeading {
+				model.Finding.RecommendedFix = paragraph
+			} else {
+				model.Finding.OwnerAndTarget = paragraph
+			}
+			if err := model.Finding.validate(); err != nil {
+				t.Fatal(err)
+			}
+			pdf, err := renderPDF(model.document())
+			if err != nil {
+				t.Fatal(err)
+			}
+			first := pdfTextPositionFor(t, pdf, tokens[0])
+			tail := pdfTextPositionFor(t, pdf, tc.tail)
+			label := pdfTextPositionFor(t, pdf, tc.label)
+			if label != first || tail.page <= first.page {
+				t.Errorf("paragraph not continued after labeled first line: label=%+v first=%+v tail=%+v", label, first, tail)
+			}
+			if tc.keepHeading {
+				heading := pdfTextPositionFor(t, pdf, "Remediation and verification")
+				if heading.page != first.page || heading.y >= first.y {
+					t.Errorf("heading separated from first line: heading=%+v first=%+v", heading, first)
+				}
+			}
+		})
 	}
 }
