@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d40d31a53f4fd9c85c8a1318427e380c273bb6d9",
+  "id": "CF-consumer-inventory-exit",
+  "path": "tasks/CF-consumer-inventory-exit-guide.md",
+  "blob": "a363602342b16a2ebf2b11448ece4f7ed2351d07",
+  "record": "---\nid: CF-consumer-inventory-exit\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Stop the consumer inventory walkthrough after a failed capture\n\n## Implementation claim\n\nChange only the inventory example and its neighbouring instructions in\n`docs/consumer-pipeline-gates.md`. Guard the two comparisons on successful\ninventory captures and put the separately recorded browser verdict between\nthe blocks. Preserve the receipt input requirements and other guide text.\n\nReplay the exact guide snippets on synthetic matching, missing and empty\nbuilds and on a served tree with an extra file. Run the inventory tests and\nrepository validator. No helper, schema, workflow, consumer, browser run or\ndeployment changes are part of this task.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-consumer-inventory-exit-guide.md",
+        "id": "CF-consumer-inventory-exit",
+        "blob": "a363602342b16a2ebf2b11448ece4f7ed2351d07",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
