@@ -1,0 +1,28 @@
+{
+  "formatVersion": 2,
+  "eventId": "d8a73542-30c3-4cd0-a61e-1dae3eae940b",
+  "runId": "885d771b-b748-4044-9dd6-e8a43e759f76",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-bound-replay-receipt",
+    "path": "tasks/CF-bound-replay-receipt-frozen-evidence.md",
+    "revision": "4d16701a69e192eecac1b0d57d743b1284f148a1",
+    "blob": "fe9d4f94f8975288d56d0885a0f2561a24e0328e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "324e1f4b484d4fef53f08d317ed72b1b2bd14058034a529615976f59c3cd4e64"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/bind-retained-consumer-receipt",
+  "pullRequest": null,
+  "at": "2026-12-05T13:24:23.957Z",
+  "summary": "Verify the retained bound replay and frozen identities in the generated consumer tests",
+  "next": "Implement the scoped assertions; run the pinned offline controls and repository checks",
+  "files": [
+    "modeling/lifecycle/consumerintegration/testdata/adapter.go.txt"
+  ]
+}

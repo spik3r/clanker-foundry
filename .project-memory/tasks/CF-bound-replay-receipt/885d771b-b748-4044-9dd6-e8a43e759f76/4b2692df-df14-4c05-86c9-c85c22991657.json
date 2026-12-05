@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "4b2692df-df14-4c05-86c9-c85c22991657",
+  "runId": "885d771b-b748-4044-9dd6-e8a43e759f76",
+  "kind": "complete",
+  "parents": [
+    "d8a73542-30c3-4cd0-a61e-1dae3eae940b"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-bound-replay-receipt",
+    "path": "tasks/CF-bound-replay-receipt-frozen-evidence.md",
+    "revision": "4d16701a69e192eecac1b0d57d743b1284f148a1",
+    "blob": "fe9d4f94f8975288d56d0885a0f2561a24e0328e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "324e1f4b484d4fef53f08d317ed72b1b2bd14058034a529615976f59c3cd4e64"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/bind-retained-consumer-receipt",
+  "pullRequest": null,
+  "at": "2026-12-05T13:32:24.379Z",
+  "summary": "Both generated consumers compare the retained bound report and frozen manifest, suite, and scenario identities",
+  "next": "Review the exact pull request head and wait for hosted checks",
+  "files": [
+    "modeling/lifecycle/consumerintegration/testdata/adapter.go.txt"
+  ],
+  "validation": "Go 1.27.3: go test -race -count=1 ./... passed, go vet ./... passed, modelc validate/check passed. A real disposable Git parent for TMPDIR resolved a local VCS-status failure reproduced on the base and candidate without changing the commands or tests. Offline baseline and restored candidate passed both replays, old harness missed the nested digest alteration, and candidate rejected nested and outer manifest alterations in both consumer versions with distinct diagnostics. scripts/validate.sh, formatting, git diff --check, and 221 Node Project Memory tests passed.",
+  "snapshot": {
+    "modeling/lifecycle/consumerintegration/testdata/adapter.go.txt": {
+      "blob": "501167a2f8e0e9f776d9b0547e091fc0678083e0",
+      "mode": "100644"
+    }
+  }
+}
