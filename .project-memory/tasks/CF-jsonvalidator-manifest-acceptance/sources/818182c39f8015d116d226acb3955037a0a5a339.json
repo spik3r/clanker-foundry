@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "818182c39f8015d116d226acb3955037a0a5a339",
+  "id": "CF-jsonvalidator-manifest-acceptance",
+  "path": "tasks/CF-jsonvalidator-manifest-acceptance-inventory.md",
+  "blob": "7854497ce53a0560bd1df11a627c89792b9478fc",
+  "record": "---\nid: CF-jsonvalidator-manifest-acceptance\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Verify the complete generated JSON validator manifest\n\n## Implementation claim\n\nChange only `modeling/jsonvalidator/verify/acceptance_test.go` and\n`modeling/jsonvalidator/verify/typescript.mjs`. In both independent\nacceptance suites require the exact ordered Go and TypeScript artifact\ninventory, matching declared lengths, and matching SHA-256 digests.\n\nUse disposable mutations to prove the prior false pass and the new rejection.\nKeep the frozen corpus, generated artifacts, regeneration checks, generator,\nprofile, interfaces and CI workflows unchanged. No deployment.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-jsonvalidator-manifest-acceptance-inventory.md",
+        "id": "CF-jsonvalidator-manifest-acceptance",
+        "blob": "7854497ce53a0560bd1df11a627c89792b9478fc",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "f7a50b57-c8a5-4fd6-a8e7-d9bfaa64b640",
+  "runId": "73057e55-1982-4708-b311-4511863813b2",
+  "kind": "complete",
+  "parents": [
+    "2459a5c2-c326-4a0c-9fbc-ae10ce5ac756"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-jsonvalidator-manifest-acceptance",
+    "path": "tasks/CF-jsonvalidator-manifest-acceptance-inventory.md",
+    "revision": "818182c39f8015d116d226acb3955037a0a5a339",
+    "blob": "7854497ce53a0560bd1df11a627c89792b9478fc",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "a40ccd5cc8f8ab39bdb495d944fb4a00f7469312e4e4c54d738fdd125d3d35df"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/jsonvalidator-manifest-inventory-acceptance",
+  "pullRequest": null,
+  "at": "2026-12-05T04:38:49.372Z",
+  "summary": "Verify exact file order, membership, bytes and hashes in both acceptance suites",
+  "next": "Open normal PR and verify independent review and hosted checks",
+  "files": [
+    "modeling/jsonvalidator/verify/acceptance_test.go",
+    "modeling/jsonvalidator/verify/typescript.mjs",
+    "tasks/CF-jsonvalidator-manifest-acceptance-inventory.md"
+  ],
+  "validation": "Go 1.27.3 and Node 24.22.3 stock: 46 sample, 52 manifest and 50 lengths pass each. Both old oracles accepted empty, omitted TS, duplicate Go, reversed and wrong size; both updated oracles rejected each with matching diagnostics. Same-size SHA mismatch remains refused. Go race/vet, independent regeneration and check of all three unchanged generated bundles, Node syntax, gofmt, repository validator and diff check passed.",
+  "snapshot": {
+    "modeling/jsonvalidator/verify/acceptance_test.go": {
+      "blob": "f5e89919ed81607350b1fc27e217691d61868947",
+      "mode": "100644"
+    },
+    "modeling/jsonvalidator/verify/typescript.mjs": {
+      "blob": "05f97e147d874fe89027c5f57e24b154ac2a51e4",
+      "mode": "100644"
+    },
+    "tasks/CF-jsonvalidator-manifest-acceptance-inventory.md": {
+      "blob": "7854497ce53a0560bd1df11a627c89792b9478fc",
+      "mode": "100644"
+    }
+  }
+}
