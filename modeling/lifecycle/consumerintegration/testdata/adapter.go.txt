@@ -187,6 +187,15 @@ func TestFrozenReplay(t *testing.T) {
 	if _, exists := a["compiledModelDigest"]; exists {
 		t.Fatal("caller binding mislabeled compiled provenance")
 	}
+	if !bytes.Equal(ar.ScenarioReport, bytes.TrimSpace(encoded)) {
+		t.Fatal("RETAINED_BOUND_REPORT_MISMATCH: receipt differs from the verified frozen replay")
+	}
+	if ar.ManifestSHA256 != e.ManifestSourceSHA256 ||
+		ar.DeclaredSuiteSHA256 != e.SuiteSourceSHA256 ||
+		ar.ObservedSuiteSHA256 != e.SuiteSourceSHA256 ||
+		ar.ScenarioDigest == nil || *ar.ScenarioDigest != e.ScenarioDigest {
+		t.Fatal("RETAINED_BOUND_REPORT_IDENTITY_MISMATCH: receipt identifiers differ from the frozen oracle")
+	}
 }
 
 func TestPreflightAndNoImplicitDefault(t *testing.T) {

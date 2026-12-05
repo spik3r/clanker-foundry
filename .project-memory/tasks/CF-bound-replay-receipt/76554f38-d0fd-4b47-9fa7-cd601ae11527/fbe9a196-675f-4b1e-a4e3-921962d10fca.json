@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "fbe9a196-675f-4b1e-a4e3-921962d10fca",
+  "runId": "76554f38-d0fd-4b47-9fa7-cd601ae11527",
+  "kind": "complete",
+  "parents": [
+    "961a3a38-5b80-482f-8659-da07bdaf6b1e"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-bound-replay-receipt",
+    "path": "tasks/CF-bound-replay-receipt-frozen-evidence.md",
+    "revision": "4d16701a69e192eecac1b0d57d743b1284f148a1",
+    "blob": "fe9d4f94f8975288d56d0885a0f2561a24e0328e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "324e1f4b484d4fef53f08d317ed72b1b2bd14058034a529615976f59c3cd4e64"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/bind-retained-consumer-receipt",
+  "pullRequest": null,
+  "at": "2026-12-05T13:34:12.625Z",
+  "summary": "Final exact PR scope includes both canonical task and test fixture",
+  "next": "Open the PR and verify hosted CI on the exact head",
+  "files": [
+    "modeling/lifecycle/consumerintegration/testdata/adapter.go.txt",
+    "tasks/CF-bound-replay-receipt-frozen-evidence.md"
+  ],
+  "validation": "Exact canonical claim and fixture blobs were unchanged from the reviewed scope. Re-ran Go 1.27.3 go test -race -count=1 ./consumerintegration ./reproducibility, pack validator, and full PR diff whitespace check. Both packages passed and no outputs changed. The prior complete lifecycle race result (91 passing packages, 2 without tests), vet, modelc check/validate, distinct two-version negative controls, and 221 Project Memory tests apply to the same source bytes.",
+  "snapshot": {
+    "modeling/lifecycle/consumerintegration/testdata/adapter.go.txt": {
+      "blob": "501167a2f8e0e9f776d9b0547e091fc0678083e0",
+      "mode": "100644"
+    },
+    "tasks/CF-bound-replay-receipt-frozen-evidence.md": {
+      "blob": "fe9d4f94f8975288d56d0885a0f2561a24e0328e",
+      "mode": "100644"
+    }
+  }
+}

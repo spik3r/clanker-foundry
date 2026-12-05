@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "961a3a38-5b80-482f-8659-da07bdaf6b1e",
+  "runId": "76554f38-d0fd-4b47-9fa7-cd601ae11527",
+  "kind": "start",
+  "parents": [
+    "4b2692df-df14-4c05-86c9-c85c22991657"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-bound-replay-receipt",
+    "path": "tasks/CF-bound-replay-receipt-frozen-evidence.md",
+    "revision": "4d16701a69e192eecac1b0d57d743b1284f148a1",
+    "blob": "fe9d4f94f8975288d56d0885a0f2561a24e0328e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "324e1f4b484d4fef53f08d317ed72b1b2bd14058034a529615976f59c3cd4e64"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/bind-retained-consumer-receipt",
+  "pullRequest": null,
+  "at": "2026-12-05T13:33:43.918Z",
+  "summary": "Requalify the complete PR diff with coverage of the immutable canonical task and fixture",
+  "next": "Verify both committed blobs and rerun the focused proof before final completion",
+  "files": [
+    "modeling/lifecycle/consumerintegration/testdata/adapter.go.txt",
+    "tasks/CF-bound-replay-receipt-frozen-evidence.md"
+  ]
+}

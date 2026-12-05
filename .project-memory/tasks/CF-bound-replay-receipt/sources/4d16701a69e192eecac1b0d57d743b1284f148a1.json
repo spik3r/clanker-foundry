@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "4d16701a69e192eecac1b0d57d743b1284f148a1",
+  "id": "CF-bound-replay-receipt",
+  "path": "tasks/CF-bound-replay-receipt-frozen-evidence.md",
+  "blob": "fe9d4f94f8975288d56d0885a0f2561a24e0328e",
+  "record": "---\nid: CF-bound-replay-receipt\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Verify the retained bound replay receipt\n\n## Implementation claim\n\nChange only `modeling/lifecycle/consumerintegration/testdata/adapter.go.txt`\nand the task's Project Memory records. In the external consumer proof, check\nthat the retained bound scenario report matches the independently checked\nfrozen replay, and compare the outer manifest, raw suite and canonical scenario\nidentities with the existing frozen expectations.\n\nRun the complete offline consumer integration on Go 1.27.3. Use a disposable,\nbound-only source-digest alteration to show that the old test misses the change,\nthat both generated consumers reject it with the new check, and that intact\nsource passes. Do not change production code, generated files, fixtures,\nexpected results, other consumers, or workflows.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-bound-replay-receipt-frozen-evidence.md",
+        "id": "CF-bound-replay-receipt",
+        "blob": "fe9d4f94f8975288d56d0885a0f2561a24e0328e",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
