@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "3dcb07989691f94b79c81160a13673afef6f4d8b",
+  "id": "CF-report-markdown-marker",
+  "path": "tasks/CF-report-markdown-marker-fidelity.md",
+  "blob": "4552f5e407defae7dfec51167169bf467af36879",
+  "record": "---\nid: CF-report-markdown-marker\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Preserve standalone ordered markers as report text\n\n## Implementation claim\n\nChange only the Markdown literal helper in\n`modeling/diagram/securityreport/render.go` and a focused regression in\n`modeling/diagram/securityreport/report_test.go`. Keep bare numeric period\nand parenthesis markers literal when GFM renders a reviewed paragraph.\n\nRecord failing then passing tests, parse both generated Markdown versions\nwith pinned Pandoc, and compare stock and non-Markdown bytes. Preserve all\nmodels, other renderers and output contracts. Use fictional inputs only; no\nconsumer, browser, release or deployment.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-report-markdown-marker-fidelity.md",
+        "id": "CF-report-markdown-marker",
+        "blob": "4552f5e407defae7dfec51167169bf467af36879",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "9776803f-1624-4198-b84a-db375997b7d5",
+  "runId": "2a16fd49-a0c9-462a-9aba-83bbff8f8025",
+  "kind": "complete",
+  "parents": [
+    "33b3679d-cd6d-4492-a773-ff34b293d33f"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-markdown-marker",
+    "path": "tasks/CF-report-markdown-marker-fidelity.md",
+    "revision": "3dcb07989691f94b79c81160a13673afef6f4d8b",
+    "blob": "4552f5e407defae7dfec51167169bf467af36879",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "da484f5f630e02adc5dbb912eec50a935014462068d505539ac1fec0062c0d3e"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/report-markdown-marker-fidelity",
+  "pullRequest": null,
+  "at": "2026-12-05T03:31:43.551Z",
+  "summary": "Escape the final delimiter of bare numeric markers in Markdown",
+  "next": "Open normal PR and verify independent review and CI",
+  "files": [
+    "modeling/diagram/securityreport/render.go",
+    "modeling/diagram/securityreport/report_test.go",
+    "tasks/CF-report-markdown-marker-fidelity.md"
+  ],
+  "validation": "Focused Go 1.27.4 regression failed on the unmodified renderer and passed after the guard; full diagram Go tests and vet passed. Exact Go before/after output parsed with checksummed Pandoc 3.14 GFM: two empty list items became literal paragraphs, four controls unchanged. All stock bundles byte-identical; fictional variant Word, PDF and model byte-identical. Only two Markdown escape bytes and matching manifest entry changed; check against old bundle refused those two files at exit 3 without writes. Repository validator and diff check passed.",
+  "snapshot": {
+    "modeling/diagram/securityreport/render.go": {
+      "blob": "ba147f0f305b8ef5694e8cde2b9755bae7170ecc",
+      "mode": "100644"
+    },
+    "modeling/diagram/securityreport/report_test.go": {
+      "blob": "8651959620f041e9c1feb1da97c771b4fcf996ee",
+      "mode": "100644"
+    },
+    "tasks/CF-report-markdown-marker-fidelity.md": {
+      "blob": "4552f5e407defae7dfec51167169bf467af36879",
+      "mode": "100644"
+    }
+  }
+}
