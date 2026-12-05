@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "b6828261027fb3e59f6f7441d2bc4b3b8c25a6fd",
+  "id": "CF-security-report-bootstrap",
+  "path": "tasks/CF-security-report-bootstrap-guards.md",
+  "blob": "a4a76a25c3f0645f77fa1b5c1cb57bfd488e0cac",
+  "record": "---\nid: CF-security-report-bootstrap\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Stop the report walkthrough at the first failed command\n\n## Implementation claim\n\nChange only the opening report generation block and its adjacent prerequisite\nin `modeling/diagram/SECURITY-REPORT.md`. Keep REPORTS in the calling shell\nfor the later freshness exercise. Return the first build, generate or check\nfailure without continuing to the next sample.\n\nCheck the old and new snippets on disposable stand-ins and replay both\nfictional report bundles plus the unchanged freshness exercise with Go\n1.27.4. Preserve the remaining guide, examples, renderer and schemas. No\nreal reports, publishing, rollout or deployment.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-security-report-bootstrap-guards.md",
+        "id": "CF-security-report-bootstrap",
+        "blob": "a4a76a25c3f0645f77fa1b5c1cb57bfd488e0cac",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

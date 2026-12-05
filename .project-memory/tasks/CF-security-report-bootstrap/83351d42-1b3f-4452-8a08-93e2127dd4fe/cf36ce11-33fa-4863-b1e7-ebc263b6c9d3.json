@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "cf36ce11-33fa-4863-b1e7-ebc263b6c9d3",
+  "runId": "83351d42-1b3f-4452-8a08-93e2127dd4fe",
+  "kind": "complete",
+  "parents": [
+    "c14d2a82-7294-45be-a905-e52a2cd1b9bd"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-report-bootstrap",
+    "path": "tasks/CF-security-report-bootstrap-guards.md",
+    "revision": "b6828261027fb3e59f6f7441d2bc4b3b8c25a6fd",
+    "blob": "a4a76a25c3f0645f77fa1b5c1cb57bfd488e0cac",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "6126d630129a803822b009bb94675b964b353071c045e369db01c682d1b52767"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/security-report-bootstrap-guard",
+  "pullRequest": null,
+  "at": "2026-12-05T02:38:39.636Z",
+  "summary": "Guard report build and both sample steps while preserving REPORTS",
+  "next": "Open normal PR and verify hosted checks",
+  "files": [
+    "modeling/diagram/SECURITY-REPORT.md",
+    "tasks/CF-security-report-bootstrap-guards.md"
+  ],
+  "validation": "Six exact POSIX snippet controls passed: original masked two progress failures; guarded exits preserved build 23 and generation/check 37, and stock ran both complete sample pairs. Go 1.27.4 generated and checked two fictional five-file bundles; unchanged same-shell freshness exercise passed its expected 0/3/0 and original output hashes stayed equal. All later guide bytes and fences unchanged; shell syntax, diff check and repository validator passed.",
+  "snapshot": {
+    "modeling/diagram/SECURITY-REPORT.md": {
+      "blob": "646e48ccf7ab0d5a4a3c58c5839a4206c722a8fc",
+      "mode": "100644"
+    },
+    "tasks/CF-security-report-bootstrap-guards.md": {
+      "blob": "a4a76a25c3f0645f77fa1b5c1cb57bfd488e0cac",
+      "mode": "100644"
+    }
+  }
+}

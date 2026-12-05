@@ -10,15 +10,17 @@ writes `model.json` and `foundry-manifest.json`.
 
 ## Generate and check both reports
 
-Run the example from `modeling/diagram` with Go 1.27.4.
+Run the example from `modeling/diagram` with Go 1.27.4. Continue only if
+the block succeeds, and keep the same shell for the review exercise below.
 
 ```sh
-REPORTS="$(mktemp -d)"
-go build -o "$REPORTS/diagramgen" ./cmd/diagramgen
-for kind in progress finding; do
-  "$REPORTS/diagramgen" generate "examples/security-reports/$kind.json" "$REPORTS/$kind"
-  "$REPORTS/diagramgen" check "examples/security-reports/$kind.json" "$REPORTS/$kind"
-done
+REPORTS="$(mktemp -d)" && (
+  go build -o "$REPORTS/diagramgen" ./cmd/diagramgen || exit "$?"
+  for kind in progress finding; do
+    "$REPORTS/diagramgen" generate "examples/security-reports/$kind.json" "$REPORTS/$kind" || exit "$?"
+    "$REPORTS/diagramgen" check "examples/security-reports/$kind.json" "$REPORTS/$kind" || exit "$?"
+  done
+)
 ```
 
 Open any of the three outputs. The [progress example](examples/security-reports/progress.json)

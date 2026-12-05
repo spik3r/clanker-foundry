@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "c14d2a82-7294-45be-a905-e52a2cd1b9bd",
+  "runId": "83351d42-1b3f-4452-8a08-93e2127dd4fe",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-security-report-bootstrap",
+    "path": "tasks/CF-security-report-bootstrap-guards.md",
+    "revision": "b6828261027fb3e59f6f7441d2bc4b3b8c25a6fd",
+    "blob": "a4a76a25c3f0645f77fa1b5c1cb57bfd488e0cac",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "6126d630129a803822b009bb94675b964b353071c045e369db01c682d1b52767"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/security-report-bootstrap-guard",
+  "pullRequest": null,
+  "at": "2026-12-05T02:37:58.486Z",
+  "summary": "Fail fast in the report walkthrough without losing its output directory",
+  "next": "Verify exact old and new shell blocks and the unchanged follow-up",
+  "files": [
+    "modeling/diagram/SECURITY-REPORT.md",
+    "tasks/CF-security-report-bootstrap-guards.md"
+  ]
+}
