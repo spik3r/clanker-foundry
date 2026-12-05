@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "f67eb79b-4c18-4449-b844-a6f703124565",
+  "runId": "7ec9b08f-8921-40c2-aeff-9ca012ff59d8",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-go-outcomes",
+    "path": "tasks/CF-quickstart-go-outcomes-offline.md",
+    "revision": "d5edc93c97aabce3ee469a899a71d161603938a7",
+    "blob": "3f57a4adbdd8bdd49a7c33d7e3708e07c31e814e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c04ec81d0f33d6a6801368195b15989b247b7318658d149e769185e961c93a5a"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/quickstart-go-exact-results",
+  "pullRequest": null,
+  "at": "2026-12-05T02:29:50.463Z",
+  "summary": "Require complete native Go test results in all three offline Quickstart phases",
+  "next": "Run the exact pinned replay and controlled negative tests",
+  "files": [
+    "examples/quickstart-behaviour/run-offline.sh",
+    "examples/quickstart-behaviour/README.md",
+    "tasks/CF-quickstart-go-outcomes-offline.md"
+  ]
+}
