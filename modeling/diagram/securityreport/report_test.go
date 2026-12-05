@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"compress/zlib"
+	"encoding/json"
 	"encoding/xml"
 	"errors"
 	"fmt"
@@ -156,6 +157,31 @@ func TestStrictModelAndLiteralText(t *testing.T) {
 	var refused contract.ModelError
 	if !errors.As(err, &refused) {
 		t.Fatalf("expected a PDF font refusal, got %v", err)
+	}
+}
+
+func TestMarkdownKeepsBareOrderedMarkersLiteral(t *testing.T) {
+	model, err := decode(testModel(t, "progress"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	model.Progress.Sources = []string{"1.", "2)", "1. example", "1.25", "2)note", "42"}
+	raw, err := json.Marshal(model)
+	if err != nil {
+		t.Fatal(err)
+	}
+	result, err := contract.Assemble(Profiler{}, contract.Generator{ID: "diagramgen", Version: "test", Toolchain: "test"}, raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, sources, ok := strings.Cut(string(result.Files["report.md"]), "\n## Sources\n\n")
+	if !ok {
+		t.Fatal("generated report is missing Sources")
+	}
+	sources, _, _ = strings.Cut(sources, "\n## ")
+	want := "1\\.\n\n2\\)\n\n1\\. example\n\n1.25\n\n2)note\n\n42"
+	if got := strings.TrimRight(sources, "\n"); got != want {
+		t.Errorf("generated Sources paragraphs\ngot: %q\nwant: %q", got, want)
 	}
 }
 

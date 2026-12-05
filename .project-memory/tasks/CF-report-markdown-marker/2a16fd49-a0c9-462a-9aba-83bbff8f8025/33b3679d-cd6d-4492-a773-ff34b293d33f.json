@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "33b3679d-cd6d-4492-a773-ff34b293d33f",
+  "runId": "2a16fd49-a0c9-462a-9aba-83bbff8f8025",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-report-markdown-marker",
+    "path": "tasks/CF-report-markdown-marker-fidelity.md",
+    "revision": "3dcb07989691f94b79c81160a13673afef6f4d8b",
+    "blob": "4552f5e407defae7dfec51167169bf467af36879",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "da484f5f630e02adc5dbb912eec50a935014462068d505539ac1fec0062c0d3e"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/report-markdown-marker-fidelity",
+  "pullRequest": null,
+  "at": "2026-12-05T03:31:25.276Z",
+  "summary": "Preserve two bare numeric paragraph markers without changing other report formats",
+  "next": "Capture exact red-green regression and before/after output identities",
+  "files": [
+    "modeling/diagram/securityreport/render.go",
+    "modeling/diagram/securityreport/report_test.go",
+    "tasks/CF-report-markdown-marker-fidelity.md"
+  ]
+}

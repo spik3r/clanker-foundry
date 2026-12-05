@@ -167,7 +167,8 @@ func literal(text string) string {
 		return "\\" + escaped
 	}
 	i := strings.IndexFunc(escaped, func(r rune) bool { return r < '0' || r > '9' })
-	if i > 0 && i+1 < len(escaped) && (escaped[i] == '.' || escaped[i] == ')') && escaped[i+1] == ' ' {
+	if i > 0 && (escaped[i] == '.' || escaped[i] == ')') &&
+		(i+1 == len(escaped) || escaped[i+1] == ' ') {
 		return escaped[:i] + "\\" + escaped[i:]
 	}
 	return escaped
