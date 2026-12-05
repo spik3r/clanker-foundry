@@ -27,9 +27,11 @@ exits nonzero instead of claiming a partial acceptance pass.
 The [runner's literal assertions](run-offline.sh) come from the requirement:
 an article is allowed only when both editorial review and policy acknowledgement
 are true. The unchanged old model and the deliberately wrong revised model both
-generate and pass drift checking, but fail the named Go behaviour checks
-`ack_missing` and `ack_false` respectively. The correct revision passes all five
-Go checks. The TypeScript replay checks nine literal cases and expects
+generate and pass drift checking. Go expects exactly `both_true` and
+`ack_missing` to fail on the old model, exactly `both_true` and `ack_false` on
+the wrong variant, and all five cases to pass on the correct revision. An
+unexpected test result or command exit is not an expected failure. The
+TypeScript replay checks nine literal cases and expects
 `old: 7/9`, `right: 9/9` and `wrong: 7/9`, including the exact failing case names.
 
 This exercises ordinary decoded JSON values and proves the fictional

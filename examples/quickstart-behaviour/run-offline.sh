@@ -103,6 +103,71 @@ print("plan: " + sys.argv[1])
 PY_PLAN
 }
 
+check_go() {
+  local phase=$1 log="$1-go.jsonl" status=0
+  go test -json -count=1 . > "$log" 2>&1 || status=$?
+  python3 - "$phase" "$status" "$log" <<'PY_GO'
+from collections import Counter
+import json
+import sys
+
+phase, status, log = sys.argv[1:]
+package = "fictional.example/quickstart-consumer"
+parent = "TestReviewedAndAcknowledged"
+cases = ("both_true", "ack_missing", "ack_false", "review_false", "extra_field")
+failures = {
+    "old": {"both_true", "ack_missing"},
+    "right": set(),
+    "wrong": {"both_true", "ack_false"},
+}[phase]
+
+def reject(reason):
+    raise SystemExit(f"Unexpected Go test results ({phase}): {reason}")
+
+expected_exit = "1" if failures else "0"
+if status != expected_exit:
+    reject(f"exit {status}, expected {expected_exit}")
+
+started = 0
+runs = Counter()
+results = Counter()
+try:
+    with open(log, encoding="utf-8") as stream:
+        for line in stream:
+            event = json.loads(line)
+            if not isinstance(event, dict) or event.get("Package") != package:
+                reject("unrelated package or non-test event")
+            action, name = event.get("Action"), event.get("Test", "")
+            if not isinstance(name, str):
+                reject("invalid test name")
+            if action == "output":
+                continue
+            if action == "start" and not name:
+                started += 1
+            elif action == "run" and name:
+                runs[name] += 1
+            elif action in ("pass", "fail"):
+                results[name, action] += 1
+            else:
+                reject(f"unexpected event: {action}")
+except (ValueError, OSError) as err:
+    reject(f"invalid JSON test stream: {err}")
+
+names = [f"{parent}/{case}" for case in cases]
+if started != 1 or runs != Counter([parent, *names]):
+    reject("expected one package start and one run per declared test")
+outcome = "fail" if failures else "pass"
+expected = Counter([("", outcome), (parent, outcome)])
+for case, name in zip(cases, names):
+    expected[name, "fail" if case in failures else "pass"] += 1
+if results != expected:
+    unexpected = sorted((results - expected).elements())
+    missing = sorted((expected - results).elements())
+    reject(f"unexpected outcomes {unexpected}; missing outcomes {missing}")
+print(f"Go {phase}: {len(cases) - len(failures)}/{len(cases)}")
+PY_GO
+}
+
   cat > go.mod <<'MOD'
 module fictional.example/quickstart-consumer
 
@@ -143,8 +208,7 @@ require_plan "create"
 "$cli" generate --project . --foundry "$FOUNDRY"
 "$cli" check --project . --foundry "$FOUNDRY"
 cp generated/validator.ts generated-typescript/old.ts
-if go test -count=1 . > baseline.log; then exit 1; fi
-grep -F -- '--- FAIL: TestReviewedAndAcknowledged/ack_missing' baseline.log
+check_go old
 
 # Change only the model. The reviewed literal checks stay untouched.
 python3 - <<'PY'
@@ -162,7 +226,7 @@ require_plan "replace"
 "$cli" generate --project . --foundry "$FOUNDRY"
 "$cli" check --project . --foundry "$FOUNDRY"
 cp generated/validator.ts generated-typescript/right.ts
-go test -count=1 -v .
+check_go right
 
 # Negative control: faithfully generate from the wrong rule in scratch.
 python3 - <<'PY'
@@ -176,8 +240,7 @@ PY
 "$cli" generate --project . --foundry "$FOUNDRY"
 "$cli" check --project . --foundry "$FOUNDRY"
 cp generated/validator.ts generated-typescript/wrong.ts
-if go test -count=1 . > wrong-rule.log; then exit 1; fi
-grep -F -- '--- FAIL: TestReviewedAndAcknowledged/ack_false' wrong-rule.log
+check_go wrong
 
 node --input-type=module - "$work" <<'JS'
 import assert from 'node:assert/strict';

@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d5edc93c97aabce3ee469a899a71d161603938a7",
+  "id": "CF-quickstart-go-outcomes",
+  "path": "tasks/CF-quickstart-go-outcomes-offline.md",
+  "blob": "3f57a4adbdd8bdd49a7c33d7e3708e07c31e814e",
+  "record": "---\nid: CF-quickstart-go-outcomes\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Check complete Go results in the offline Quickstart replay\n\n## Implementation claim\n\nChange only `examples/quickstart-behaviour/run-offline.sh` and its README.\nRequire native Go phase exit and exact declared Go test outcomes rather than\nchecking for one failure substring. Preserve the Go fixture, model changes,\npinned checkout, generator drift checks, and literal TypeScript checks.\n\nReplay the unchanged Quickstart inputs under Go 1.27.3 and Node 24. Reject\nan additional synthetic baseline failure and an inconsistent command exit.\nValidate the repository. No real consumer, deployment, or browser tests.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-quickstart-go-outcomes-offline.md",
+        "id": "CF-quickstart-go-outcomes",
+        "blob": "3f57a4adbdd8bdd49a7c33d7e3708e07c31e814e",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
