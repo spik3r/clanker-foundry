@@ -52,7 +52,13 @@ for (const fx of fixtures) {
   assert.equal(manifest.generator.version, '1.1.0');
   assert.equal(manifest.model.canonicalSHA256, sha256(canonical));
   assert.equal(generated.MODEL_SHA256, sha256(canonical));
-  for (const file of manifest.files) assert.equal(sha256(read(file.path)), file.sha256, file.path);
+  assert.deepEqual(manifest.files.map(file => file.path), ['validator.go', 'validator.ts'],
+    `manifest inventory must list validator.go then validator.ts exactly once: ${fx.dir}`);
+  for (const file of manifest.files) {
+    const bytes = read(file.path);
+    assert.equal(file.bytes, bytes.length, `manifest byte length does not match ${fx.dir}/${file.path}`);
+    assert.equal(file.sha256, sha256(bytes), `manifest SHA-256 does not match ${fx.dir}/${file.path}`);
+  }
   for (const item of cases) {
     const value = JSON.parse(item.rawJson);
     const before = JSON.stringify(value);
