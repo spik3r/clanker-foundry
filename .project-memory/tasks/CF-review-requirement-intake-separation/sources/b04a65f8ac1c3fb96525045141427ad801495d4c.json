@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "b04a65f8ac1c3fb96525045141427ad801495d4c",
+  "id": "CF-review-requirement-intake-separation",
+  "path": "tasks/CF-review-requirement-intake-separation-card.md",
+  "blob": "6a470c2ba8d56745fd510db1bec78c4a991ce620",
+  "record": "---\nid: CF-review-requirement-intake-separation\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Keep tutorial requirement and intake evidence separate\n\n## Implementation claim\n\nByte owns this record and `modeling/lifecycle/cmd/foundryreview/tutorial.go`\nand `modeling/lifecycle/cmd/foundryreview/main_test.go`. Remove the fixed\nintake question assertion from the requirement card. Keep the unlinked\nacceptance statement, and keep the native intake report authoritative for\nopen and removed questions. Do not change the fixtures, evidence payloads,\ngeneric consumer packets, replay status, model, or generator.\n\nTest current HTML with an independent card assertion and verify the native\nreport still contains the stock question. Run the actual tutorial on stock,\nremoved, and replaced question inputs in scratch. Run focused lifecycle,\npack and committed Project Memory checks.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-review-requirement-intake-separation-card.md",
+        "id": "CF-review-requirement-intake-separation",
+        "blob": "6a470c2ba8d56745fd510db1bec78c4a991ce620",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

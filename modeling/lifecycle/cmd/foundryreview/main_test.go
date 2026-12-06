@@ -173,6 +173,20 @@ func TestTutorialRenders(t *testing.T) {
 	if bytes.Contains(html, []byte("The caller reports scenario outcomes.")) {
 		t.Fatal("native tutorial was presented as a consumer packet")
 	}
+	doc := string(html)
+	_, requirement, found := strings.Cut(doc, `<p id="req-UR-101">`)
+	requirement, _, closed := strings.Cut(requirement, "</p>")
+	if !found || !closed || !strings.Contains(requirement, "No acceptance case is linked") {
+		t.Fatalf("UR-101 paragraph omitted the unlinked acceptance status: %q", requirement)
+	}
+	if strings.Contains(requirement, "Q_case_link") {
+		t.Errorf("UR-101 paragraph asserted intake question status: %q", requirement)
+	}
+	_, native, found := strings.Cut(doc, "<details><summary>Native v3 revision check (validation only; replay not run)</summary>")
+	native, _, closed = strings.Cut(native, "</details>")
+	if !found || !closed || !strings.Contains(native, "Q_case_link") {
+		t.Error("native v3 revision check omitted the stock intake question")
+	}
 	for _, version := range []string{"v1", "v2"} {
 		for _, id := range []string{"blank_actor.blank_prepare", "named_actor.named_prepare", "unknown_command.unknown_step"} {
 			assertScenarioLink(t, html, version+"."+id)
