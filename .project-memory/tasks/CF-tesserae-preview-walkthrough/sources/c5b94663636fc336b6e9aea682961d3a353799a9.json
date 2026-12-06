@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "c5b94663636fc336b6e9aea682961d3a353799a9",
+  "id": "CF-tesserae-preview-walkthrough",
+  "path": "tasks/CF-tesserae-preview-walkthrough-guide.md",
+  "blob": "c3948199cf18d2ce504a05df28ceae9fbc952599",
+  "record": "---\nid: CF-tesserae-preview-walkthrough\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Make the Tesserae export example runnable\n\n## Implementation claim\n\nByte owns this task record and `modeling/diagram/TESSERAE.md`. Replace the\nunshipped model reference with a Node-only preview of Tesserae's checked\nexample export. Point separately to the consumer-owned, pinned Go replay\nof the same example model. Keep the source, export and consumer checks in\nTesserae; do not alter generators, templates, fixtures, other active tasks\nor deployment state.\n\nCheck the copied Node preview against the pinned consumer files, including\na wrong-directory failure without a success message. Verify the existing\nGo replay and fixture pins. Run the pack validator and committed Project\nMemory checks before review.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-tesserae-preview-walkthrough-guide.md",
+        "id": "CF-tesserae-preview-walkthrough",
+        "blob": "c3948199cf18d2ce504a05df28ceae9fbc952599",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

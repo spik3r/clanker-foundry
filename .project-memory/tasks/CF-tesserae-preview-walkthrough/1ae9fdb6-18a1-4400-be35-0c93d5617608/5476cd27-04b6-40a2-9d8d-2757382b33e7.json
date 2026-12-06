@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "5476cd27-04b6-40a2-9d8d-2757382b33e7",
+  "runId": "1ae9fdb6-18a1-4400-be35-0c93d5617608",
+  "kind": "complete",
+  "parents": [
+    "7c012aba-19ec-4f87-b7de-7ace1493503b"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-preview-walkthrough",
+    "path": "tasks/CF-tesserae-preview-walkthrough-guide.md",
+    "revision": "c5b94663636fc336b6e9aea682961d3a353799a9",
+    "blob": "c3948199cf18d2ce504a05df28ceae9fbc952599",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "aab4a1a337278c8b61c5155fcd06706630fc6b28c9fa51749dd87ebbdc40735f"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-tesserae-preview",
+  "pullRequest": null,
+  "at": "2026-12-06T11:35:47.948Z",
+  "summary": "The guide runs a Node-only preview from the reviewed fixture and links separately to pinned Go producer parity",
+  "next": "Review candidate and require ordinary hosted checks",
+  "files": [
+    "tasks/CF-tesserae-preview-walkthrough-guide.md",
+    "modeling/diagram/TESSERAE.md"
+  ],
+  "validation": "Pack validator passed; 47 model-map and 92 pack path checks passed; exact copied Node preview emitted 9182 bytes and failed without a success message on wrong working directory; separately tested Go 1.27.3 pinned producer emitted byte-identical fixture",
+  "snapshot": {
+    "tasks/CF-tesserae-preview-walkthrough-guide.md": {
+      "blob": "c3948199cf18d2ce504a05df28ceae9fbc952599",
+      "mode": "100644"
+    },
+    "modeling/diagram/TESSERAE.md": {
+      "blob": "2e4dfe715e6480f2e65b686724b23e91def50d83",
+      "mode": "100644"
+    }
+  }
+}

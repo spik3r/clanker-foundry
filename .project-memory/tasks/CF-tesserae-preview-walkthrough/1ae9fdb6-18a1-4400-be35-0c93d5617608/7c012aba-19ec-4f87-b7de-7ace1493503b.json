@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "7c012aba-19ec-4f87-b7de-7ace1493503b",
+  "runId": "1ae9fdb6-18a1-4400-be35-0c93d5617608",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-preview-walkthrough",
+    "path": "tasks/CF-tesserae-preview-walkthrough-guide.md",
+    "revision": "c5b94663636fc336b6e9aea682961d3a353799a9",
+    "blob": "c3948199cf18d2ce504a05df28ceae9fbc952599",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "aab4a1a337278c8b61c5155fcd06706630fc6b28c9fa51749dd87ebbdc40735f"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundry-tesserae-preview",
+  "pullRequest": null,
+  "at": "2026-12-06T11:35:37.225Z",
+  "summary": "Document the existing Tesserae example as a Node-only preview and a separate verified Go replay",
+  "next": "Replace the invalid walkthrough and verify the guide and pack",
+  "files": [
+    "tasks/CF-tesserae-preview-walkthrough-guide.md",
+    "modeling/diagram/TESSERAE.md"
+  ]
+}
