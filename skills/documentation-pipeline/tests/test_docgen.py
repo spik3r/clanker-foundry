@@ -3,6 +3,7 @@ import copy
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -123,7 +124,15 @@ class DocgenTests(unittest.TestCase):
         self.assertIn("](send-update.md)", root)
         self.assertIn("| Status | When to use it |", root)
         procedure = (markdown / "send-update.md").read_text(encoding="utf-8")
-        self.assertIn("4. Select Publish.", procedure)
+        self.assertEqual(
+            re.findall(r"^[1-9][0-9]*\. .+$", procedure, re.MULTILINE),
+            [
+                "1. Open This week in Field Notes.",
+                "2. Set the status and observation date for each trail.",
+                "3. Select Preview and check each restriction against the field observation.",
+                "4. Select Publish.",
+            ],
+        )
         self.assertIn("](trail-status.md)", procedure)
         diagram = (markdown / "how-status-reaches-the-map.md").read_text(encoding="utf-8")
         self.assertIn("](assets/status-flow.png)", diagram)

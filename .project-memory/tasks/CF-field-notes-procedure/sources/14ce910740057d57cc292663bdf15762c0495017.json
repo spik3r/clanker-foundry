@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "14ce910740057d57cc292663bdf15762c0495017",
+  "id": "CF-field-notes-procedure",
+  "path": "tasks/CF-field-notes-procedure-order.md",
+  "blob": "3600388a11d0c82dbdeb41de8e8a4b24d90d60e6",
+  "record": "---\nid: CF-field-notes-procedure\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Check the published Field Notes procedure order\n\n## Implementation claim\n\nByte owns this task record and `skills/documentation-pipeline/tests/test_docgen.py`.\nCheck the four numbered steps in the example's generated `send-update.md`\nagainst their expected wording and order, not just the final Publish step.\nKeep the model, renderer, templates, and published output unchanged.\n\nRun the Markdown CLI test without converters. Show that swapping the two\nmiddle instructions in a disposable output passes the old check and fails\nthe new one. Run the pack validator and committed Project Memory checks.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-field-notes-procedure-order.md",
+        "id": "CF-field-notes-procedure",
+        "blob": "3600388a11d0c82dbdeb41de8e8a4b24d90d60e6",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

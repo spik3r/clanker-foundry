@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "35e5bc4f-0cc0-4703-bc79-b153f6c37b1c",
+  "runId": "1f94d20b-d3b1-4ef2-a0a2-12fd914a868d",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-field-notes-procedure",
+    "path": "tasks/CF-field-notes-procedure-order.md",
+    "revision": "14ce910740057d57cc292663bdf15762c0495017",
+    "blob": "3600388a11d0c82dbdeb41de8e8a4b24d90d60e6",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c18056986efcbe2079c431753dbd73ed46dcefe738b323e962348585a93debc3"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-procedure-order",
+  "pullRequest": null,
+  "at": "2026-12-06T12:29:53.079Z",
+  "summary": "Assert the literal four-step procedure order from generated Field Notes Markdown.",
+  "next": "Run the exact Markdown CLI regression and pack checks.",
+  "files": [
+    "tasks/CF-field-notes-procedure-order.md",
+    "skills/documentation-pipeline/tests/test_docgen.py"
+  ]
+}
