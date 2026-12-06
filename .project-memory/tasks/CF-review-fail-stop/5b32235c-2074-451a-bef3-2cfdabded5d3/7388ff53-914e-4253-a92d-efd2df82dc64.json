@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "7388ff53-914e-4253-a92d-efd2df82dc64",
+  "runId": "5b32235c-2074-451a-bef3-2cfdabded5d3",
+  "kind": "checkpoint",
+  "parents": [
+    "a8eb229b-7a28-41a4-b95e-0cf5084eba41"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-fail-stop",
+    "path": "tasks/CF-review-fail-stop-native-prefix.md",
+    "revision": "ca5b42c46df90e9d8ac2707a405f980facc2361d",
+    "blob": "d2b124eb66e7778383488406ec02a7b92184af74",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8dc0876501f00fd0e9e5a39f244efc8ccbe40d22ef3cac2fcfb802fefd748193"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/review-observed-task-wire",
+  "pullRequest": null,
+  "at": "2026-12-06T05:52:20.586Z",
+  "summary": "Full suite showed report_decode.go is a frozen qualification input. Preserve its original bytes; isolate identical validation in a new native-review helper file.",
+  "next": "Confirm the frozen exporter and lifecycle acceptance still pass.",
+  "files": [
+    "modeling/lifecycle/scenarios/observed_task_wire.go",
+    "modeling/lifecycle/cmd/foundryreview/tutorial.go",
+    "modeling/lifecycle/cmd/foundryreview/main_test.go"
+  ]
+}

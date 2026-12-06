@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "7593f8a3-9014-4ffd-adad-9d6269407c20",
+  "runId": "5b32235c-2074-451a-bef3-2cfdabded5d3",
+  "kind": "complete",
+  "parents": [
+    "7388ff53-914e-4253-a92d-efd2df82dc64"
+  ],
+  "sequence": 2,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-fail-stop",
+    "path": "tasks/CF-review-fail-stop-native-prefix.md",
+    "revision": "ca5b42c46df90e9d8ac2707a405f980facc2361d",
+    "blob": "d2b124eb66e7778383488406ec02a7b92184af74",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "8dc0876501f00fd0e9e5a39f244efc8ccbe40d22ef3cac2fcfb802fefd748193"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/review-observed-task-wire",
+  "pullRequest": null,
+  "at": "2026-12-06T05:55:58.936Z",
+  "summary": "Reject malformed observed task wire shapes while preserving legitimate mismatch and frozen qualification sources.",
+  "next": "Review hosted exact-head results before merging.",
+  "files": [
+    "modeling/lifecycle/scenarios/observed_task_wire.go",
+    "modeling/lifecycle/cmd/foundryreview/tutorial.go",
+    "modeling/lifecycle/cmd/foundryreview/main_test.go"
+  ],
+  "validation": "Pinned Go 1.27.3 on macOS: lifecycle gofmt, 91 race-test packages, vet, modelc validate/check, and native walkthrough with all six retained scenario observations passing. Repo validator and 139 regression cases passed; Node 24.15.0 project-memory suites passed 312/312 and conformance check passed. Independently reproduced the exact candidate patch and source blob fingerprints.",
+  "snapshot": {
+    "modeling/lifecycle/scenarios/observed_task_wire.go": {
+      "blob": "54f0931b232efaafa856034017c81904de0f5c3f",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/cmd/foundryreview/tutorial.go": {
+      "blob": "f3deb282131511c8426fed5a964c74bf0289d64e",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/cmd/foundryreview/main_test.go": {
+      "blob": "8a7232869912003382dc6ade35cdd033c10f28e7",
+      "mode": "100644"
+    }
+  }
+}

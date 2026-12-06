@@ -394,6 +394,11 @@ func TestTutorialNativeFailStop(t *testing.T) {
 		{"impossible_completion_count", 2, "count"},
 		{"mismatch_marked_as_matching", 2, "comparison"},
 		{"invalid_difference", 2, "difference"},
+		{"scalar_task", 1, "scalar"},
+		{"extra_task_member", 1, "extra_member"},
+		{"mistyped_task_revision", 1, "numeric_revision"},
+		{"absent_task", 1, "absent_task"},
+		{"reasonless_refusal", 3, "reasonless"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var raw map[string]any
@@ -407,9 +412,26 @@ func TestTutorialNativeFailStop(t *testing.T) {
 				raw["matched"] = false
 				receipt.Replay = "mismatched"
 				fail := entries[tc.prefix-1].(map[string]any)
-				fail["actual"].(map[string]any)["task"].(map[string]any)["outcome"] = "Unexpected outcome"
+				actual := fail["actual"].(map[string]any)
+				field := "task"
+				switch tc.change {
+				case "scalar":
+					actual["task"] = 7
+				case "extra_member":
+					actual["task"].(map[string]any)["unexpected"] = true
+				case "numeric_revision":
+					actual["task"].(map[string]any)["revision"] = 1
+				case "absent_task":
+					delete(actual, "task")
+				case "reasonless":
+					// A bad reducer result can still be a well-formed observation.
+					actual["refusals"] = []string{}
+					field = "refusals"
+				default:
+					actual["task"].(map[string]any)["outcome"] = "Unexpected outcome"
+				}
 				fail["matched"] = false
-				fail["differences"] = []string{"task"}
+				fail["differences"] = []string{field}
 				raw["casesCompleted"] = tc.prefix - 1
 			} else {
 				raw["casesCompleted"] = tc.prefix
@@ -432,7 +454,7 @@ func TestTutorialNativeFailStop(t *testing.T) {
 				t.Fatal(err)
 			}
 			html, err := tutorial([]string{path, "-"}, appearance{Theme: "slate", Mode: "auto"})
-			if tc.change != "" {
+			if tc.change != "" && tc.change != "reasonless" {
 				if err == nil || len(html) != 0 {
 					t.Fatalf("invalid receipt rendered (error=%v)", err)
 				}
