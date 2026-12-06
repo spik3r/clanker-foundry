@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "1be84c73-acbe-4fa6-9772-e73e676ead70",
+  "runId": "ac8f4508-b0ef-4b9d-9a4b-ada80c7b9bab",
+  "kind": "complete",
+  "parents": [
+    "c5c5507c-0982-4198-83ef-9bba8b0d6656"
+  ],
+  "sequence": 2,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-requirement-intake-separation",
+    "path": "tasks/CF-review-requirement-intake-separation-card.md",
+    "revision": "b04a65f8ac1c3fb96525045141427ad801495d4c",
+    "blob": "6a470c2ba8d56745fd510db1bec78c4a991ce620",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "68804a6c6b06d4ffaea7f400d65d016f11d36e5bec65f2a68bfa18ee20af598d"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/tutorial-requirement-card",
+  "pullRequest": null,
+  "at": "2026-12-06T17:43:00.808Z",
+  "summary": "Removed the fixed intake question assertion from UR-101 while preserving its missing acceptance link. A scoped regression keeps the native v3 stock question in its own evidence section.",
+  "next": "Independent PR review and normal hosted checks.",
+  "files": [
+    "tasks/CF-review-requirement-intake-separation-card.md",
+    "modeling/lifecycle/cmd/foundryreview/tutorial.go",
+    "modeling/lifecycle/cmd/foundryreview/main_test.go"
+  ],
+  "validation": "Go 1.27.3 focused TestTutorialRenders failed on stock wording then passed after correction. Independent actual CLI stock, removed and replaced inputs passed; each page changed only in that sentence and retained native question/replay states. The full lifecycle run passed 90 packages and failed reproducibility at scratch Git VCS discovery, before its assertions; exact unchanged reproducibility and foundryreview both passed on rerun with TMPDIR in a dedicated ordinary scratch Git repository, so all 91 test-bearing packages passed across the two runs. bash scripts/validate.sh passed (optional skills-ref absent). git diff --cached --check passed.",
+  "snapshot": {
+    "tasks/CF-review-requirement-intake-separation-card.md": {
+      "blob": "6a470c2ba8d56745fd510db1bec78c4a991ce620",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/cmd/foundryreview/tutorial.go": {
+      "blob": "f8a97fed1e5a32569e627a858e4b927d1f0544da",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/cmd/foundryreview/main_test.go": {
+      "blob": "bea6b9c9a279e32499ae13c1d5fcec8fec2fb64c",
+      "mode": "100644"
+    }
+  }
+}
