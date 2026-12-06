@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "86cbceb3-1615-4994-8994-485632db6898",
+  "runId": "46465188-111d-46f9-a2c0-b1635c7c0b3b",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-profile-catalog",
+    "path": "tasks/CF-profile-catalog-discovery.md",
+    "revision": "484601dc1e5ee1fdb2be1996726c415a6d14d573",
+    "blob": "d0d4cd28b7eca825316bc2d40fdbf296242992ca",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "f60d1113d6af7419eaa0fd9e262abd78f8f99bda02dfae7858bdef0aad6d5537"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/model-profile-index",
+  "pullRequest": null,
+  "at": "2026-12-06T13:29:35.968Z",
+  "summary": "Align the published model profile catalog with the registered profiles.",
+  "next": "Check the four affected rows, all registered links, and the pack.",
+  "files": [
+    "tasks/CF-profile-catalog-discovery.md",
+    "modeling/README.md"
+  ]
+}
