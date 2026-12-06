@@ -200,6 +200,9 @@ func observations(d demo, s literal, suiteDigest, path string) (map[string]obser
 			if n.CaseID != c.ID || n.StepID != step.ID || !equivalent(n.Command, step.Command) || !equivalent(n.Expected, step.Expected) || (stepIndex == 0 && !equivalent(n.Input, c.Initial)) || n.Actual.ModelDigest != s.ModelDigest || n.Actual.Mode != "example-only" || n.Actual.Authority != "none" {
 				return nil, fmt.Errorf("unbound replay case %s/%s", c.ID, step.ID)
 			}
+			if err := scenarios.ValidateObservedTaskWire(n.Actual.Task); err != nil {
+				return nil, fmt.Errorf("invalid observed task in replay case %s/%s: %w", c.ID, step.ID, err)
+			}
 			body := toJSON(map[string]any{"ok": n.Actual.OK, "transitionId": n.Actual.TransitionID, "task": n.Actual.Task, "refusals": n.Actual.Refusals})
 			var actualFields, expectedFields map[string]json.RawMessage
 			if json.Unmarshal([]byte(body), &actualFields) != nil || json.Unmarshal(step.Expected, &expectedFields) != nil {
