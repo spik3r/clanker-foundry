@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "c5c5507c-0982-4198-83ef-9bba8b0d6656",
+  "runId": "ac8f4508-b0ef-4b9d-9a4b-ada80c7b9bab",
+  "kind": "checkpoint",
+  "parents": [
+    "0c8d37e7-a3a8-40e2-8612-2fbffd0faf69"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-review-requirement-intake-separation",
+    "path": "tasks/CF-review-requirement-intake-separation-card.md",
+    "revision": "b04a65f8ac1c3fb96525045141427ad801495d4c",
+    "blob": "6a470c2ba8d56745fd510db1bec78c4a991ce620",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "68804a6c6b06d4ffaea7f400d65d016f11d36e5bec65f2a68bfa18ee20af598d"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/tutorial-requirement-card",
+  "pullRequest": null,
+  "at": "2026-12-06T17:41:37.684Z",
+  "summary": "Focused red/green and pack passed; staged implementation survived interrupted full lifecycle receipt.",
+  "next": "Collect independent actual CLI and full lifecycle checks before completion.",
+  "files": [
+    "tasks/CF-review-requirement-intake-separation-card.md",
+    "modeling/lifecycle/cmd/foundryreview/tutorial.go",
+    "modeling/lifecycle/cmd/foundryreview/main_test.go"
+  ]
+}

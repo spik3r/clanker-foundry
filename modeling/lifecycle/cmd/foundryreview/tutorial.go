@@ -319,7 +319,7 @@ func tutorial(args []string, a appearance) ([]byte, error) {
 	p.FormatVersion, p.Title = "foundry-review-evidence/v1", "Lifecycle model review"
 	p.Baseline, p.Candidate = before.revision, after.revision
 	p.Changes = []change{{"T_prepare", "Candidate requires G_actor to prepare a draft.", "tutorial/model-v2.json · T_prepare.guards"}}
-	p.Requirements = []requirement{{"UR-101", "The transition and guard are linked in the trace. No acceptance case is linked; Q_case_link remains open.", "revisionreview/testdata/requirements-v2.json", "unlinked"}}
+	p.Requirements = []requirement{{"UR-101", "The transition and guard are linked in the trace. No acceptance case is linked.", "revisionreview/testdata/requirements-v2.json", "unlinked"}}
 	p.Native = []native{
 		{"Native v3 revision check (validation only; replay not run)", hash(raw), string(raw)},
 		{"Full model diff", report.ModelDiffReportSHA256, report.ModelDiffReportJSON},
