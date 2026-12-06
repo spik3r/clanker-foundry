@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "44843a09-0054-48c6-8598-997c3eda87a1",
+  "runId": "1f94d20b-d3b1-4ef2-a0a2-12fd914a868d",
+  "kind": "complete",
+  "parents": [
+    "35e5bc4f-0cc0-4703-bc79-b153f6c37b1c"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-field-notes-procedure",
+    "path": "tasks/CF-field-notes-procedure-order.md",
+    "revision": "14ce910740057d57cc292663bdf15762c0495017",
+    "blob": "3600388a11d0c82dbdeb41de8e8a4b24d90d60e6",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c18056986efcbe2079c431753dbd73ed46dcefe738b323e962348585a93debc3"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/field-notes-procedure-order",
+  "pullRequest": null,
+  "at": "2026-12-06T12:30:16.758Z",
+  "summary": "The generated procedure is checked against four literal numbered steps in order.",
+  "next": "Review the exact candidate and verify hosted check results.",
+  "files": [
+    "tasks/CF-field-notes-procedure-order.md",
+    "skills/documentation-pipeline/tests/test_docgen.py"
+  ],
+  "validation": "python3 -B -m unittest discover -s skills/documentation-pipeline/tests -p test_docgen.py -k test_markdown_cli_uses_local_links_and_assets_without_converters -v: 1 passed. In a disposable copy with only the rendered middle instructions swapped, the same CLI test passed on baseline and failed on this patch with Lists differ. git diff --check and bash scripts/validate.sh passed; optional skills-ref absent. Native export checks are separate hosted gates.",
+  "snapshot": {
+    "tasks/CF-field-notes-procedure-order.md": {
+      "blob": "3600388a11d0c82dbdeb41de8e8a4b24d90d60e6",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen.py": {
+      "blob": "356586dd3c785b1fadb1fc17bddb68af42c96a17",
+      "mode": "100644"
+    }
+  }
+}
