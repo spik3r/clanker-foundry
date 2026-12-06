@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "b83b7d2f-8566-42c0-bcb6-b99ade15896f",
+  "runId": "22a28522-98b6-4cc4-830b-93a5be7a2083",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-architecture-review-cue",
+    "path": "tasks/CF-architecture-review-cue-starter.md",
+    "revision": "01579c002a431bea3d141b5bbbc4b1fe999038db",
+    "blob": "68b01fa6ff37b6f2f62249925c0554772462a41f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "971b83ad36bc9d6914dbc905501ba11d86c2675d28b5d81183a55b68b2b21a12"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/architecture-review-cue",
+  "pullRequest": null,
+  "at": "2026-12-06T15:30:00.194Z",
+  "summary": "Point the diagram starter reviewer to source comparison for full architecture label changes.",
+  "next": "Apply the reviewed guide cue and verify its exact anchor, scope and pack.",
+  "files": [
+    "tasks/CF-architecture-review-cue-starter.md",
+    "templates/diagrams/README.md"
+  ]
+}

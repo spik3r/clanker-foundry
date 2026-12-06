@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "01579c002a431bea3d141b5bbbc4b1fe999038db",
+  "id": "CF-architecture-review-cue",
+  "path": "tasks/CF-architecture-review-cue-starter.md",
+  "blob": "68b01fa6ff37b6f2f62249925c0554772462a41f",
+  "record": "---\nid: CF-architecture-review-cue\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Point architecture reviewers to full label changes\n\n## Implementation claim\n\nByte owns this task record and `templates/diagrams/README.md`. At the step\nwhere a reviewer opens the generated picture, link to the existing architecture\nversion comparison. Explain why it helps for changed labels with a stable ID.\nDo not change the models, comparator, generator, layout, tests, or output.\n\nCheck the exact destination section, the documented command and its scope\nagainst the actual comparator and example. Verify that a wrong section fragment\nfails the link check. Run the pack and committed Project Memory checks.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-architecture-review-cue-starter.md",
+        "id": "CF-architecture-review-cue",
+        "blob": "68b01fa6ff37b6f2f62249925c0554772462a41f",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
