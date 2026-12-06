@@ -29,6 +29,9 @@ go run ./cmd/diagramgen check "$model" "$out"
    authored order. Architecture links sort by ID.
 3. Review the JSON for meaning and direction. Replace placeholder details with
    confirmed facts. Have the generator validate it, then open the SVG.
+   For architecture revisions, also [compare the source models](../../modeling/diagram/README.md#compare-architecture-versions).
+   The SVG can shorten a label. When a node or link keeps its ID, the comparison
+   shows the full old and new values of a changed label, even if the pictures look the same.
 4. Keep the source model and, if you commit the output, commit the entire bundle.
    The canonical model and hash manifest are always generated. Run `check` in
    CI to catch hand edits or missing output; regenerate into a fresh directory

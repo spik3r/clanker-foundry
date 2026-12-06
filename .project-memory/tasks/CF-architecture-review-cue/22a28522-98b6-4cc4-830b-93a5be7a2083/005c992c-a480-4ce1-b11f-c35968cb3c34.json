@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "005c992c-a480-4ce1-b11f-c35968cb3c34",
+  "runId": "22a28522-98b6-4cc4-830b-93a5be7a2083",
+  "kind": "complete",
+  "parents": [
+    "b83b7d2f-8566-42c0-bcb6-b99ade15896f"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-architecture-review-cue",
+    "path": "tasks/CF-architecture-review-cue-starter.md",
+    "revision": "01579c002a431bea3d141b5bbbc4b1fe999038db",
+    "blob": "68b01fa6ff37b6f2f62249925c0554772462a41f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "971b83ad36bc9d6914dbc905501ba11d86c2675d28b5d81183a55b68b2b21a12"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/architecture-review-cue",
+  "pullRequest": null,
+  "at": "2026-12-06T15:30:27.429Z",
+  "summary": "Added the architecture model comparison cue alongside SVG review.",
+  "next": "Review the exact change and run normal hosted checks.",
+  "files": [
+    "tasks/CF-architecture-review-cue-starter.md",
+    "templates/diagrams/README.md"
+  ],
+  "validation": "Verified the relative link resolves to the tracked guide and its unique heading; rejected a wrong fragment. Checked documented command and comparison scope against the starter and node/link label code. Pack validation and whitespace checks passed.",
+  "snapshot": {
+    "tasks/CF-architecture-review-cue-starter.md": {
+      "blob": "68b01fa6ff37b6f2f62249925c0554772462a41f",
+      "mode": "100644"
+    },
+    "templates/diagrams/README.md": {
+      "blob": "2277f64bd4d9d03ab7a5bfbc72e774cba6bb4638",
+      "mode": "100644"
+    }
+  }
+}
