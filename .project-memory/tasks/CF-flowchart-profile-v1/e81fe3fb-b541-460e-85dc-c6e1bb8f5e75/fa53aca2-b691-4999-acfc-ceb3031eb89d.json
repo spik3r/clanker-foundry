@@ -1,0 +1,35 @@
+{
+  "formatVersion": 2,
+  "eventId": "fa53aca2-b691-4999-acfc-ceb3031eb89d",
+  "runId": "e81fe3fb-b541-460e-85dc-c6e1bb8f5e75",
+  "kind": "checkpoint",
+  "parents": [
+    "94b89cb6-548b-4ce2-a426-9c4b6fc6fd93"
+  ],
+  "sequence": 2,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-flowchart-profile-v1",
+    "path": "tasks/CF-flowchart-profile-v1-basic-swimlane-workflow-code.md",
+    "revision": "db0a03efc6381b88b0740dd59cde588713b87448",
+    "blob": "8895b16c4d499e84591616012df487d325e76233",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "96a14da6aeee566c662f63744540ee11aec4f2e19e9421cf5bd93010e7654454"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-15T05:31:43.837Z",
+  "summary": "Scope updated to include reusable flowchart templates and generator profile roadmap",
+  "next": "Complete profile docs and starter models; run generator validation and review outputs",
+  "files": [
+    "docs/generator-pipeline-plan.md",
+    "templates/diagrams/README.md",
+    "templates/diagrams/flowchart-basic.json",
+    "templates/diagrams/flowchart-swimlane.json",
+    "templates/diagrams/flowchart-workflow.json",
+    "templates/diagrams/flowchart-code.json"
+  ]
+}

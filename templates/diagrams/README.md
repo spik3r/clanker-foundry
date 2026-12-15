@@ -1,8 +1,7 @@
 # Deterministic diagram starters
 
 Copy a JSON starter into your project. Edit the model, not the generated
-picture. The four starters show different views of the same order-intake
-system, so you can see which facts belong in each view.
+picture. The templates cover common structural and process diagrams.
 
 | Start with | Use it to show | Output |
 | --- | --- | --- |
@@ -10,6 +9,10 @@ system, so you can see which facts belong in each view.
 | [UML sequence](uml-sequence.json) | who sends what, in what order | SVG |
 | [BPMN process](bpmn-process.json) | work ownership, branches and outcomes | SVG and BPMN 2.0 XML |
 | [Logical architecture](architecture.json) | actors, services, data stores and external dependencies | SVG |
+| [Basic flowchart](flowchart-basic.json) | steps and decisions in a simple process | SVG |
+| [Swimlane flowchart](flowchart-swimlane.json) | handoffs across roles or teams | SVG |
+| [Workflow diagram](flowchart-workflow.json) | owned review steps and outcomes | SVG |
+| [Code flowchart](flowchart-code.json) | code paths, routines, connectors and loops | SVG |
 
 From a Foundry checkout with the Go version specified by the
 [diagram generator](../../modeling/diagram/README.md):
@@ -38,5 +41,7 @@ go run ./cmd/diagramgen check "$model" "$out"
    after a reviewed change.
 
 These are bounded profiles, not formal UML or C4 editors, a deployment map, or
-an executable BPMN engine. See the
+an executable BPMN engine. Flowchart models use the
+[flowchart profile](../../modeling/diagram/PROFILE-FLOWCHART.md); they are
+separate from BPMN-style process diagrams. See the
 [profile limits](../../modeling/diagram/README.md) before extending a model.

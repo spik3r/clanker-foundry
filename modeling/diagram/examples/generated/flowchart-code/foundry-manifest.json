@@ -1,0 +1,24 @@
+{
+  "manifestVersion": "foundry-generator-manifest/v1",
+  "profile": "flowchart/v1",
+  "generator": {
+    "id": "diagramgen",
+    "version": "1.4.0",
+    "toolchain": "go1.27.4"
+  },
+  "model": {
+    "canonicalSHA256": "a3edb64540fb0c4b93c540185a9cb1fda2e4c8b63eb5971e73e0647250b8ca86"
+  },
+  "files": [
+    {
+      "path": "diagram.svg",
+      "sha256": "b433ee9b5513d911eda7dad62817d14b976c55db5de1ab93c94f1cc1ad60d4d1",
+      "bytes": 4013
+    },
+    {
+      "path": "model.json",
+      "sha256": "30255a696cd702a8fc2969fba12632483e4da439ca317ff4db0511e90ee8a48b",
+      "bytes": 1590
+    }
+  ]
+}

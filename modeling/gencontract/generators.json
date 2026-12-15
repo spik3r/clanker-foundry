@@ -31,10 +31,10 @@
     },
     {
       "id": "diagramgen",
-      "profile": "process-diagram/v1",
+      "profile": "flowchart/v1",
       "module": "modeling/diagram",
       "package": "./cmd/diagramgen",
-      "model": "modeling/diagram/examples/order.json"
+      "model": "modeling/diagram/examples/flowchart-basic.json"
     }
   ]
 }

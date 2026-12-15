@@ -13,6 +13,7 @@ import (
 	"github.com/spik3r/clanker-foundry/modeling/diagram/class"
 	"github.com/spik3r/clanker-foundry/modeling/diagram/contract"
 	"github.com/spik3r/clanker-foundry/modeling/diagram/dashboard"
+	"github.com/spik3r/clanker-foundry/modeling/diagram/flowchart"
 	"github.com/spik3r/clanker-foundry/modeling/diagram/process"
 	"github.com/spik3r/clanker-foundry/modeling/diagram/researchpage"
 	"github.com/spik3r/clanker-foundry/modeling/diagram/securityreport"
@@ -38,6 +39,7 @@ var Self = contract.Generator{ID: GeneratorID, Version: GeneratorVersion, Toolch
 var profiles = map[string]contract.Profile{
 	architecture.Profile:   architecture.Profiler{},
 	process.Profile:        process.Profiler{},
+	flowchart.Profile:      flowchart.Profiler{},
 	dashboard.Profile:      dashboard.Profiler{},
 	sequence.Profile:       sequence.Profiler{},
 	class.Profile:          class.Profiler{},

@@ -1,0 +1,63 @@
+{
+  "formatVersion": 2,
+  "eventId": "8e5c986b-30cf-4c27-8d78-edfdd53f8f8d",
+  "runId": "e81fe3fb-b541-460e-85dc-c6e1bb8f5e75",
+  "kind": "checkpoint",
+  "parents": [
+    "eeaed982-8ebc-435e-91c9-62fbf54e51fd"
+  ],
+  "sequence": 5,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-flowchart-profile-v1",
+    "path": "tasks/CF-flowchart-profile-v1-basic-swimlane-workflow-code.md",
+    "revision": "db0a03efc6381b88b0740dd59cde588713b87448",
+    "blob": "8895b16c4d499e84591616012df487d325e76233",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "96a14da6aeee566c662f63744540ee11aec4f2e19e9421cf5bd93010e7654454"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-15T05:41:21.966Z",
+  "summary": "Implemented and checked flowchart/v1 with four chart types, plain and themed palettes, docs, models, SVG examples and templates.",
+  "next": "Record final validation, commit the reviewed feature branch, then transfer it to the requested checkout after filesystem approval",
+  "files": [
+    "docs/generator-pipeline-plan.md",
+    "modeling/README.md",
+    "modeling/diagram/README.md",
+    "modeling/diagram/diagram.go",
+    "modeling/diagram/diagram_test.go",
+    "modeling/diagram/PROFILE-FLOWCHART.md",
+    "modeling/diagram/authoring/flowchart-v1.schema.json",
+    "modeling/diagram/examples/flowchart-basic.json",
+    "modeling/diagram/examples/flowchart-swimlane.json",
+    "modeling/diagram/examples/flowchart-workflow.json",
+    "modeling/diagram/examples/flowchart-code.json",
+    "modeling/diagram/examples/generated/flowchart-basic/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-basic/model.json",
+    "modeling/diagram/examples/generated/flowchart-basic/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-swimlane/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-swimlane/model.json",
+    "modeling/diagram/examples/generated/flowchart-swimlane/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-workflow/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-workflow/model.json",
+    "modeling/diagram/examples/generated/flowchart-workflow/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-code/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-code/model.json",
+    "modeling/diagram/examples/generated/flowchart-code/foundry-manifest.json",
+    "modeling/diagram/flowchart/model.go",
+    "modeling/diagram/flowchart/profile.go",
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/flowchart/render.go",
+    "modeling/gencontract/generators.json",
+    "modeling/profiles.json",
+    "templates/diagrams/README.md",
+    "templates/diagrams/flowchart-basic.json",
+    "templates/diagrams/flowchart-swimlane.json",
+    "templates/diagrams/flowchart-workflow.json",
+    "templates/diagrams/flowchart-code.json"
+  ]
+}

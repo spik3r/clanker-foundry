@@ -1,0 +1,45 @@
+{
+  "formatVersion": 2,
+  "eventId": "94b89cb6-548b-4ce2-a426-9c4b6fc6fd93",
+  "runId": "e81fe3fb-b541-460e-85dc-c6e1bb8f5e75",
+  "kind": "checkpoint",
+  "parents": [
+    "3c696c14-4a0c-4385-bcb7-b20b50e897f5"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-flowchart-profile-v1",
+    "path": "tasks/CF-flowchart-profile-v1-basic-swimlane-workflow-code.md",
+    "revision": "db0a03efc6381b88b0740dd59cde588713b87448",
+    "blob": "8895b16c4d499e84591616012df487d325e76233",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "96a14da6aeee566c662f63744540ee11aec4f2e19e9421cf5bd93010e7654454"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-15T05:21:08.322Z",
+  "summary": "Scope updated to include flowchart profile, examples, docs and generator registration",
+  "next": "Implement deterministic SVG model and output for basic, swimlane, workflow and code flowcharts",
+  "files": [
+    "modeling/diagram/flowchart/model.go",
+    "modeling/diagram/flowchart/profile.go",
+    "modeling/diagram/flowchart/render.go",
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/authoring/flowchart-v1.schema.json",
+    "modeling/diagram/examples/flowchart-basic.json",
+    "modeling/diagram/examples/flowchart-swimlane.json",
+    "modeling/diagram/examples/flowchart-workflow.json",
+    "modeling/diagram/examples/flowchart-code.json",
+    "modeling/diagram/diagram.go",
+    "modeling/diagram/diagram_test.go",
+    "modeling/diagram/README.md",
+    "modeling/diagram/PROFILE-FLOWCHART.md",
+    "modeling/profiles.json",
+    "modeling/gencontract/generators.json",
+    "modeling/diagram/authoring/schema.test.cjs"
+  ]
+}

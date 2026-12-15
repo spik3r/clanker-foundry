@@ -1,0 +1,135 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "flowchart/v1",
+  "id": "AccessRequest",
+  "title": "Access request swimlane",
+  "chartType": "swimlane",
+  "theme": "themed",
+  "lanes": [
+    {
+      "id": "Requester",
+      "label": "Requester"
+    },
+    {
+      "id": "ServiceDesk",
+      "label": "Service desk"
+    },
+    {
+      "id": "Approver",
+      "label": "Approver"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Approve",
+      "kind": "decision",
+      "label": "Approve access?",
+      "lane": "Approver"
+    },
+    {
+      "id": "Check",
+      "kind": "process",
+      "label": "Check required details",
+      "lane": "ServiceDesk"
+    },
+    {
+      "id": "Complete",
+      "kind": "decision",
+      "label": "Details complete?",
+      "lane": "ServiceDesk"
+    },
+    {
+      "id": "End",
+      "kind": "end",
+      "label": "Request closed",
+      "lane": "Requester"
+    },
+    {
+      "id": "Fix",
+      "kind": "process",
+      "label": "Ask for missing details",
+      "lane": "Requester"
+    },
+    {
+      "id": "Grant",
+      "kind": "process",
+      "label": "Grant requested access",
+      "lane": "ServiceDesk"
+    },
+    {
+      "id": "Reject",
+      "kind": "output",
+      "label": "Notify requester",
+      "lane": "ServiceDesk"
+    },
+    {
+      "id": "Start",
+      "kind": "start",
+      "label": "Request access",
+      "lane": "Requester"
+    },
+    {
+      "id": "Submit",
+      "kind": "input",
+      "label": "Submit request",
+      "lane": "Requester"
+    }
+  ],
+  "flows": [
+    {
+      "id": "F01",
+      "from": "Start",
+      "to": "Submit"
+    },
+    {
+      "id": "F02",
+      "from": "Submit",
+      "to": "Check"
+    },
+    {
+      "id": "F03",
+      "from": "Check",
+      "to": "Complete"
+    },
+    {
+      "id": "F04",
+      "from": "Complete",
+      "to": "Fix",
+      "label": "No"
+    },
+    {
+      "id": "F05",
+      "from": "Fix",
+      "to": "Check",
+      "label": "Updated"
+    },
+    {
+      "id": "F06",
+      "from": "Complete",
+      "to": "Approve",
+      "label": "Yes"
+    },
+    {
+      "id": "F07",
+      "from": "Approve",
+      "to": "Grant",
+      "label": "Yes"
+    },
+    {
+      "id": "F08",
+      "from": "Approve",
+      "to": "Reject",
+      "label": "No"
+    },
+    {
+      "id": "F09",
+      "from": "Grant",
+      "to": "End"
+    },
+    {
+      "id": "F10",
+      "from": "Reject",
+      "to": "End"
+    }
+  ]
+}

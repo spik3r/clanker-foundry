@@ -1,0 +1,202 @@
+{
+  "formatVersion": 2,
+  "eventId": "fa4c0956-7912-48b9-a0aa-9ea720163d3e",
+  "runId": "e81fe3fb-b541-460e-85dc-c6e1bb8f5e75",
+  "kind": "complete",
+  "parents": [
+    "8e5c986b-30cf-4c27-8d78-edfdd53f8f8d"
+  ],
+  "sequence": 6,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-flowchart-profile-v1",
+    "path": "tasks/CF-flowchart-profile-v1-basic-swimlane-workflow-code.md",
+    "revision": "db0a03efc6381b88b0740dd59cde588713b87448",
+    "blob": "8895b16c4d499e84591616012df487d325e76233",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "96a14da6aeee566c662f63744540ee11aec4f2e19e9421cf5bd93010e7654454"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-15T05:41:22.297Z",
+  "summary": "Added flowchart/v1 as a separate SVG-only diagram profile. It supports basic, swimlane, workflow and code flowcharts, including plain or accessible themed output. Added the authoring schema, profile and template docs, four models and generated bundles, then registered the profile.",
+  "next": "Transfer the reviewed feature branch into the requested checkout after filesystem approval; do not merge it",
+  "files": [
+    "docs/generator-pipeline-plan.md",
+    "modeling/README.md",
+    "modeling/diagram/README.md",
+    "modeling/diagram/diagram.go",
+    "modeling/diagram/diagram_test.go",
+    "modeling/diagram/PROFILE-FLOWCHART.md",
+    "modeling/diagram/authoring/flowchart-v1.schema.json",
+    "modeling/diagram/examples/flowchart-basic.json",
+    "modeling/diagram/examples/flowchart-swimlane.json",
+    "modeling/diagram/examples/flowchart-workflow.json",
+    "modeling/diagram/examples/flowchart-code.json",
+    "modeling/diagram/examples/generated/flowchart-basic/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-basic/model.json",
+    "modeling/diagram/examples/generated/flowchart-basic/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-swimlane/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-swimlane/model.json",
+    "modeling/diagram/examples/generated/flowchart-swimlane/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-workflow/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-workflow/model.json",
+    "modeling/diagram/examples/generated/flowchart-workflow/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-code/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-code/model.json",
+    "modeling/diagram/examples/generated/flowchart-code/foundry-manifest.json",
+    "modeling/diagram/flowchart/model.go",
+    "modeling/diagram/flowchart/profile.go",
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/flowchart/render.go",
+    "modeling/gencontract/generators.json",
+    "modeling/profiles.json",
+    "templates/diagrams/README.md",
+    "templates/diagrams/flowchart-basic.json",
+    "templates/diagrams/flowchart-swimlane.json",
+    "templates/diagrams/flowchart-workflow.json",
+    "templates/diagrams/flowchart-code.json"
+  ],
+  "validation": "PASS: go run ./cmd/diagramgen validate on all four example models; PASS: diagramgen check on all four generated bundles; PASS: schema/model JSON parsing and generated SVG XML parsing; PASS: bash scripts/validate.sh; PASS: git diff --check. Did not run test suites.",
+  "snapshot": {
+    "docs/generator-pipeline-plan.md": {
+      "blob": "e5455acc677d5930cbbe6db106da6952c28e6820",
+      "mode": "100644"
+    },
+    "modeling/README.md": {
+      "blob": "61694755c936aba91043a2b357cd00d91f288185",
+      "mode": "100644"
+    },
+    "modeling/diagram/README.md": {
+      "blob": "1f78e944b7fdc4ebebd2089d9111ea12a33af4d9",
+      "mode": "100644"
+    },
+    "modeling/diagram/diagram.go": {
+      "blob": "347c61773498ed138dcf3e664441f95418f673eb",
+      "mode": "100644"
+    },
+    "modeling/diagram/diagram_test.go": {
+      "blob": "e1af5bf4531843668f862d23d90ffb0574cae752",
+      "mode": "100644"
+    },
+    "modeling/diagram/PROFILE-FLOWCHART.md": {
+      "blob": "eb276296be631f0dca81b4549acfed95c71c5363",
+      "mode": "100644"
+    },
+    "modeling/diagram/authoring/flowchart-v1.schema.json": {
+      "blob": "2ae5121b69a17c500ca49c685cd8cff541b47e06",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/flowchart-basic.json": {
+      "blob": "c81df0b64e88ef1e0c05b39fbd75599d96f557e1",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/flowchart-swimlane.json": {
+      "blob": "28f78a5ab2c59d34872d9e7d23e42c272e1a0a0d",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/flowchart-workflow.json": {
+      "blob": "627df383bb4788f6fb9aa2914d3825e994d33037",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/flowchart-code.json": {
+      "blob": "fb7d0bad174bba2106688f8d3a4ed9ca3ea7418e",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-basic/diagram.svg": {
+      "blob": "ee80ee5120cd90cf04ba871b8e53a2ce47c74d61",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-basic/model.json": {
+      "blob": "b226064fae079de0b3d4d28365628f458f0e413f",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-basic/foundry-manifest.json": {
+      "blob": "bb189142fbc8b468d6e1c8fe6df27bf42295bb14",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-swimlane/diagram.svg": {
+      "blob": "894877c758bba8f74b57cbc33905e8ced0e22880",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-swimlane/model.json": {
+      "blob": "89723a6b106abf00f53cd7008154427a724a2399",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-swimlane/foundry-manifest.json": {
+      "blob": "d125f4eade382b7cb51040412250d2e0efa8057f",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-workflow/diagram.svg": {
+      "blob": "072dcdc9bf0ea3d3c0b5849775441e8e70494072",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-workflow/model.json": {
+      "blob": "14240d435516ec76c458da325d0198f735db9bd9",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-workflow/foundry-manifest.json": {
+      "blob": "02f571d144e3a87c23adebb53f715d48ebd47537",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-code/diagram.svg": {
+      "blob": "84a80accdd453edcb1b35a51ec7c6cfe833ecd22",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-code/model.json": {
+      "blob": "bd747de593b53dbb7b75f8f6e0ad0f14f569a8dd",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-code/foundry-manifest.json": {
+      "blob": "c242357a9c7185361467e14b66b7a3469b0251aa",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/model.go": {
+      "blob": "ce82ed7cb12cdb4192c4d504ac7411c5cddf92c6",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/profile.go": {
+      "blob": "e26eb04390f7073439fb3bd20fcebcd90e5f9098",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/layout.go": {
+      "blob": "55377317e63c40a98fb0a11c3608e620a7051a81",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/render.go": {
+      "blob": "4e50b009a0d9c46fecdbe2cf9158af5009020ed6",
+      "mode": "100644"
+    },
+    "modeling/gencontract/generators.json": {
+      "blob": "6a858afdcd4168f64575ff3ca721ad0f4238d2d3",
+      "mode": "100644"
+    },
+    "modeling/profiles.json": {
+      "blob": "ffd289615b619d0eba3ae8d1ec49910280d6a961",
+      "mode": "100644"
+    },
+    "templates/diagrams/README.md": {
+      "blob": "a08f4789ea1ac9de088d67d76335ed7a41019791",
+      "mode": "100644"
+    },
+    "templates/diagrams/flowchart-basic.json": {
+      "blob": "c81df0b64e88ef1e0c05b39fbd75599d96f557e1",
+      "mode": "100644"
+    },
+    "templates/diagrams/flowchart-swimlane.json": {
+      "blob": "28f78a5ab2c59d34872d9e7d23e42c272e1a0a0d",
+      "mode": "100644"
+    },
+    "templates/diagrams/flowchart-workflow.json": {
+      "blob": "627df383bb4788f6fb9aa2914d3825e994d33037",
+      "mode": "100644"
+    },
+    "templates/diagrams/flowchart-code.json": {
+      "blob": "fb7d0bad174bba2106688f8d3a4ed9ca3ea7418e",
+      "mode": "100644"
+    }
+  }
+}
