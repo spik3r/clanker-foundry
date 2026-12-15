@@ -12,8 +12,8 @@
   "files": [
     {
       "path": "diagram.svg",
-      "sha256": "b433ee9b5513d911eda7dad62817d14b976c55db5de1ab93c94f1cc1ad60d4d1",
-      "bytes": 4013
+      "sha256": "815e8b0b505b59c35ba89968219d7539540fe3535f6462e8d529f9d03f419c4b",
+      "bytes": 4345
     },
     {
       "path": "model.json",

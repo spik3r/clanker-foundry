@@ -1,0 +1,41 @@
+{
+  "formatVersion": 2,
+  "eventId": "480b4ead-35f2-48d3-a273-61deb42a249f",
+  "runId": "3672369e-6270-43bd-8674-d90010c6479e",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-flowchart-routing-polish",
+    "path": "tasks/CF-flowchart-routing-polish-rounded-connectors.md",
+    "revision": "1edf7f6b6a855b08b347e2600189b34ca6550eb4",
+    "blob": "c637f625898bfc529f927ee99d8be3e44e88525e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "4459f0e95da1cc3e328cf50e183e4593a783a35cd4bd7395e986ded6be723d4d"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-routing-polish",
+  "pullRequest": null,
+  "at": "2026-12-15T06:03:13.689Z",
+  "summary": "Refine automatic layout, connectors, branch labels and example styling",
+  "next": "Render and inspect all four examples",
+  "files": [
+    "tasks/CF-flowchart-routing-polish-rounded-connectors.md",
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/flowchart/route.go",
+    "modeling/diagram/flowchart/render.go",
+    "modeling/diagram/flowchart/profile.go",
+    "modeling/diagram/PROFILE-FLOWCHART.md",
+    "modeling/diagram/examples/generated/flowchart-basic/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-basic/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-code/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-code/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-swimlane/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-swimlane/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-workflow/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-workflow/foundry-manifest.json"
+  ]
+}

@@ -1,6 +1,6 @@
 # Flowchart profile v1
 
-`flowchart/v1` draws a left-to-right flow as a standalone SVG. It is separate
+`flowchart/v1` draws a flow as a standalone SVG. It is separate
 from `process-diagram/v1`: it does not emit BPMN XML or claim BPMN semantics.
 The model describes a graph; it does not choose a response, run code or approve
 an action.
@@ -56,9 +56,12 @@ are not accepted.
 - Labels are plain text. A node label is at most 60 characters (40 for a
   workflow process with owner text); a lane label is at most 48 and a flow
   label at most 12 characters.
-- Layout is automatic and left-to-right. Coordinates, custom routing, nested
-  sub-processes, clickable links, data-flow semantics and executable code are
-  outside this profile.
+- Layout is automatic. Basic, swimlane and workflow charts read left to right.
+  Code charts read top to bottom. Connectors use horizontal and vertical runs
+  with rounded bends, and outcome labels sit beside their branches. The profile
+  uses model order for lanes and keeps return paths clear of node boxes.
+- The model has no manual coordinates, custom routing, nested subprocesses,
+  clickable links, data-flow semantics or executable code.
 
 Go validation is authoritative. The JSON Schema is an authoring aid.
 

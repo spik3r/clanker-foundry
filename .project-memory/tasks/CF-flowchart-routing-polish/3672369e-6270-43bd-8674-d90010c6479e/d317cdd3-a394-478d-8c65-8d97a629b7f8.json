@@ -1,0 +1,102 @@
+{
+  "formatVersion": 2,
+  "eventId": "d317cdd3-a394-478d-8c65-8d97a629b7f8",
+  "runId": "3672369e-6270-43bd-8674-d90010c6479e",
+  "kind": "complete",
+  "parents": [
+    "480b4ead-35f2-48d3-a273-61deb42a249f"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-flowchart-routing-polish",
+    "path": "tasks/CF-flowchart-routing-polish-rounded-connectors.md",
+    "revision": "1edf7f6b6a855b08b347e2600189b34ca6550eb4",
+    "blob": "c637f625898bfc529f927ee99d8be3e44e88525e",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "4459f0e95da1cc3e328cf50e183e4593a783a35cd4bd7395e986ded6be723d4d"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-routing-polish",
+  "pullRequest": null,
+  "at": "2026-12-15T06:06:17.860Z",
+  "summary": "Refined layout for all four flowchart types with shape-aware orthogonal routes, rounded bends, explicit arrowheads, branch labels, lane headers and top-to-bottom code flow.",
+  "next": "Apply the reviewed commits to the local flowchart feature branch",
+  "files": [
+    "tasks/CF-flowchart-routing-polish-rounded-connectors.md",
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/flowchart/route.go",
+    "modeling/diagram/flowchart/render.go",
+    "modeling/diagram/flowchart/profile.go",
+    "modeling/diagram/PROFILE-FLOWCHART.md",
+    "modeling/diagram/examples/generated/flowchart-basic/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-basic/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-code/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-code/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-swimlane/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-swimlane/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-workflow/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-workflow/foundry-manifest.json"
+  ],
+  "validation": "All four generated SVGs rendered and visually inspected. Confirmed each model edge has a visible SVG arrowhead and only orthogonal segments with rounded bends. All four flowchart bundles and the existing BPMN order bundle passed diagramgen check. Repository validator and diff checks passed.",
+  "snapshot": {
+    "tasks/CF-flowchart-routing-polish-rounded-connectors.md": {
+      "blob": "c637f625898bfc529f927ee99d8be3e44e88525e",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/layout.go": {
+      "blob": "e1992285e9f0244ab041a2405cc08beac3e8ffe4",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/route.go": {
+      "blob": "0a8e2b172b786346880011a3180c387ae42c0b21",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/render.go": {
+      "blob": "afa9a1d6fe2612d4c5c293fcc688ca831eae038e",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/profile.go": {
+      "blob": "c2780fcdaf739a2fd0227cc65aaa448ff63cb9a5",
+      "mode": "100644"
+    },
+    "modeling/diagram/PROFILE-FLOWCHART.md": {
+      "blob": "f1a18e60ad198f716fb1aae743ba99c8393cdad4",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-basic/diagram.svg": {
+      "blob": "ee34e120b191f30e3cbf461844c3a22f2700831f",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-basic/foundry-manifest.json": {
+      "blob": "0db906620ea534dbf520376e4814b573b8307f65",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-code/diagram.svg": {
+      "blob": "5e8a779caed3fcbd36588450dad1af6947437bf2",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-code/foundry-manifest.json": {
+      "blob": "c85e6ffc3a5e2d5f568dc927e253c9408e839403",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-swimlane/diagram.svg": {
+      "blob": "fe031e241b2a2d0876de7ac62b0ca084f05e740f",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-swimlane/foundry-manifest.json": {
+      "blob": "2f450795be699f5e9eacd69c3f09a45adba65e9a",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-workflow/diagram.svg": {
+      "blob": "a8c993a25254957f5929903bce70f7dfe96dd610",
+      "mode": "100644"
+    },
+    "modeling/diagram/examples/generated/flowchart-workflow/foundry-manifest.json": {
+      "blob": "1fa7a71fb59b5c39f32406ef063c440b1e5eef4e",
+      "mode": "100644"
+    }
+  }
+}

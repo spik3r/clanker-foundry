@@ -1,113 +1,193 @@
 package flowchart
 
 import (
-	"github.com/spik3r/clanker-foundry/modeling/diagram/process"
+	"fmt"
+	"sort"
+	"strings"
 )
 
-type geometry struct {
-	base   process.Layout
-	shiftX int
+type point struct{ x, y int }
+type box struct{ x, y, w, h int }
+
+func (b box) right() int      { return b.x + b.w }
+func (b box) bottom() int     { return b.y + b.h }
+func (b box) center() point   { return point{b.x + b.w/2, b.y + b.h/2} }
+func (b box) inset(n int) box { return box{b.x + n, b.y + n, b.w - 2*n, b.h - 2*n} }
+
+type placedNode struct {
+	node Node
+	box  box
+}
+type laneBand struct {
+	label  string
+	bounds box
+}
+type routedFlow struct {
+	flow   Flow
+	points []point
+}
+type layout struct {
+	drawing box
+	nodes   []placedNode
+	lanes   []laneBand
+	flows   []routedFlow
 }
 
-func layoutOf(m Model) geometry {
-	l := process.LayoutOf(processModel(m))
-	if m.ChartType == "swimlane" {
-		return geometry{base: l}
-	}
-	minX := l.Width
-	for _, n := range l.Nodes {
-		w, _, _, _ := shapeSize(findNode(m, n.Node.ID))
-		minX = min(minX, n.CX-w/2)
-	}
-	shift := max(0, minX-20)
-	return geometry{base: l, shiftX: shift}
-}
+const (
+	margin     = 32
+	top        = 92
+	laneHeader = 132
+	clearance  = 18
+)
 
-func findNode(m Model, id string) Node {
-	for _, n := range m.Nodes {
-		if n.ID == id {
-			return n
+func arrange(m Model) (layout, error) {
+	index := map[string]int{}
+	lanes := map[string]int{}
+	for i, n := range m.Nodes {
+		index[n.ID] = i
+	}
+	for i, lane := range m.Lanes {
+		lanes[lane.ID] = i
+	}
+	out := make([][]int, len(m.Nodes))
+	for i, f := range m.Flows {
+		out[index[f.From]] = append(out[index[f.From]], i)
+	}
+	for _, edges := range out {
+		// Prefer the affirmative branch for the main row, then use the model's
+		// canonical flow order for all other outcomes.
+		sort.SliceStable(edges, func(i, j int) bool {
+			return strings.EqualFold(m.Flows[edges[i]].Label, "yes") && !strings.EqualFold(m.Flows[edges[j]].Label, "yes")
+		})
+	}
+
+	var order, finished, edgeOrder []int
+	state := make([]int, len(m.Nodes))
+	back := make([]bool, len(m.Flows))
+	var visit func(int)
+	visit = func(n int) {
+		state[n] = 1
+		order = append(order, n)
+		edgeOrder = append(edgeOrder, out[n]...)
+		for _, e := range out[n] {
+			to := index[m.Flows[e].To]
+			switch state[to] {
+			case 0:
+				visit(to)
+			case 1:
+				back[e] = true
+			}
+		}
+		state[n] = 2
+		finished = append(finished, n)
+	}
+	for i, n := range m.Nodes {
+		if n.Kind == "start" {
+			visit(i)
+			break
 		}
 	}
-	return Node{}
+	rank := make([]int, len(m.Nodes))
+	for i := len(finished) - 1; i >= 0; i-- {
+		n := finished[i]
+		for _, e := range out[n] {
+			if !back[e] {
+				to := index[m.Flows[e].To]
+				rank[to] = max(rank[to], rank[n]+1)
+			}
+		}
+	}
+	laneRows := make([]int, max(1, len(m.Lanes)))
+	stack := map[[2]int]int{}
+	row := make([]int, len(m.Nodes))
+	lastRank := 0
+	for _, i := range order {
+		lane := lanes[m.Nodes[i].Lane]
+		key := [2]int{lane, rank[i]}
+		row[i] = stack[key]
+		stack[key]++
+		laneRows[lane] = max(laneRows[lane], stack[key])
+		lastRank = max(lastRank, rank[i])
+	}
+
+	vertical := m.ChartType == "code"
+	startX := margin + 122
+	if len(m.Lanes) > 0 {
+		startX += laneHeader
+	}
+	const colStep, rowStep, codeStep = 242, 168, 148
+	l := layout{nodes: make([]placedNode, len(m.Nodes))}
+	width := startX + lastRank*colStep + 122 + margin
+	bandTop := make([]int, len(laneRows)+1)
+	bandTop[0] = top
+	for i, rows := range laneRows {
+		bandTop[i+1] = bandTop[i] + max(1, rows)*rowStep
+		if len(m.Lanes) > 0 {
+			l.lanes = append(l.lanes, laneBand{m.Lanes[i].Label, box{margin, bandTop[i], width - 2*margin, bandTop[i+1] - bandTop[i]}})
+		}
+	}
+	l.drawing = box{0, 0, width, bandTop[len(laneRows)] + margin}
+	if vertical {
+		l.drawing.w = 2*(margin+122) + (laneRows[0]-1)*colStep
+		l.drawing.h = top + (lastRank+1)*codeStep + margin
+	}
+	for i, n := range m.Nodes {
+		x := startX + rank[i]*colStep
+		y := bandTop[lanes[n.Lane]] + row[i]*rowStep + rowStep/2
+		if vertical {
+			x = startX + row[i]*colStep
+			y = top + rank[i]*codeStep + codeStep/2
+		}
+		w, h := shapeSize(n)
+		l.nodes[i] = placedNode{n, box{x - w/2, y - h/2, w, h}}
+	}
+	sort.SliceStable(edgeOrder, func(i, j int) bool {
+		a, b := edgeOrder[i], edgeOrder[j]
+		if back[a] != back[b] {
+			return !back[a]
+		}
+		return rank[index[m.Flows[a].From]] < rank[index[m.Flows[b].From]]
+	})
+	router := newRouter(l)
+	for _, i := range edgeOrder {
+		f := m.Flows[i]
+		points := router.route(index[f.From], index[f.To], vertical, back[i])
+		if len(points) == 0 {
+			return layout{}, fmt.Errorf("could not route flow %q", f.ID)
+		}
+		l.flows = append(l.flows, routedFlow{f, points})
+	}
+	return l, nil
 }
 
-// shapeSize returns width, height and the fill/stroke class family.
-func shapeSize(n Node) (int, int, string, string) {
+func shapeSize(n Node) (int, int) {
 	switch n.Kind {
 	case "start", "end":
-		return 120, 56, "terminalFill", "terminalStroke"
+		return 156, 54
 	case "decision":
-		return 112, 92, "decisionFill", "decisionStroke"
-	case "input", "output":
-		return 150, 72, "dataFill", "dataStroke"
-	case "data":
-		return 150, 76, "dataFill", "dataStroke"
-	case "document":
-		return 150, 76, "dataFill", "dataStroke"
+		return 166, 112
 	case "connector":
-		return 72, 72, "dataFill", "dataStroke"
+		return 54, 54
 	default:
-		return 150, 76, "processFill", "processStroke"
+		return 166, 76
 	}
 }
 
-func translated(p process.Point, shift int) process.Point {
-	return process.Point{X: p.X - shift, Y: p.Y}
-}
-
-func nodeBox(n process.NodeBox, modelNode Node, shift int) process.NodeBox {
-	w, h, _, _ := shapeSize(modelNode)
-	return process.NodeBox{Node: n.Node, Box: process.Box{X: n.CX - w/2 - shift, Y: n.CY - h/2, W: w, H: h}, CX: n.CX - shift, CY: n.CY}
-}
-
-func adjustPath(path process.FlowPath, source, target process.NodeBox, sourceModel, targetModel Node, shift int) []process.Point {
-	pts := append([]process.Point(nil), path.Points...)
-	if len(pts) == 0 {
-		return nil
-	}
-	pts[0] = translated(pts[0], shift)
-	pts[len(pts)-1] = translated(pts[len(pts)-1], shift)
-	_, _, _, _ = shapeSize(sourceModel)
-	sw, sh, _, _ := shapeSize(sourceModel)
-	tw, th, _, _ := shapeSize(targetModel)
-	sx, sy := source.CX, source.CY
-	tx, ty := target.CX, target.CY
-	first := path.Points[0]
-	if sourceModel.Kind == "decision" {
-		if first.Y < source.CY {
-			sx, sy = source.CX, source.CY-sh/2
-		} else if first.Y > source.CY {
-			sx, sy = source.CX, source.CY+sh/2
-		} else {
-			sx, sy = source.CX+sw/2, source.CY
+func simplify(points []point) []point {
+	var result []point
+	for _, p := range points {
+		n := len(result)
+		if n > 0 && result[n-1] == p {
+			continue
 		}
-	} else {
-		sx = source.CX + sw/2
-	}
-	lastPrev := path.Points[len(path.Points)-2]
-	if targetModel.Kind == "decision" {
-		if lastPrev.Y < target.CY {
-			tx, ty = target.CX, target.CY-th/2
-		} else if lastPrev.Y > target.CY {
-			tx, ty = target.CX, target.CY+th/2
-		} else {
-			tx, ty = target.CX-tw/2, target.CY
+		if n > 1 {
+			a, b := result[n-2], result[n-1]
+			if a.x == b.x && b.x == p.x || a.y == b.y && b.y == p.y {
+				result[n-1] = p
+				continue
+			}
 		}
-	} else {
-		tx = target.CX - tw/2
+		result = append(result, p)
 	}
-	pts[0] = process.Point{X: sx - shift, Y: sy}
-	pts[len(pts)-1] = process.Point{X: tx - shift, Y: ty}
-	return compactPoints(pts)
-}
-
-func compactPoints(in []process.Point) []process.Point {
-	out := make([]process.Point, 0, len(in))
-	for _, p := range in {
-		if len(out) == 0 || out[len(out)-1] != p {
-			out = append(out, p)
-		}
-	}
-	return out
+	return result
 }
