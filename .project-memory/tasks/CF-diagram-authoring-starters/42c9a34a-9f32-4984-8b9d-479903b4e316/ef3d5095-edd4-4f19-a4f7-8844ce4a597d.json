@@ -1,0 +1,72 @@
+{
+  "formatVersion": 2,
+  "eventId": "ef3d5095-edd4-4f19-a4f7-8844ce4a597d",
+  "runId": "42c9a34a-9f32-4984-8b9d-479903b4e316",
+  "kind": "complete",
+  "parents": [
+    "aa2b977d-a6aa-40bd-b599-15d139174bcc"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-diagram-authoring-starters",
+    "path": "tasks/CF-diagram-authoring-starters-editable-svg-and-guidance.md",
+    "revision": "86434783d0ea89724af1f1026814ff6d69da6d28",
+    "blob": "9804a82d4cabda4bf1730f2bd1a83a605b3d54ed",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "273b38a4310b38e8c8dab270294b1d517175a62c99922c6dd51acab7c6a9d158"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-17T22:03:02.122Z",
+  "summary": "Added three editable SVG layouts, publication guidance and the diagram authoring skill",
+  "next": "Use the diagram starter index when authoring the next diagram",
+  "files": [
+    "tasks/CF-diagram-authoring-starters-editable-svg-and-guidance.md",
+    "docs/skills.md",
+    "skills/diagram-authoring/SKILL.md",
+    "skills/diagram-authoring/README.md",
+    "templates/diagrams/README.md",
+    "templates/diagrams/routing-overview.svg",
+    "templates/diagrams/workflow-phases.svg",
+    "templates/diagrams/decision-matrix.svg"
+  ],
+  "validation": "Repository validation and diagram Go tests passed. All three SVGs parsed and rendered to PNG for visual review. Mouse and keyboard activation of the standalone link verified in Chrome.",
+  "snapshot": {
+    "tasks/CF-diagram-authoring-starters-editable-svg-and-guidance.md": {
+      "blob": "54eb11573f8159c7ead25eeeec1d6feff8da399e",
+      "mode": "100644"
+    },
+    "docs/skills.md": {
+      "blob": "59b0625fcf6699bd4e7cb3099c026083ec73f6f8",
+      "mode": "100644"
+    },
+    "skills/diagram-authoring/SKILL.md": {
+      "blob": "f6d403b21f56a7ce5536b0d90259efe887765683",
+      "mode": "100644"
+    },
+    "skills/diagram-authoring/README.md": {
+      "blob": "bbaca880325c008fed7ebc529e7e07d589fb97e7",
+      "mode": "100644"
+    },
+    "templates/diagrams/README.md": {
+      "blob": "aada3493335c3f4f736266d6a43ae1ceaaf10b5a",
+      "mode": "100644"
+    },
+    "templates/diagrams/routing-overview.svg": {
+      "blob": "71c605cdf5a43fc1fcae3bd09c6ce2f4441566a9",
+      "mode": "100644"
+    },
+    "templates/diagrams/workflow-phases.svg": {
+      "blob": "e4d28733dd1eb6df28e2740b1f1f480d435e4a5d",
+      "mode": "100644"
+    },
+    "templates/diagrams/decision-matrix.svg": {
+      "blob": "95eac4aeb429d52b398c33ca59cf315cbe2c0379",
+      "mode": "100644"
+    }
+  }
+}

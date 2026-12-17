@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="515" viewBox="0 0 1200 515" role="img" aria-labelledby="title description">
+  <title id="title">Support request priorities</title>
+  <desc id="description">Illustrative triage matrix. Combine urgency and reach to find a handling tier, then check who owns the next step.</desc>
+      <rect x="0" y="0" width="1200" height="515" rx="18" fill="#f1f5f9"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#19304a">
+      <text x="32" y="47" font-size="27" font-weight="700" text-anchor="start">Support request priorities</text>
+      <text x="32" y="71" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">Combine urgency and reach to find the team that should handle the request.</text>
+    <g id="panels">
+      <rect x="32" y="96" width="296" height="178" rx="12" fill="#ffffff" stroke="#b3c8df" stroke-width="1.3"/>
+      <rect x="32" y="291" width="296" height="192" rx="12" fill="#ffffff" stroke="#b3c8df" stroke-width="1.3"/>
+      <rect x="365" y="96" width="450" height="387" rx="12" fill="#ffffff" stroke="#c4b8da" stroke-width="1.3"/>
+      <rect x="852" y="96" width="316" height="387" rx="12" fill="#ffffff" stroke="#abcbbd" stroke-width="1.3"/>
+    </g>
+    <g id="connectors">
+      <path d="M328 186 H337 Q346 186 346 195 V378 Q346 387 337 387 H328" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M346 286 H365" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="365,286 356,282 356,290" fill="#45627a"/>
+      <path d="M815 286 H852" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="852,286 843,282 843,290" fill="#45627a"/>
+    </g>
+    <g id="criteria">
+      <text x="50" y="126" font-size="19" font-weight="700" text-anchor="start">1. Assess urgency</text>
+      <rect x="50" y="142" width="88" height="30" rx="15" fill="#f9e5ea"/>
+      <text x="94.0" y="162" font-size="14" font-weight="700" text-anchor="middle">Urgent</text>
+      <text x="149" y="162" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">Work has stopped</text>
+      <rect x="50" y="182" width="88" height="30" rx="15" fill="#fff0d5"/>
+      <text x="94.0" y="202" font-size="14" font-weight="700" text-anchor="middle">Soon</text>
+      <text x="149" y="202" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">Work is slowed</text>
+      <rect x="50" y="222" width="88" height="30" rx="15" fill="#e1f1ed"/>
+      <text x="94.0" y="242" font-size="14" font-weight="700" text-anchor="middle">Routine</text>
+      <text x="149" y="242" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">Work can continue</text>
+      <text x="50" y="321" font-size="19" font-weight="700" text-anchor="start">2. Assess reach</text>
+      <rect x="50" y="337" width="88" height="30" rx="15" fill="#f9e5ea"/>
+      <text x="94.0" y="357" font-size="14" font-weight="700" text-anchor="middle">Wide</text>
+      <text x="149" y="357" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">Several teams</text>
+      <rect x="50" y="382" width="88" height="30" rx="15" fill="#fff0d5"/>
+      <text x="94.0" y="402" font-size="14" font-weight="700" text-anchor="middle">Team</text>
+      <text x="149" y="402" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">One team</text>
+      <rect x="50" y="435" width="88" height="30" rx="15" fill="#e1f1ed"/>
+      <text x="94.0" y="455" font-size="14" font-weight="700" text-anchor="middle">Individual</text>
+      <text x="149" y="455" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">One person</text>
+    </g>
+    <g id="matrix">
+      <text x="384" y="126" font-size="19" font-weight="700" text-anchor="start">3. Find the handling tier</text>
+      <text x="384" y="151" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">Example matrix</text>
+      <rect x="383" y="174" width="103" height="56" rx="0" fill="#f0f3f8" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="434.5" y="207" font-size="14" font-weight="700" text-anchor="middle">Urgency</text>
+      <rect x="486" y="174" width="103" height="56" rx="0" fill="#f9e5ea" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="537.5" y="207" font-size="14" font-weight="700" text-anchor="middle">Wide</text>
+      <rect x="589" y="174" width="103" height="56" rx="0" fill="#fff0d5" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="640.5" y="207" font-size="14" font-weight="700" text-anchor="middle">Team</text>
+      <rect x="692" y="174" width="103" height="56" rx="0" fill="#e1f1ed" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="743.5" y="207" font-size="14" font-weight="700" text-anchor="middle">Individual</text>
+      <rect x="383" y="230" width="103" height="56" rx="0" fill="#f9e5ea" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="434.5" y="263" font-size="14" font-weight="700" text-anchor="middle">Urgent</text>
+      <rect x="486" y="230" width="103" height="56" rx="0" fill="#e8def5" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="537.5" y="263" font-size="14" font-weight="700" text-anchor="middle">Lead</text>
+      <rect x="589" y="230" width="103" height="56" rx="0" fill="#e8def5" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="640.5" y="263" font-size="14" font-weight="700" text-anchor="middle">Lead</text>
+      <rect x="692" y="230" width="103" height="56" rx="0" fill="#e4eef9" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="743.5" y="263" font-size="14" font-weight="700" text-anchor="middle">Queue</text>
+      <rect x="383" y="286" width="103" height="56" rx="0" fill="#fff0d5" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="434.5" y="319" font-size="14" font-weight="700" text-anchor="middle">Soon</text>
+      <rect x="486" y="286" width="103" height="56" rx="0" fill="#e8def5" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="537.5" y="319" font-size="14" font-weight="700" text-anchor="middle">Lead</text>
+      <rect x="589" y="286" width="103" height="56" rx="0" fill="#e4eef9" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="640.5" y="319" font-size="14" font-weight="700" text-anchor="middle">Queue</text>
+      <rect x="692" y="286" width="103" height="56" rx="0" fill="#e4eef9" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="743.5" y="319" font-size="14" font-weight="700" text-anchor="middle">Queue</text>
+      <rect x="383" y="342" width="103" height="56" rx="0" fill="#e1f1ed" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="434.5" y="375" font-size="14" font-weight="700" text-anchor="middle">Routine</text>
+      <rect x="486" y="342" width="103" height="56" rx="0" fill="#e4eef9" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="537.5" y="375" font-size="14" font-weight="700" text-anchor="middle">Queue</text>
+      <rect x="589" y="342" width="103" height="56" rx="0" fill="#e4eef9" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="640.5" y="375" font-size="14" font-weight="700" text-anchor="middle">Queue</text>
+      <rect x="692" y="342" width="103" height="56" rx="0" fill="#f0f2f5" stroke="#cbd5e2" stroke-width="1.3"/>
+      <text x="743.5" y="375" font-size="14" font-weight="700" text-anchor="middle">Self-service</text>
+      <text x="384" y="440" font-size="15" font-weight="700" text-anchor="start">Example • Urgent + team → Lead</text>
+    </g>
+    <g id="ownership">
+      <text x="871" y="126" font-size="19" font-weight="700" text-anchor="start">4. Find the owner</text>
+      <rect x="871" y="159" width="278" height="68" rx="9" fill="#e8def5" stroke="#c3ccd9" stroke-width="1.3"/>
+      <text x="886" y="185" font-size="16" font-weight="700" text-anchor="start">Lead</text>
+      <text x="886" y="208" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">Contact the duty lead.</text>
+      <rect x="871" y="247" width="278" height="68" rx="9" fill="#e4eef9" stroke="#c3ccd9" stroke-width="1.3"/>
+      <text x="886" y="273" font-size="16" font-weight="700" text-anchor="start">Queue</text>
+      <text x="886" y="296" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">Send to the support queue.</text>
+      <rect x="871" y="335" width="278" height="68" rx="9" fill="#f0f2f5" stroke="#c3ccd9" stroke-width="1.3"/>
+      <text x="886" y="361" font-size="16" font-weight="700" text-anchor="start">Self-service</text>
+      <text x="886" y="384" font-size="15" font-weight="400" text-anchor="start" fill="#43586e">Use the service guide.</text>
+    </g>
+  </g>
+</svg>

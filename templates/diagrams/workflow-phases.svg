@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="490" viewBox="0 0 1104 490" role="img" aria-labelledby="title description">
+  <title id="title">Document publishing workflow</title>
+  <desc id="description">Four phases read left to right. Draft the update, review it, publish it, then verify it. When review finds changes, revise and review again.</desc>
+      <rect x="0" y="0" width="1104" height="490" rx="18" fill="#f1f5f9"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#19304a">
+      <text x="32" y="47" font-size="27" font-weight="700" text-anchor="start">Document publishing workflow</text>
+    <g id="phase-draft">
+      <rect x="32" y="76" width="230" height="382" rx="13" fill="#f9fbff" stroke="#b3c8df" stroke-width="1.3"/>
+      <rect x="33" y="77" width="228" height="43" rx="12" fill="#dce9f8"/>
+      <text x="49" y="104" font-size="18" font-weight="700" text-anchor="start">Draft</text>
+    </g>
+    <g id="phase-review">
+      <rect x="302" y="76" width="230" height="382" rx="13" fill="#fbf9fe" stroke="#c4b8da" stroke-width="1.3"/>
+      <rect x="303" y="77" width="228" height="43" rx="12" fill="#e9e0f7"/>
+      <text x="319" y="104" font-size="18" font-weight="700" text-anchor="start">Review</text>
+    </g>
+    <g id="phase-publish">
+      <rect x="572" y="76" width="230" height="382" rx="13" fill="#fffdf7" stroke="#dbc094" stroke-width="1.3"/>
+      <rect x="573" y="77" width="228" height="43" rx="12" fill="#fff0d5"/>
+      <text x="589" y="104" font-size="18" font-weight="700" text-anchor="start">Publish</text>
+    </g>
+    <g id="phase-verify">
+      <rect x="842" y="76" width="230" height="382" rx="13" fill="#f7fcfa" stroke="#abcbbd" stroke-width="1.3"/>
+      <rect x="843" y="77" width="228" height="43" rx="12" fill="#daeee6"/>
+      <text x="859" y="104" font-size="18" font-weight="700" text-anchor="start">Verify</text>
+    </g>
+    <g id="connectors">
+      <path d="M147 202 V270" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="147,270 143,261 151,261" fill="#45627a"/>
+      <path d="M225 296 H272 Q282 296 282 286 V231 Q282 221 292 221 H339" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="339,221 330,217 330,225" fill="#45627a"/>
+      <path d="M417 174 V199" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="417,199 413,190 421,190" fill="#45627a"/>
+      <path d="M417 243 V256" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="417,256 413,247 421,247" fill="#45627a"/>
+      <path d="M417 342 V370" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="417,370 413,361 421,361" fill="#45627a"/>
+      <path d="M485 299 H505 Q515 299 515 289 V164 Q515 154 505 154 H495" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="495,154 504,150 504,158" fill="#45627a"/>
+      <path d="M495 396 H542 Q552 396 552 386 V187 Q552 177 562 177 H609" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="609,177 600,173 600,181" fill="#45627a"/>
+      <path d="M687 202 V270" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="687,270 683,261 691,261" fill="#45627a"/>
+      <path d="M765 296 H812 Q822 296 822 286 V187 Q822 177 832 177 H879" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="879,177 870,173 870,181" fill="#45627a"/>
+      <path d="M957 202 V270" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="957,270 953,261 961,261" fill="#45627a"/>
+      <text x="430" y="361" font-size="14" font-weight="700" text-anchor="start" fill="#45627a">Yes</text>
+      <text x="491" y="287" font-size="14" font-weight="700" text-anchor="start" fill="#45627a">No</text>
+    </g>
+    <g id="tasks">
+      <rect x="69" y="152" width="156" height="50" rx="10" fill="#e9f1fb" stroke="#8aa9c9" stroke-width="1.3"/>
+      <text x="147.0" y="182.0" font-size="15" font-weight="700" text-anchor="middle">Gather changes</text>
+      <rect x="69" y="270" width="156" height="52" rx="10" fill="#e9f1fb" stroke="#8aa9c9" stroke-width="1.3"/>
+      <text x="147.0" y="301.0" font-size="15" font-weight="700" text-anchor="middle">Draft the update</text>
+      <rect x="339" y="134" width="156" height="40" rx="10" fill="#f1eaf9" stroke="#b39bcc" stroke-width="1.3"/>
+      <text x="417.0" y="159.0" font-size="15" font-weight="700" text-anchor="middle">Revise the draft</text>
+      <rect x="339" y="199" width="156" height="44" rx="10" fill="#f1eaf9" stroke="#b39bcc" stroke-width="1.3"/>
+      <text x="417.0" y="226.0" font-size="15" font-weight="700" text-anchor="middle">Review the draft</text>
+      <polygon points="417,256 485,299 417,342 349,299" fill="#fff2d8" stroke="#ad812e" stroke-width="1.5"/>
+      <text x="417" y="304" font-size="15" font-weight="700" text-anchor="middle">Ready?</text>
+      <rect x="339" y="370" width="156" height="52" rx="10" fill="#f1eaf9" stroke="#b39bcc" stroke-width="1.3"/>
+      <text x="417.0" y="401.0" font-size="15" font-weight="700" text-anchor="middle">Approve the draft</text>
+      <rect x="609" y="152" width="156" height="50" rx="10" fill="#fff5e0" stroke="#c2a26e" stroke-width="1.3"/>
+      <text x="687.0" y="182.0" font-size="15" font-weight="700" text-anchor="middle">Publish the update</text>
+      <rect x="609" y="270" width="156" height="52" rx="10" fill="#fff5e0" stroke="#c2a26e" stroke-width="1.3"/>
+      <text x="687.0" y="301.0" font-size="15" font-weight="700" text-anchor="middle">Notify readers</text>
+      <rect x="879" y="152" width="156" height="50" rx="10" fill="#e4f2ec" stroke="#86b29e" stroke-width="1.3"/>
+      <text x="957.0" y="182.0" font-size="15" font-weight="700" text-anchor="middle">Check the live page</text>
+      <rect x="879" y="270" width="156" height="52" rx="26" fill="#e4f2ec" stroke="#86b29e" stroke-width="1.3"/>
+      <text x="957.0" y="301.0" font-size="15" font-weight="700" text-anchor="middle">Record the result</text>
+    </g>
+  </g>
+</svg>
