@@ -63,3 +63,29 @@ overwriting the recorded fixture.
 
 The existing dashboard bar/line examples are deliberately not portable through
 this seam. The fixture tests define the accepted narrow contract.
+
+## Dashboard charts and diagram views
+
+Use `diagramgen tesserae-view MODEL` for the opt-in `tesserae/view/v1` path.
+It exports formatted and numeric stats, bar and line chart series, tables
+with up to twelve columns, and dashboard row groupings. For flowchart,
+process, architecture, class and sequence profiles, Foundry projects its
+diagram geometry, labels and styles as data. Tesserae renders the view in a
+browser-ready page. The native dashboard, SVG, BPMN XML and generator
+manifests remain available through `diagramgen generate`.
+
+From a Tesserae checkout with the view renderer, run its comparison command
+with Node 22+ and the Go version used by Foundry:
+
+```sh
+FOUNDRY=/absolute/path/to/clanker-foundry
+preview=$(mktemp -d)
+node scripts/compare-foundry-views.js "$FOUNDRY" "$preview/comparisons"
+```
+
+Open the printed index to compare bar and line charts, the four flowchart
+forms, BPMN, architecture, sequence and class. The script generates each
+native bundle, builds the Tesserae view from the same model and checks the
+native output afterward. The assembled HTML uses separate static panes for
+each view. The metrics-only export above remains a separate compatibility
+path for older consumers.

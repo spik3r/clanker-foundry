@@ -68,10 +68,11 @@ HTML file. [Pin the renderer for repeatable builds](../modeling/diagram/TESSERAE
 )
 ```
 
-The export currently covers numeric stats and supported tables. A Foundry
-dashboard with bar or line widgets should use the native dashboard output
-shown above. See the [export contract](../modeling/diagram/TESSERAE.md) for
-type and size limits.
+The `tesserae` export covers numeric stats and supported tables. Use the
+[opt-in visual views and comparison gallery](../modeling/diagram/TESSERAE.md#dashboard-charts-and-diagram-views)
+for bar and line dashboards, flowcharts, BPMN, architecture, class and sequence
+diagrams. Each comparison keeps the native Foundry bundle beside the Tesserae
+view.
 
 ## Documents and reports
 
@@ -117,10 +118,11 @@ the three report formats using the supplied data.
 | Portable interchange and standalone artefacts, including SVG, BPMN, Word and PDF | The Foundry generator or the documented converter |
 | Terminal widgets and layout | [Flexgo](https://github.com/spik3r/flexgo) |
 
-Use the dashboard export as the first path for matching web surfaces. The
-producer and renderer can be pinned separately and replayed with one reviewed
-input. A migration of an existing HTML or Solid surface needs its own
-consumer fixture and an output comparison. Verify reading order, values,
-interaction and print where the consumer uses them, then decide which
-existing rendering surface can be retired. The [publication
-roadmap](publication-pipeline-roadmap.md) describes the review and rollout.
+The [comparison gallery](../modeling/diagram/TESSERAE.md#dashboard-charts-and-diagram-views)
+covers the static dashboard and diagram surfaces. Foundry supplies validated
+chart data and diagram layout. Tesserae owns their web presentation. Pin them
+separately and replay one reviewed input. The generated Solid dashboard and
+host-specific research slots have their own consumer contracts. Documents and
+review packets carry their own format and evidence requirements. Use the
+[publication roadmap](publication-pipeline-roadmap.md) to qualify further
+consumer migrations.

@@ -29,7 +29,7 @@ const (
 	exitDrift   = 3
 )
 
-const usage = "usage: diagramgen validate MODEL | generate MODEL OUT | check MODEL OUT | diff BEFORE AFTER | bind TEMPLATE DATA | tesserae MODEL"
+const usage = "usage: diagramgen validate MODEL | generate MODEL OUT | check MODEL OUT | diff BEFORE AFTER | bind TEMPLATE DATA | tesserae MODEL | tesserae-view MODEL"
 
 type usageError string
 
@@ -89,12 +89,16 @@ func dispatch(args []string) (line string, drift []string, err error) {
 			return "", nil, err
 		}
 		return string(out) + "\n", nil, nil
-	case len(args) == 2 && args[0] == "tesserae":
+	case len(args) == 2 && (args[0] == "tesserae" || args[0] == "tesserae-view"):
 		raw, err := contract.ReadModel(args[1])
 		if err != nil {
 			return "", nil, err
 		}
-		out, err := tesserae.Export(raw)
+		export := tesserae.Export
+		if args[0] == "tesserae-view" {
+			export = exportVisual
+		}
+		out, err := export(raw)
 		if err != nil {
 			return "", nil, usageError(err.Error())
 		}
@@ -137,6 +141,25 @@ func dispatch(args []string) (line string, drift []string, err error) {
 		return res.Identity, nil, nil
 	}
 	return "", nil, usageError(usage)
+}
+
+func exportVisual(raw []byte) ([]byte, error) {
+	profile, err := diagram.Select(raw)
+	if err != nil {
+		return nil, err
+	}
+	switch profile.ID() {
+	case "dashboard/v1":
+		return tesserae.ExportDashboardView(raw)
+	case "process-diagram/v1", "flowchart/v1", "architecture-diagram/v1", "class-diagram/v1", "sequence-diagram/v1":
+		bundle, err := diagram.Build(raw)
+		if err != nil {
+			return nil, err
+		}
+		return tesserae.ExportDiagramView(bundle.Files["diagram.svg"])
+	default:
+		return nil, fmt.Errorf("profile %q has no Tesserae view", profile.ID())
+	}
 }
 
 func load(path string) (contract.Result, error) {

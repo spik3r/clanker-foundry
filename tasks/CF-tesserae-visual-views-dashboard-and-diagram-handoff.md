@@ -1,6 +1,6 @@
 ---
 id: CF-tesserae-visual-views
-status: in-progress
+status: completed
 owner: Kai Tait
 repositories: [spik3r/clanker-foundry]
 ---
