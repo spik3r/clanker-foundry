@@ -89,7 +89,7 @@ func wrap(s string, budget, limit int) []string {
 		line = append(line, r...)
 	}
 	flush()
-	if len(out) > limit {
+	if limit > 0 && len(out) > limit {
 		out = out[:limit]
 		r := []rune(out[limit-1])
 		if len(r) >= budget {
@@ -296,7 +296,7 @@ func renderNode(b *strings.Builder, n Node, bounds box, c colors) {
 		lines = wrap(n.Label, 17, 3)
 	}
 	if n.Kind == "decision" {
-		lines = wrap(n.Label, 13, 4)
+		lines = wrap(n.Label, 13, 0)
 	}
 	owner := n.Owner != ""
 	baseY := cy - (len(lines)-1)*14/2 + 4

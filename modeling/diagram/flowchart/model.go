@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"math"
 	"regexp"
 	"sort"
 	"strconv"
@@ -197,7 +198,7 @@ func (m Model) Validate() error {
 			}
 		}
 	}
-	if err := validateContrast(colorsFor(m)); err != nil {
+	if err := validateContrast(colorsFor(m), m.ChartType == "swimlane"); err != nil {
 		return err
 	}
 	if m.ChartType == "swimlane" {
@@ -426,7 +427,7 @@ func walk(start string, graph map[string][]string) map[string]bool {
 	return seen
 }
 
-func validateContrast(c colors) error {
+func validateContrast(c colors, swimlane bool) error {
 	for _, pair := range []struct{ name, text, fill string }{
 		{"background", c.text, c.background}, {"process", c.text, c.processFill},
 		{"decision", c.text, c.decisionFill}, {"terminal", c.text, c.terminalFill},
@@ -440,11 +441,15 @@ func validateContrast(c colors) error {
 			return fmt.Errorf("theme text and %s fill contrast must be at least 4.5:1", pair.name)
 		}
 	}
-	for _, pair := range []struct{ name, line, fill string }{
+	strokes := []struct{ name, line, fill string }{
 		{"process", c.processStroke, c.processFill}, {"decision", c.decisionStroke, c.decisionFill},
 		{"terminal", c.terminalStroke, c.terminalFill}, {"data", c.dataStroke, c.dataFill},
 		{"lane", c.laneStroke, c.laneFill}, {"flow", c.line, c.background},
-	} {
+	}
+	if swimlane {
+		strokes = append(strokes, struct{ name, line, fill string }{"flow over lane", c.line, c.laneFill})
+	}
+	for _, pair := range strokes {
 		ratio, err := contrastRatio(pair.line, pair.fill)
 		if err != nil {
 			return err
@@ -481,7 +486,7 @@ func relativeLuminance(hex string) (float64, error) {
 		if c <= .04045 {
 			channels[i] = c / 12.92
 		} else {
-			channels[i] = ((c + .055) / 1.055) * ((c + .055) / 1.055) * ((c + .055) / 1.055)
+			channels[i] = math.Pow((c+.055)/1.055, 2.4)
 		}
 	}
 	return .2126*channels[0] + .7152*channels[1] + .0722*channels[2], nil

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"unicode/utf8"
 )
 
 type point struct{ x, y int }
@@ -111,13 +112,20 @@ func arrange(m Model) (layout, error) {
 	}
 
 	vertical := m.ChartType == "code"
-	startX := margin + 122
+	halfWidth, colStep, rowStep, codeStep := 122, 242, 168, 148
+	for _, n := range m.Nodes {
+		w, h := shapeSize(n)
+		halfWidth = max(halfWidth, (w+1)/2)
+		colStep = max(colStep, w+76)
+		rowStep = max(rowStep, h+56)
+		codeStep = max(codeStep, h+36)
+	}
+	startX := margin + halfWidth
 	if len(m.Lanes) > 0 {
 		startX += laneHeader
 	}
-	const colStep, rowStep, codeStep = 242, 168, 148
 	l := layout{nodes: make([]placedNode, len(m.Nodes))}
-	width := startX + lastRank*colStep + 122 + margin
+	width := startX + lastRank*colStep + halfWidth + margin
 	bandTop := make([]int, len(laneRows)+1)
 	bandTop[0] = top
 	for i, rows := range laneRows {
@@ -128,7 +136,7 @@ func arrange(m Model) (layout, error) {
 	}
 	l.drawing = box{0, 0, width, bandTop[len(laneRows)] + margin}
 	if vertical {
-		l.drawing.w = 2*(margin+122) + (laneRows[0]-1)*colStep
+		l.drawing.w = 2*(margin+halfWidth) + (laneRows[0]-1)*colStep
 		l.drawing.h = top + (lastRank+1)*codeStep + margin
 	}
 	for i, n := range m.Nodes {
@@ -165,7 +173,21 @@ func shapeSize(n Node) (int, int) {
 	case "start", "end":
 		return 156, 54
 	case "decision":
-		return 166, 112
+		lines := wrap(n.Label, 13, 0)
+		if len(lines) <= 4 {
+			return 166, 112
+		}
+		// Fit the long label inside the diamond at each text baseline.
+		// The baseline spacing and font size match renderNode.
+		w, h := 166, 112+28*(len(lines)-4)
+		for i, line := range lines {
+			baseline := (2*i-len(lines)+1)*7 + 4
+			extent := max(14-baseline, baseline+4)
+			opening := h - 2*extent
+			textWidth := 14*utf8.RuneCountInString(line) + 16
+			w = max(w, (textWidth*h+opening-1)/opening)
+		}
+		return 2 * ((w + 1) / 2), h
 	case "connector":
 		return 54, 54
 	default:

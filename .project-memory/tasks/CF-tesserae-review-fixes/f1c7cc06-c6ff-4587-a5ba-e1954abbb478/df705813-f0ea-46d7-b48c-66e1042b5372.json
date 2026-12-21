@@ -1,0 +1,77 @@
+{
+  "formatVersion": 2,
+  "eventId": "df705813-f0ea-46d7-b48c-66e1042b5372",
+  "runId": "f1c7cc06-c6ff-4587-a5ba-e1954abbb478",
+  "kind": "complete",
+  "parents": [
+    "bb93e132-d540-40b9-9d1c-19168b3cbbb7"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-review-fixes",
+    "path": "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md",
+    "revision": "af0e99d318061f8bc6d1e6a9c7c369f9634b3d81",
+    "blob": "2da18b82b900020a9b521ad955c8788254df5b39",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9d6c7e60eb7888d8c3c6e217c72deacf8f557367e079081f6efdd8082a8f7c33"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/275",
+  "at": "2026-12-21T03:16:57.025Z",
+  "summary": "Corrected contrast, rendered complete long decisions, preserved authored stat formatting, and pinned the patched compiler for the existing dependency scan.",
+  "next": "Independently re-review the updated PR and observe CI.",
+  "files": [
+    "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md",
+    ".github/workflows/tui-model-go.yml",
+    "modeling/diagram/flowchart/model.go",
+    "modeling/diagram/flowchart/render.go",
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/flowchart/flowchart_test.go",
+    "modeling/diagram/tesserae/export.go",
+    "modeling/diagram/tesserae/view_test.go",
+    "modeling/diagram/TESSERAE.md"
+  ],
+  "validation": "Pack validation passed. Diagram Go race tests and vet passed. Both gallery themes preserved 42 native outputs byte for byte. Tesserae rendered all 2400 cells of a maximal Foundry table and kept the authored stat 1.00. Hosted Go toolchain scan is verified on the PR after push.",
+  "snapshot": {
+    "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md": {
+      "blob": "aa1fa19c69cf2ef55ddab86808d6349af92f14f1",
+      "mode": "100644"
+    },
+    ".github/workflows/tui-model-go.yml": {
+      "blob": "15be395848d836c2abbecd2ba48af5ef1382f465",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/model.go": {
+      "blob": "0e8d39c03c323dd1e94d688ed707c776e91500ff",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/render.go": {
+      "blob": "96db7cd5ad9dd019b84d549e1200748f113ed319",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/layout.go": {
+      "blob": "16907d616aa3b3d307d0956534e357b715fcf86b",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/flowchart_test.go": {
+      "blob": "67690ca17a6739edd11cb24cb2b75a8312e90687",
+      "mode": "100644"
+    },
+    "modeling/diagram/tesserae/export.go": {
+      "blob": "0fdedfe2a49ac3eca5e5cb76f4e4d246fd90617b",
+      "mode": "100644"
+    },
+    "modeling/diagram/tesserae/view_test.go": {
+      "blob": "82d9b8bb7ddf06ede5b115f77edfe956cf2fba34",
+      "mode": "100644"
+    },
+    "modeling/diagram/TESSERAE.md": {
+      "blob": "3c12e2a56d62531bb40ca761bb48045c0f9650e8",
+      "mode": "100644"
+    }
+  }
+}

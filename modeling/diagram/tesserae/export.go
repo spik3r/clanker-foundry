@@ -73,11 +73,11 @@ func exportDashboard(raw []byte, visual bool) ([]byte, error) {
 			switch w.Kind {
 			case dashboard.KindStat:
 				n, _, err := dashboard.CanonicalNumber(w.Value)
-				if err == nil {
+				if visual && (err != nil || n != w.Value) {
+					c = component{Type: "display-stat", Title: w.Label, Display: w.Value, Description: w.Note}
+				} else if err == nil {
 					value := json.Number(n)
 					c = component{Type: "metric", Title: w.Label, Value: &value, Description: w.Note}
-				} else if visual {
-					c = component{Type: "display-stat", Title: w.Label, Display: w.Value, Description: w.Note}
 				} else {
 					return nil, fmt.Errorf("widget %q: Tesserae metric requires an unformatted decimal value: %w", id, err)
 				}

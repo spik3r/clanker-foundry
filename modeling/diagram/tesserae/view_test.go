@@ -102,3 +102,25 @@ func TestViewSupportsAllGeneratedDiagramFamilies(t *testing.T) {
 		})
 	}
 }
+
+func TestVisualStatPreservesAuthoredDecimal(t *testing.T) {
+	raw := readFixture(t, "../examples/minimal-dashboard.json")
+	var model map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &model); err != nil {
+		t.Fatal(err)
+	}
+	model["widgets"] = json.RawMessage(`[{"id":"ratio","kind":"stat","label":"Ratio","value":"1.00"}]`)
+	model["layout"] = json.RawMessage(`[["ratio"]]`)
+	raw, err := json.Marshal(model)
+	if err != nil {
+		t.Fatal(err)
+	}
+	visual, err := tesserae.ExportDashboardView(raw)
+	if err != nil || !bytes.Contains(visual, []byte(`"type":"display-stat","title":"Ratio","display":"1.00"`)) {
+		t.Fatalf("visual stat lost its authored format: %s (%v)", visual, err)
+	}
+	legacy, err := tesserae.Export(raw)
+	if err != nil || !bytes.Contains(legacy, []byte(`"type":"metric","title":"Ratio","value":1`)) {
+		t.Fatalf("legacy stat lost canonical numeric formatting: %s (%v)", legacy, err)
+	}
+}

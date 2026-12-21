@@ -83,9 +83,9 @@ dashboard HTML, SVG, BPMN XML and generator manifests.
 
 Run from the Foundry root with its required Go version and Node 22+.
 Set `TESSERAE` to your checkout of Tesserae. The examples use
-[Tesserae `3597271`](https://github.com/spik3r/tesserae/tree/359727130878ec28c7a437b61151dac7128d634f).
+[Tesserae `dce68db`](https://github.com/spik3r/tesserae/tree/dce68db662878b760141cd3be5cb7af8f64c8ef9).
 Use a fresh gallery output directory. For ready-to-open dashboard and diagram
-examples, see the [Tesserae recipe gallery](https://github.com/spik3r/tesserae/blob/359727130878ec28c7a437b61151dac7128d634f/docs/visual-views.md#recipe-gallery).
+examples, see the [Tesserae recipe gallery](https://github.com/spik3r/tesserae/blob/dce68db662878b760141cd3be5cb7af8f64c8ef9/docs/visual-views.md#recipe-gallery).
 
 ```sh
 (
