@@ -29,6 +29,11 @@ uses Number and its display formatting. This is not arbitrary-precision renderin
 Theme/density/mode use Tesserae defaults; there is no duplicated theme catalogue
 in Foundry. React, Solid and Jekyll integrations are not implemented here.
 
+For a live export from your checkout, follow the [two-repository
+example](../../docs/generation-examples.md#use-foundry-with-tesserae).
+The [presentation boundary](../../docs/generation-examples.md#where-presentation-belongs)
+covers native artefacts and consuming apps.
+
 ## Preview the fixture (Node only)
 
 From the root of a clean

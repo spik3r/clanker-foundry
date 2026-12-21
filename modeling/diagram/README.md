@@ -25,6 +25,9 @@ The generator picks a profile by the model's `profileVersion`:
   Solid component with named slots for the hand-written parts. Shaped around one
   host's page outline.
 
+See the [generation examples](../../docs/generation-examples.md) for sample
+models, rendered previews and the Tesserae handoff.
+
 Other profiles can be added as sibling packages that implement
 `contract.Profile`.
 
