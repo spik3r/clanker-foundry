@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"sort"
 	"strings"
-	"unicode/utf8"
 )
 
 type point struct{ x, y int }
@@ -174,17 +173,13 @@ func shapeSize(n Node) (int, int) {
 		return 156, 54
 	case "decision":
 		lines := wrap(n.Label, 13, 0)
-		if len(lines) <= 4 {
-			return 166, 112
-		}
-		// Fit the long label inside the diamond at each text baseline.
-		// The baseline spacing and font size match renderNode.
-		w, h := 166, 112+28*(len(lines)-4)
+		// Fit every label line inside the diamond at its SVG baseline.
+		w, h := 166, 112+28*max(0, len(lines)-4)
 		for i, line := range lines {
 			baseline := (2*i-len(lines)+1)*7 + 4
 			extent := max(14-baseline, baseline+4)
 			opening := h - 2*extent
-			textWidth := 14*utf8.RuneCountInString(line) + 16
+			textWidth := decisionLineWidth(line) + 16
 			w = max(w, (textWidth*h+opening-1)/opening)
 		}
 		return 2 * ((w + 1) / 2), h
@@ -193,6 +188,23 @@ func shapeSize(n Node) (int, int) {
 	default:
 		return 166, 76
 	}
+}
+
+// Conservative glyph widths for the 14 px sans-serif label. Leave room for
+// font fallback and wide glyphs while preserving the usual small diamonds.
+func decisionLineWidth(line string) int {
+	width := 0
+	for _, r := range line {
+		switch {
+		case strings.ContainsRune(" ilIj.,:!|'`", r):
+			width += 5
+		case r > 127 || strings.ContainsRune("MW@%mw", r):
+			width += 14
+		default:
+			width += 10
+		}
+	}
+	return width
 }
 
 func simplify(points []point) []point {

@@ -74,7 +74,8 @@ this seam. The fixture tests define the accepted narrow contract.
 
 Use `diagramgen tesserae-view MODEL` for a Tesserae browser view.
 It exports the `tesserae/view/v1` model for numeric and formatted stats,
-bar and line charts, tables and dashboard row groups. Flowcharts, BPMN,
+bar and line charts, tables of up to 200 rows and 12 columns, and dashboard
+row groups. Tesserae caps rendered HTML at 1 MiB, including escaped table text. Flowcharts, BPMN,
 architecture, UML class and UML sequence views carry the diagram's layout,
 labels and authored colours. Use `diagramgen generate` for the native
 dashboard HTML, SVG, BPMN XML and generator manifests.
@@ -83,9 +84,9 @@ dashboard HTML, SVG, BPMN XML and generator manifests.
 
 Run from the Foundry root with its required Go version and Node 22+.
 Set `TESSERAE` to your checkout of Tesserae. The examples use
-[Tesserae `dce68db`](https://github.com/spik3r/tesserae/tree/dce68db662878b760141cd3be5cb7af8f64c8ef9).
+[Tesserae `91de24f`](https://github.com/spik3r/tesserae/tree/91de24f3df3d0e1b8e08ed9304542a769607d130).
 Use a fresh gallery output directory. For ready-to-open dashboard and diagram
-examples, see the [Tesserae recipe gallery](https://github.com/spik3r/tesserae/blob/dce68db662878b760141cd3be5cb7af8f64c8ef9/docs/visual-views.md#recipe-gallery).
+examples, see the [Tesserae recipe gallery](https://github.com/spik3r/tesserae/blob/91de24f3df3d0e1b8e08ed9304542a769607d130/docs/visual-views.md#recipe-gallery).
 
 ```sh
 (

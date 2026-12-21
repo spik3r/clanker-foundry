@@ -57,3 +57,16 @@ func TestFlowchartDisplaysCompleteLongDecision(t *testing.T) {
 		}
 	}
 }
+
+func TestFlowchartFitsWideFourLineDecision(t *testing.T) {
+	line := strings.Repeat("W", 13)
+	n := Node{Kind: "decision", Label: strings.Join([]string{line, line, line, line}, " ")}
+	w, h := shapeSize(n)
+	for i := range 4 {
+		baseline := (2*i-3)*7 + 4
+		extent := max(14-baseline, baseline+4)
+		if w*(h-2*extent) < (13*14+16)*h {
+			t.Fatalf("line %d crosses the diamond outline in a %dx%d box", i+1, w, h)
+		}
+	}
+}

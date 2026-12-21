@@ -53,9 +53,10 @@ are not accepted.
   flows to represent a merge or loop.
 - `swimlane` requires 1–8 lanes and a valid lane on each node. Other chart types
   do not accept lanes. `owner` is available only for `workflow` process nodes.
-- Labels are plain text. A node label is at most 60 characters (40 for a
-  workflow process with owner text); a lane label is at most 48 and a flow
-  label at most 12 characters.
+- Labels are plain text. Decisions allow 56 characters, start and end
+  labels allow 32, and code connectors allow four. Other nodes allow 60
+  characters, or 40 in workflows. Lane labels allow 48 characters and
+  flow labels allow 12.
 - Layout is automatic. Basic, swimlane and workflow charts read left to right.
   Code charts read top to bottom. Connectors use horizontal and vertical runs
   with rounded bends, and outcome labels sit beside their branches. The profile
