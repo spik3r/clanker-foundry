@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="444" viewBox="0 0 1040 444" role="img" aria-labelledby="title description">
+  <title id="title">Support request handling</title>
+  <desc id="description">The support team reviews a request and either asks for missing details or assigns the request. The request system sends a receipt. A note shows future routing automation.</desc>
+  <rect x="0" y="0" width="1040" height="444" rx="16" fill="#f1f5f9"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <text x="24" y="46" text-anchor="start" font-size="26" font-weight="700" fill="#19304a">Support request handling</text>
+  <text x="25" y="68" text-anchor="start" font-size="15" font-weight="400" fill="#43586e">BPMN handoff</text>
+  <rect x="24" y="91" width="992" height="327" rx="0" fill="#e6edf6"/>
+  <rect x="54" y="91" width="962" height="219" rx="0" fill="#f9fbfd"/>
+  <rect x="54" y="310" width="962" height="108" rx="0" fill="#eaf2fb"/>
+  <rect x="54" y="91" width="103" height="219" rx="0" fill="#edf2f8"/>
+  <rect x="54" y="310" width="103" height="108" rx="0" fill="#e1edf9"/>
+  <path d="M 54 91 L 54 418" fill="none" stroke="#45627a" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 157 91 L 157 418" fill="none" stroke="#45627a" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M 54 310 L 1016 310" fill="none" stroke="#45627a" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="24" y="91" width="992" height="327" rx="0" fill="none" stroke="#adc1d4" stroke-width="1.25"/>
+  <text x="40" y="254" transform="rotate(-90 40 254)" font-size="13" font-weight="700" text-anchor="middle" fill="#43586e">Support request handling</text>
+  <text x="105" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#19304a">Support team</text>
+  <text x="105" y="334" text-anchor="middle" font-size="12" font-weight="700" fill="#19304a">Request system</text>
+  <path d="M 196 172 L 218 172" fill="none" stroke="#45627a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="218,172 210.0,175.5 210.0,168.5" fill="#45627a"/>
+  <path d="M 359 172 L 384 172" fill="none" stroke="#45627a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="384,172 376.0,175.5 376.0,168.5" fill="#45627a"/>
+  <path d="M 432 172 L 507 172" fill="none" stroke="#45627a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="507,172 499.0,175.5 499.0,168.5" fill="#45627a"/>
+  <path d="M 408 196 L 408 253 L 507 253" fill="none" stroke="#45627a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="507,253 499.0,256.5 499.0,249.5" fill="#45627a"/>
+  <path d="M 672 253 L 726 253" fill="none" stroke="#45627a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="726,253 718.0,256.5 718.0,249.5" fill="#45627a"/>
+  <path d="M 672 172 L 815 172 L 815 324 L 745 324 L 745 340" fill="none" stroke="#45627a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="745,340 741.5,332.0 748.5,332.0" fill="#45627a"/>
+  <path d="M 826 366 L 881 366" fill="none" stroke="#45627a" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="881,366 873.0,369.5 873.0,362.5" fill="#45627a"/>
+  <path d="M 672 153 L 718 153 L 718 124 L 788 124" fill="none" stroke="#45627a" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <rect x="788" y="103" width="211" height="62" rx="0" fill="#edf2f8"/>
+  <path d="M 798 103 L 788 103 L 788 165 L 798 165" fill="none" stroke="#45627a" stroke-width="1.2" stroke-linejoin="round"/>
+  <text x="801" y="125" text-anchor="start" font-size="13" font-weight="700" fill="#43586e">Future pilot</text>
+  <text x="801" y="141" text-anchor="start" font-size="13" font-weight="400" fill="#43586e">Eligible requests may route</text>
+  <text x="801" y="157" text-anchor="start" font-size="13" font-weight="400" fill="#43586e">under a matching rule.</text>
+  <circle cx="180.0" cy="172.0" r="16" fill="#e4f1ea" stroke="#45627a" stroke-width="1.6"/>
+  <text x="213" y="215" text-anchor="middle" font-size="13" font-weight="700" fill="#19304a">Request received</text>
+  <rect x="218" y="145" width="141" height="54" rx="9" fill="#ffffff" stroke="#829bb6" stroke-width="1.25"/>
+  <circle cx="230" cy="153" r="2.2" fill="none" stroke="#45627a"/>
+  <path d="M226 160 V158 Q230 155 234 158 V160 Z" fill="none" stroke="#45627a"/>
+  <text x="288.5" y="168.5" text-anchor="middle" font-size="14.5" font-weight="700" fill="#19304a">Review the</text>
+  <text x="288.5" y="185.5" text-anchor="middle" font-size="14.5" font-weight="700" fill="#19304a">request</text>
+  <polygon points="408.0,148 432,172.0 408.0,196 384,172.0" fill="#fff0d5" stroke="#ad812e" stroke-width="1.5"/>
+  <path d="M401.0 165.0 L415.0 179.0 M401.0 179.0 L415.0 165.0" fill="none" stroke="#92661f" stroke-width="2"/>
+  <text x="408" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#19304a">Details complete?</text>
+  <rect x="507" y="145" width="165" height="54" rx="9" fill="#ffffff" stroke="#829bb6" stroke-width="1.25"/>
+  <circle cx="519" cy="153" r="2.2" fill="none" stroke="#45627a"/>
+  <path d="M515 160 V158 Q519 155 523 158 V160 Z" fill="none" stroke="#45627a"/>
+  <text x="589.5" y="168.5" text-anchor="middle" font-size="14.5" font-weight="700" fill="#19304a">Assign to the</text>
+  <text x="589.5" y="185.5" text-anchor="middle" font-size="14.5" font-weight="700" fill="#19304a">support queue</text>
+  <rect x="507" y="227" width="165" height="52" rx="9" fill="#ffffff" stroke="#829bb6" stroke-width="1.25"/>
+  <circle cx="519" cy="235" r="2.2" fill="none" stroke="#45627a"/>
+  <path d="M515 242 V240 Q519 237 523 240 V242 Z" fill="none" stroke="#45627a"/>
+  <text x="589.5" y="249.5" text-anchor="middle" font-size="14.5" font-weight="700" fill="#19304a">Ask for</text>
+  <text x="589.5" y="266.5" text-anchor="middle" font-size="14.5" font-weight="700" fill="#19304a">missing details</text>
+  <circle cx="742.0" cy="253.0" r="16" fill="#ffffff" stroke="#45627a" stroke-width="3"/>
+  <text x="742" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="#19304a">Awaiting details</text>
+  <rect x="664" y="340" width="162" height="52" rx="9" fill="#e2effb" stroke="#829bb6" stroke-width="1.25"/>
+  <circle cx="676" cy="351" r="3.2" fill="none" stroke="#45627a"/>
+  <path d="M671 351 H681 M676 346 V356" stroke="#45627a"/>
+  <text x="745.0" y="371.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#19304a">Send the receipt</text>
+  <circle cx="897.0" cy="366.0" r="16" fill="#e4f1ea" stroke="#45627a" stroke-width="3"/>
+  <text x="897" y="401" text-anchor="middle" font-size="13" font-weight="700" fill="#19304a">Receipt sent</text>
+  <text x="469" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#43586e">Yes</text>
+  <text x="457" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#43586e">No</text>
+  </g>
+</svg>

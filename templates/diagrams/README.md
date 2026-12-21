@@ -62,10 +62,20 @@ script dependencies. Use the sample content for layout only.
 | [Routing overview](routing-overview.svg) | Shared intake, two labelled paths and a compact guide link |
 | [Phased workflow](workflow-phases.svg) | Steps running down phase columns, with handoffs across gutters and a return loop |
 | [Decision matrix](decision-matrix.svg) | Separate inputs, a lookup grid and the next owner or action |
+| [Workflow lanes](workflow-lanes.svg) | Alternative routes aligned by action, check and outcome, with a labelled future pilot |
+| [BPMN handoff preview](bpmn-handoff.svg) | The same request process with team and system lanes, a decision and a future pilot note |
 
 The examples use soft fills. For a plain version, use white fills and slate
 strokes. Keep the shapes, text labels and line contrast so the flow still reads
 in monochrome. Update the SVG title and description when adapting a template.
+
+## Editable BPMN handoff
+
+Copy [bpmn-handoff.bpmn](bpmn-handoff.bpmn) into a BPMN editor to change the
+tasks, role lanes, decision branches or attached note. It represents a
+process for review. Export a fresh preview after an edit so that the BPMN
+and image show the same layout and paths. The native file and its SVG
+preview are standalone examples outside a deterministic generator bundle.
 
 ## Export and links
 

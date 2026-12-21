@@ -8,6 +8,6 @@ the result where readers will use it.
 > the approval and hold paths visible, and deliver SVG and PNG files.
 
 Start from the [diagram library](../../templates/diagrams/README.md). For custom
-layout, the library includes a routing overview, phase columns and a decision
-matrix. For deterministic rendering, it includes the model starters and
+layout, the library includes a routing overview, phase columns, workflow
+lanes, a decision matrix and an editable BPMN handoff. For deterministic rendering, it includes the model starters and
 commands.

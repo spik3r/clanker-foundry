@@ -22,16 +22,27 @@ checkout. A standalone installation can use a separate Foundry checkout.
   paths. Give each branch a clear outcome and label conditions on the lines.
 - Copy the phased workflow SVG for a process that reads across columns. Stack
   the work within each phase and route handoffs through the gutters.
+- Copy the workflow lanes SVG to compare complete routes. Give each route a
+  row and align the action, evidence and outcome so they can be read across.
 - Copy the decision matrix SVG when two inputs determine an outcome. Set out
   both criteria before the lookup and show who acts or what happens next.
+- Use the native BPMN handoff starter when the process needs to show who
+  acts, where control changes hands and which decisions lead to each outcome.
+  Put people and systems in their own lanes and annotate future behaviour.
 
 ## Refine the diagram
 
 Use short verb-led tasks and decision questions. Combine consecutive tasks
 when the same role does both and no decision or handoff sits between them.
-When ownership matters, use lanes, short role badges or subtle fills with a
-labelled legend. Keep long procedures, contact lists and approval lookups in
-linked references or sections below the diagram.
+Keep the required actions in order within the combined box. Put conditions
+on their decision branches and keep distinct outcomes visible.
+
+Name automatic steps and the outcome they produce. Show the handoff when
+one role checks the result and another updates the record. Use a labelled
+note for optional or future automation and state when it applies.
+
+When ownership matters, use lanes or short role labels. Keep long procedures,
+options and approval lookups in linked references or sections below the diagram.
 
 Use horizontal and vertical connectors with rounded bends. Give arrows clear
 ports and put branch labels beside their own segments. Leave extra space where
@@ -45,3 +56,5 @@ Follow the [export and linking guidance](../../templates/diagrams/README.md#expo
 Check the editable SVG and any PNG at the size and in the viewer the reader
 will use. Verify each real link in its intended destination. Save beside the
 existing diagram with a distinct name when the user wants a comparison.
+For BPMN, check that the editable file and image represent the same tasks,
+branches and annotations.
