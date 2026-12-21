@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "e173b433-8207-4ec4-8cbf-2c2c70e1151e",
+  "runId": "d72d56e1-2273-4cc5-9933-ce03860291c2",
+  "kind": "complete",
+  "parents": [
+    "d8ef8fc5-a249-409e-8de9-83644cdd4503"
+  ],
+  "sequence": 2,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-review-fixes",
+    "path": "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md",
+    "revision": "af0e99d318061f8bc6d1e6a9c7c369f9634b3d81",
+    "blob": "2da18b82b900020a9b521ad955c8788254df5b39",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9d6c7e60eb7888d8c3c6e217c72deacf8f557367e079081f6efdd8082a8f7c33"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/275",
+  "at": "2026-12-21T03:21:33.782Z",
+  "summary": "Fitted wide four-line decisions, corrected documented label and output limits, and linked the re-reviewed consumer.",
+  "next": "Review the final revisions and wait for hosted checks.",
+  "files": [
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/flowchart/flowchart_test.go",
+    "modeling/diagram/TESSERAE.md",
+    "modeling/diagram/PROFILE-FLOWCHART.md"
+  ],
+  "validation": "Diagram Go race tests, diagram vet, and pack validation passed. Replayed all 13 cases with both gallery palettes. Every native output matched the previous 42 files.",
+  "snapshot": {
+    "modeling/diagram/flowchart/layout.go": {
+      "blob": "cc308b5db2bfe2a3f33a50fb16e30e137362c2cd",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/flowchart_test.go": {
+      "blob": "acdec52ca144c6fb893ba41f3329bbb2a78f47b7",
+      "mode": "100644"
+    },
+    "modeling/diagram/TESSERAE.md": {
+      "blob": "670d34a57ff8d34696bc8f7fa31e479f5223222f",
+      "mode": "100644"
+    },
+    "modeling/diagram/PROFILE-FLOWCHART.md": {
+      "blob": "dd71d980a1bd9c9bb1946ef237756b44c146b282",
+      "mode": "100644"
+    }
+  }
+}

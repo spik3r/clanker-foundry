@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundry:diagramgen:flowchart:v1:schema",
+  "title": "flowchart/v1 model",
+  "description": "Authoring aid for diagram-json/v1 flowchart models. Go validation in diagramgen is authoritative and enforces graph degrees, reachability, byte lengths, chart-type rules and strict JSON decoding.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "profileVersion", "id", "title", "chartType", "theme", "nodes", "flows"],
+  "properties": {
+    "formatVersion": {"const": "diagram-json/v1"},
+    "profileVersion": {"const": "flowchart/v1"},
+    "id": {"$ref": "#/$defs/identifier"},
+    "title": {"$ref": "#/$defs/label"},
+    "chartType": {"enum": ["basic", "swimlane", "workflow", "code"]},
+    "theme": {"enum": ["plain", "themed"]},
+    "palette": {"$ref": "#/$defs/palette"},
+    "lanes": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/lane"}},
+    "nodes": {"type": "array", "minItems": 2, "maxItems": 64, "items": {"$ref": "#/$defs/node"}},
+    "flows": {"type": "array", "minItems": 1, "maxItems": 128, "items": {"$ref": "#/$defs/flow"}}
+  },
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$"},
+    "label": {"type": "string", "minLength": 1, "maxLength": 120},
+    "lane": {"type": "object", "additionalProperties": false, "required": ["id", "label"], "properties": {"id": {"$ref": "#/$defs/identifier"}, "label": {"type": "string", "minLength": 1, "maxLength": 48}}},
+    "node": {"type": "object", "additionalProperties": false, "required": ["id", "kind", "label"], "properties": {"id": {"$ref": "#/$defs/identifier"}, "kind": {"enum": ["start", "end", "process", "decision", "input", "output", "document", "data", "predefined", "connector"]}, "label": {"type": "string", "minLength": 1, "maxLength": 60}, "lane": {"$ref": "#/$defs/identifier"}, "owner": {"type": "string", "minLength": 1, "maxLength": 24}}},
+    "flow": {"type": "object", "additionalProperties": false, "required": ["id", "from", "to"], "properties": {"id": {"$ref": "#/$defs/identifier"}, "from": {"$ref": "#/$defs/identifier"}, "to": {"$ref": "#/$defs/identifier"}, "label": {"type": "string", "minLength": 1, "maxLength": 12}, "style": {"enum": ["solid", "dotted"]}}},
+    "palette": {"type": "object", "additionalProperties": false, "properties": {"background": {"$ref": "#/$defs/color"}, "line": {"$ref": "#/$defs/color"}, "text": {"$ref": "#/$defs/color"}, "processFill": {"$ref": "#/$defs/color"}, "processStroke": {"$ref": "#/$defs/color"}, "decisionFill": {"$ref": "#/$defs/color"}, "decisionStroke": {"$ref": "#/$defs/color"}, "terminalFill": {"$ref": "#/$defs/color"}, "terminalStroke": {"$ref": "#/$defs/color"}, "dataFill": {"$ref": "#/$defs/color"}, "dataStroke": {"$ref": "#/$defs/color"}, "laneFill": {"$ref": "#/$defs/color"}, "laneStroke": {"$ref": "#/$defs/color"}}},
+    "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+  },
+  "allOf": [
+    {"if": {"properties": {"chartType": {"const": "swimlane"}}}, "then": {"required": ["lanes"]}, "else": {"not": {"required": ["lanes"]}}},
+    {"if": {"properties": {"theme": {"const": "plain"}}}, "then": {"not": {"required": ["palette"]}}},
+    {"if": {"properties": {"chartType": {"const": "workflow"}}}, "then": {"properties": {"nodes": {"items": {"if": {"required": ["owner"]}, "then": {"properties": {"kind": {"const": "process"}}}}}}}, "else": {"properties": {"nodes": {"items": {"not": {"required": ["owner"]}}}}}}
+  ]
+}

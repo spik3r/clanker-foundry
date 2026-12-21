@@ -1,0 +1,83 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "flowchart/v1",
+  "id": "ReleaseWorkflow",
+  "title": "Release review workflow",
+  "chartType": "workflow",
+  "theme": "themed",
+  "palette": {
+    "processFill": "#f0f7ff",
+    "processStroke": "#376a9e",
+    "decisionFill": "#fff2cc",
+    "decisionStroke": "#9a6700"
+  },
+  "nodes": [
+    {
+      "id": "Approve",
+      "kind": "process",
+      "label": "Approve release",
+      "owner": "Service owner"
+    },
+    {
+      "id": "End",
+      "kind": "end",
+      "label": "Review complete"
+    },
+    {
+      "id": "Ready",
+      "kind": "decision",
+      "label": "Ready to approve?"
+    },
+    {
+      "id": "Revise",
+      "kind": "process",
+      "label": "Resolve review comments",
+      "owner": "Delivery team"
+    },
+    {
+      "id": "Start",
+      "kind": "start",
+      "label": "Release proposed"
+    },
+    {
+      "id": "Triage",
+      "kind": "process",
+      "label": "Review release evidence",
+      "owner": "Release lead"
+    }
+  ],
+  "flows": [
+    {
+      "id": "F01",
+      "from": "Start",
+      "to": "Triage"
+    },
+    {
+      "id": "F02",
+      "from": "Triage",
+      "to": "Ready"
+    },
+    {
+      "id": "F03",
+      "from": "Ready",
+      "to": "Revise",
+      "label": "No"
+    },
+    {
+      "id": "F04",
+      "from": "Revise",
+      "to": "Triage"
+    },
+    {
+      "id": "F05",
+      "from": "Ready",
+      "to": "Approve",
+      "label": "Yes"
+    },
+    {
+      "id": "F06",
+      "from": "Approve",
+      "to": "End"
+    }
+  ]
+}

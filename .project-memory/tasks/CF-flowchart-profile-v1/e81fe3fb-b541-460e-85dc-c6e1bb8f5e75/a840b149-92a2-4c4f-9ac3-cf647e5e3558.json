@@ -1,0 +1,41 @@
+{
+  "formatVersion": 2,
+  "eventId": "a840b149-92a2-4c4f-9ac3-cf647e5e3558",
+  "runId": "e81fe3fb-b541-460e-85dc-c6e1bb8f5e75",
+  "kind": "checkpoint",
+  "parents": [
+    "fa53aca2-b691-4999-acfc-ceb3031eb89d"
+  ],
+  "sequence": 3,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-flowchart-profile-v1",
+    "path": "tasks/CF-flowchart-profile-v1-basic-swimlane-workflow-code.md",
+    "revision": "db0a03efc6381b88b0740dd59cde588713b87448",
+    "blob": "8895b16c4d499e84591616012df487d325e76233",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "96a14da6aeee566c662f63744540ee11aec4f2e19e9421cf5bd93010e7654454"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-15T05:31:57.569Z",
+  "summary": "Scope updated to include committed generated bundles for all four chart examples",
+  "next": "Update reusable template documentation and profile roadmap",
+  "files": [
+    "modeling/diagram/examples/generated/flowchart-basic/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-basic/model.json",
+    "modeling/diagram/examples/generated/flowchart-basic/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-swimlane/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-swimlane/model.json",
+    "modeling/diagram/examples/generated/flowchart-swimlane/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-workflow/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-workflow/model.json",
+    "modeling/diagram/examples/generated/flowchart-workflow/foundry-manifest.json",
+    "modeling/diagram/examples/generated/flowchart-code/diagram.svg",
+    "modeling/diagram/examples/generated/flowchart-code/model.json",
+    "modeling/diagram/examples/generated/flowchart-code/foundry-manifest.json"
+  ]
+}

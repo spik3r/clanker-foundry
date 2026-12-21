@@ -1,0 +1,67 @@
+{
+  "formatVersion": 2,
+  "eventId": "b64d6934-8200-473f-9a0f-8b473f89681b",
+  "runId": "4a31724b-8a5d-4e89-9858-9293171454f0",
+  "kind": "complete",
+  "parents": [
+    "08762db2-ba71-4926-b6bf-9917188dcdd4"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-diagram-comparison-starters",
+    "path": "tasks/CF-diagram-comparison-starters-compare-workflow-and-bpmn.md",
+    "revision": "1dd3f5fb5661dcd518c2aafb6f190669849184a9",
+    "blob": "f3b758f4ae2f825239187e618058bf69c66768f6",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "18af9d3dbcbfa7d24e6962b0c1b472f0a8af33073771f045a28660ed7296ef45"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-21T00:49:04.468Z",
+  "summary": "Added a workflow comparison, native BPMN handoff and concise diagram guidance using fictional requests",
+  "next": "Use the starters to compare route summaries with role handoffs",
+  "files": [
+    "tasks/CF-diagram-comparison-starters-compare-workflow-and-bpmn.md",
+    "skills/diagram-authoring/SKILL.md",
+    "skills/diagram-authoring/README.md",
+    "templates/diagrams/README.md",
+    "templates/diagrams/workflow-lanes.svg",
+    "templates/diagrams/bpmn-handoff.bpmn",
+    "templates/diagrams/bpmn-handoff.svg"
+  ],
+  "validation": "Repository validator and diagram Go tests passed. Both SVGs parsed and rendered to PNG for visual review. The BPMN handoff passed the pinned bpmn-moddle import and round-trip check.",
+  "snapshot": {
+    "tasks/CF-diagram-comparison-starters-compare-workflow-and-bpmn.md": {
+      "blob": "b671537f303827ae82a47b53df38fef97f180638",
+      "mode": "100644"
+    },
+    "skills/diagram-authoring/SKILL.md": {
+      "blob": "9d8dea3affc75833f226f7ea55ae400c843c6641",
+      "mode": "100644"
+    },
+    "skills/diagram-authoring/README.md": {
+      "blob": "57edafbac4e83d3fcf800810515344b3b118fe59",
+      "mode": "100644"
+    },
+    "templates/diagrams/README.md": {
+      "blob": "cbba1b335f7e13468b6359eb6c4779439f3d7b66",
+      "mode": "100644"
+    },
+    "templates/diagrams/workflow-lanes.svg": {
+      "blob": "9e2f790a1a2f723ade12c0b2f96e45ac548043d7",
+      "mode": "100644"
+    },
+    "templates/diagrams/bpmn-handoff.bpmn": {
+      "blob": "7a35bc01d0cb1331a67b1a8ada11acf4d3aef79b",
+      "mode": "100644"
+    },
+    "templates/diagrams/bpmn-handoff.svg": {
+      "blob": "e94405ec98c6b31be3f00dde0d9f1ea994bb6797",
+      "mode": "100644"
+    }
+  }
+}

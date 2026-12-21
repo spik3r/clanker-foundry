@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "af0e99d318061f8bc6d1e6a9c7c369f9634b3d81",
+  "id": "CF-tesserae-review-fixes",
+  "path": "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md",
+  "blob": "2da18b82b900020a9b521ad955c8788254df5b39",
+  "record": "---\nid: CF-tesserae-review-fixes\nstatus: in-progress\nowner: Kai Tait\nrepositories: [spik3r/clanker-foundry]\n---\n# Fix Foundry flowchart and Tesserae handoff review findings\n\n## Implementation claim\n\nCorrect flowchart contrast checks and fit complete decision labels. Preserve\nauthored dashboard stat formatting in the visual export, verify the consumer's\ntable budget, and update the documented Tesserae pin. Patch the record-browser\nCI toolchain to address the Go standard-library advisory without weakening the\nscan. Verify the native comparisons, compiler checks, and existing output contracts.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md",
+        "id": "CF-tesserae-review-fixes",
+        "blob": "2da18b82b900020a9b521ad955c8788254df5b39",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

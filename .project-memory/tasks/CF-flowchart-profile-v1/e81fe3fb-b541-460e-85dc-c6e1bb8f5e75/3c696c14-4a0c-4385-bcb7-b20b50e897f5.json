@@ -1,0 +1,45 @@
+{
+  "formatVersion": 2,
+  "eventId": "3c696c14-4a0c-4385-bcb7-b20b50e897f5",
+  "runId": "e81fe3fb-b541-460e-85dc-c6e1bb8f5e75",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-flowchart-profile-v1",
+    "path": "tasks/CF-flowchart-profile-v1-basic-swimlane-workflow-code.md",
+    "revision": "db0a03efc6381b88b0740dd59cde588713b87448",
+    "blob": "8895b16c4d499e84591616012df487d325e76233",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "96a14da6aeee566c662f63744540ee11aec4f2e19e9421cf5bd93010e7654454"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-15T05:17:53.808Z",
+  "summary": "Implement a general flowchart profile with four diagram types and plain or themed SVG output",
+  "next": "Build profile, examples, documentation and validation; review diff and checks",
+  "files": [
+    "modeling/diagram/flowchart/model.go",
+    "modeling/diagram/flowchart/profile.go",
+    "modeling/diagram/flowchart/render.go",
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/flowchart/model_test.go",
+    "modeling/diagram/flowchart/output_test.go",
+    "modeling/diagram/authoring/flowchart-v1.schema.json",
+    "modeling/diagram/examples/flowchart-basic.json",
+    "modeling/diagram/examples/flowchart-swimlane.json",
+    "modeling/diagram/examples/flowchart-workflow.json",
+    "modeling/diagram/examples/flowchart-code.json",
+    "modeling/diagram/diagram.go",
+    "modeling/diagram/diagram_test.go",
+    "modeling/diagram/README.md",
+    "modeling/diagram/PROFILE-FLOWCHART.md",
+    "modeling/profiles.json",
+    "modeling/gencontract/generators.json",
+    "modeling/diagram/authoring/schema.test.cjs"
+  ]
+}

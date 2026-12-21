@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "f8a6528adf180509ea7bb1fcbb390a3e4bd8dafc",
+  "id": "CF-tesserae-ui-guide",
+  "path": "tasks/CF-tesserae-ui-guide-web-presentation.md",
+  "blob": "d3735f7d9e047c8469ccf3a41411e8ee7087d541",
+  "record": "---\nid: CF-tesserae-ui-guide\nstatus: in-progress\nowner: Kai Tait\nrepositories: [spik3r/clanker-foundry]\n---\n# Guide web presentation through Tesserae\n\n## Implementation claim\n\nDocument how to render supported Foundry dashboard and diagram models with\nTesserae, choose Tesserae dark or the Foundry palette, and generate native\noutputs alongside the web views. Update the entry points, example catalogue,\nexport guide and diagram-authoring skill. Keep the generator, output\ncontracts and existing native examples available for comparison.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-tesserae-ui-guide-web-presentation.md",
+        "id": "CF-tesserae-ui-guide",
+        "blob": "d3735f7d9e047c8469ccf3a41411e8ee7087d541",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

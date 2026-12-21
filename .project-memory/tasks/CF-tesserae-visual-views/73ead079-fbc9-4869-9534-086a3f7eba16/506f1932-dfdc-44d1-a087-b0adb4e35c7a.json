@@ -1,0 +1,72 @@
+{
+  "formatVersion": 2,
+  "eventId": "506f1932-dfdc-44d1-a087-b0adb4e35c7a",
+  "runId": "73ead079-fbc9-4869-9534-086a3f7eba16",
+  "kind": "complete",
+  "parents": [
+    "abaeec4d-c930-4f3c-9247-3c02dbbe0ac9"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-visual-views",
+    "path": "tasks/CF-tesserae-visual-views-dashboard-and-diagram-handoff.md",
+    "revision": "86337862a0a066ed3826c48bfef24157ba30e566",
+    "blob": "693d48c4757197680d36050407741cf638c2e021",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "f98df09e216536f230e145f1bd768f385cf2cc9e3fbc97236a983e2c935434a1"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-21T01:25:27.668Z",
+  "summary": "Added an opt-in chart and diagram view export for Tesserae",
+  "next": "Compare the paired static views before adopting a new default",
+  "files": [
+    "tasks/CF-tesserae-visual-views-dashboard-and-diagram-handoff.md",
+    "docs/generation-examples.md",
+    "modeling/diagram/TESSERAE.md",
+    "modeling/diagram/cmd/diagramgen/main.go",
+    "modeling/diagram/tesserae/export.go",
+    "modeling/diagram/tesserae/view.go",
+    "modeling/diagram/tesserae/scene.go",
+    "modeling/diagram/tesserae/view_test.go"
+  ],
+  "validation": "Diagram Go tests and repository validator passed. Replayed three dashboards and ten diagrams with native bundle checks. Chrome verified chart values, order, diagram geometry, paints and labels. All 42 native bundle files matched byte for byte between replays.",
+  "snapshot": {
+    "tasks/CF-tesserae-visual-views-dashboard-and-diagram-handoff.md": {
+      "blob": "23198c7e43781318ae7f38147fa3d4f9416f402e",
+      "mode": "100644"
+    },
+    "docs/generation-examples.md": {
+      "blob": "3e1ac81f375fc3f0d8d08799ad7845f005f8ee01",
+      "mode": "100644"
+    },
+    "modeling/diagram/TESSERAE.md": {
+      "blob": "8a85cef678f156136b262cd3006de0aad001449c",
+      "mode": "100644"
+    },
+    "modeling/diagram/cmd/diagramgen/main.go": {
+      "blob": "93eac637336e62bb22b9ef28779de55fceb57001",
+      "mode": "100644"
+    },
+    "modeling/diagram/tesserae/export.go": {
+      "blob": "d45a0012542c163cb2fb797d4ed220c406bb51aa",
+      "mode": "100644"
+    },
+    "modeling/diagram/tesserae/view.go": {
+      "blob": "e99811d392eebd2585ca65caa00a449d550ec70f",
+      "mode": "100644"
+    },
+    "modeling/diagram/tesserae/scene.go": {
+      "blob": "2b3eaff46827840a4686162077dcd5558515f5e5",
+      "mode": "100644"
+    },
+    "modeling/diagram/tesserae/view_test.go": {
+      "blob": "7d2d6b79f3f4f66898dcbe9b9d7d4ac4556e4a2a",
+      "mode": "100644"
+    }
+  }
+}

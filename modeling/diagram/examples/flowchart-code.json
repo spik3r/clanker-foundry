@@ -1,0 +1,28 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "flowchart/v1",
+  "id": "ParseInput",
+  "title": "Code flow: parse and validate input",
+  "chartType": "code",
+  "theme": "plain",
+  "nodes": [
+    {"id":"Start","kind":"start","label":"Start"},
+    {"id":"Read","kind":"input","label":"Read input"},
+    {"id":"Valid","kind":"decision","label":"Input valid?"},
+    {"id":"Convert","kind":"predefined","label":"Parse value"},
+    {"id":"Return","kind":"output","label":"Return result"},
+    {"id":"Retry","kind":"connector","label":"R"},
+    {"id":"Normalise","kind":"process","label":"Normalise input"},
+    {"id":"End","kind":"end","label":"Done"}
+  ],
+  "flows": [
+    {"id":"F01","from":"Start","to":"Read"},
+    {"id":"F02","from":"Read","to":"Valid"},
+    {"id":"F03","from":"Valid","to":"Convert","label":"Yes"},
+    {"id":"F04","from":"Convert","to":"Return"},
+    {"id":"F05","from":"Return","to":"End"},
+    {"id":"F06","from":"Valid","to":"Retry","label":"No"},
+    {"id":"F07","from":"Retry","to":"Normalise"},
+    {"id":"F08","from":"Normalise","to":"Read","label":"Retry"}
+  ]
+}

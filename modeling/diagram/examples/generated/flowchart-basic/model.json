@@ -1,0 +1,74 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "flowchart/v1",
+  "id": "GuestBooking",
+  "title": "Guest booking flow",
+  "chartType": "basic",
+  "theme": "plain",
+  "nodes": [
+    {
+      "id": "Choose",
+      "kind": "process",
+      "label": "Choose a flight"
+    },
+    {
+      "id": "End",
+      "kind": "end",
+      "label": "Finish"
+    },
+    {
+      "id": "Found",
+      "kind": "decision",
+      "label": "Flights available?"
+    },
+    {
+      "id": "NoFlights",
+      "kind": "output",
+      "label": "Show no flights"
+    },
+    {
+      "id": "Search",
+      "kind": "input",
+      "label": "Enter route and dates"
+    },
+    {
+      "id": "Start",
+      "kind": "start",
+      "label": "Begin booking"
+    }
+  ],
+  "flows": [
+    {
+      "id": "F01",
+      "from": "Start",
+      "to": "Search"
+    },
+    {
+      "id": "F02",
+      "from": "Search",
+      "to": "Found"
+    },
+    {
+      "id": "F03",
+      "from": "Found",
+      "to": "Choose",
+      "label": "Yes"
+    },
+    {
+      "id": "F04",
+      "from": "Found",
+      "to": "NoFlights",
+      "label": "No"
+    },
+    {
+      "id": "F05",
+      "from": "Choose",
+      "to": "End"
+    },
+    {
+      "id": "F06",
+      "from": "NoFlights",
+      "to": "End"
+    }
+  ]
+}

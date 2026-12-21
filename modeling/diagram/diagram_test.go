@@ -14,6 +14,10 @@ import (
 // exampleFiles maps each example to the files it generates, manifest included.
 var exampleFiles = map[string][]string{
 	"order":               {"diagram.svg", "diagram.bpmn", "model.json", "foundry-manifest.json"},
+	"flowchart-basic":     {"diagram.svg", "model.json", "foundry-manifest.json"},
+	"flowchart-swimlane":  {"diagram.svg", "model.json", "foundry-manifest.json"},
+	"flowchart-workflow":  {"diagram.svg", "model.json", "foundry-manifest.json"},
+	"flowchart-code":      {"diagram.svg", "model.json", "foundry-manifest.json"},
 	"parallel":            {"diagram.svg", "diagram.bpmn", "model.json", "foundry-manifest.json"},
 	"rework":              {"diagram.svg", "diagram.bpmn", "model.json", "foundry-manifest.json"},
 	"ops-dashboard":       {"dashboard.html", "model.json", "foundry-manifest.json"},
@@ -137,7 +141,7 @@ func TestSourceFormattingDoesNotChangeOutput(t *testing.T) {
 }
 
 func TestSelect(t *testing.T) {
-	want := []string{"architecture-diagram/v1", "class-diagram/v1", "dashboard/v1", "process-diagram/v1", "research-page/v1", "security-report/v1", "sequence-diagram/v1"}
+	want := []string{"architecture-diagram/v1", "class-diagram/v1", "dashboard/v1", "flowchart/v1", "process-diagram/v1", "research-page/v1", "security-report/v1", "sequence-diagram/v1"}
 	if got := Supported(); strings.Join(got, ",") != strings.Join(want, ",") {
 		t.Errorf("supported profiles %v", got)
 	}

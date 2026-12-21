@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "86434783d0ea89724af1f1026814ff6d69da6d28",
+  "id": "CF-diagram-authoring-starters",
+  "path": "tasks/CF-diagram-authoring-starters-editable-svg-and-guidance.md",
+  "blob": "9804a82d4cabda4bf1730f2bd1a83a605b3d54ed",
+  "record": "---\nid: CF-diagram-authoring-starters\nstatus: in-progress\nowner: Kai Tait\nrepositories: [spik3r/clanker-foundry]\n---\n# Add reusable diagram presentation starters\n\n## Implementation claim\n\nAdd editable SVG starters for compact routing, phased workflows and decision\nmatrices. Add a diagram authoring skill and index guidance for layout, links,\naccessibility and publication. Preserve deterministic generator output.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-diagram-authoring-starters-editable-svg-and-guidance.md",
+        "id": "CF-diagram-authoring-starters",
+        "blob": "9804a82d4cabda4bf1730f2bd1a83a605b3d54ed",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

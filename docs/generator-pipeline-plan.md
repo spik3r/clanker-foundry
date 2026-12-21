@@ -206,6 +206,9 @@ Proposed profiles, each a finite documented subset and a separate claim:
 - `process-diagram/v1`: start and end events, tasks, exclusive and parallel
   gateways, sequence flows and lanes. Output is SVG, and optionally BPMN 2.0
   XML for import into other tools.
+- `flowchart/v1`: basic, swimlane, workflow and code flowcharts using common
+  symbols and directed flows. Output is standalone SVG, with plain or themed
+  styling; it does not claim BPMN semantics.
 - `class-diagram/v1` and `sequence-diagram/v1`: classes with attributes,
   operations and typed relations; participants with ordered messages.
 - `dashboard/v1`: stat tiles, tables and bar or line charts over data supplied

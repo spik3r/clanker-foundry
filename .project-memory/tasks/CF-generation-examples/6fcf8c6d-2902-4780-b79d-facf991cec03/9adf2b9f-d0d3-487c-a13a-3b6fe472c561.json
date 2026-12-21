@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "9adf2b9f-d0d3-487c-a13a-3b6fe472c561",
+  "runId": "6fcf8c6d-2902-4780-b79d-facf991cec03",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-generation-examples",
+    "path": "tasks/CF-generation-examples-catalog-and-ui-ownership.md",
+    "revision": "4aa12fb8da6b4f6a4629698d0b983a4f289970e7",
+    "blob": "bedc43ef2f4c0b647a21c26cb24b05af48edb8ab",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "0617d01d638d8cc2c8e8159116cc74e6399ebab2ab46816205bc38dfe94e4ecb"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-21T01:02:56.014Z",
+  "summary": "Document what Foundry generates and how Tesserae presents supported data",
+  "next": "Write and replay the example catalogue",
+  "files": [
+    "tasks/CF-generation-examples-catalog-and-ui-ownership.md",
+    "README.md",
+    "docs/generation-examples.md",
+    "modeling/diagram/README.md",
+    "modeling/diagram/TESSERAE.md"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "e73c75f2-fa56-42a2-a054-7fe2f86cded2",
+  "runId": "d72d56e1-2273-4cc5-9933-ce03860291c2",
+  "kind": "start",
+  "parents": [
+    "df705813-f0ea-46d7-b48c-66e1042b5372"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-review-fixes",
+    "path": "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md",
+    "revision": "af0e99d318061f8bc6d1e6a9c7c369f9634b3d81",
+    "blob": "2da18b82b900020a9b521ad955c8788254df5b39",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9d6c7e60eb7888d8c3c6e217c72deacf8f557367e079081f6efdd8082a8f7c33"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/275",
+  "at": "2026-12-21T03:19:24.027Z",
+  "summary": "Fix four-line decision fit found in the independent follow-up and pin the refined consumer.",
+  "next": "Verify SVG fit, replay gallery, and recheck CI.",
+  "files": [
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/flowchart/flowchart_test.go",
+    "modeling/diagram/TESSERAE.md"
+  ]
+}

@@ -5,10 +5,12 @@ the model; the generator draws it the same way every time. It follows the
 [Foundry generator contract](../CONTRACT.md) and is listed in the
 [conformance registry](../gencontract/generators.json).
 
-Six profiles exist. The generator picks one by the model's `profileVersion`:
+The generator picks a profile by the model's `profileVersion`:
 
 - [`process-diagram/v1`](PROFILE.md): a BPMN-style process diagram with lanes,
   tasks, events and gateways, as SVG and BPMN XML.
+- [`flowchart/v1`](PROFILE-FLOWCHART.md): basic, swimlane, workflow and code
+  flowcharts, as standalone SVG.
 - [`dashboard/v1`](DASHBOARD.md): stat tiles, bar and line charts and tables
   over small embedded datasets, as one self-contained HTML file.
 - [`security-report/v1`](SECURITY-REPORT.md): dependency remediation progress
@@ -22,6 +24,9 @@ Six profiles exist. The generator picks one by the model's `profileVersion`:
 - [`research-page/v1`](RESEARCHPAGE.md): the fixed text of a research page as a
   Solid component with named slots for the hand-written parts. Shaped around one
   host's page outline.
+
+See the [generation examples](../../docs/generation-examples.md) for sample
+models, rendered previews and the Tesserae handoff.
 
 Other profiles can be added as sibling packages that implement
 `contract.Profile`.
@@ -50,6 +55,9 @@ go run ./cmd/diagramgen check examples/order.json /tmp/order-diagram
 go test -race -count=1 ./...
 ```
 
+For flowcharts, see the profile guide and its four examples. The generator emits
+`diagram.svg`, `model.json` and the manifest; it does not emit BPMN XML.
+
 `generate` needs an `OUT` that does not exist yet. `check` reports drift and
 changes nothing. Exit codes are 0 success, 1 failure, 2 refused, 3 drift.
 
@@ -75,11 +83,13 @@ or removal alone does not count as a reorder.
 ## What it writes
 
 - `diagram.svg`: the picture. Inert: no script, no external reference.
-- `diagram.bpmn`: BPMN 2.0 XML, with positions, for import into other tools.
+- `diagram.bpmn`: BPMN-style XML for `process-diagram/v1` only.
 - `model.json`: the canonical model.
 - `foundry-manifest.json`: file hashes and the generator identity.
 
-For a `dashboard/v1` model the files are `dashboard.html`, `model.json` and the
+For a `flowchart/v1` model the files are `diagram.svg`, `model.json` and the
+manifest. It does not emit `diagram.bpmn`. For a `dashboard/v1` model the files
+are `dashboard.html`, `model.json` and the
 manifest, or `Dashboard.jsx`, `dashboard.css`, `model.json` and the manifest
 when the model says `"target": "solid"`; see the dashboard section below. For a
 `research-page/v1` model they are `ResearchPage.jsx`, `slots.json`, `model.json`

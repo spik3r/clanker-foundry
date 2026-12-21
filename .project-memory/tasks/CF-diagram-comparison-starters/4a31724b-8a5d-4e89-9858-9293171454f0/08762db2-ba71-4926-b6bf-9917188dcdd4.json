@@ -1,0 +1,34 @@
+{
+  "formatVersion": 2,
+  "eventId": "08762db2-ba71-4926-b6bf-9917188dcdd4",
+  "runId": "4a31724b-8a5d-4e89-9858-9293171454f0",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-diagram-comparison-starters",
+    "path": "tasks/CF-diagram-comparison-starters-compare-workflow-and-bpmn.md",
+    "revision": "1dd3f5fb5661dcd518c2aafb6f190669849184a9",
+    "blob": "f3b758f4ae2f825239187e618058bf69c66768f6",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "18af9d3dbcbfa7d24e6962b0c1b472f0a8af33073771f045a28660ed7296ef45"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-21T00:46:37.697Z",
+  "summary": "Capture reusable workflow comparison and annotated BPMN handoff layouts",
+  "next": "Author fictional examples and verify their renders and references",
+  "files": [
+    "tasks/CF-diagram-comparison-starters-compare-workflow-and-bpmn.md",
+    "skills/diagram-authoring/SKILL.md",
+    "skills/diagram-authoring/README.md",
+    "templates/diagrams/README.md",
+    "templates/diagrams/workflow-lanes.svg",
+    "templates/diagrams/bpmn-handoff.bpmn",
+    "templates/diagrams/bpmn-handoff.svg"
+  ]
+}

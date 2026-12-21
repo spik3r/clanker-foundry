@@ -1,5 +1,5 @@
-// Package tesserae maps a deliberately bounded dashboard subset to the external
-// Tesserae presentation contract. It contains no HTML, CSS or renderer code.
+// Package tesserae projects validated Foundry models for the external
+// Tesserae renderer.
 package tesserae
 
 import (
@@ -21,6 +21,7 @@ type page struct {
 	Footer     string      `json:"footer"`
 	Subtitle   string      `json:"subtitle,omitempty"`
 	Components []component `json:"components"`
+	RowSizes   []int       `json:"rowSizes,omitempty"`
 }
 type component struct {
 	Type        string       `json:"type"`
@@ -29,12 +30,20 @@ type component struct {
 	Description string       `json:"description,omitempty"`
 	Columns     []string     `json:"columns,omitempty"`
 	Rows        *[][]string  `json:"rows,omitempty"`
+	Display     string       `json:"display,omitempty"`
+	Categories  []string     `json:"categories,omitempty"`
+	Series      []seriesView `json:"series,omitempty"`
+	Scene       *sceneView   `json:"scene,omitempty"`
 }
 
 // Export validates dashboard input, then emits tesserae/v1 JSON. Only numeric
 // stats and tables with at most eight selected columns are supported. Layout
 // reading order is retained, but source grid row groupings are not represented.
 func Export(raw []byte) ([]byte, error) {
+	return exportDashboard(raw, false)
+}
+
+func exportDashboard(raw []byte, visual bool) ([]byte, error) {
 	m, err := dashboard.Decode(raw)
 	if err != nil {
 		return nil, err
@@ -51,20 +60,29 @@ func Export(raw []byte) ([]byte, error) {
 		datasets[d.ID] = d
 	}
 	out := page{Version: "tesserae/v1", Kind: "dashboard", Title: m.Title, Subtitle: m.Subtitle, Category: "Generated dashboard", Footer: "Generated from dashboard/v1 data.", Components: []component{}}
+	if visual {
+		out.Version = viewVersion
+	}
 	for _, row := range m.Layout {
+		if visual {
+			out.RowSizes = append(out.RowSizes, len(row))
+		}
 		for _, id := range row {
 			w := widgets[id]
 			var c component
 			switch w.Kind {
 			case dashboard.KindStat:
 				n, _, err := dashboard.CanonicalNumber(w.Value)
-				if err != nil {
+				if visual && (err != nil || n != w.Value) {
+					c = component{Type: "display-stat", Title: w.Label, Display: w.Value, Description: w.Note}
+				} else if err == nil {
+					value := json.Number(n)
+					c = component{Type: "metric", Title: w.Label, Value: &value, Description: w.Note}
+				} else {
 					return nil, fmt.Errorf("widget %q: Tesserae metric requires an unformatted decimal value: %w", id, err)
 				}
-				value := json.Number(n)
-				c = component{Type: "metric", Title: w.Label, Value: &value, Description: w.Note}
 			case dashboard.KindTable:
-				if len(w.Columns) > 8 {
+				if !visual && len(w.Columns) > 8 {
 					return nil, fmt.Errorf("widget %q: Tesserae tables support at most 8 selected columns", id)
 				}
 				ds := datasets[w.Dataset]
@@ -85,6 +103,11 @@ func Export(raw []byte) ([]byte, error) {
 					rows = append(rows, cells)
 				}
 				c.Rows = &rows
+			case dashboard.KindBar, dashboard.KindLine:
+				if !visual {
+					return nil, fmt.Errorf("widget %q: kind %q is not supported by the Tesserae export", id, w.Kind)
+				}
+				c = chartView(w, datasets[w.Dataset])
 			default:
 				return nil, fmt.Errorf("widget %q: kind %q is not supported by the Tesserae export", id, w.Kind)
 			}
@@ -99,6 +122,10 @@ func Export(raw []byte) ([]byte, error) {
 			out.Components = append(out.Components, c)
 		}
 	}
+	return encode(out)
+}
+
+func encode(out page) ([]byte, error) {
 	var buf bytes.Buffer
 	enc := json.NewEncoder(&buf)
 	enc.SetEscapeHTML(false)

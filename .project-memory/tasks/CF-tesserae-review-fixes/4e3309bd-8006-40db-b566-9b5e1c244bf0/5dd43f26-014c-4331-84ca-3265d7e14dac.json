@@ -1,0 +1,39 @@
+{
+  "formatVersion": 2,
+  "eventId": "5dd43f26-014c-4331-84ca-3265d7e14dac",
+  "runId": "4e3309bd-8006-40db-b566-9b5e1c244bf0",
+  "kind": "start",
+  "parents": [
+    "e173b433-8207-4ec4-8cbf-2c2c70e1151e"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-review-fixes",
+    "path": "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md",
+    "revision": "af0e99d318061f8bc6d1e6a9c7c369f9634b3d81",
+    "blob": "2da18b82b900020a9b521ad955c8788254df5b39",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9d6c7e60eb7888d8c3c6e217c72deacf8f557367e079081f6efdd8082a8f7c33"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/275",
+  "at": "2026-12-21T03:22:37.056Z",
+  "summary": "Cover the full final review-fix scope and pin the final accessible chart renderer.",
+  "next": "Record verification for every final change and push the PR.",
+  "files": [
+    ".github/workflows/tui-model-go.yml",
+    "modeling/diagram/flowchart/model.go",
+    "modeling/diagram/flowchart/render.go",
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/flowchart/flowchart_test.go",
+    "modeling/diagram/tesserae/export.go",
+    "modeling/diagram/tesserae/view_test.go",
+    "modeling/diagram/TESSERAE.md",
+    "modeling/diagram/PROFILE-FLOWCHART.md",
+    "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md"
+  ]
+}

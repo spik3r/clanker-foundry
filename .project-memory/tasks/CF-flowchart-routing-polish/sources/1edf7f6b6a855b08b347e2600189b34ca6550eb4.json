@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "1edf7f6b6a855b08b347e2600189b34ca6550eb4",
+  "id": "CF-flowchart-routing-polish",
+  "path": "tasks/CF-flowchart-routing-polish-rounded-connectors.md",
+  "blob": "c637f625898bfc529f927ee99d8be3e44e88525e",
+  "record": "---\nid: CF-flowchart-routing-polish\nstatus: in-progress\nowner: Kai Tait\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Refine flowchart layout and styling\n\n## Implementation claim\n\nKeep the flowchart model compatible while giving the four chart types readable layout, rounded orthogonal connectors, clear branch labels and refreshed examples. Keep the renderer changes scoped to flowchart/v1.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-flowchart-routing-polish-rounded-connectors.md",
+        "id": "CF-flowchart-routing-polish",
+        "blob": "c637f625898bfc529f927ee99d8be3e44e88525e",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

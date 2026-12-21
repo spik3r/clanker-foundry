@@ -153,6 +153,26 @@
       ]
     },
     {
+      "profile": "flowchart/v1",
+      "generator": "diagramgen",
+      "summary": "Basic, swimlane, workflow and code flowcharts with plain or themed SVG output.",
+      "profileDoc": "modeling/diagram/PROFILE-FLOWCHART.md",
+      "schema": "modeling/diagram/authoring/flowchart-v1.schema.json",
+      "examples": [
+        "modeling/diagram/examples/flowchart-basic.json",
+        "modeling/diagram/examples/flowchart-swimlane.json",
+        "modeling/diagram/examples/flowchart-workflow.json",
+        "modeling/diagram/examples/flowchart-code.json"
+      ],
+      "emits": ["Standalone SVG flowchart", "Canonical JSON model"],
+      "cannotExpress": [
+        "manual node coordinates or routing",
+        "clickable links, data-flow semantics or executable code",
+        "BPMN or UML conformance",
+        "more than 8 lanes, 64 nodes or 128 flows"
+      ]
+    },
+    {
       "profile": "sequence-diagram/v1",
       "generator": "diagramgen",
       "summary": "UML-style sequence diagram of participants, messages, notes and alt, opt and loop frames, as SVG.",

@@ -1,0 +1,35 @@
+{
+  "formatVersion": 2,
+  "eventId": "abaeec4d-c930-4f3c-9247-3c02dbbe0ac9",
+  "runId": "73ead079-fbc9-4869-9534-086a3f7eba16",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-visual-views",
+    "path": "tasks/CF-tesserae-visual-views-dashboard-and-diagram-handoff.md",
+    "revision": "86337862a0a066ed3826c48bfef24157ba30e566",
+    "blob": "693d48c4757197680d36050407741cf638c2e021",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "f98df09e216536f230e145f1bd768f385cf2cc9e3fbc97236a983e2c935434a1"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-21T01:17:37.955Z",
+  "summary": "Add a bounded export for Tesserae charts and diagram views",
+  "next": "Build and compare the same models through each renderer",
+  "files": [
+    "tasks/CF-tesserae-visual-views-dashboard-and-diagram-handoff.md",
+    "docs/generation-examples.md",
+    "modeling/diagram/TESSERAE.md",
+    "modeling/diagram/cmd/diagramgen/main.go",
+    "modeling/diagram/tesserae/export.go",
+    "modeling/diagram/tesserae/view.go",
+    "modeling/diagram/tesserae/scene.go",
+    "modeling/diagram/tesserae/view_test.go"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "4aa12fb8da6b4f6a4629698d0b983a4f289970e7",
+  "id": "CF-generation-examples",
+  "path": "tasks/CF-generation-examples-catalog-and-ui-ownership.md",
+  "blob": "bedc43ef2f4c0b647a21c26cb24b05af48edb8ab",
+  "record": "---\nid: CF-generation-examples\nstatus: in-progress\nowner: Kai Tait\nrepositories: [spik3r/clanker-foundry]\n---\n# Document generation examples and presentation ownership\n\n## Implementation claim\n\nAdd a runnable example catalogue for diagram, web, document and code outputs.\nExplain the existing Tesserae dashboard handoff and document the boundary\nbetween domain generation, shared presentation and host behaviour. Keep the\nimplementation scoped to documentation and example replays.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-generation-examples-catalog-and-ui-ownership.md",
+        "id": "CF-generation-examples",
+        "blob": "bedc43ef2f4c0b647a21c26cb24b05af48edb8ab",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

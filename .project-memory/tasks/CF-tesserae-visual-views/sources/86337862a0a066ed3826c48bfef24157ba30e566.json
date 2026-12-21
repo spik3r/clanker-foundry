@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "86337862a0a066ed3826c48bfef24157ba30e566",
+  "id": "CF-tesserae-visual-views",
+  "path": "tasks/CF-tesserae-visual-views-dashboard-and-diagram-handoff.md",
+  "blob": "693d48c4757197680d36050407741cf638c2e021",
+  "record": "---\nid: CF-tesserae-visual-views\nstatus: in-progress\nowner: Kai Tait\nrepositories: [spik3r/clanker-foundry]\n---\n# Export dashboard and diagram views for Tesserae\n\n## Implementation claim\n\nAdd an opt-in view export for chart dashboards and the generated SVG diagram\nfamilies. Use the native generators as the comparison baseline. Pass chart data,\ndiagram topology and geometry through a bounded presentation model. Verify the\ndashboard and diagram fixtures with the Tesserae reader and preserve existing\ngenerator and export contracts.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-tesserae-visual-views-dashboard-and-diagram-handoff.md",
+        "id": "CF-tesserae-visual-views",
+        "blob": "693d48c4757197680d36050407741cf638c2e021",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

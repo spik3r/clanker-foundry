@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="SupportRequestDefinitions" targetNamespace="urn:example:request-handling">
+  <collaboration id="Collaboration">
+    <participant id="Pool" name="Support request handling" processRef="Process" />
+  </collaboration>
+  <process id="Process" name="Support request handling" isExecutable="false">
+    <laneSet id="Roles">
+      <lane id="Support" name="Support team">
+        <flowNodeRef>Received</flowNodeRef>
+        <flowNodeRef>Review</flowNodeRef>
+        <flowNodeRef>Complete</flowNodeRef>
+        <flowNodeRef>Assign</flowNodeRef>
+        <flowNodeRef>Ask</flowNodeRef>
+        <flowNodeRef>Await</flowNodeRef>
+      </lane>
+      <lane id="System" name="Request system">
+        <flowNodeRef>Receipt</flowNodeRef>
+        <flowNodeRef>Queued</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="Received" name="Request received">
+      <outgoing>F01</outgoing>
+    </startEvent>
+    <userTask id="Review" name="Review the request">
+      <incoming>F01</incoming>
+      <outgoing>F02</outgoing>
+    </userTask>
+    <exclusiveGateway id="Complete" name="Details complete?">
+      <incoming>F02</incoming>
+      <outgoing>F03</outgoing>
+      <outgoing>F04</outgoing>
+    </exclusiveGateway>
+    <userTask id="Assign" name="Assign to the support queue">
+      <incoming>F03</incoming>
+      <outgoing>F06</outgoing>
+    </userTask>
+    <userTask id="Ask" name="Ask for missing details">
+      <incoming>F04</incoming>
+      <outgoing>F05</outgoing>
+    </userTask>
+    <endEvent id="Await" name="Awaiting details">
+      <incoming>F05</incoming>
+    </endEvent>
+    <serviceTask id="Receipt" name="Send the receipt">
+      <incoming>F06</incoming>
+      <outgoing>F07</outgoing>
+    </serviceTask>
+    <endEvent id="Queued" name="Receipt sent">
+      <incoming>F07</incoming>
+    </endEvent>
+    <sequenceFlow id="F01" sourceRef="Received" targetRef="Review" />
+    <sequenceFlow id="F02" sourceRef="Review" targetRef="Complete" />
+    <sequenceFlow id="F03" sourceRef="Complete" targetRef="Assign" name="Yes" />
+    <sequenceFlow id="F04" sourceRef="Complete" targetRef="Ask" name="No" />
+    <sequenceFlow id="F05" sourceRef="Ask" targetRef="Await" />
+    <sequenceFlow id="F06" sourceRef="Assign" targetRef="Receipt" />
+    <sequenceFlow id="F07" sourceRef="Receipt" targetRef="Queued" />
+    <textAnnotation id="Pilot">
+      <text>Future pilot
+Eligible requests may route
+under a matching rule.</text>
+    </textAnnotation>
+    <association id="PilotAssociation" sourceRef="Assign" targetRef="Pilot" associationDirection="None" />
+  </process>
+  <bpmndi:BPMNDiagram id="RequestDiagram">
+    <bpmndi:BPMNPlane id="RequestPlane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Shape_Pool" bpmnElement="Pool" isHorizontal="true">
+        <dc:Bounds x="24" y="91" width="992" height="327" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Support" bpmnElement="Support" isHorizontal="true">
+        <dc:Bounds x="54" y="91" width="962" height="219" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_System" bpmnElement="System" isHorizontal="true">
+        <dc:Bounds x="54" y="310" width="962" height="108" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Received" bpmnElement="Received">
+        <dc:Bounds x="164" y="156" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="151.0" y="202" width="124" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Review" bpmnElement="Review">
+        <dc:Bounds x="218" y="145" width="141" height="54" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Complete" bpmnElement="Complete" isMarkerVisible="true">
+        <dc:Bounds x="384" y="148" width="48" height="48" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="342.5" y="122" width="131" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Assign" bpmnElement="Assign">
+        <dc:Bounds x="507" y="145" width="165" height="54" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Ask" bpmnElement="Ask">
+        <dc:Bounds x="507" y="227" width="165" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Await" bpmnElement="Await">
+        <dc:Bounds x="726" y="237" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="680.0" y="277" width="124" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Receipt" bpmnElement="Receipt">
+        <dc:Bounds x="664" y="340" width="162" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Queued" bpmnElement="Queued">
+        <dc:Bounds x="881" y="350" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="849.0" y="388" width="96" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pilot" bpmnElement="Pilot">
+        <dc:Bounds x="788" y="103" width="211" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F01" bpmnElement="F01">
+        <di:waypoint x="196" y="172" />
+        <di:waypoint x="218" y="172" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F02" bpmnElement="F02">
+        <di:waypoint x="359" y="172" />
+        <di:waypoint x="384" y="172" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F03" bpmnElement="F03">
+        <di:waypoint x="432" y="172" />
+        <di:waypoint x="507" y="172" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="452.5" y="146" width="33" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F04" bpmnElement="F04">
+        <di:waypoint x="408" y="196" />
+        <di:waypoint x="408" y="253" />
+        <di:waypoint x="507" y="253" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="444.0" y="229" width="26" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F05" bpmnElement="F05">
+        <di:waypoint x="672" y="253" />
+        <di:waypoint x="726" y="253" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F06" bpmnElement="F06">
+        <di:waypoint x="672" y="172" />
+        <di:waypoint x="815" y="172" />
+        <di:waypoint x="815" y="324" />
+        <di:waypoint x="745" y="324" />
+        <di:waypoint x="745" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F07" bpmnElement="F07">
+        <di:waypoint x="826" y="366" />
+        <di:waypoint x="881" y="366" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_PilotAssociation" bpmnElement="PilotAssociation">
+        <di:waypoint x="672" y="153" />
+        <di:waypoint x="718" y="153" />
+        <di:waypoint x="718" y="124" />
+        <di:waypoint x="788" y="124" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

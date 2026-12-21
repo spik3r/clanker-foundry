@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "1dd3f5fb5661dcd518c2aafb6f190669849184a9",
+  "id": "CF-diagram-comparison-starters",
+  "path": "tasks/CF-diagram-comparison-starters-compare-workflow-and-bpmn.md",
+  "blob": "f3b758f4ae2f825239187e618058bf69c66768f6",
+  "record": "---\nid: CF-diagram-comparison-starters\nstatus: in-progress\nowner: Kai Tait\nrepositories: [spik3r/clanker-foundry]\n---\n# Add workflow and BPMN comparison starters\n\n## Implementation claim\n\nAdd generic examples for comparing routes in a workflow and for modelling a\nhandoff between a team and a system in BPMN. Document how to combine consecutive\nactions, keep outcomes clear and annotate future automation. Scope the change\nto the authoring skill and starter library.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-diagram-comparison-starters-compare-workflow-and-bpmn.md",
+        "id": "CF-diagram-comparison-starters",
+        "blob": "f3b758f4ae2f825239187e618058bf69c66768f6",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

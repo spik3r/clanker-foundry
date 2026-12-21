@@ -1,0 +1,82 @@
+{
+  "formatVersion": 2,
+  "eventId": "00510db4-6f47-4dc5-8113-02b26b073ec4",
+  "runId": "4e3309bd-8006-40db-b566-9b5e1c244bf0",
+  "kind": "complete",
+  "parents": [
+    "5dd43f26-014c-4331-84ca-3265d7e14dac"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-review-fixes",
+    "path": "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md",
+    "revision": "af0e99d318061f8bc6d1e6a9c7c369f9634b3d81",
+    "blob": "2da18b82b900020a9b521ad955c8788254df5b39",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9d6c7e60eb7888d8c3c6e217c72deacf8f557367e079081f6efdd8082a8f7c33"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/275",
+  "at": "2026-12-21T03:23:11.677Z",
+  "summary": "Recorded the final review fixes, compatibility tests, and patched toolchain across the full PR scope.",
+  "next": "Monitor hosted CI and independently re-review final head.",
+  "files": [
+    ".github/workflows/tui-model-go.yml",
+    "modeling/diagram/flowchart/model.go",
+    "modeling/diagram/flowchart/render.go",
+    "modeling/diagram/flowchart/layout.go",
+    "modeling/diagram/flowchart/flowchart_test.go",
+    "modeling/diagram/tesserae/export.go",
+    "modeling/diagram/tesserae/view_test.go",
+    "modeling/diagram/TESSERAE.md",
+    "modeling/diagram/PROFILE-FLOWCHART.md",
+    "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md"
+  ],
+  "validation": "Pack validation and diagram Go race tests and vet passed. Both 13-case galleries reproduced all 42 native files exactly. Chrome measured all four wide decision lines inside the diamond and verified non-overlapping wide category labels and RTL tick placement. Full-size table rendered with the authored 1.00 stat. The patched Go 1.27.5 record-browser scan passed on the previous revision with the same workflow.",
+  "snapshot": {
+    ".github/workflows/tui-model-go.yml": {
+      "blob": "15be395848d836c2abbecd2ba48af5ef1382f465",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/model.go": {
+      "blob": "0e8d39c03c323dd1e94d688ed707c776e91500ff",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/render.go": {
+      "blob": "96db7cd5ad9dd019b84d549e1200748f113ed319",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/layout.go": {
+      "blob": "cc308b5db2bfe2a3f33a50fb16e30e137362c2cd",
+      "mode": "100644"
+    },
+    "modeling/diagram/flowchart/flowchart_test.go": {
+      "blob": "acdec52ca144c6fb893ba41f3329bbb2a78f47b7",
+      "mode": "100644"
+    },
+    "modeling/diagram/tesserae/export.go": {
+      "blob": "0fdedfe2a49ac3eca5e5cb76f4e4d246fd90617b",
+      "mode": "100644"
+    },
+    "modeling/diagram/tesserae/view_test.go": {
+      "blob": "82d9b8bb7ddf06ede5b115f77edfe956cf2fba34",
+      "mode": "100644"
+    },
+    "modeling/diagram/TESSERAE.md": {
+      "blob": "2bdbab871a4bfc5b0a1a966a8e649663a0400b91",
+      "mode": "100644"
+    },
+    "modeling/diagram/PROFILE-FLOWCHART.md": {
+      "blob": "dd71d980a1bd9c9bb1946ef237756b44c146b282",
+      "mode": "100644"
+    },
+    "tasks/CF-tesserae-review-fixes-flowcharts-and-ci.md": {
+      "blob": "aa1fa19c69cf2ef55ddab86808d6349af92f14f1",
+      "mode": "100644"
+    }
+  }
+}

@@ -12,7 +12,7 @@ investigating a change to building it and reviewing the evidence.
 Turn a reviewed design into supported code and diagrams, then check the result
 against independent expectations.
 
-[Explore the pipeline →](docs/model-driven-pipeline.md) · [Diagram starters](templates/diagrams/README.md) · [Document templates](templates/README.md)
+[Explore the pipeline →](docs/model-driven-pipeline.md) · [Generation examples](docs/generation-examples.md) · [Diagram starters](templates/diagrams/README.md) · [Document templates](templates/README.md)
 
 ### ⚙️ Orchestration
 
@@ -90,10 +90,10 @@ skill pack:
   [generated Go record browser](modeling/tui/README.md). The generated app
   uses [Bubble Tea](https://github.com/charmbracelet/bubbletea) for interaction
   and [Lip Gloss](https://github.com/charmbracelet/lipgloss) for terminal styling.
-- [Tesserae](https://github.com/spik3r/tesserae) supplies the embedded theme
-  tokens for the [offline lifecycle review](modeling/lifecycle/revisionreview/README.md).
-  The optional [dashboard export](modeling/diagram/TESSERAE.md) produces a
-  Tesserae presentation model for a separate renderer.
+- [Tesserae](https://github.com/spik3r/tesserae) renders supported dashboard and
+  diagram models for the browser. Use the [web presentation guide](modeling/diagram/TESSERAE.md#dashboard-charts-and-diagram-views)
+  to choose Tesserae dark or the Foundry palette and compare with native output.
+  Tesserae also supplies the theme tokens for the [offline lifecycle review](modeling/lifecycle/revisionreview/README.md).
 - [Solid](https://github.com/solidjs/solid) is an optional target for generated
   [dashboard and research-page components](modeling/diagram/README.md).
   [bpmn-moddle](https://github.com/bpmn-io/bpmn-moddle) is used by the separate,
