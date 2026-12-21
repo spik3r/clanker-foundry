@@ -1,6 +1,6 @@
 ---
 name: diagram-authoring
-description: Create or refine flowcharts, phased workflows, routing overviews and decision matrices with Clanker Foundry. Use when a process diagram needs precise layout, clear branches, resource links or publication as SVG and PNG.
+description: Create or refine flowcharts, phased workflows, routing overviews and decision matrices with Clanker Foundry. Use when a process diagram needs precise layout, clear branches, resource links or delivery as a Tesserae browser view, SVG or PNG.
 ---
 
 # Diagram authoring
@@ -52,7 +52,17 @@ intended viewing size and check that turns, labels and arrowheads have room.
 
 ## Deliver
 
-Follow the [export and linking guidance](../../templates/diagrams/README.md#export-and-links).
+For browser delivery from a supported JSON model, export with
+`diagramgen tesserae-view MODEL` and render the exported JSON with Tesserae.
+Keep the checked native Foundry output beside the Tesserae view for
+comparison. The [web presentation guide](../../modeling/diagram/TESSERAE.md#dashboard-charts-and-diagram-views)
+shows both commands, the gallery and the theme choices. Dashboard previews
+can use Tesserae dark (`--theme slate`) or the Foundry palette
+(`--theme foundry`) in the gallery. Diagrams use the authored plain or themed
+palette in either renderer.
+
+For portable or linked diagrams, generate the native SVG and any requested
+PNG or BPMN file. Follow the [export and linking guidance](../../templates/diagrams/README.md#export-and-links).
 Check the editable SVG and any PNG at the size and in the viewer the reader
 will use. Verify each real link in its intended destination. Save beside the
 existing diagram with a distinct name when the user wants a comparison.

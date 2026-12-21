@@ -1,0 +1,62 @@
+{
+  "formatVersion": 2,
+  "eventId": "89851e17-04d6-4cb1-8ac7-6bc57b6f8de0",
+  "runId": "1564ef39-e48e-42a3-9782-014501d0f8a3",
+  "kind": "complete",
+  "parents": [
+    "e17f4719-ddba-48fd-ad66-60662bf139df"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-ui-guide",
+    "path": "tasks/CF-tesserae-ui-guide-web-presentation.md",
+    "revision": "f8a6528adf180509ea7bb1fcbb390a3e4bd8dafc",
+    "blob": "d3735f7d9e047c8469ccf3a41411e8ee7087d541",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "a05aa56388e781b8c8b262e1fd735350992ee1bf9054a5f7f2b5b470fa8686d8"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-21T02:46:11.219Z",
+  "summary": "Documented the Tesserae dashboard and diagram handoff and both gallery and standalone theme settings.",
+  "next": "Use the documented recipes when generating browser views.",
+  "files": [
+    "tasks/CF-tesserae-ui-guide-web-presentation.md",
+    "README.md",
+    "docs/generation-examples.md",
+    "modeling/diagram/TESSERAE.md",
+    "skills/diagram-authoring/SKILL.md",
+    "skills/diagram-authoring/README.md"
+  ],
+  "validation": "Foundry pack validation and relative link and anchor checks passed. Replayed the two gallery themes and native dashboard, swimlane and BPMN generation with check. All 42 native gallery files matched the previous comparisons byte for byte.",
+  "snapshot": {
+    "tasks/CF-tesserae-ui-guide-web-presentation.md": {
+      "blob": "f2de0758f8cbacb06337bc885ad6386c2eb37294",
+      "mode": "100644"
+    },
+    "README.md": {
+      "blob": "83913d00bde4807bd74d0f8f7d5e3062f2ade066",
+      "mode": "100644"
+    },
+    "docs/generation-examples.md": {
+      "blob": "77de80426dc486781dfe6e06b7aa9925a7623d92",
+      "mode": "100644"
+    },
+    "modeling/diagram/TESSERAE.md": {
+      "blob": "60131f39844427e9c6ddef03ecefa87cec59d5ae",
+      "mode": "100644"
+    },
+    "skills/diagram-authoring/SKILL.md": {
+      "blob": "d02d60529b3c2e05d942848bb5842292db99d309",
+      "mode": "100644"
+    },
+    "skills/diagram-authoring/README.md": {
+      "blob": "afe1bf999d31aa86a98ae3dd8e35359ad9b183dc",
+      "mode": "100644"
+    }
+  }
+}

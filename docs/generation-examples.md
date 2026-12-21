@@ -42,6 +42,10 @@ lanes, a decision matrix and a native BPMN handoff.
 
 ## Dashboards and web pages
 
+Use Tesserae to present supported Foundry dashboards and diagrams in a browser.
+The native Foundry outputs are available from the same source for comparison
+and for handoff as standalone HTML, SVG or BPMN.
+
 | Use this when you need | Start with | Output |
 | --- | --- | --- |
 | A standalone chart dashboard with a fixed dataset | [Operations dashboard](../modeling/diagram/examples/ops-dashboard.json) | [Self-contained HTML](../modeling/diagram/examples/generated/ops-dashboard/dashboard.html) with bar and line charts |
@@ -52,27 +56,17 @@ lanes, a decision matrix and a native BPMN handoff.
 
 ### Use Foundry with Tesserae
 
-From the Foundry root with Go and Node 22+, set `TESSERAE` to a local
-checkout that contains the Foundry fixture. The final output is a standalone
-HTML file. [Pin the renderer for repeatable builds](../modeling/diagram/TESSERAE.md).
+For a new chart dashboard or a browser diagram preview, export with
+`diagramgen tesserae-view`. Open the
+[comparison gallery](../modeling/diagram/TESSERAE.md#dashboard-charts-and-diagram-views)
+to compare both outputs. The dashboard pages let you switch between **Tesserae
+dark** and **Foundry palette**. Add `--theme foundry` when creating the gallery
+to open it in that palette. Diagram colours come from the diagram model.
 
-```sh
-(
-  set -eu
-  : "${TESSERAE:?Set TESSERAE to an absolute path to the Tesserae checkout}"
-  preview=$(mktemp -d)
-  source="$TESSERAE/test/fixtures/foundry/dashboard-producer-source.json"
-  go -C modeling/diagram run ./cmd/diagramgen tesserae "$source" > "$preview/model.json"
-  node "$TESSERAE/bin/tesserae.js" "$preview/model.json" > "$preview/dashboard.html"
-  printf 'Open %s\n' "$preview/dashboard.html"
-)
-```
-
-The `tesserae` export covers numeric stats and supported tables. Use the
-[opt-in visual views and comparison gallery](../modeling/diagram/TESSERAE.md#dashboard-charts-and-diagram-views)
-for bar and line dashboards, flowcharts, BPMN, architecture, class and sequence
-diagrams. Each comparison keeps the native Foundry bundle beside the Tesserae
-view.
+The [single-model walkthrough](../modeling/diagram/TESSERAE.md#render-your-own-model)
+shows both exports and the theme settings for standalone HTML. Use
+`diagramgen tesserae` when an existing metric-and-table consumer expects
+`tesserae/v1`. See the [compatibility fixture](../modeling/diagram/TESSERAE.md#preview-the-fixture-node-only).
 
 ## Documents and reports
 

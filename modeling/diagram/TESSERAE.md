@@ -1,4 +1,10 @@
-# Tesserae export seam
+# Present Foundry models with Tesserae
+
+Use Tesserae for supported web views of Foundry models. Start with
+[dashboard charts and diagram views](#dashboard-charts-and-diagram-views)
+for new browser previews or a side-by-side comparison with a native bundle.
+
+## Metrics and tables compatibility export
 
 `diagramgen tesserae MODEL` validates a `dashboard/v1` model and writes a
 `tesserae/v1` presentation model to stdout. It does not render HTML, fetch or
@@ -66,26 +72,74 @@ this seam. The fixture tests define the accepted narrow contract.
 
 ## Dashboard charts and diagram views
 
-Use `diagramgen tesserae-view MODEL` for the opt-in `tesserae/view/v1` path.
-It exports formatted and numeric stats, bar and line chart series, tables
-with up to twelve columns, and dashboard row groupings. For flowchart,
-process, architecture, class and sequence profiles, Foundry projects its
-diagram geometry, labels and styles as data. Tesserae renders the view in a
-browser-ready page. The native dashboard, SVG, BPMN XML and generator
-manifests remain available through `diagramgen generate`.
+Use `diagramgen tesserae-view MODEL` for a Tesserae browser view.
+It exports the `tesserae/view/v1` model for numeric and formatted stats,
+bar and line charts, tables and dashboard row groups. Flowcharts, BPMN,
+architecture, UML class and UML sequence views carry the diagram's layout,
+labels and authored colours. Use `diagramgen generate` for the native
+dashboard HTML, SVG, BPMN XML and generator manifests.
 
-From a Tesserae checkout with the view renderer, run its comparison command
-with Node 22+ and the Go version used by Foundry:
+### Compare both renderers
+
+Run from the Foundry root with its required Go version and Node 22+.
+Set `TESSERAE` to your checkout of Tesserae. The examples use
+[Tesserae `3597271`](https://github.com/spik3r/tesserae/tree/359727130878ec28c7a437b61151dac7128d634f).
+Use a fresh gallery output directory. For ready-to-open dashboard and diagram
+examples, see the [Tesserae recipe gallery](https://github.com/spik3r/tesserae/blob/359727130878ec28c7a437b61151dac7128d634f/docs/visual-views.md#recipe-gallery).
 
 ```sh
-FOUNDRY=/absolute/path/to/clanker-foundry
-preview=$(mktemp -d)
-node scripts/compare-foundry-views.js "$FOUNDRY" "$preview/comparisons"
+(
+  set -eu
+  : "${TESSERAE:?Set TESSERAE to the absolute path to a Tesserae checkout}"
+  preview=$(mktemp -d)
+  node "$TESSERAE/scripts/compare-foundry-views.js" --theme slate "$PWD" "$preview/comparisons"
+)
 ```
 
-Open the printed index to compare bar and line charts, the four flowchart
-forms, BPMN, architecture, sequence and class. The script generates each
-native bundle, builds the Tesserae view from the same model and checks the
-native output afterward. The assembled HTML uses separate static panes for
-each view. The metrics-only export above remains a separate compatibility
-path for older consumers.
+Open the printed index. Both panes use the same public example model. The
+gallery keeps each checked native bundle in a `foundry/` folder and gives
+you the full SVGs for diagram examples. BPMN cases also link to the native
+BPMN file.
+
+Dashboard comparisons open in **Tesserae dark**. Choose **Foundry palette**
+in the page to match the native dashboard colours in the browser's light or
+dark mode. Pass `--theme foundry` to the gallery command to select it on
+open. `--theme slate` selects Tesserae dark on open. Each build offers both
+choices. The controls apply to dashboards. Diagram colours follow the
+Foundry model's plain or themed palette.
+
+### Render your own model
+
+From the Foundry root, set `TESSERAE` as above and replace the source path
+with your model when ready. The native and Tesserae outputs go in the same
+temporary folder.
+
+```sh
+(
+  set -eu
+  : "${TESSERAE:?Set TESSERAE to the absolute path to a Tesserae checkout}"
+  preview=$(mktemp -d)
+  go -C modeling/diagram build -o "$preview/diagramgen" ./cmd/diagramgen
+  model=modeling/diagram/examples/ops-dashboard.json
+  "$preview/diagramgen" generate "$model" "$preview/foundry"
+  "$preview/diagramgen" check "$model" "$preview/foundry"
+  "$preview/diagramgen" tesserae-view "$model" > "$preview/view.json"
+  node "$TESSERAE/bin/tesserae.js" "$preview/view.json" > "$preview/tesserae.html"
+  printf 'Open %s and %s\n' "$preview/foundry/dashboard.html" "$preview/tesserae.html"
+)
+```
+
+To choose a palette for standalone HTML, add the following top-level fields
+to `view.json` and rerun the Tesserae render command. Choose a separate output
+filename if you want both palettes saved.
+
+| Look | Fields in `tesserae/view/v1` JSON |
+| --- | --- |
+| Tesserae dark | `"theme": "slate", "mode": "dark"` |
+| Foundry palette, follows the browser | `"theme": "foundry", "mode": "auto"` |
+| Foundry palette, fixed light or dark | `"theme": "foundry"` with `"mode": "light"` or `"mode": "dark"` |
+
+For a flowchart or BPMN model, open the resulting `foundry/diagram.svg`
+beside the Tesserae HTML. Edit diagram shape colours and geometry in the
+Foundry model. For linkable SVGs and PNG delivery, use the
+[diagram starter library](../../templates/diagrams/README.md#export-and-links).

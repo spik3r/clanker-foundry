@@ -1,0 +1,33 @@
+{
+  "formatVersion": 2,
+  "eventId": "e17f4719-ddba-48fd-ad66-60662bf139df",
+  "runId": "1564ef39-e48e-42a3-9782-014501d0f8a3",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tesserae-ui-guide",
+    "path": "tasks/CF-tesserae-ui-guide-web-presentation.md",
+    "revision": "f8a6528adf180509ea7bb1fcbb390a3e4bd8dafc",
+    "blob": "d3735f7d9e047c8469ccf3a41411e8ee7087d541",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "a05aa56388e781b8c8b262e1fd735350992ee1bf9054a5f7f2b5b470fa8686d8"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/flowchart-profile-v1",
+  "pullRequest": null,
+  "at": "2026-12-21T02:43:00.873Z",
+  "summary": "Document the Tesserae UI handoff, dashboard theme selection and native comparison workflow.",
+  "next": "Run the documented commands and validate the updated docs and skill.",
+  "files": [
+    "tasks/CF-tesserae-ui-guide-web-presentation.md",
+    "README.md",
+    "docs/generation-examples.md",
+    "modeling/diagram/TESSERAE.md",
+    "skills/diagram-authoring/SKILL.md",
+    "skills/diagram-authoring/README.md"
+  ]
+}

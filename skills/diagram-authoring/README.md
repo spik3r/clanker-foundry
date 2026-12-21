@@ -11,3 +11,7 @@ Start from the [diagram library](../../templates/diagrams/README.md). For custom
 layout, the library includes a routing overview, phase columns, workflow
 lanes, a decision matrix and an editable BPMN handoff. For deterministic rendering, it includes the model starters and
 commands.
+
+For a browser preview, use the [Tesserae walkthrough](../../modeling/diagram/TESSERAE.md#dashboard-charts-and-diagram-views).
+It shows the native output beside the Tesserae version and explains the
+dashboard palette options. Diagram colours come from the source model.

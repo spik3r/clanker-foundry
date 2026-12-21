@@ -1,6 +1,6 @@
 ---
 id: CF-tesserae-ui-guide
-status: in-progress
+status: completed
 owner: Kai Tait
 repositories: [spik3r/clanker-foundry]
 ---
