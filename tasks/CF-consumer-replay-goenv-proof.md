@@ -1,6 +1,6 @@
 ---
 id: CF-consumer-replay-goenv
-status: in-progress
+status: completed
 owner: Byte consumer replay documentation
 repositories: [spik3r/clanker-foundry]
 ---
@@ -43,3 +43,20 @@ genuine new run scoped only to this task record before changing its status or
 appending the integration receipt. Verify actual PR merge, current product
 identity, prior sole complete frontier and required CI, then run pack,
 whitespace and committed lifecycle validation.
+## Integration closeout
+
+[PR #278](https://github.com/spik3r/clanker-foundry/pull/278) merged at
+`2b78bed0944ff1458eb94b3d072d5142febc4073` from independently reviewed implementation head
+`569ffba5158169e1f6b75b53945468ad945aadf1`. Its implementation completion is
+`5e19521b-c3b1-49cf-9a9d-730d2bde268c`.
+
+The prior recipe reproduced a false green under inherited and persistent filters on pinned Go 1.27.3. The corrected literal README recipe passed the exact named test and all 20 subtests under contaminated settings; actual remote lifecycle validation passed.
+All ten PR workflows and all ten post-merge push workflows completed
+successfully on the actual implementation and merge revisions.
+
+At closeout base `772db20b40407b9ea974a741415a150fbd97524b`, the original
+completion remains the sole complete frontier before closeout and
+`modeling/lifecycle/consumerintegration/README.md` retains the reviewed mode 100644 and blob
+`2fd3fdf19cf67ba654859a3ae6b71cfa709dfe33`. The implementation scope is integrated and the claim is
+released. This status-only closeout does not rerun product tests, change any
+product or another task, or grant deployment or release authority.
