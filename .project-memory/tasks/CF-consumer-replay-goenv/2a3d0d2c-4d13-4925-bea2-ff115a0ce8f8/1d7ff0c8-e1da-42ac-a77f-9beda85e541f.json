@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "1d7ff0c8-e1da-42ac-a77f-9beda85e541f",
+  "runId": "2a3d0d2c-4d13-4925-bea2-ff115a0ce8f8",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-replay-goenv",
+    "path": "tasks/CF-consumer-replay-goenv-proof.md",
+    "revision": "a60924e6908e03642c0cfbd61b2c4628609b4675",
+    "blob": "9bd94eb6a08bcb11c7ad9ad496a609d9c2dc16bd",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "1b1e7224a03e9536947cefd331011b266581dc9311166a3edcf0d8610245bf51"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/consumer-replay-goenv-proof-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T12:13:03.491Z",
+  "summary": "Harden only the manual external consumer replay README command and receipt criterion against ambient false-green test filters.",
+  "next": "Edit the README, replay the exact command with pinned Go and validate named test receipt, then complete and validate committed evidence.",
+  "files": [
+    "tasks/CF-consumer-replay-goenv-proof.md",
+    "modeling/lifecycle/consumerintegration/README.md"
+  ]
+}

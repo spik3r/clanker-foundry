@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "5e19521b-c3b1-49cf-9a9d-730d2bde268c",
+  "runId": "2a3d0d2c-4d13-4925-bea2-ff115a0ce8f8",
+  "kind": "complete",
+  "parents": [
+    "1d7ff0c8-e1da-42ac-a77f-9beda85e541f"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-replay-goenv",
+    "path": "tasks/CF-consumer-replay-goenv-proof.md",
+    "revision": "a60924e6908e03642c0cfbd61b2c4628609b4675",
+    "blob": "9bd94eb6a08bcb11c7ad9ad496a609d9c2dc16bd",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "1b1e7224a03e9536947cefd331011b266581dc9311166a3edcf0d8610245bf51"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/consumer-replay-goenv-proof-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T12:13:56.639Z",
+  "summary": "The manual consumer replay README now sanitizes the outer Go invocation and requires exact named test run and pass JSON records with zero exit; package-only success is explicitly rejected.",
+  "next": "Publish exact reviewed scope and immutable records to the existing claim branch, fetch and validate actual remote commit before opening draft, then independent review and all hosted checks.",
+  "files": [
+    "tasks/CF-consumer-replay-goenv-proof.md",
+    "modeling/lifecycle/consumerintegration/README.md"
+  ],
+  "validation": "Actual Go 1.27.3 Linux amd64 official archive SHA-256 65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40, exact public checkout in isolated cloud scratch. Prior documented command with inherited GOFLAGS=-run=^NoSuchTest$ exited zero with no tests; JSON companion showed package-only pass. Persistent GOENV containing the same filter alone also gave package-only pass and exit zero. Literal revised README command with combined inherited GOFLAGS, persistent GOENV and nonexistent GOWORK exited zero; exact TestExternalConsumerBoundModels named run/pass for the consumerintegration package, all 20 actual subtests run/pass, no skips/fails, 17 seconds, stderr empty. scripts/validate.sh and git diff --check passed (optional skills-ref unavailable). Runtime, fixtures, models and tests unchanged.",
+  "snapshot": {
+    "tasks/CF-consumer-replay-goenv-proof.md": {
+      "blob": "9bd94eb6a08bcb11c7ad9ad496a609d9c2dc16bd",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/consumerintegration/README.md": {
+      "blob": "2fd3fdf19cf67ba654859a3ae6b71cfa709dfe33",
+      "mode": "100644"
+    }
+  }
+}
