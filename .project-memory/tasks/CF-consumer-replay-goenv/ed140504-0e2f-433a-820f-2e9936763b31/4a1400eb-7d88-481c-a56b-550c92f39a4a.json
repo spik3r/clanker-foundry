@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "4a1400eb-7d88-481c-a56b-550c92f39a4a",
+  "runId": "ed140504-0e2f-433a-820f-2e9936763b31",
+  "kind": "complete",
+  "parents": [
+    "046a0e9d-ab03-4d1b-9a8d-e4826866a2af"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-replay-goenv",
+    "path": "tasks/CF-consumer-replay-goenv-proof.md",
+    "revision": "c68cd8cead9aa6638d25f7e695a833db9611a99b",
+    "blob": "ae76161ec6f741c938e365034661e00af25c0fba",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "8d998c5741598c5547d024892f8df7d8bb295f215dcb2c9d295202b836c3b130"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/own-task-integration-closeout-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T12:58:01.831Z",
+  "summary": "Canonical task completed; release only its already merged implementation scope in PR #278.",
+  "next": "Publish and independently qualify metadata-only closeout PR; no product release.",
+  "files": [
+    "tasks/CF-consumer-replay-goenv-proof.md"
+  ],
+  "validation": "Verified original completion, current exact product blob and mode, actual implementation PR and merge, ten successful PR and ten successful merge push workflows; bash scripts/validate.sh PASS (optional skills-ref unavailable); git diff --check PASS. No new product test execution.",
+  "snapshot": {
+    "tasks/CF-consumer-replay-goenv-proof.md": {
+      "blob": "70e56df2c9e371d573b9109bba0a2c3bc3f37b2c",
+      "mode": "100644"
+    }
+  }
+}
