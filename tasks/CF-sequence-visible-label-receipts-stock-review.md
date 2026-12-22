@@ -40,3 +40,17 @@ Run pinned Go1.27.4 full conformance race suite, vet, format and repository
 pack/whitespace checks, plus genuine committed Project Memory validation.
 No runtime/model/renderer change, new dependency, browser claim,
 consumer deployment or release.
+## Integration closeout claim
+
+Owner: Byte, for this task's integration record only. Record only the already
+merged bounded implementation from PR #285 as completed in this canonical
+record. Exact writable paths are this task record and its own new immutable
+Project Memory source/events. Preserve every original claim, source, event,
+implementation product and other task. Do not assign or close any other work
+or imply deployment or release authority.
+
+Register the independently reviewed committed closeout claim and start a
+genuine new run scoped only to this task record before changing its status or
+appending the integration receipt. Verify actual PR merge, current product
+identity, prior sole complete frontier and required CI, then run pack,
+whitespace and committed lifecycle validation.
