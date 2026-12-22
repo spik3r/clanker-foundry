@@ -1,0 +1,43 @@
+---
+id: CF-bpmn-semantic-reference-receipts
+status: in-progress
+owner: Byte
+repositories: [spik3r/clanker-foundry]
+---
+
+# Verify generated BPMN lane membership and node flow references
+
+## Implementation claim
+
+Byte owns the new `modeling/gencontract/bpmn_semantics_test.go`, this
+task record, and its own new immutable Project Memory source and events.
+Existing generator, conformance harness, registry, catalog test, process
+tests, models, checked-in artifact, dependencies, schemas, docs, workflows
+and all other task records remain unchanged.
+
+Exercise the registered diagramgen CLI with the existing cached harness
+for the three stock process examples (order, parallel, rework), validating,
+generating and checking fresh disposable output. Independently parse the
+original source model's lane membership and incoming/outgoing relations,
+and the actual BPMN XML by native namespace and parent scope. Require
+each declared lane, node and flow exactly once, including empty reference
+sets where appropriate; no duplicate, missing, extra or wrong-parent
+member. Compare the per-node reference sets to the source flow endpoints,
+not merely to global counts or resolved ID membership. Freeze the
+reviewed Order example's literal expected mapping as an independent
+control. No BPMN execution or broad conformance claim.
+
+In three separate disposable generated Order XML copies, swap only the
+Check and Reject lane refs, the F1/F2 incoming refs, and the F1/F2 outgoing
+refs. Each mutation preserves global counts, valid IDs, sourceRef and
+targetRef, and geometry. Verify the same independent parent-scoped
+semantic oracle refuses each, while original output passes. Reverse
+substitution must reproduce the original XML; no source or generated
+fixture writes. The earlier native structural/geometric tests and the
+optional BPMN importer were observed to accept these corruptions.
+
+Run the existing pinned Go 1.27.4 conformance race suite and vet, format
+and repository pack/whitespace checks and genuine committed Project
+Memory validation. No new dependency or importer requirement. These are
+synthetic model-to-export semantic review receipts, not execution,
+browser, consumer deployment or release evidence.
