@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "b1ddb3db-c34a-4b18-988f-78fa6507ec07",
+  "runId": "35833ec7-89dd-43da-be56-852716b12b28",
+  "kind": "complete",
+  "parents": [
+    "a78c2be7-ca4a-47d9-a51c-3f85a16891e0"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-sequence-visible-label-receipts",
+    "path": "tasks/CF-sequence-visible-label-receipts-stock-review.md",
+    "revision": "06b2123f102badc2c3577fa2c326b9c9dcb058f7",
+    "blob": "de6770026d6dffe53f8a7dfd60c060cd59669c5e",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "ff97439a2dcf491ace62dc4ffbfc7a881125c83aebb5a6693f01d310b1c8e0e7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/closeout-bpmn-sequence-receipts-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T15:40:13.582Z",
+  "summary": "Recorded owner-only completed integration after verified PR #285; original scope released, original claim and evidence preserved",
+  "next": "Publish exact canonical closeout and immutable records; independently verify committed Project Memory and fresh hosted gates.",
+  "files": [
+    "tasks/CF-sequence-visible-label-receipts-stock-review.md"
+  ],
+  "validation": "Actual original PR and merged push 10/10 each green; exact current product and task fingerprints matched prior sole complete, no stale/conflict. Node24.24.0, Git2.56.1, pack and whitespace passed (optional skills-ref absent when unavailable); no new product tests claimed.",
+  "snapshot": {
+    "tasks/CF-sequence-visible-label-receipts-stock-review.md": {
+      "blob": "151f319c25528e572cb384cb9c69b1905410a08f",
+      "mode": "100644"
+    }
+  }
+}
