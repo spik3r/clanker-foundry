@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "e87e13f5-60e7-466a-a778-c2aac19108f0",
+  "runId": "9e8604f4-1b0b-435d-bc21-cca2699eac0c",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-bpmn-semantic-reference-receipts",
+    "path": "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md",
+    "revision": "da2baa1a7743bb16d055183cbc8d32df42e3b152",
+    "blob": "1c310ecd5f60798f99f8e88783b9030531a7cbcd",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "7126e5b628b6384a09a3f68333efc06781e7ad8be764c5616010d07bd87e0646"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/bpmn-semantic-reference-receipts-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T14:35:13.772Z",
+  "summary": "Verify native generated BPMN lane membership, node adjacency and flow endpoints against independent source mapping; reject wrong-parent control swaps.",
+  "next": "Implement exact additive cached CLI semantic test and native pinned full conformance validation.",
+  "files": [
+    "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md",
+    "modeling/gencontract/bpmn_semantics_test.go"
+  ]
+}
