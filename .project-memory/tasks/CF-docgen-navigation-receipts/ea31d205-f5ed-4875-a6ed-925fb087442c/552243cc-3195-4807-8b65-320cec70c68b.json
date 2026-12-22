@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "552243cc-3195-4807-8b65-320cec70c68b",
+  "runId": "ea31d205-f5ed-4875-a6ed-925fb087442c",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-docgen-navigation-receipts",
+    "path": "tasks/CF-docgen-navigation-receipts-linked-exports.md",
+    "revision": "6bddf086a3184b17125f91e24d81f8a712def3f2",
+    "blob": "41e83bb47391f352222db25018d9aadbf9c7dbc9",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "2a0049c20f5dd750a9dd81c04d24973ce0afee8917ad9f8fbaebdcfa9eb20023"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/docgen-navigation-receipts-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T14:03:04.780Z",
+  "summary": "Independently verify exact generated HTML and native Word navigation destinations and reject target-only swaps.",
+  "next": "Add exact native navigation acceptance in new test only; run pinned no-skip suite, pack and remote lifecycle proof.",
+  "files": [
+    "tasks/CF-docgen-navigation-receipts-linked-exports.md",
+    "skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py"
+  ]
+}
