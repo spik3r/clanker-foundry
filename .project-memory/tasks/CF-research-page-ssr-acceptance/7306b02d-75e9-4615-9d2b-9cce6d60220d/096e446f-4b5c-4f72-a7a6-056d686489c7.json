@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "096e446f-4b5c-4f72-a7a6-056d686489c7",
+  "runId": "7306b02d-75e9-4615-9d2b-9cce6d60220d",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-research-page-ssr-acceptance",
+    "path": "tasks/CF-research-page-ssr-acceptance-host-seam.md",
+    "revision": "289b22a0336db9a5c52072b69171076c5fd027bd",
+    "blob": "cc362a53e3c25d720bb69254266c3bce43d6299f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "45bf8b98b699c4774c5c67385435ad012f57684924fe208445d844c5be0656bb"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/research-page-ssr-acceptance-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T13:15:54.297Z",
+  "summary": "Add deterministic native SSR acceptance of freshly generated research-page host seams and independent adapter mutation.",
+  "next": "Implement exact synthetic consumer test, exercise real CLI, native pinned npm and Go checks, then record completion.",
+  "files": [
+    "tasks/CF-research-page-ssr-acceptance-host-seam.md",
+    "modeling/diagram/verify/solid/researchpage.test.mjs",
+    "modeling/diagram/verify/solid/package.json"
+  ]
+}
