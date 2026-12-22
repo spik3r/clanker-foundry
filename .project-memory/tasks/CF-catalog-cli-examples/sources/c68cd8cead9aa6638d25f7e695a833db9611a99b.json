@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "c68cd8cead9aa6638d25f7e695a833db9611a99b",
+  "id": "CF-catalog-cli-examples",
+  "path": "tasks/CF-catalog-cli-examples-generator-verification.md",
+  "blob": "0ca50e42bf39475f6db90430cf5ab67f78d00214",
+  "record": "---\nid: CF-catalog-cli-examples\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Exercise every model example through its registered generator\n\n## Implementation claim\n\nByte owns this task record and the new test file\n`modeling/gencontract/catalog_examples_test.go`. The scope is the catalog\nacceptance test only; no existing task, generator, model, profile registry,\nschema, documentation, rendered output or workflow is changed.\n\nFor every model example advertised in `modeling/profiles.json`, resolve the\nactual generator in `modeling/gencontract/generators.json`. Reuse the harness's\nbinary build cache and checker in private scratch directories. Exercise the\nvalidate, generate and check commands and require matching model identities,\nmanifest and tree consistency, and no unintended writes to model or working\ndirectories. Mutate a copied flowchart's endpoint to an unknown node using a\nvalid identifier and unchanged profile, then require semantic refusal with\nexit 2, empty stdout and no generated output. Keep existing conformance and\nconsumer behavior checks unchanged.\n\nValidate with the pinned generator-contract Go toolchain and repository pack\nchecks; record observed results and fresh committed Project Memory validation.\n## Integration closeout claim\n\nOwner: Byte, for this task's integration record only. Record only the already\nmerged bounded implementation from PR #277 as completed in this canonical\nrecord. Exact writable paths are this task record and its own new immutable\nProject Memory source/events. Preserve every original claim, source, event,\nimplementation product and other task. Do not assign or close any other work\nor imply deployment or release authority.\n\nRegister the independently reviewed committed closeout claim and start a\ngenuine new run scoped only to this task record before changing its status or\nappending the integration receipt. Verify actual PR merge, current product\nidentity, prior sole complete frontier and required CI, then run pack,\nwhitespace and committed lifecycle validation.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-catalog-cli-examples-generator-verification.md",
+        "id": "CF-catalog-cli-examples",
+        "blob": "0ca50e42bf39475f6db90430cf5ab67f78d00214",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
