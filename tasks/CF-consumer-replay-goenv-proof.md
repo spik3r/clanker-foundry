@@ -1,5 +1,5 @@
 ---
-id: CF-consumer-replay-goenv-proof
+id: CF-consumer-replay-goenv
 status: in-progress
 owner: Byte consumer replay documentation
 repositories: [spik3r/clanker-foundry]
