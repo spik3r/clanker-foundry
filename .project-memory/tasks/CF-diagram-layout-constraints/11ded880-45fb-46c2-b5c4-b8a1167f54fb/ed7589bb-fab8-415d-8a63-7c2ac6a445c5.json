@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "ed7589bb-fab8-415d-8a63-7c2ac6a445c5",
+  "runId": "11ded880-45fb-46c2-b5c4-b8a1167f54fb",
+  "kind": "complete",
+  "parents": [
+    "64914889-9266-4964-814c-160a563997e5"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-diagram-layout-constraints",
+    "path": "tasks/CF-diagram-layout-constraints-svg-and-publication.md",
+    "revision": "35cb3a003c7276793fb519fda9acbde1193a1a53",
+    "blob": "2fdf917990f16eefea7a3901d0137a2270e11c14",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c64d03a7d483acc4f0a7e38f6cf95f0241961f8b5695b086e824e5782ec99bb5"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/diagram-layout-constraints",
+  "pullRequest": null,
+  "at": "2026-12-22T05:58:37.825Z",
+  "summary": "Added reusable layout and link checks, compacted the routing starter, and attached arrowheads to both starters’ connector endpoints",
+  "next": "Review the local changes",
+  "files": [
+    "tasks/CF-diagram-layout-constraints-svg-and-publication.md,skills/diagram-authoring/SKILL.md,templates/diagrams/routing-overview.svg,templates/diagrams/workflow-phases.svg"
+  ],
+  "validation": "Foundry scripts/validate.sh and git diff --check passed; xmllint parsed both SVGs; Chrome render reviewed for connector endpoints, text clearance and alignment; SVG structure check confirmed all 16 marker references and preserved guide link destination and label",
+  "snapshot": {
+    "tasks/CF-diagram-layout-constraints-svg-and-publication.md,skills/diagram-authoring/SKILL.md,templates/diagrams/routing-overview.svg,templates/diagrams/workflow-phases.svg": {
+      "blob": null,
+      "mode": null
+    }
+  }
+}

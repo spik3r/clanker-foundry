@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1104" height="490" viewBox="0 0 1104 490" role="img" aria-labelledby="title description">
   <title id="title">Document publishing workflow</title>
   <desc id="description">Four phases read left to right. Draft the update, review it, publish it, then verify it. When review finds changes, revise and review again.</desc>
+  <defs>
+    <marker id="phase-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#45627a"/>
+    </marker>
+  </defs>
       <rect x="0" y="0" width="1104" height="490" rx="18" fill="#f1f5f9"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#19304a">
       <text x="32" y="47" font-size="27" font-weight="700" text-anchor="start">Document publishing workflow</text>
@@ -25,28 +30,18 @@
       <text x="859" y="104" font-size="18" font-weight="700" text-anchor="start">Verify</text>
     </g>
     <g id="connectors">
-      <path d="M147 202 V270" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="147,270 143,261 151,261" fill="#45627a"/>
-      <path d="M225 296 H272 Q282 296 282 286 V231 Q282 221 292 221 H339" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="339,221 330,217 330,225" fill="#45627a"/>
-      <path d="M417 174 V199" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="417,199 413,190 421,190" fill="#45627a"/>
-      <path d="M417 243 V256" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="417,256 413,247 421,247" fill="#45627a"/>
-      <path d="M417 342 V370" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="417,370 413,361 421,361" fill="#45627a"/>
-      <path d="M485 299 H505 Q515 299 515 289 V164 Q515 154 505 154 H495" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="495,154 504,150 504,158" fill="#45627a"/>
-      <path d="M495 396 H542 Q552 396 552 386 V187 Q552 177 562 177 H609" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="609,177 600,173 600,181" fill="#45627a"/>
-      <path d="M687 202 V270" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="687,270 683,261 691,261" fill="#45627a"/>
-      <path d="M765 296 H812 Q822 296 822 286 V187 Q822 177 832 177 H879" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="879,177 870,173 870,181" fill="#45627a"/>
-      <path d="M957 202 V270" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="957,270 953,261 961,261" fill="#45627a"/>
+      <path d="M147 202 V270" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
+      <path d="M225 296 H272 Q282 296 282 286 V231 Q282 221 292 221 H339" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
+      <path d="M417 174 V199" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
+      <path d="M417 243 V256" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
+      <path d="M417 342 V370" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
+      <path d="M485 299 H505 Q515 299 515 289 V164 Q515 154 505 154 H495" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
+      <path d="M495 396 H542 Q552 396 552 386 V187 Q552 177 562 177 H609" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
+      <path d="M687 202 V270" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
+      <path d="M765 296 H812 Q822 296 822 286 V187 Q822 177 832 177 H879" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
+      <path d="M957 202 V270" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
       <text x="430" y="361" font-size="14" font-weight="700" text-anchor="start" fill="#45627a">Yes</text>
-      <text x="491" y="287" font-size="14" font-weight="700" text-anchor="start" fill="#45627a">No</text>
+      <text x="523" y="287" font-size="14" font-weight="700" text-anchor="start" fill="#45627a">No</text>
     </g>
     <g id="tasks">
       <rect x="69" y="152" width="156" height="50" rx="10" fill="#e9f1fb" stroke="#8aa9c9" stroke-width="1.3"/>

@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "3cb760da-dbe7-455c-9504-333e55f00465",
+  "runId": "b976b7e0-a86d-4424-a64a-2e41c5733578",
+  "kind": "complete",
+  "parents": [
+    "55ca81b1-e592-4f0b-a290-239913f232ba"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-diagram-layout-constraints",
+    "path": "tasks/CF-diagram-layout-constraints-svg-and-publication.md",
+    "revision": "35cb3a003c7276793fb519fda9acbde1193a1a53",
+    "blob": "2fdf917990f16eefea7a3901d0137a2270e11c14",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c64d03a7d483acc4f0a7e38f6cf95f0241961f8b5695b086e824e5782ec99bb5"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/diagram-layout-constraints",
+  "pullRequest": null,
+  "at": "2026-12-22T05:59:18.220Z",
+  "summary": "Verified diagram skill, both SVG starters and the task claim with exact paths",
+  "next": "Review the local changes",
+  "files": [
+    "tasks/CF-diagram-layout-constraints-svg-and-publication.md",
+    "skills/diagram-authoring/SKILL.md",
+    "templates/diagrams/routing-overview.svg",
+    "templates/diagrams/workflow-phases.svg"
+  ],
+  "validation": "Foundry scripts/validate.sh, xmllint and git diff --check origin/main passed; reviewed both SVGs in Chrome; verified 16 marker references and preserved guide link",
+  "snapshot": {
+    "tasks/CF-diagram-layout-constraints-svg-and-publication.md": {
+      "blob": "2fdf917990f16eefea7a3901d0137a2270e11c14",
+      "mode": "100644"
+    },
+    "skills/diagram-authoring/SKILL.md": {
+      "blob": "b040b1b5d3e9e92e563d53fef6e23c11fc0961e8",
+      "mode": "100644"
+    },
+    "templates/diagrams/routing-overview.svg": {
+      "blob": "b81e5e6963c50b500451f4e2bcc1b8e98dc121d1",
+      "mode": "100644"
+    },
+    "templates/diagrams/workflow-phases.svg": {
+      "blob": "860bb1ea2a2704ceedc8635dec68398b06db4ada",
+      "mode": "100644"
+    }
+  }
+}

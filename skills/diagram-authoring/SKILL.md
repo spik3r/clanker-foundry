@@ -32,6 +32,11 @@ checkout. A standalone installation can use a separate Foundry checkout.
 
 ## Refine the diagram
 
+For an existing diagram, open the editable source and current render. Read the
+user's markup as a placement reference. Confirm uncertain branch or link changes
+before making them. Record each resource link by purpose and destination so a
+moved, merged or renamed card can retain the links it still needs.
+
 Use short verb-led tasks and decision questions. Combine consecutive tasks
 when the same role does both and no decision or handoff sits between them.
 Keep the required actions in order within the combined box. Put conditions
@@ -44,11 +49,20 @@ note for optional or future automation and state when it applies.
 When ownership matters, use lanes or short role labels. Keep long procedures,
 options and approval lookups in linked references or sections below the diagram.
 
-Use horizontal and vertical connectors with rounded bends. Give arrows clear
-ports and put branch labels beside their own segments. Leave extra space where
-labels wrap, especially between criteria rows. Use soft tints and explicit
-labels so levels and roles are legible without colour. Read every route at the
-intended viewing size and check that turns, labels and arrowheads have room.
+- Center related steps within their panel and align equivalent steps across
+  branches. Give consecutive steps on the same axis equal edge-to-edge gaps so
+  their straight arrows have equal lengths. When parallel alternatives fit at
+  readable size, arrange them in a row under a shared heading. Trim unused canvas
+  space around the layout while keeping padding around text and routing gutters.
+- Route horizontal and vertical segments through clear gutters using rounded
+  bends. Start and end at the intended shape ports. Attach arrowheads to the
+  actual connector ends, using `marker-end` for editable SVG paths. Keep strokes
+  and arrowheads clear of headings, branch labels, wrapped text and link areas.
+  Put each branch label beside its own segment with visible clearance.
+- Shorten labels or use familiar abbreviations if space is tight. Preserve the
+  action and any qualifier needed to distinguish it. Move detail into the linked
+  reference or adjacent text. If a label still crowds a path, adjust the layout
+  before reducing the type size. Use explicit labels and legible contrast.
 
 ## Deliver
 
@@ -63,8 +77,12 @@ palette in either renderer.
 
 For portable or linked diagrams, generate the native SVG and any requested
 PNG or BPMN file. Follow the [export and linking guidance](../../templates/diagrams/README.md#export-and-links).
-Check the editable SVG and any PNG at the size and in the viewer the reader
-will use. Verify each real link in its intended destination. Save beside the
-existing diagram with a distinct name when the user wants a comparison.
+Open the final SVG, PNG or Tesserae view and inspect it in the publishing
+surface at the expected width. Trace each arrow from source to destination and
+check the text clearance, group alignment and canvas margins. Compare links by
+label and destination against the original inventory, then test them in the
+published format. When a diagram is displayed as an image or as an inert
+Tesserae view, place clickable resource links in the surrounding page. Save
+beside the existing diagram with a distinct name when the user wants a comparison.
 For BPMN, check that the editable file and image represent the same tasks,
 branches and annotations.

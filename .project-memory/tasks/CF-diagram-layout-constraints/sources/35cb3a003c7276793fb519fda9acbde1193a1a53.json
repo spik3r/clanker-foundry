@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "35cb3a003c7276793fb519fda9acbde1193a1a53",
+  "id": "CF-diagram-layout-constraints",
+  "path": "tasks/CF-diagram-layout-constraints-svg-and-publication.md",
+  "blob": "2fdf917990f16eefea7a3901d0137a2270e11c14",
+  "record": "---\nid: CF-diagram-layout-constraints\nstatus: in-progress\nowner: Kai Tait\nrepositories: [spik3r/clanker-foundry, spik3r/tesserae]\n---\n\n# Make diagram revisions easier to route and publish\n\n## Implementation claim\n\nUpdate the Foundry diagram authoring skill, routing overview and phased\nworkflow SVG starters. Cover compact layout, connector clearance and endpoints,\nand verification of resource links after a layout edit. Leave the starter index\nand the deterministic generator under their existing ownership.\n\nUpdate Tesserae's authored article example and examples guide to demonstrate\npublication of a diagram with a nearby resource link. Validate the Foundry pack,\nthe edited SVGs and the Tesserae example. Use fictional examples throughout.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-diagram-layout-constraints-svg-and-publication.md",
+        "id": "CF-diagram-layout-constraints",
+        "blob": "2fdf917990f16eefea7a3901d0137a2270e11c14",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
