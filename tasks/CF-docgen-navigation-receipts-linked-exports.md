@@ -1,6 +1,6 @@
 ---
 id: CF-docgen-navigation-receipts
-status: in-progress
+status: completed
 owner: Byte
 repositories: [spik3r/clanker-foundry]
 ---
@@ -49,3 +49,23 @@ genuine new run scoped only to this task record before changing its status or
 appending the integration receipt. Verify actual PR merge, current product
 identity, prior sole complete frontier and required CI, then run pack,
 whitespace and committed lifecycle validation.
+## Integration closeout
+
+[PR #282](https://github.com/spik3r/clanker-foundry/pull/282) merged at
+`3a06a3749c70d3cb92c248ae6d5f36a7420ab5a7` from independently reviewed implementation head
+`458ceb6f332279abdcab22421bcb8ca859abaabd`. Its implementation completion is
+`6676f098-f648-4a42-9a61-a0daa8acef05`.
+
+Actual pinned Pandoc3.14 and Typst0.15.1 stock native HTML/Word accepted exact destination mapping, rejected independent target-only swaps, and restored positives; full no-skip 19/19 discovery and actual remote lifecycle checks passed.
+All ten PR workflows and all ten post-merge push workflows completed
+successfully on the actual implementation and merge revisions.
+
+At closeout base `3a06a3749c70d3cb92c248ae6d5f36a7420ab5a7`, the original
+completion remained the sole complete frontier before closeout. Accepted
+product paths retain mode 100644 and exact reviewed blobs:
+
+- `skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py`: `3a19e0e437a4fc41800ffef64082216c4f9009f3`
+
+The implementation scope is integrated and the claim is released. This
+status-only closeout does not rerun product tests, change any product
+or another task, or grant deployment or release authority.
