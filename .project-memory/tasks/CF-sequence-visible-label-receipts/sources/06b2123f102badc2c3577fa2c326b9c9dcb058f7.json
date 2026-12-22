@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "06b2123f102badc2c3577fa2c326b9c9dcb058f7",
+  "id": "CF-sequence-visible-label-receipts",
+  "path": "tasks/CF-sequence-visible-label-receipts-stock-review.md",
+  "blob": "de6770026d6dffe53f8a7dfd60c060cd59669c5e",
+  "record": "---\nid: CF-sequence-visible-label-receipts\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Verify generated sequence diagram visible labels against the model\n\n## Implementation claim\n\nByte owns the new `modeling/gencontract/sequence_visible_labels_test.go`,\nthis task record, and its own new immutable Project Memory source and\nevents. Existing generator, conformance harness, registry, catalog and\nsemantic tests, sequence tests, models, fixtures, dependencies, schema,\ndocs, workflows and every other task remain unchanged.\n\nRun registered diagramgen through cached native CLI validate, generate and\ncheck for the two stock sequence examples, checkout and retry. Require\nexact SVG namespace/direct visible label ownership for every participant,\nmessage, note and frame ID, including no missing, duplicate, extra or\nwrong-class text. Compare source model labels to the actual visible\ntext nodes, not merely their data attributes or length. Honor the\ndocumented message/frame truncation and note/participant wrapping:\nindependent literal Checkout expectations and reviewed Retry truncated\nlabels; retain actual ordered tspan words. No pixel-layout or broad UML\nconformance claim.\n\nIn four separate disposable Checkout output copies, swap the Customer/Web\napp participant labels, swap Place order/Charge card message labels,\nchange the card accepted frame text to card declined, and change the\nconfirmed note text to cancelled. Each fault changes visible text alone;\nreverse substitution restores exact bytes. Require the same independent\nvisible text oracle to reject each, while original output passes.\nExisting native geometry tests were observed to accept all four, and\nnative Inkscape PDF extraction showed the changed visible content. Ordinary\nartifact drift is distinct from independent semantics and must stay intact.\n\nRun pinned Go1.27.4 full conformance race suite, vet, format and repository\npack/whitespace checks, plus genuine committed Project Memory validation.\nNo runtime/model/renderer change, new dependency, browser claim,\nconsumer deployment or release.\n## Integration closeout claim\n\nOwner: Byte, for this task's integration record only. Record only the already\nmerged bounded implementation from PR #285 as completed in this canonical\nrecord. Exact writable paths are this task record and its own new immutable\nProject Memory source/events. Preserve every original claim, source, event,\nimplementation product and other task. Do not assign or close any other work\nor imply deployment or release authority.\n\nRegister the independently reviewed committed closeout claim and start a\ngenuine new run scoped only to this task record before changing its status or\nappending the integration receipt. Verify actual PR merge, current product\nidentity, prior sole complete frontier and required CI, then run pack,\nwhitespace and committed lifecycle validation.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-sequence-visible-label-receipts-stock-review.md",
+        "id": "CF-sequence-visible-label-receipts",
+        "blob": "de6770026d6dffe53f8a7dfd60c060cd59669c5e",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

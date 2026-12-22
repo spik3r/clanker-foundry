@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "a78c2be7-ca4a-47d9-a51c-3f85a16891e0",
+  "runId": "35833ec7-89dd-43da-be56-852716b12b28",
+  "kind": "start",
+  "parents": [
+    "ecee8fc2-4c82-48c4-967f-3c5d7e2ada50"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-sequence-visible-label-receipts",
+    "path": "tasks/CF-sequence-visible-label-receipts-stock-review.md",
+    "revision": "06b2123f102badc2c3577fa2c326b9c9dcb058f7",
+    "blob": "de6770026d6dffe53f8a7dfd60c060cd59669c5e",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "ff97439a2dcf491ace62dc4ffbfc7a881125c83aebb5a6693f01d310b1c8e0e7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/closeout-bpmn-sequence-receipts-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T15:39:47.941Z",
+  "summary": "Record verified merged PR #285 integration closeout only",
+  "next": "Update own canonical status/receipt and verify pack, whitespace and committed Project Memory",
+  "files": [
+    "tasks/CF-sequence-visible-label-receipts-stock-review.md"
+  ]
+}

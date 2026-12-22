@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "42f274bf-475a-4f86-b202-685d0fa07b9b",
+  "runId": "9f3a0303-acdd-4912-bde7-57da35741377",
+  "kind": "complete",
+  "parents": [
+    "f718a25d-8e40-4ea4-891b-045285ab8381"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-bpmn-semantic-reference-receipts",
+    "path": "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md",
+    "revision": "06b2123f102badc2c3577fa2c326b9c9dcb058f7",
+    "blob": "b8122a08a666c7f3b8f12a97925d19d30d9122cc",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "ef413fd2acf44bf97d6bd5770aa43250ead2ca08d594a106d33e4e66cc74f408"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/closeout-bpmn-sequence-receipts-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T15:40:13.127Z",
+  "summary": "Recorded owner-only completed integration after verified PR #284; original scope released, original claim and evidence preserved",
+  "next": "Publish exact canonical closeout and immutable records; independently verify committed Project Memory and fresh hosted gates.",
+  "files": [
+    "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md"
+  ],
+  "validation": "Actual original PR and merged push 10/10 each green; exact current product and task fingerprints matched prior sole complete, no stale/conflict. Node24.24.0, Git2.56.1, pack and whitespace passed (optional skills-ref absent when unavailable); no new product tests claimed.",
+  "snapshot": {
+    "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md": {
+      "blob": "645bdc619057fa30e8890c87e20b60c95f646c1f",
+      "mode": "100644"
+    }
+  }
+}

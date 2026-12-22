@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "f718a25d-8e40-4ea4-891b-045285ab8381",
+  "runId": "9f3a0303-acdd-4912-bde7-57da35741377",
+  "kind": "start",
+  "parents": [
+    "7efb45ca-71a9-497b-b826-95cf2539e5ff"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-bpmn-semantic-reference-receipts",
+    "path": "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md",
+    "revision": "06b2123f102badc2c3577fa2c326b9c9dcb058f7",
+    "blob": "b8122a08a666c7f3b8f12a97925d19d30d9122cc",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "ef413fd2acf44bf97d6bd5770aa43250ead2ca08d594a106d33e4e66cc74f408"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/closeout-bpmn-sequence-receipts-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T15:39:47.455Z",
+  "summary": "Record verified merged PR #284 integration closeout only",
+  "next": "Update own canonical status/receipt and verify pack, whitespace and committed Project Memory",
+  "files": [
+    "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md"
+  ]
+}
