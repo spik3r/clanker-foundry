@@ -17,8 +17,21 @@ is not Heisentick adoption, task admission, deployment or execution authority.
 From `modeling/lifecycle`, with installed Go 1.27.3 and a writable local cache:
 
 ```sh
-GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go test -count=1 -v ./consumerintegration
+GOENV=off GOFLAGS= GOWORK=off GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off \
+  go test -count=1 -json -run '^TestExternalConsumerBoundModels$' ./consumerintegration
 ```
+
+These settings apply to the outer Go invocation: the test's own isolation cannot
+help if an inherited flag or workspace prevents it from running. Accept the proof
+only if the command exits zero **and** its JSON output contains a `run` record
+followed by a `pass` record with both of these exact fields:
+
+- `Package`: `github.com/spik3r/clanker-foundry/modeling/lifecycle/consumerintegration`
+- `Test`: `TestExternalConsumerBoundModels`
+
+A package-level `pass` without the `Test` field, a skipped test, or an incomplete
+run without its matching pass does not count. Keep the command's exit status and
+JSON output together as the replay receipt.
 
 The test creates a disposable external module under Go's test temporary directory.
 A local `replace` directive points its ordinary Foundry dependency to this checkout;
