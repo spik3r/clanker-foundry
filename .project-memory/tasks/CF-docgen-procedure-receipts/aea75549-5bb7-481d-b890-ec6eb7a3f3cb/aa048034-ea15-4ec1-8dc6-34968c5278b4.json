@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "aa048034-ea15-4ec1-8dc6-34968c5278b4",
+  "runId": "aea75549-5bb7-481d-b890-ec6eb7a3f3cb",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-docgen-procedure-receipts",
+    "path": "tasks/CF-docgen-procedure-receipts-ordered-exports.md",
+    "revision": "c79276c3741b42d6ae7e4c7108e1dd6095f78247",
+    "blob": "f9ec335893f3a6abdd2444c3e48a631141660319",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "bc1a125d5feb87d35079f154c7cd2b0f344a8624ec390c19d62c10d31a4aa230"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/docgen-procedure-receipts-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T12:25:10.294Z",
+  "summary": "Add independent literal-order receipts for the actual Field Notes native HTML and DOCX procedure output.",
+  "next": "Implement new additive test and independent swapped-output controls, run pinned converter tests and repository checks, then record genuine completion.",
+  "files": [
+    "tasks/CF-docgen-procedure-receipts-ordered-exports.md",
+    "skills/documentation-pipeline/tests/test_docgen_procedure_outputs.py"
+  ]
+}
