@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "07a6e9b6-83e0-492a-a784-5d5e7f890f4e",
+  "runId": "364847e3-232c-4340-8811-de5d5f4e8f2d",
+  "kind": "complete",
+  "parents": [
+    "283af19d-50b9-42ed-ad4d-776c7fd18ffa"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-research-page-ssr-acceptance",
+    "path": "tasks/CF-research-page-ssr-acceptance-host-seam.md",
+    "revision": "b7cc7a0ca87bb9efe1628f75cab217b93999e664",
+    "blob": "3d472919077e18fde41d753bc7e20c5bd2f4ea98",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "3aef1718666d0ac0c660be231139c51c26022f7be417033f71693022c3bdc592"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/own-two-integration-closeout-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T14:19:47.865Z",
+  "summary": "Canonical task completed; release only its already merged implementation scope in PR #281.",
+  "next": "Publish and independently qualify metadata-only closeout PR; no product release.",
+  "files": [
+    "tasks/CF-research-page-ssr-acceptance-host-seam.md"
+  ],
+  "validation": "Verified original sole completion, current exact product blobs and modes, actual implementation PR and merge, ten successful PR and ten successful merge push workflows; bash scripts/validate.sh PASS (optional skills-ref unavailable); git diff --check PASS. No new product test execution.",
+  "snapshot": {
+    "tasks/CF-research-page-ssr-acceptance-host-seam.md": {
+      "blob": "97c38086b3b2757e8b39e811092d811ae9cff009",
+      "mode": "100644"
+    }
+  }
+}
