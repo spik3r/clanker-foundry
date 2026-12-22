@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "6e81385c-1d13-42c1-a0a1-b57e951f9e9a",
+  "runId": "cbb6dc49-0e61-4a0a-abb5-9d0eafe21f56",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-catalog-cli-examples",
+    "path": "tasks/CF-catalog-cli-examples-generator-verification.md",
+    "revision": "289b2b2f2ef11e137562f4014b1392a26895ce1b",
+    "blob": "202c52897b66d3f61792b6f62b6e6bfc922e2e96",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5de804b4ce1e97554b2f686aeeded710b85220822a66d26a78c6df9e8d12f784"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/catalog-cli-examples-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T11:39:47.725Z",
+  "summary": "Add registry-driven CLI acceptance for all advertised model examples and a copied flowchart semantic refusal control.",
+  "next": "Implement the test, run the pinned generator-contract suite and pack validation, and verify committed evidence.",
+  "files": [
+    "tasks/CF-catalog-cli-examples-generator-verification.md",
+    "modeling/gencontract/catalog_examples_test.go"
+  ]
+}

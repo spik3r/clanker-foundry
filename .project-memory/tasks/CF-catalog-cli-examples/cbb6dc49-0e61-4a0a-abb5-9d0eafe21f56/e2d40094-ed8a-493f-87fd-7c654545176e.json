@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "e2d40094-ed8a-493f-87fd-7c654545176e",
+  "runId": "cbb6dc49-0e61-4a0a-abb5-9d0eafe21f56",
+  "kind": "complete",
+  "parents": [
+    "6e81385c-1d13-42c1-a0a1-b57e951f9e9a"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-catalog-cli-examples",
+    "path": "tasks/CF-catalog-cli-examples-generator-verification.md",
+    "revision": "289b2b2f2ef11e137562f4014b1392a26895ce1b",
+    "blob": "202c52897b66d3f61792b6f62b6e6bfc922e2e96",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5de804b4ce1e97554b2f686aeeded710b85220822a66d26a78c6df9e8d12f784"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/catalog-cli-examples-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T11:42:45.121Z",
+  "summary": "Verified all 27 advertised examples across 11 profiles through four actual registered CLI binaries with validate, generate and check; added a schema-valid unknown-endpoint semantic refusal control.",
+  "next": "Publish reviewed exact files on the existing claim branch; fetch and validate actual remote commit, open PR and independently qualify exact CI.",
+  "files": [
+    "tasks/CF-catalog-cli-examples-generator-verification.md",
+    "modeling/gencontract/catalog_examples_test.go"
+  ],
+  "validation": "Pinned Go 1.27.4 Linux amd64, official archive SHA-256 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840; offline locked dependency cache. Focused go test -race -count=1 -run ^TestCatalogExample -v ./... passed 27 examples and negative test; warm focused elapsed 2.720s. Full baseline and candidate go test -race -count=1 ./... passed; candidate elapsed 4.994s, baseline 6.223s (not a performance claim). gofmt -l . empty, go vet ./... passed, scripts/validate.sh passed (optional skills-ref absent). Separate disposable schema-valid F01 unknown endpoint made positive catalog subtest fail at validate exit 2 as expected; original checkout remained intact.",
+  "snapshot": {
+    "tasks/CF-catalog-cli-examples-generator-verification.md": {
+      "blob": "202c52897b66d3f61792b6f62b6e6bfc922e2e96",
+      "mode": "100644"
+    },
+    "modeling/gencontract/catalog_examples_test.go": {
+      "blob": "3b2c0899fe70026ccb496728690db208e6d5a1af",
+      "mode": "100644"
+    }
+  }
+}
