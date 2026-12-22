@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "ecee8fc2-4c82-48c4-967f-3c5d7e2ada50",
+  "runId": "36cbf47c-3e07-485a-8845-43528bed2b2b",
+  "kind": "complete",
+  "parents": [
+    "f9d4a433-6a56-4763-b00c-666cf3028167"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-sequence-visible-label-receipts",
+    "path": "tasks/CF-sequence-visible-label-receipts-stock-review.md",
+    "revision": "80b51b73fef1712ee8c500486821b28b25c40b4c",
+    "blob": "18d2e4b735b6a19a6b651c8b55755f80997d8b56",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "fc459c0b261d0b94322fb44db678636ef81b99c983591ea859c08baf9a2221a7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/sequence-visible-label-receipts-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T14:51:55.107Z",
+  "summary": "Fresh native CLI stock Checkout/Retry exact title and parent-scoped visible SVG labels match source, frozen Checkout and three Retry truncation pairs; same oracle rejects four reversible participant/message/frame/note text faults, ordinary check detects byte drift, originals restored.",
+  "next": "Publish exact maintained additive test and genuine immutable records on reviewed source; fetch/verify actual remote PM and native full suite before draft and independent review.",
+  "files": [
+    "tasks/CF-sequence-visible-label-receipts-stock-review.md",
+    "modeling/gencontract/sequence_visible_labels_test.go"
+  ],
+  "validation": "Actual official pinned Go1.27.4 SDK and module cache verified; focused native race package1.731s all named stock/negative controls pass; observed old native geometry accepts 4 scratch mutations and Inkscape1.4 native PDF text extraction shows wrong visible labels. Full conformance race PASS gencontract7.712s/refgen1.014s; go vet/gofmt/pack/whitespace PASS optional skills-ref absent; all preexisting tracked files unchanged.",
+  "snapshot": {
+    "tasks/CF-sequence-visible-label-receipts-stock-review.md": {
+      "blob": "18d2e4b735b6a19a6b651c8b55755f80997d8b56",
+      "mode": "100644"
+    },
+    "modeling/gencontract/sequence_visible_labels_test.go": {
+      "blob": "23dd42f4df369b6fab2d390448d520e45dea4605",
+      "mode": "100644"
+    }
+  }
+}
