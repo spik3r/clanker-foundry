@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "6676f098-f648-4a42-9a61-a0daa8acef05",
+  "runId": "ea31d205-f5ed-4875-a6ed-925fb087442c",
+  "kind": "complete",
+  "parents": [
+    "552243cc-3195-4807-8b65-320cec70c68b"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-docgen-navigation-receipts",
+    "path": "tasks/CF-docgen-navigation-receipts-linked-exports.md",
+    "revision": "6bddf086a3184b17125f91e24d81f8a712def3f2",
+    "blob": "41e83bb47391f352222db25018d9aadbf9c7dbc9",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "2a0049c20f5dd750a9dd81c04d24973ce0afee8917ad9f8fbaebdcfa9eb20023"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/docgen-navigation-receipts-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T14:03:59.073Z",
+  "summary": "Fresh stock native HTML four exact navigation edges and Word two resolved native Heading1 bookmark targets passed; same independent oracle rejected separate target-only swaps, original positives restored.",
+  "next": "Publish exact test and genuine immutable records on reviewed claim branch; fetch/validate actual remote committed lifecycle before draft and independent hosted review.",
+  "files": [
+    "tasks/CF-docgen-navigation-receipts-linked-exports.md",
+    "skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py"
+  ],
+  "validation": "Official pinned Pandoc3.14 and Typst0.15.1 archive checksums verified; actual old named structural test passed both disposable wrong-target swaps; focused native new 4/4, exact existing CI unittest discovery 19/19 zero skipped, 4.394s; pack and whitespace PASS, optional skills-ref absent, all preexisting files unchanged.",
+  "snapshot": {
+    "tasks/CF-docgen-navigation-receipts-linked-exports.md": {
+      "blob": "41e83bb47391f352222db25018d9aadbf9c7dbc9",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py": {
+      "blob": "3a19e0e437a4fc41800ffef64082216c4f9009f3",
+      "mode": "100644"
+    }
+  }
+}
