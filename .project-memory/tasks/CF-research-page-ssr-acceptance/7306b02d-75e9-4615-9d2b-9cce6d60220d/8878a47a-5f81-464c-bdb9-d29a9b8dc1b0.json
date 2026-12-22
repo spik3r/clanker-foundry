@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "8878a47a-5f81-464c-bdb9-d29a9b8dc1b0",
+  "runId": "7306b02d-75e9-4615-9d2b-9cce6d60220d",
+  "kind": "complete",
+  "parents": [
+    "096e446f-4b5c-4f72-a7a6-056d686489c7"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-research-page-ssr-acceptance",
+    "path": "tasks/CF-research-page-ssr-acceptance-host-seam.md",
+    "revision": "289b22a0336db9a5c52072b69171076c5fd027bd",
+    "blob": "cc362a53e3c25d720bb69254266c3bce43d6299f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "45bf8b98b699c4774c5c67385435ad012f57684924fe208445d844c5be0656bb"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/research-page-ssr-acceptance-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T13:18:34.067Z",
+  "summary": "Fresh stock model diagramgen validate/generate/check and native pinned Solid SSR passed all three tab contracts; adapter-only negative rejected despite unchanged generated tree and green check; original host rerendered successfully.",
+  "next": "Publish exact maintained test/command and genuine immutable records on existing claim branch; fetch and verify committed remote lifecycle then draft and independent review.",
+  "files": [
+    "tasks/CF-research-page-ssr-acceptance-host-seam.md",
+    "modeling/diagram/verify/solid/researchpage.test.mjs",
+    "modeling/diagram/verify/solid/package.json"
+  ],
+  "validation": "Go1.27.4 official SHA256 and locked modules verified; Node24.24.0 npm ci ignore-scripts; npm test --prefix verify/solid 5/5 zero skipped (12.919s cold), named researchpage test 1/1 (1.243s warm); go test -race -count=1 ./... PASS 36.973s, go vet/gofmt PASS; scripts/validate.sh PASS optional skills-ref absent; whitespace and unchanged excluded files PASS.",
+  "snapshot": {
+    "tasks/CF-research-page-ssr-acceptance-host-seam.md": {
+      "blob": "cc362a53e3c25d720bb69254266c3bce43d6299f",
+      "mode": "100644"
+    },
+    "modeling/diagram/verify/solid/researchpage.test.mjs": {
+      "blob": "9b4878b5875a22ef5b7cf0a7b9bc95dfd54792ff",
+      "mode": "100644"
+    },
+    "modeling/diagram/verify/solid/package.json": {
+      "blob": "c65daba33f0af2fc437e2bff5517994d3f6824d7",
+      "mode": "100644"
+    }
+  }
+}

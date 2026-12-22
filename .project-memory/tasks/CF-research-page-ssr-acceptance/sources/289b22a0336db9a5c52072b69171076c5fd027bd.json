@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "289b22a0336db9a5c52072b69171076c5fd027bd",
+  "id": "CF-research-page-ssr-acceptance",
+  "path": "tasks/CF-research-page-ssr-acceptance-host-seam.md",
+  "blob": "cc362a53e3c25d720bb69254266c3bce43d6299f",
+  "record": "---\nid: CF-research-page-ssr-acceptance\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Qualify generated Solid research page at its host adapter seam\n\n## Implementation claim\n\nByte owns this task record, the new\n`modeling/diagram/verify/solid/researchpage.test.mjs`, the test script\nentry in `modeling/diagram/verify/solid/package.json`, and this task's\nnew immutable Project Memory source and events. The completed Solid\ndashboard acceptance and research-page implementation/adapter path claims\nremain historical. Existing dashboard tests, generator, model, profile,\nschema, checked-in output, dependencies, lockfile, workflows, docs,\nconsumer repositories and other task records remain unchanged.\n\nUse the real diagramgen pinned by the diagram workflow to validate,\ngenerate and check an unchanged copy of the stock evidence-atlas model.\nCompile its fresh emitted JSX without rewriting the sibling adapter import,\nusing the existing pinned Solid server-renderer test package. A fictional\nsibling adapter exposes only the selected tab and layout slot props.\nRequire independent literal Explore, Method and Sources headings and\nmethod list text, host class and freshness/provenance/metrics, exact\nlazy-slot callback counts and rendered locations, and no inactive\ncallbacks or slot content.\n\nIn a separate disposable consumer lane mutate only the adapter to route\nExplore through Method instead. Require the same independent Explore\noracle to reject that output while the generated artifact tree and\ndiagramgen check remain unchanged. Use the existing npm CI entry point\nwith both test files explicitly named. Run the pinned npm tests, native\ndiagram Go race tests and vet, repository pack checks and genuine\ncommitted Project Memory validation. This is a server-rendered synthetic\nconsumer seam receipt, not browser, visual, actual consumer adoption,\nproduction or release evidence.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-research-page-ssr-acceptance-host-seam.md",
+        "id": "CF-research-page-ssr-acceptance",
+        "blob": "cc362a53e3c25d720bb69254266c3bce43d6299f",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

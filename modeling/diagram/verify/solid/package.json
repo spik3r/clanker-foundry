@@ -2,7 +2,7 @@
   "name": "foundry-solid-verification",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test solid.test.mjs" },
+  "scripts": { "test": "node --test solid.test.mjs researchpage.test.mjs" },
   "engines": { "node": ">=24" },
   "devDependencies": {
     "@babel/core": "7.29.7",
