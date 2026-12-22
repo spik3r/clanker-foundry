@@ -1,6 +1,6 @@
 ---
 id: CF-research-page-ssr-acceptance
-status: in-progress
+status: completed
 owner: Byte
 repositories: [spik3r/clanker-foundry]
 ---
@@ -51,3 +51,24 @@ genuine new run scoped only to this task record before changing its status or
 appending the integration receipt. Verify actual PR merge, current product
 identity, prior sole complete frontier and required CI, then run pack,
 whitespace and committed lifecycle validation.
+## Integration closeout
+
+[PR #281](https://github.com/spik3r/clanker-foundry/pull/281) merged at
+`f81a75594e13b02c0e8e6994dd3d1d57f0fa92d2` from independently reviewed implementation head
+`5bf870ed4566812c85b7b68d7ffd0860722c5c23`. Its implementation completion is
+`8878a47a-5f81-464c-bdb9-d29a9b8dc1b0`.
+
+Fresh pinned Go1.27.4 CLI and Solid SSR accepted all three native tab contracts; adapter-only negative rejected while generated artifacts and generator check remained unchanged. Actual pinned native npm 5/5, full diagram Go race/vet and remote lifecycle checks passed.
+All ten PR workflows and all ten post-merge push workflows completed
+successfully on the actual implementation and merge revisions.
+
+At closeout base `3a06a3749c70d3cb92c248ae6d5f36a7420ab5a7`, the original
+completion remained the sole complete frontier before closeout. Accepted
+product paths retain mode 100644 and exact reviewed blobs:
+
+- `modeling/diagram/verify/solid/researchpage.test.mjs`: `9b4878b5875a22ef5b7cf0a7b9bc95dfd54792ff`
+- `modeling/diagram/verify/solid/package.json`: `c65daba33f0af2fc437e2bff5517994d3f6824d7`
+
+The implementation scope is integrated and the claim is released. This
+status-only closeout does not rerun product tests, change any product
+or another task, or grant deployment or release authority.
