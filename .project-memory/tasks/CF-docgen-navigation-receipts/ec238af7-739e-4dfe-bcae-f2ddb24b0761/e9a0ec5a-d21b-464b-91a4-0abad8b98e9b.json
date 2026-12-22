@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "e9a0ec5a-d21b-464b-91a4-0abad8b98e9b",
+  "runId": "ec238af7-739e-4dfe-bcae-f2ddb24b0761",
+  "kind": "complete",
+  "parents": [
+    "a1bafd0f-6157-4240-a053-b179dbe8337e"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-docgen-navigation-receipts",
+    "path": "tasks/CF-docgen-navigation-receipts-linked-exports.md",
+    "revision": "b7cc7a0ca87bb9efe1628f75cab217b93999e664",
+    "blob": "45431f322d8fa116573192da7432a2d31762e0d8",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "6562fa43531e25584db3011a246cb04780e1664222d240d3ed8745fbb5bad46b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/own-two-integration-closeout-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T14:19:48.517Z",
+  "summary": "Canonical task completed; release only its already merged implementation scope in PR #282.",
+  "next": "Publish and independently qualify metadata-only closeout PR; no product release.",
+  "files": [
+    "tasks/CF-docgen-navigation-receipts-linked-exports.md"
+  ],
+  "validation": "Verified original sole completion, current exact product blobs and modes, actual implementation PR and merge, ten successful PR and ten successful merge push workflows; bash scripts/validate.sh PASS (optional skills-ref unavailable); git diff --check PASS. No new product test execution.",
+  "snapshot": {
+    "tasks/CF-docgen-navigation-receipts-linked-exports.md": {
+      "blob": "b6c47412d7b7fdab2fb9bf2bcc5eeb1342bec67c",
+      "mode": "100644"
+    }
+  }
+}

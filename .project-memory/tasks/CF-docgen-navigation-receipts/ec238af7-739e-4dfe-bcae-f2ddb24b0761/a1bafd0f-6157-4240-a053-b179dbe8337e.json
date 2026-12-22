@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "a1bafd0f-6157-4240-a053-b179dbe8337e",
+  "runId": "ec238af7-739e-4dfe-bcae-f2ddb24b0761",
+  "kind": "start",
+  "parents": [
+    "6676f098-f648-4a42-9a61-a0daa8acef05"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-docgen-navigation-receipts",
+    "path": "tasks/CF-docgen-navigation-receipts-linked-exports.md",
+    "revision": "b7cc7a0ca87bb9efe1628f75cab217b93999e664",
+    "blob": "45431f322d8fa116573192da7432a2d31762e0d8",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "6562fa43531e25584db3011a246cb04780e1664222d240d3ed8745fbb5bad46b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/own-two-integration-closeout-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T14:19:14.986Z",
+  "summary": "Record independently verified merged implementation from PR #282 as completed without modifying product.",
+  "next": "Record factual closeout and validate exact canonical task metadata.",
+  "files": [
+    "tasks/CF-docgen-navigation-receipts-linked-exports.md"
+  ]
+}

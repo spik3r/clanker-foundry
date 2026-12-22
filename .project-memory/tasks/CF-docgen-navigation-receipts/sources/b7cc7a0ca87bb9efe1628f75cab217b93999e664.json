@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "b7cc7a0ca87bb9efe1628f75cab217b93999e664",
+  "id": "CF-docgen-navigation-receipts",
+  "path": "tasks/CF-docgen-navigation-receipts-linked-exports.md",
+  "blob": "45431f322d8fa116573192da7432a2d31762e0d8",
+  "record": "---\nid: CF-docgen-navigation-receipts\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Verify exact native documentation navigation destinations\n\n## Implementation claim\n\nByte owns the new\n`skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py`,\nthis task record, and this task's own new immutable Project Memory source\nand events. Existing renderer, publication model, tests, README, schema,\nworkflow, dependencies, PDF output and all other tasks remain unchanged.\n\nBuild the stock fictional Field Notes example through the actual docgen\nentry point using CI-pinned Pandoc 3.14. Freeze the four HTML navigation\nedges as independent literal page, label and relative destination\nexpectations, checking that each file and actual unique destination H1\nmatches. For the linear native Word publication, check the exact two root\npage internal hyperlink labels and resolve the actual w:anchor attributes\nthrough unique native Heading1 bookmarks to the intended destinations.\nDo not hardcode generated bookmark IDs or filter to expected-only links.\n\nIn separate disposable generated output copies, swap only the two root\nHTML href values and separately the two Word w:anchor values without\naltering visible labels or other content. Preserve all other bytes by\nreverse substitution and all other ZIP member payloads. Require the same\nindependent exact navigation oracle to reject each wrong destination,\nalthough the prior structural test accepts both mutations.\n\nRun the existing unittest discovery with pinned Pandoc and Typst, pack\nand whitespace checks, and genuine committed Project Memory validation.\nNo renderer, model, profile or publication change; these are synthetic\nnative documentation acceptance receipts.\n## Integration closeout claim\n\nOwner: Byte, for this task's integration record only. Record only the already\nmerged bounded implementation from PR #282 as completed in this canonical\nrecord. Exact writable paths are this task record and its own new immutable\nProject Memory source/events. Preserve every original claim, source, event,\nimplementation product and other task. Do not assign or close any other work\nor imply deployment or release authority.\n\nRegister the independently reviewed committed closeout claim and start a\ngenuine new run scoped only to this task record before changing its status or\nappending the integration receipt. Verify actual PR merge, current product\nidentity, prior sole complete frontier and required CI, then run pack,\nwhitespace and committed lifecycle validation.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-docgen-navigation-receipts-linked-exports.md",
+        "id": "CF-docgen-navigation-receipts",
+        "blob": "45431f322d8fa116573192da7432a2d31762e0d8",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
