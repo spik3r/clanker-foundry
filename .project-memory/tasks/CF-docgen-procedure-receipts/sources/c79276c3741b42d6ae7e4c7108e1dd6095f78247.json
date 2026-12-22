@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "c79276c3741b42d6ae7e4c7108e1dd6095f78247",
+  "id": "CF-docgen-procedure-receipts",
+  "path": "tasks/CF-docgen-procedure-receipts-ordered-exports.md",
+  "blob": "f9ec335893f3a6abdd2444c3e48a631141660319",
+  "record": "---\nid: CF-docgen-procedure-receipts\nstatus: in-progress\nowner: Byte documentation export verification\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Verify native procedure order in Field Notes exports\n\n## Implementation claim\n\nThe coordinator and independent claim reviewer cleared this new additive test\npath after checking current canonical documentation-pipeline claims. This task\nowns only `skills/documentation-pipeline/tests/test_docgen_procedure_outputs.py`,\nthis task record, and its own new immutable Project Memory source and events.\nExisting renderer, model, old tests, README, schema, workflows, dependencies,\nPDF output and other task or lifecycle records remain unchanged.\n\nFreeze the four intended procedure steps from the Field Notes example as literal\nexpectations independent of generator output. Build the actual HTML and Word\noutputs using the existing docgen entry point and CI-pinned Pandoc 3.14.\nRequire one native HTML ordered list with exactly the four instructions in order.\nFor Word, isolate the procedure page by its title and verify one contiguous\nsequence of four native numbered paragraphs with the same real numbering group,\nordered numbering definition and exact step order. Do not select only expected\ntexts from a larger list.\n\nIn separate disposable output copies, swap the middle two entire HTML list\nitems and Word procedure paragraphs while preserving their list structure.\nRequire the same oracle to reject each swapped order. Run the existing\nunittest discovery and repository pack checks; record observed results,\nincluding tool limitations, and validate genuine committed Project Memory\ncoverage. No model change, rendering change, new profile or publication.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-docgen-procedure-receipts-ordered-exports.md",
+        "id": "CF-docgen-procedure-receipts",
+        "blob": "f9ec335893f3a6abdd2444c3e48a631141660319",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
