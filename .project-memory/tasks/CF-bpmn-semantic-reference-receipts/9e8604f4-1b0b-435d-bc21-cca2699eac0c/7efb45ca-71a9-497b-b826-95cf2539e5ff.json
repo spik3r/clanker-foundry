@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "7efb45ca-71a9-497b-b826-95cf2539e5ff",
+  "runId": "9e8604f4-1b0b-435d-bc21-cca2699eac0c",
+  "kind": "complete",
+  "parents": [
+    "e87e13f5-60e7-466a-a778-c2aac19108f0"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-bpmn-semantic-reference-receipts",
+    "path": "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md",
+    "revision": "da2baa1a7743bb16d055183cbc8d32df42e3b152",
+    "blob": "1c310ecd5f60798f99f8e88783b9030531a7cbcd",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "7126e5b628b6384a09a3f68333efc06781e7ad8be764c5616010d07bd87e0646"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/bpmn-semantic-reference-receipts-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T14:37:23.174Z",
+  "summary": "Fresh real CLI stock BPMN all three models pass exact native namespace lane, per-node and flow reference maps; literal Order control and three target swaps prove independent semantic rejection, duplicate/missing/extra/namespace controls also reject; pristine output retained.",
+  "next": "Publish exact maintained additive test and genuine immutable records on existing reviewed source branch; fetch/verify actual remote committed lifecycle and native checks before draft and independent CI review.",
+  "files": [
+    "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md",
+    "modeling/gencontract/bpmn_semantics_test.go"
+  ],
+  "validation": "Official Go1.27.4 archive SHA and locked modules verified; actual prior native TestBPMN/order and geometry test and optional bpmn-moddle10.3.1 accept the independent three wrong-parent outputs; focused pinned race passes named stock/negative controls (cold9.348s warm1.469s package), ordinary check detects each changed artifact exit3. Full generator-contract go test -race -count=1 ./... PASS (7.647s package), vet/gofmt, pack/whitespace PASS optional skills-ref unavailable; all preexisting files unchanged.",
+  "snapshot": {
+    "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md": {
+      "blob": "1c310ecd5f60798f99f8e88783b9030531a7cbcd",
+      "mode": "100644"
+    },
+    "modeling/gencontract/bpmn_semantics_test.go": {
+      "blob": "263f222fa9b720cb7da8163fa0525fd72f97d5d2",
+      "mode": "100644"
+    }
+  }
+}
