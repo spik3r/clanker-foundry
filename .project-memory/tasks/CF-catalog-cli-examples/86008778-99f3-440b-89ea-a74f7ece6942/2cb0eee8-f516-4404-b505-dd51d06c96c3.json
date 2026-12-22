@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "2cb0eee8-f516-4404-b505-dd51d06c96c3",
+  "runId": "86008778-99f3-440b-89ea-a74f7ece6942",
+  "kind": "start",
+  "parents": [
+    "e2d40094-ed8a-493f-87fd-7c654545176e"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-catalog-cli-examples",
+    "path": "tasks/CF-catalog-cli-examples-generator-verification.md",
+    "revision": "c68cd8cead9aa6638d25f7e695a833db9611a99b",
+    "blob": "0ca50e42bf39475f6db90430cf5ab67f78d00214",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "7d7ceaa082a8101158e5d89738715e01b541c64aa8abd5e91e6c987b1133d504"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/own-task-integration-closeout-20261222",
+  "pullRequest": null,
+  "at": "2026-12-22T12:57:24.097Z",
+  "summary": "Record independently verified merged implementation from PR #277 as completed without modifying product.",
+  "next": "Record factual closeout and validate exact canonical task metadata.",
+  "files": [
+    "tasks/CF-catalog-cli-examples-generator-verification.md"
+  ]
+}
