@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "06b2123f102badc2c3577fa2c326b9c9dcb058f7",
+  "id": "CF-bpmn-semantic-reference-receipts",
+  "path": "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md",
+  "blob": "b8122a08a666c7f3b8f12a97925d19d30d9122cc",
+  "record": "---\nid: CF-bpmn-semantic-reference-receipts\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Verify generated BPMN lane membership and node flow references\n\n## Implementation claim\n\nByte owns the new `modeling/gencontract/bpmn_semantics_test.go`, this\ntask record, and its own new immutable Project Memory source and events.\nExisting generator, conformance harness, registry, catalog test, process\ntests, models, checked-in artifact, dependencies, schemas, docs, workflows\nand all other task records remain unchanged.\n\nExercise the registered diagramgen CLI with the existing cached harness\nfor the three stock process examples (order, parallel, rework), validating,\ngenerating and checking fresh disposable output. Independently parse the\noriginal source model's lane membership and incoming/outgoing relations,\nand the actual BPMN XML by native namespace and parent scope. Require\neach declared lane, node and flow exactly once, including empty reference\nsets where appropriate; no duplicate, missing, extra or wrong-parent\nmember. Compare the per-node reference sets to the source flow endpoints,\nnot merely to global counts or resolved ID membership. Freeze the\nreviewed Order example's literal expected mapping as an independent\ncontrol. No BPMN execution or broad conformance claim.\n\nIn three separate disposable generated Order XML copies, swap only the\nCheck and Reject lane refs, the F1/F2 incoming refs, and the F1/F2 outgoing\nrefs. Each mutation preserves global counts, valid IDs, sourceRef and\ntargetRef, and geometry. Verify the same independent parent-scoped\nsemantic oracle refuses each, while original output passes. Reverse\nsubstitution must reproduce the original XML; no source or generated\nfixture writes. The earlier native structural/geometric tests and the\noptional BPMN importer were observed to accept these corruptions.\n\nRun the existing pinned Go 1.27.4 conformance race suite and vet, format\nand repository pack/whitespace checks and genuine committed Project\nMemory validation. No new dependency or importer requirement. These are\nsynthetic model-to-export semantic review receipts, not execution,\nbrowser, consumer deployment or release evidence.\n## Integration closeout claim\n\nOwner: Byte, for this task's integration record only. Record only the already\nmerged bounded implementation from PR #284 as completed in this canonical\nrecord. Exact writable paths are this task record and its own new immutable\nProject Memory source/events. Preserve every original claim, source, event,\nimplementation product and other task. Do not assign or close any other work\nor imply deployment or release authority.\n\nRegister the independently reviewed committed closeout claim and start a\ngenuine new run scoped only to this task record before changing its status or\nappending the integration receipt. Verify actual PR merge, current product\nidentity, prior sole complete frontier and required CI, then run pack,\nwhitespace and committed lifecycle validation.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-bpmn-semantic-reference-receipts-lane-adjacency.md",
+        "id": "CF-bpmn-semantic-reference-receipts",
+        "blob": "b8122a08a666c7f3b8f12a97925d19d30d9122cc",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
