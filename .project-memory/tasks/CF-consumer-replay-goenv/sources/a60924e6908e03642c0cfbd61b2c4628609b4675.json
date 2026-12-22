@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "a60924e6908e03642c0cfbd61b2c4628609b4675",
+  "id": "CF-consumer-replay-goenv",
+  "path": "tasks/CF-consumer-replay-goenv-proof.md",
+  "blob": "9bd94eb6a08bcb11c7ad9ad496a609d9c2dc16bd",
+  "record": "---\nid: CF-consumer-replay-goenv\nstatus: in-progress\nowner: Byte consumer replay documentation\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Require a named external consumer replay receipt\n\n## Implementation claim\n\nThe coordinator and independent claim reviewer cleared the exact\n`modeling/lifecycle/consumerintegration/README.md` path from the completed\nhistorical consumer integration, adapter conformance and bound explanation\nfrontiers. The active bound replay receipt owns the adapter fixture only.\nThis task owns that README, this task record, and its own new immutable\nProject Memory records. No existing claim, metadata, model, fixture, test,\nruntime, workflow, schema, dependency or other file may change.\n\nKeep the documented manual proof offline and on its pinned Go toolchain.\nClear ambient Go environment, flags and workspace settings before launching\nthe named external-consumer test, and require a successful process exit\nand exact named test run and pass records from Go's JSON output. Package-only\nsuccess is not proof that the test ran.\n\nOn an isolated exact checkout with Go 1.27.3, compare the prior manual\ncommand with an inherited nonmatching test filter against the corrected\ncommand. Verify the named test and its real subtests run and pass, keeping\ntheir original expectations intact. Run repository pack checks and validate\nthe genuine committed Project Memory evidence. This does not establish\nconsumer adoption, production admission, deployment or execution authority.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-consumer-replay-goenv-proof.md",
+        "id": "CF-consumer-replay-goenv",
+        "blob": "9bd94eb6a08bcb11c7ad9ad496a609d9c2dc16bd",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
