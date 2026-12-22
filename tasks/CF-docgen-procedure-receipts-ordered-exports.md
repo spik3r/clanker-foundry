@@ -31,3 +31,17 @@ Require the same oracle to reject each swapped order. Run the existing
 unittest discovery and repository pack checks; record observed results,
 including tool limitations, and validate genuine committed Project Memory
 coverage. No model change, rendering change, new profile or publication.
+## Integration closeout claim
+
+Owner: Byte, for this task's integration record only. Record only the already
+merged bounded implementation from PR #279 as completed in this canonical
+record. Exact writable paths are this task record and its own new immutable
+Project Memory source/events. Preserve every original claim, source, event,
+implementation product and other task. Do not assign or close any other work
+or imply deployment or release authority.
+
+Register the independently reviewed committed closeout claim and start a
+genuine new run scoped only to this task record before changing its status or
+appending the integration receipt. Verify actual PR merge, current product
+identity, prior sole complete frontier and required CI, then run pack,
+whitespace and committed lifecycle validation.
