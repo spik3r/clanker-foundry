@@ -29,3 +29,17 @@ command. Verify the named test and its real subtests run and pass, keeping
 their original expectations intact. Run repository pack checks and validate
 the genuine committed Project Memory evidence. This does not establish
 consumer adoption, production admission, deployment or execution authority.
+## Integration closeout claim
+
+Owner: Byte, for this task's integration record only. Record only the already
+merged bounded implementation from PR #278 as completed in this canonical
+record. Exact writable paths are this task record and its own new immutable
+Project Memory source/events. Preserve every original claim, source, event,
+implementation product and other task. Do not assign or close any other work
+or imply deployment or release authority.
+
+Register the independently reviewed committed closeout claim and start a
+genuine new run scoped only to this task record before changing its status or
+appending the integration receipt. Verify actual PR merge, current product
+identity, prior sole complete frontier and required CI, then run pack,
+whitespace and committed lifecycle validation.
