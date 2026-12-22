@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "c68cd8cead9aa6638d25f7e695a833db9611a99b",
+  "id": "CF-docgen-procedure-receipts",
+  "path": "tasks/CF-docgen-procedure-receipts-ordered-exports.md",
+  "blob": "512d12a44ddac02c2dd20adc9f99816a0a4de957",
+  "record": "---\nid: CF-docgen-procedure-receipts\nstatus: in-progress\nowner: Byte documentation export verification\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Verify native procedure order in Field Notes exports\n\n## Implementation claim\n\nThe coordinator and independent claim reviewer cleared this new additive test\npath after checking current canonical documentation-pipeline claims. This task\nowns only `skills/documentation-pipeline/tests/test_docgen_procedure_outputs.py`,\nthis task record, and its own new immutable Project Memory source and events.\nExisting renderer, model, old tests, README, schema, workflows, dependencies,\nPDF output and other task or lifecycle records remain unchanged.\n\nFreeze the four intended procedure steps from the Field Notes example as literal\nexpectations independent of generator output. Build the actual HTML and Word\noutputs using the existing docgen entry point and CI-pinned Pandoc 3.14.\nRequire one native HTML ordered list with exactly the four instructions in order.\nFor Word, isolate the procedure page by its title and verify one contiguous\nsequence of four native numbered paragraphs with the same real numbering group,\nordered numbering definition and exact step order. Do not select only expected\ntexts from a larger list.\n\nIn separate disposable output copies, swap the middle two entire HTML list\nitems and Word procedure paragraphs while preserving their list structure.\nRequire the same oracle to reject each swapped order. Run the existing\nunittest discovery and repository pack checks; record observed results,\nincluding tool limitations, and validate genuine committed Project Memory\ncoverage. No model change, rendering change, new profile or publication.\n## Integration closeout claim\n\nOwner: Byte, for this task's integration record only. Record only the already\nmerged bounded implementation from PR #279 as completed in this canonical\nrecord. Exact writable paths are this task record and its own new immutable\nProject Memory source/events. Preserve every original claim, source, event,\nimplementation product and other task. Do not assign or close any other work\nor imply deployment or release authority.\n\nRegister the independently reviewed committed closeout claim and start a\ngenuine new run scoped only to this task record before changing its status or\nappending the integration receipt. Verify actual PR merge, current product\nidentity, prior sole complete frontier and required CI, then run pack,\nwhitespace and committed lifecycle validation.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-docgen-procedure-receipts-ordered-exports.md",
+        "id": "CF-docgen-procedure-receipts",
+        "blob": "512d12a44ddac02c2dd20adc9f99816a0a4de957",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
