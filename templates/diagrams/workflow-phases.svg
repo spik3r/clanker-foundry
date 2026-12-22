@@ -41,7 +41,7 @@
       <path d="M765 296 H812 Q822 296 822 286 V187 Q822 177 832 177 H879" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
       <path d="M957 202 V270" fill="none" stroke="#45627a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#phase-arrow)"/>
       <text x="430" y="361" font-size="14" font-weight="700" text-anchor="start" fill="#45627a">Yes</text>
-      <text x="523" y="287" font-size="14" font-weight="700" text-anchor="start" fill="#45627a">No</text>
+      <text x="484" y="287" font-size="14" font-weight="700" text-anchor="start" fill="#45627a">No</text>
     </g>
     <g id="tasks">
       <rect x="69" y="152" width="156" height="50" rx="10" fill="#e9f1fb" stroke="#8aa9c9" stroke-width="1.3"/>

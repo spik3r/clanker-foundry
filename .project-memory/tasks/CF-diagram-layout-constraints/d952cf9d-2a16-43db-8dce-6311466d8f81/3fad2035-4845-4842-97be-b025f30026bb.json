@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "3fad2035-4845-4842-97be-b025f30026bb",
+  "runId": "d952cf9d-2a16-43db-8dce-6311466d8f81",
+  "kind": "complete",
+  "parents": [
+    "d3320bd2-b142-49bb-94b5-db2e554a50fb"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-diagram-layout-constraints",
+    "path": "tasks/CF-diagram-layout-constraints-svg-and-publication.md",
+    "revision": "35cb3a003c7276793fb519fda9acbde1193a1a53",
+    "blob": "2fdf917990f16eefea7a3901d0137a2270e11c14",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c64d03a7d483acc4f0a7e38f6cf95f0241961f8b5695b086e824e5782ec99bb5"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/diagram-layout-constraints",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/276",
+  "at": "2026-12-22T07:20:39.576Z",
+  "summary": "Moved the No label into a clear review lane gap without changing a connector, marker or guide link",
+  "next": "Review exact new PR head and fresh CI",
+  "files": [
+    "tasks/CF-diagram-layout-constraints-svg-and-publication.md",
+    "skills/diagram-authoring/SKILL.md",
+    "templates/diagrams/routing-overview.svg",
+    "templates/diagrams/workflow-phases.svg"
+  ],
+  "validation": "scripts/validate.sh, xmllint and git diff --check passed. Parsed 16 resolving marker references and checked unchanged Service guide URL and label. Exact SVG rendered repeatably with librsvg/Cairo at full and half scale; prior label crossed panel stroke, final ink clears panel, return line and decision shape at both scales.",
+  "snapshot": {
+    "tasks/CF-diagram-layout-constraints-svg-and-publication.md": {
+      "blob": "2fdf917990f16eefea7a3901d0137a2270e11c14",
+      "mode": "100644"
+    },
+    "skills/diagram-authoring/SKILL.md": {
+      "blob": "b040b1b5d3e9e92e563d53fef6e23c11fc0961e8",
+      "mode": "100644"
+    },
+    "templates/diagrams/routing-overview.svg": {
+      "blob": "b81e5e6963c50b500451f4e2bcc1b8e98dc121d1",
+      "mode": "100644"
+    },
+    "templates/diagrams/workflow-phases.svg": {
+      "blob": "426b93b4a626d3653506a43f212ce2f6ea59be7c",
+      "mode": "100644"
+    }
+  }
+}
