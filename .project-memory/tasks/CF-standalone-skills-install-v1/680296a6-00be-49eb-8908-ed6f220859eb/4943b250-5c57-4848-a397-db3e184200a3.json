@@ -1,0 +1,57 @@
+{
+  "formatVersion": 2,
+  "eventId": "4943b250-5c57-4848-a397-db3e184200a3",
+  "runId": "680296a6-00be-49eb-8908-ed6f220859eb",
+  "kind": "complete",
+  "parents": [
+    "fcb37d20-5e89-4172-925c-786e8128ac92"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-standalone-skills-install-v1",
+    "path": "tasks/CF-standalone-skills-install-v1-selected-links.md",
+    "revision": "42a242e43f83cdcef6ebd75d5cd84cd0df1d4df2",
+    "blob": "bf05df842a07987e73eca50934e83a61716e970d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9a5132c8a66cdf48327961666b9bfe0985ed14cf40cf8def6ee059f95f8252e9"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/standalone-skills-install-20261224",
+  "pullRequest": null,
+  "at": "2026-12-23T22:56:42.379Z",
+  "summary": "Standalone selected skill installer and path-scoped CI regression after dashboard skill merge",
+  "next": "Independent exact review of actual committed PR and hosted checks",
+  "files": [
+    "scripts/install-skills.py",
+    "tests/test-install-skills.py",
+    "docs/standalone-skills.md",
+    ".github/workflows/standalone-skills-install.yml",
+    "tasks/CF-standalone-skills-install-v1-selected-links.md"
+  ],
+  "validation": "Fresh actual server claim run: Python3.12.16 13/13 disposable-root installer test groups PASS, pack validator PASS optional skills-ref absent, Python AST syntax and staged whitespace PASS. Go1.27.4 linux amd64 public pinned modules downloaded and verified, offline mod=readonly build then fresh Codex and Claude independent Git consumer roots: install only diagram-authoring, actual SKILL realpath to exact swimlane starter, validate/generate/check PASS for each, altered SVG refused each. New merged dashboard-authoring installed alone and checked for both clients in third disposable project; exact real paths and selected-only PASS. No client discovery/macOS/Windows/personal setup tested. Previously independent candidate 13+26 controls preserved as prior separate review, four maintained blobs byte-identical to reviewed corrected candidate.",
+  "snapshot": {
+    "scripts/install-skills.py": {
+      "blob": "e762f0bc044ee29a4c6a51619aeeca1ddc55077f",
+      "mode": "100644"
+    },
+    "tests/test-install-skills.py": {
+      "blob": "9e4c1d1f84662dbf255c67100bfeacf4a0854b8b",
+      "mode": "100644"
+    },
+    "docs/standalone-skills.md": {
+      "blob": "47188fe33f4895281c9bdf3622616f6b2a897897",
+      "mode": "100644"
+    },
+    ".github/workflows/standalone-skills-install.yml": {
+      "blob": "84c380436e78d068a1b05a9ba9539ea1023bddd7",
+      "mode": "100644"
+    },
+    "tasks/CF-standalone-skills-install-v1-selected-links.md": {
+      "blob": "bf05df842a07987e73eca50934e83a61716e970d",
+      "mode": "100644"
+    }
+  }
+}
