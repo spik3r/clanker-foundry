@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "b1a2609d5747bdec6ffd459695313fe0e0a03b58",
+  "id": "CF-dashboard-authoring-skill-v1",
+  "path": "tasks/CF-dashboard-authoring-skill-v1-reusable-chart-workflow.md",
+  "blob": "cfa44bb494791fba94c50df61c996eb56a60a062",
+  "record": "---\nid: CF-dashboard-authoring-skill-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Add a discoverable dashboard and chart authoring skill\n\n## Implementation claim\n\nByte owns only two new skill files:\n`skills/dashboard-authoring/SKILL.md` and\n`skills/dashboard-authoring/README.md`, this canonical task record, and\nits own new immutable Project Memory source/events.\n\nDefine a self-contained agent procedure for choosing an existing reviewed\ndashboard/v1 model or the existing dashboard data-binding path, using labelled\nsource data and checking chart semantics, formats and visual readability.\nUse the existing profile registry, profile docs and supported diagramgen\nvalidate/generate/check, bind and tesserae-view commands. Distinguish a\nnumerical chart from a relationship diagram, native static HTML from a Solid\nhost component, and source/semantic checking from artifact drift. Do not invent\nmissing values or unsupported chart types. Record limits, exact toolchain and\ntests not run. The skill must be usable through existing project-local or\npersonal skill links, without requiring other installed skills.\n\nKeep the active catalog/quickstart/diagram skill claims, all existing skill\nfiles, generators, model profiles, schemas, generated artifacts, installers,\nworkflows, dependencies and consumer repositories unchanged. Do not install\nglobal files, publish outputs or deploy.\n\nTest the new README's actual documented local command against fictional stock\ndata in a disposable directory using pinned Go 1.27.4 if available. Independently\ncheck selected row and chart semantics; test a wrong widget kind and stale\nmodel/output refusal. Run pack validation and committed Project Memory\nvalidation. If a prerequisite or visual/client test is unavailable, report\nthat limit without a substitute success claim. Normal publication as a narrow\nPR follows independent review; merge is outside this claim.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-dashboard-authoring-skill-v1-reusable-chart-workflow.md",
+        "id": "CF-dashboard-authoring-skill-v1",
+        "blob": "cfa44bb494791fba94c50df61c996eb56a60a062",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

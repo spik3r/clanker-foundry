@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "1c1c1332-5b1f-43f3-89e1-b5752885aad8",
+  "runId": "ab12cb95-7b91-4c27-9d0f-2e48b1403833",
+  "kind": "complete",
+  "parents": [
+    "310bb0ff-1e15-4972-b354-3a0ed25e2910"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-dashboard-authoring-skill-v1",
+    "path": "tasks/CF-dashboard-authoring-skill-v1-reusable-chart-workflow.md",
+    "revision": "b1a2609d5747bdec6ffd459695313fe0e0a03b58",
+    "blob": "cfa44bb494791fba94c50df61c996eb56a60a062",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "803234b84646e09672fca47eb0b693d25fca5c4d750d63a3d2b44d5ad758c404"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/dashboard-authoring-skill-server-20261224",
+  "pullRequest": null,
+  "at": "2026-12-23T22:39:00.812Z",
+  "summary": "Added the two exact reviewed dashboard skill files after actual server-backed claim registration and genuine fresh start",
+  "next": "Review independently verified actual server candidate and full committed Project Memory; ordinary PR only, no merge",
+  "files": [
+    "tasks/CF-dashboard-authoring-skill-v1-reusable-chart-workflow.md",
+    "skills/dashboard-authoring/SKILL.md",
+    "skills/dashboard-authoring/README.md"
+  ],
+  "validation": "Fresh actual server-source checkout: Go1.27.4 Linux amd64 exact README recipe validate/generate/check/tesserae-view PASS with fresh build cache/offline previously verified modules; literal 4 widgets, 21 marks, seven rows and stat, full Tesserae values PASS, incorrect mark oracle rejects; scatter validate/generate exit2 without bundle, stale valid input check exit3, original recheck PASS. Two fictional binding periods bind/validate/generate/check PASS. Separate fresh disposable project setup exact .agents and .claude links, missing link check refusal and rewire PASS. Pack PASS (skills-ref unavailable); Codex quick_validate PASS. No visual/browser/real client/Stow test claim. Identical two skill blobs previously independently reviewed and native recipe independently replayed; root independently verified actual server claim.",
+  "snapshot": {
+    "tasks/CF-dashboard-authoring-skill-v1-reusable-chart-workflow.md": {
+      "blob": "cfa44bb494791fba94c50df61c996eb56a60a062",
+      "mode": "100644"
+    },
+    "skills/dashboard-authoring/SKILL.md": {
+      "blob": "d2828799df32aca42030c68f2c5ccbb99cb38e58",
+      "mode": "100644"
+    },
+    "skills/dashboard-authoring/README.md": {
+      "blob": "c593e01e1600b325799ea7d68fb746ab9af3f279",
+      "mode": "100644"
+    }
+  }
+}
