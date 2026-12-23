@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "fcb37d20-5e89-4172-925c-786e8128ac92",
+  "runId": "680296a6-00be-49eb-8908-ed6f220859eb",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-standalone-skills-install-v1",
+    "path": "tasks/CF-standalone-skills-install-v1-selected-links.md",
+    "revision": "42a242e43f83cdcef6ebd75d5cd84cd0df1d4df2",
+    "blob": "bf05df842a07987e73eca50934e83a61716e970d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9a5132c8a66cdf48327961666b9bfe0985ed14cf40cf8def6ee059f95f8252e9"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/standalone-skills-install-20261224",
+  "pullRequest": null,
+  "at": "2026-12-23T22:55:40.266Z",
+  "summary": "Implement approved standalone selected skills after dashboard integration",
+  "next": "Reproduce independently reviewed corrected installer and repeat disposable/native consumer checks",
+  "files": [
+    "scripts/install-skills.py",
+    "tests/test-install-skills.py",
+    "docs/standalone-skills.md",
+    ".github/workflows/standalone-skills-install.yml",
+    "tasks/CF-standalone-skills-install-v1-selected-links.md"
+  ]
+}

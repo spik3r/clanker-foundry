@@ -1,0 +1,35 @@
+name: standalone skill installer
+
+on:
+  pull_request:
+    paths:
+      - scripts/install-skills.py
+      - tests/test-install-skills.py
+      - docs/standalone-skills.md
+      - skills/**
+      - templates/diagrams/README.md
+      - templates/diagrams/flowchart-swimlane.json
+      - .github/workflows/standalone-skills-install.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/install-skills.py
+      - tests/test-install-skills.py
+      - docs/standalone-skills.md
+      - skills/**
+      - templates/diagrams/README.md
+      - templates/diagrams/flowchart-swimlane.json
+      - .github/workflows/standalone-skills-install.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  standalone-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 -B tests/test-install-skills.py

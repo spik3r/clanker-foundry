@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "42a242e43f83cdcef6ebd75d5cd84cd0df1d4df2",
+  "id": "CF-standalone-skills-install-v1",
+  "path": "tasks/CF-standalone-skills-install-v1-selected-links.md",
+  "blob": "bf05df842a07987e73eca50934e83a61716e970d",
+  "record": "---\nid: CF-standalone-skills-install-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Install only selected skills without GNU Stow or global wiring\n\n## Implementation claim\n\nByte owns the new files `scripts/install-skills.py`,\n`tests/test-install-skills.py`, `docs/standalone-skills.md`,\n`.github/workflows/standalone-skills-install.yml`, this task record, and\nits own new immutable Project Memory source and events.\n\nProvide a standalone Python 3 command for explicitly selected skills from an\nexisting Foundry checkout. Choose user or project scope and Codex, Claude or\nboth; require a named existing project root, default the explicit user scope\nto its home directory, and show resolved destinations before any mutation.\nProvide a dry-run by default, an explicit apply mode, and a read-only check.\nDirectory symlinks keep one canonical checkout and preserve references resolved\nfrom the real SKILL.md path; the checkout must remain available. Do not copy or\ndownload skills, install dependencies, set global instructions, write a\nmanifest or modify existing skill files.\n\nPreflight every selected source, destination parent and link before writing.\nRefuse symlink child parents, non-directory parents, existing unrelated files,\ndirectories and dangling links; only accept an existing link to the exact\nselected source. Apply without replacing links, keep repeat runs idempotent,\nand on ordinary failure remove only links and empty directories created by that\ninvocation. State the stable-directory/no-concurrent-writers assumption and\ndo not claim transaction or crash recovery. Operate only on explicit scope.\n\nKeep the claimed Stow, project-setup, pack validation, existing installer tests,\ncatalogue, quickstart, existing guides, skill files, generator/runtime/workflow\nfiles and consumer repositories unchanged. The new path-scoped CI workflow\nruns just the standalone installer regression on Ubuntu with read-only\ncontents permission; no changes to existing workflows, routing or gates.\n\nTest actual commands in disposable roots (including spaces), default no-write\nand check, explicit apply, selected-only installation, user/project scopes,\nrelative reference resolution, idempotence, conflict preflight, dangling links,\ninvalid selections, symlinked parents and ordinary mid-apply failure rollback.\nVerify pack validation, Python syntax and committed Project Memory evidence.\nDistinguish actual installed files from untested client discovery. No personal\ninstallation, network test, deployment or merge.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-standalone-skills-install-v1-selected-links.md",
+        "id": "CF-standalone-skills-install-v1",
+        "blob": "bf05df842a07987e73eca50934e83a61716e970d",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
