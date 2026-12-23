@@ -45,3 +45,39 @@ invalid selections, symlinked parents and ordinary mid-apply failure rollback.
 Verify pack validation, Python syntax and committed Project Memory evidence.
 Distinguish actual installed files from untested client discovery. No personal
 installation, network test, deployment or merge.
+
+## Scheduling coverage successor claim
+
+Byte owns this bounded successor after the integration lead's explicit handoff
+of the workflow inventory entry. The canonical historical CI scheduling claim
+CF-ci-scheduling-v1 (record blob 2fba7cf4e523decfbb9677c36ce04847f3904761)
+has a single complete frontier and merged PR112 with green checks. The earlier
+foundation and shared-base workflow test scopes also have completed frontiers
+and merged, verified PRs. Preserve their records and all other existing checks.
+
+PR288 exact head 8b248934f35ae671b96bf36fb1d3470f1a2862f8 failed the strict
+workflow inventory assertion because the new standalone workflow had no
+scheduling coverage. Hosted lifecycle/workflow suite passed 220 of 221 tests;
+local current-main workflow suite passes 50 of 50 and the exact PR head fails
+only the inventory assertion. This successor supersedes only the earlier
+standalone workflow path-scoped scheduling sentence in the Implementation claim.
+
+Edit only the new standalone-skills-install.yml workflow name, triggers and
+concurrency, and add its exact filename stem to the existing strict workflow
+inventory in tests/project-memory-workflow.test.mjs. Use the same unfiltered
+pull_request (including forks), main and all-tags push, manual entrypoint, and
+workflow-scoped concurrency contract as the other maintained workflows. Keep
+the existing standalone job body and read-only permissions unchanged. No path
+filter exception, skipped tests, weakened assertions, old workflow changes,
+new runners, settings, deployment, other task edits or global installation.
+
+This record and new immutable source/events join the original five maintained
+paths and the one inventory test path in the fresh completion snapshot. Preserve
+all prior events and the other reviewed standalone files; no history rewrite.
+Run the full unchanged Project Memory lifecycle/workflow suite (the four existing
+scheduling scenario tests now also exercise this workflow), standalone Python
+regression, pack and syntax checks, native linked-skill consumer replay and
+committed actual-base Project Memory validation. Prove the old inventory
+failure and a wrong-header rejection without changing maintained tests beyond
+the inventory addition. Fresh independent review and exact hosted checks
+remain merge gates.
