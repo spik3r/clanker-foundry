@@ -1,26 +1,15 @@
-name: standalone skill installer
+name: standalone-skills-install
 
 on:
-  pull_request:
-    paths:
-      - scripts/install-skills.py
-      - tests/test-install-skills.py
-      - docs/standalone-skills.md
-      - skills/**
-      - templates/diagrams/README.md
-      - templates/diagrams/flowchart-swimlane.json
-      - .github/workflows/standalone-skills-install.yml
   push:
     branches: [main]
-    paths:
-      - scripts/install-skills.py
-      - tests/test-install-skills.py
-      - docs/standalone-skills.md
-      - skills/**
-      - templates/diagrams/README.md
-      - templates/diagrams/flowchart-swimlane.json
-      - .github/workflows/standalone-skills-install.yml
+    tags: ['**']
+  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}-{1}', github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read

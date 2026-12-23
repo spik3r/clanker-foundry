@@ -1,0 +1,62 @@
+{
+  "formatVersion": 2,
+  "eventId": "e7303519-928d-43ff-b716-dae2195365e5",
+  "runId": "ba15b40a-bbe9-4b59-935d-3e457c0e561a",
+  "kind": "complete",
+  "parents": [
+    "a2ed7d29-2b21-4891-b6e4-ef23a9d34862"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-standalone-skills-install-v1",
+    "path": "tasks/CF-standalone-skills-install-v1-selected-links.md",
+    "revision": "19c9c0fdf312216ed9834281763555ee820cb0bd",
+    "blob": "51013c7ef8c9aa2dcdd5c1074b1760bd84579a2e",
+    "claim": {
+      "heading": "Scheduling coverage successor claim",
+      "digest": "01a687e9cd866e2959932d2ffc0f6882633c56925403e857b05108fd26f47f18"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/standalone-skills-install-20261224",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/288",
+  "at": "2026-12-23T23:34:26.462Z",
+  "summary": "Conform new tiny standalone installer workflow to existing strict scheduling inventory and standard trigger/concurrency contract",
+  "next": "Independent exact review, normal branch update and actual full committed-head validation; hosted checks remain merge gate",
+  "files": [
+    "scripts/install-skills.py",
+    "tests/test-install-skills.py",
+    "docs/standalone-skills.md",
+    ".github/workflows/standalone-skills-install.yml",
+    "tasks/CF-standalone-skills-install-v1-selected-links.md",
+    "tests/project-memory-workflow.test.mjs"
+  ],
+  "validation": "Actual failed hosted run 220/221 sole inventory assertion; exact main local focused50/50 vs original PR49/50; adding only new inventory name with old header yields four standalone header/scheduling tests red (50/54), corrected standard header54/54. Fresh full PM lifecycle/workflow 225/225 and consumer receipt/build inventory12/12; Python3.12.16 installer13/13, pack validator PASS optional skills-ref absent, Python AST and whitespace PASS. Read-only permissions/jobs suffix unchanged; previous installer/test/doc blobs preserved. Go1.27.4 pinned modules verified, offline readonly build and fresh installed diagram-authoring native validate/generate/check and mutated SVG refusal from two unrelated actual Git consumer roots PASS; dashboard skill both selected-only links/--check PASS. Client discovery/macOS/Windows/personal setup not tested. No live scheduler timing claim.",
+  "snapshot": {
+    "scripts/install-skills.py": {
+      "blob": "e762f0bc044ee29a4c6a51619aeeca1ddc55077f",
+      "mode": "100644"
+    },
+    "tests/test-install-skills.py": {
+      "blob": "9e4c1d1f84662dbf255c67100bfeacf4a0854b8b",
+      "mode": "100644"
+    },
+    "docs/standalone-skills.md": {
+      "blob": "47188fe33f4895281c9bdf3622616f6b2a897897",
+      "mode": "100644"
+    },
+    ".github/workflows/standalone-skills-install.yml": {
+      "blob": "7e86cb4d43a5e863a46db3688542d34b6b5bb007",
+      "mode": "100644"
+    },
+    "tasks/CF-standalone-skills-install-v1-selected-links.md": {
+      "blob": "51013c7ef8c9aa2dcdd5c1074b1760bd84579a2e",
+      "mode": "100644"
+    },
+    "tests/project-memory-workflow.test.mjs": {
+      "blob": "7b2ed50d894990f4fc7253dafc90e63bf6533078",
+      "mode": "100644"
+    }
+  }
+}

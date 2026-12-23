@@ -1,0 +1,35 @@
+{
+  "formatVersion": 2,
+  "eventId": "a2ed7d29-2b21-4891-b6e4-ef23a9d34862",
+  "runId": "ba15b40a-bbe9-4b59-935d-3e457c0e561a",
+  "kind": "start",
+  "parents": [
+    "4943b250-5c57-4848-a397-db3e184200a3"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-standalone-skills-install-v1",
+    "path": "tasks/CF-standalone-skills-install-v1-selected-links.md",
+    "revision": "19c9c0fdf312216ed9834281763555ee820cb0bd",
+    "blob": "51013c7ef8c9aa2dcdd5c1074b1760bd84579a2e",
+    "claim": {
+      "heading": "Scheduling coverage successor claim",
+      "digest": "01a687e9cd866e2959932d2ffc0f6882633c56925403e857b05108fd26f47f18"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/standalone-skills-install-20261224",
+  "pullRequest": "https://github.com/spik3r/clanker-foundry/pull/288",
+  "at": "2026-12-23T23:32:34.172Z",
+  "summary": "Correct deterministic strict workflow inventory failure under reviewed scheduling successor claim",
+  "next": "Add one inventory name; qualify expected existing header tests before and after scheduling correction; rerun full suites and consumer proof",
+  "files": [
+    "scripts/install-skills.py",
+    "tests/test-install-skills.py",
+    "docs/standalone-skills.md",
+    ".github/workflows/standalone-skills-install.yml",
+    "tasks/CF-standalone-skills-install-v1-selected-links.md",
+    "tests/project-memory-workflow.test.mjs"
+  ]
+}

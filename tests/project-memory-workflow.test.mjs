@@ -25,7 +25,7 @@ const step = (name) => {
 
 const workflowNames = [
   'diagram-model-go', 'generator-contract', 'generator-pipeline', 'json-validator-go', 'model-authoring-contract', 'model-lifecycle-go',
-  'orchestration', 'project-memory-conformance', 'tui-model-go', 'validate',
+  'orchestration', 'project-memory-conformance', 'standalone-skills-install', 'tui-model-go', 'validate',
 ];
 const groupExpression = "${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}-{1}', github.run_id, github.run_attempt) }}";
 const cancelExpression = "${{ github.event_name == 'pull_request' }}";
