@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "83f458cf-a1eb-4b03-83f7-39c1f441ee0d",
+  "runId": "0a701e6d-20e3-4b3e-9cf9-65c2fe39c3d3",
+  "kind": "start",
+  "parents": [
+    "86b6dba7-4f96-430f-9af2-31d5ed65a40b"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-line-chart-handoff-v1",
+    "path": "tasks/CF-line-chart-handoff-v1-checked-trend.md",
+    "revision": "7a38bb7184ecaf900d15879a1cf6ce866a7238ea",
+    "blob": "7df3c5bb8d630b735ab5b52ccdc02d56c38c81e1",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "50bdc041ea59d950e21071eda67180f907554b15262ede2ceb15e0f780c47c78"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-line-closeout-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T05:36:28.535Z",
+  "summary": "Record merged checked line-chart task integration and exact historical receipts in its own canonical record only",
+  "next": "Update approved canonical status and append closeout receipt, then independently review exact staged scope",
+  "files": [
+    "tasks/CF-line-chart-handoff-v1-checked-trend.md"
+  ]
+}

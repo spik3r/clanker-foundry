@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "d4835ad5-1b5a-4fd3-b365-cb4aedffd96d",
+  "runId": "0a701e6d-20e3-4b3e-9cf9-65c2fe39c3d3",
+  "kind": "complete",
+  "parents": [
+    "83f458cf-a1eb-4b03-83f7-39c1f441ee0d"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-line-chart-handoff-v1",
+    "path": "tasks/CF-line-chart-handoff-v1-checked-trend.md",
+    "revision": "7a38bb7184ecaf900d15879a1cf6ce866a7238ea",
+    "blob": "7df3c5bb8d630b735ab5b52ccdc02d56c38c81e1",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "50bdc041ea59d950e21071eda67180f907554b15262ede2ceb15e0f780c47c78"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-line-closeout-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T05:38:58.642Z",
+  "summary": "Record merged checked line chart task as completed with its verified historical integration receipt",
+  "next": "Verify committed actual-base Project Memory, actual normal server CAS and independent server-head review before PR; require exact hosted CI before merge",
+  "files": [
+    "tasks/CF-line-chart-handoff-v1-checked-trend.md"
+  ],
+  "validation": "Metadata-only closeout audited actual #294 PR head 36b0bcb8098086027493f7530633c1c4c3d1074c, merge and main 532398b22d6379354c39c60a68d6053bb2bc32aa; exact identical commit tree and all seven original completion snapshot blobs and modes current, original sole nonstale conflict-free complete frontier 86b6dba7-4f96-430f-9af2-31d5ed65a40b. Actual exact historical PR and postmerge workflows 11/11 and 11/11 successful. Fresh anonymous actual claim branch readback 7a38bb7184ecaf900d15879a1cf6ce866a7238ea; genuine successor linked original complete and scoped only its canonical record. Exact prior bytes preserved apart from approved status change and appended integration receipt; original task history and other claims unchanged. Pack and whitespace PASS, optional skills-ref unavailable. Independent exact staged ad8573eb review PASS. No new product tests, release, deployment, user installation, or other task closeout claimed.",
+  "snapshot": {
+    "tasks/CF-line-chart-handoff-v1-checked-trend.md": {
+      "blob": "4f08c7cd3e767d14c37d9456aca495b9a9278e51",
+      "mode": "100644"
+    }
+  }
+}
