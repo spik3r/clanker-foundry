@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "b33e0be7-e84f-4a45-875d-ac9d1e7491b0",
+  "runId": "b5d50feb-10a9-4acf-85b4-b146bf0f96e0",
+  "kind": "complete",
+  "parents": [
+    "fc65847f-e974-4053-8db2-c35c4cf49d5d"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-chart-handoff-v1",
+    "path": "tasks/CF-chart-handoff-v1-checked-bar-raster.md",
+    "revision": "953e34135eadb15e10584e8e2da4a2bb19607c75",
+    "blob": "02856690b1504ff1092119bd6b14f3db8e4e6b7c",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3a43d925206bd8472497a5093ce918d79f8bedff99bcdf88883c039e380f545b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-chart-handoff-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T01:48:43.931Z",
+  "summary": "Implement one checked Tesserae bar figure with exact adjacent native table, pinned renderer tree, independent capture and receipt drift refusal",
+  "next": "Validate actual committed remote head against exact current base before normal PR and hosted qualification",
+  "files": [
+    "skills/documentation-pipeline/scripts/chart_handoff.py",
+    "skills/documentation-pipeline/tests/test_chart_handoff.py",
+    "skills/documentation-pipeline/chart-handoff.md",
+    "tasks/CF-chart-handoff-v1-checked-bar-raster.md"
+  ],
+  "validation": "48/48 documentation tests including 17 focused with real Pandoc and Typst; actual pinned Go1.27.4, Node24.24.0, Chromium159.0.8154.6, Playwright1.62.0 and Tesserae dc213003 five stock/swap/zero/one/edge prepare-check-repeat exact bytes; native-valid long/duplicate/eight/collapsed categories refused, exact clean export-ignore and attribute substitution refused, actual unchanged SVG text oversized negative refused, forged swapped PNG receipt refused with unchanged files; actual Markdown/HTML/DOCX/PDF media and native rows exact, mobile/physical size inspected; pack and staged whitespace pass; independent reviewer verified all 2709 paths and native acceptance against three exact staged blobs.",
+  "snapshot": {
+    "skills/documentation-pipeline/scripts/chart_handoff.py": {
+      "blob": "1fc60a001f606b523a127abd1994e66196f78534",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_chart_handoff.py": {
+      "blob": "e7fe305cdfa51eee8323c736a440ada324ff721e",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/chart-handoff.md": {
+      "blob": "6420027a0f29244f4db1f391183cb59b335b19ba",
+      "mode": "100644"
+    },
+    "tasks/CF-chart-handoff-v1-checked-bar-raster.md": {
+      "blob": "02856690b1504ff1092119bd6b14f3db8e4e6b7c",
+      "mode": "100644"
+    }
+  }
+}
