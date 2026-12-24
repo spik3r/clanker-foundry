@@ -1,6 +1,6 @@
 ---
 id: CF-line-chart-handoff-v1
-status: in-progress
+status: completed
 owner: Byte checked chart delivery worker
 repositories: [spik3r/clanker-foundry]
 ---
@@ -156,3 +156,13 @@ claims/skills/source snapshots, publishing or deployment. Independent
 review of exact staged diff, bar compatibility and real native
 line evidence before completion, actual server verification and
 root gate for ordinary PR; worker does not merge.
+
+## Integration closeout claim
+
+Owner: Byte checked chart delivery worker. Record only the merged bounded implementation from PR #294 as completed in this canonical task record. Preserve every original claim, source snapshot and event. Before changing status, verify the sole complete frontier `86b6dba7-4f96-430f-9af2-31d5ed65a40b`, exact PR head `36b0bcb8098086027493f7530633c1c4c3d1074c`, merge `532398b22d6379354c39c60a68d6053bb2bc32aa` as an ancestor of current main, and the completion snapshot's seven maintained path blobs and modes still matching current main. Require successful exact-head PR and postmerge workflow receipts. This metadata-only claim changes only this task record and its own append-only Project Memory source and events. It does not modify the product, tests, prior CF-chart-handoff-v1 or CF-checked-chart-skill-routing-v1 records, ownership or claims of other tasks, installation, publication or deployment. It does not close any parent acceptance or confer release authority.
+
+## Integration closeout
+
+[PR #294](https://github.com/spik3r/clanker-foundry/pull/294) merged as `532398b22d6379354c39c60a68d6053bb2bc32aa`, with exact reviewed head `36b0bcb8098086027493f7530633c1c4c3d1074c`. Original complete event `86b6dba7-4f96-430f-9af2-31d5ed65a40b` (run `88046bad-38eb-4d10-8508-1655a6aa0974`, source revision `c41026ef45e896ccae6aedb0fbc8f74699b4fb97`) is retained. The merge is an ancestor of main and all seven original completion snapshot path blobs and modes were independently rechecked against current main before closeout. Exact PR-head and merge-push workflow counts were 11/11 and 11/11 successful, respectively (PR: validate 51510522787, project-memory-conformance 51510522671, standalone-skills-install 51510522668; push: validate 51511169459, project-memory-conformance 51511169360, standalone-skills-install 51511169363).
+
+The original completion records 54/54 documentation integration tests, seven real line-chart prepare/check/repeat cases, same-tool stock and swapped bar receipt compatibility, and 29 real browser mutation refusals, with actual native report outputs. This metadata-only closeout records those historical checks; no new product verification, release, or other-task closeout is claimed.
