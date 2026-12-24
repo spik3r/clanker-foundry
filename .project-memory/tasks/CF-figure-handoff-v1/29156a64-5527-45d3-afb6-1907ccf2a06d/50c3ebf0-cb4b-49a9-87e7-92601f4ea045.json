@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "50c3ebf0-cb4b-49a9-87e7-92601f4ea045",
+  "runId": "29156a64-5527-45d3-afb6-1907ccf2a06d",
+  "kind": "complete",
+  "parents": [
+    "7162c137-ffc2-4d1a-8eea-57e15580ce58"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-figure-handoff-v1",
+    "path": "tasks/CF-figure-handoff-v1-checked-native-raster.md",
+    "revision": "c212dbd585435fb1f54541c4c8d9057cf33099d9",
+    "blob": "b93b1db0def612c9189f7880583811eb5cc40b64",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "004d7d2b83589d13a8dbc32858eb3e0047226bd73bcfaf3416c7fd21be9b72ed"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-figure-handoff-20261224",
+  "pullRequest": null,
+  "at": "2026-12-23T23:55:07.086Z",
+  "summary": "Requalified the unchanged product candidate after correcting the recorded scope syntax; genuine prior events preserved",
+  "next": "Independent exact candidate review and normal PR once qualified",
+  "files": [
+    "tasks/CF-figure-handoff-v1-checked-native-raster.md",
+    "skills/documentation-pipeline/scripts/figure_handoff.py",
+    "skills/documentation-pipeline/tests/test_figure_handoff.py",
+    "skills/documentation-pipeline/figure-handoff.md"
+  ],
+  "validation": "Under exact four-path start 7162c137, verified Go 1.27.4 native stock validate/generate/check and fresh bundle byte-identical to prior; held Inkscape 1.4 prepare/check and new repeat handoff byte-identical to initial qualified handoff. Verified Pandoc 3.14 and Typst 0.15.1 build all four native formats again. Ordinary docgen valid stale swapped PNG plus recomputed receipt builds all four formats; checked handoff rejects changed raster and changed source exit 2; occupied output exit 2. Full documentation 31/31 including 12 new tests, no skips; pack validator pass (optional skills-ref absent); committed diff whitespace pass. Prior actual browser/DOCX/PDF inspection retained as observations of the byte-identical handoff, not a separate new viewer run. Same-environment only; no deployment.",
+  "snapshot": {
+    "tasks/CF-figure-handoff-v1-checked-native-raster.md": {
+      "blob": "b93b1db0def612c9189f7880583811eb5cc40b64",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/scripts/figure_handoff.py": {
+      "blob": "4745f441758a7de2b646c2757eac9d695016eda8",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_figure_handoff.py": {
+      "blob": "38c80c7bd6bc9a48198733c68f13b36500ffda3f",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/figure-handoff.md": {
+      "blob": "5cab4261902c33ac9563b8b45650b665c8f86aee",
+      "mode": "100644"
+    }
+  }
+}

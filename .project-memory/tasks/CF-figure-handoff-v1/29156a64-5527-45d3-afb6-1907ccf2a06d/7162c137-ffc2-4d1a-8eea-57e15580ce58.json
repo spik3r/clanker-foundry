@@ -1,0 +1,33 @@
+{
+  "formatVersion": 2,
+  "eventId": "7162c137-ffc2-4d1a-8eea-57e15580ce58",
+  "runId": "29156a64-5527-45d3-afb6-1907ccf2a06d",
+  "kind": "start",
+  "parents": [
+    "13aa20df-33b4-432c-8957-0f9eb392992c"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-figure-handoff-v1",
+    "path": "tasks/CF-figure-handoff-v1-checked-native-raster.md",
+    "revision": "c212dbd585435fb1f54541c4c8d9057cf33099d9",
+    "blob": "b93b1db0def612c9189f7880583811eb5cc40b64",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "004d7d2b83589d13a8dbc32858eb3e0047226bd73bcfaf3416c7fd21be9b72ed"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-figure-handoff-20261224",
+  "pullRequest": null,
+  "at": "2026-12-23T23:54:26.503Z",
+  "summary": "Requalify the unchanged local candidate after committed validation exposed the initial file-list syntax mistake; preserve the prior genuine events and explicitly record four distinct intended paths",
+  "next": "Rerun focused and complete native documentation checks, native prepare/check/repeat and stale negative; record corrected completion",
+  "files": [
+    "tasks/CF-figure-handoff-v1-checked-native-raster.md",
+    "skills/documentation-pipeline/scripts/figure_handoff.py",
+    "skills/documentation-pipeline/tests/test_figure_handoff.py",
+    "skills/documentation-pipeline/figure-handoff.md"
+  ]
+}

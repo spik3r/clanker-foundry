@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "13aa20df-33b4-432c-8957-0f9eb392992c",
+  "runId": "a8ecb6ab-3062-47fe-b96a-9d0697205b34",
+  "kind": "complete",
+  "parents": [
+    "408047e9-7d6a-4153-b939-247f3f875138"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-figure-handoff-v1",
+    "path": "tasks/CF-figure-handoff-v1-checked-native-raster.md",
+    "revision": "c212dbd585435fb1f54541c4c8d9057cf33099d9",
+    "blob": "b93b1db0def612c9189f7880583811eb5cc40b64",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "004d7d2b83589d13a8dbc32858eb3e0047226bd73bcfaf3416c7fd21be9b72ed"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-figure-handoff-20261224",
+  "pullRequest": null,
+  "at": "2026-12-23T23:53:59.731Z",
+  "summary": "Prepared and independently rechecked a single native diagram-to-report PNG without changing either model or existing renderer; actual valid stale image with forged matching receipt fails fresh regeneration.",
+  "next": "Independent exact candidate review, then normal PR and exact hosted CI gate",
+  "files": [
+    "tasks/CF-figure-handoff-v1-checked-native-raster.md,skills/documentation-pipeline/scripts/figure_handoff.py,skills/documentation-pipeline/tests/test_figure_handoff.py,skills/documentation-pipeline/figure-handoff.md"
+  ],
+  "validation": "Python focused 12/12 and all documentation 31/31, no skips with verified Pandoc 3.14 and Typst 0.15.1. Official verified Go 1.27.4 native stock process validate/generate/check matches tracked SVG; held Inkscape 1.4 version/executable SHA produce 2950x840 at 192 dpi. Prepare/check and fresh repeat directory byte-identical; Markdown/HTML/DOCX/PDF native build. Swapped yes/no fresh native produces different valid PNG; original report plus forged stale PNG hash passes ordinary docgen all four formats and checked handoff refuses exit 2 after regeneration. Actual Markdown/HTML/DOCX media bytes, alt/caption and six branch rows verified; native PDF exact RGB pixels and yes/no text, A4 image placement 146.5x41.715 mm, DOCX drawing 148.167x42.19 mm with page size implicit. Chromium 159 at 320/600/1024 no overflow, exact image bytes, alt/caption and seven including header relationship rows; print hides diagram download. Existing-output and changed-source refusal, focused unsafe paths/symlinks/manifest/receipt/tool/atomicity controls. Pack validator PASS, optional skills-ref absent; diff check pass. Same-environment qualification only.",
+  "snapshot": {
+    "tasks/CF-figure-handoff-v1-checked-native-raster.md,skills/documentation-pipeline/scripts/figure_handoff.py,skills/documentation-pipeline/tests/test_figure_handoff.py,skills/documentation-pipeline/figure-handoff.md": {
+      "blob": null,
+      "mode": null
+    }
+  }
+}
