@@ -156,3 +156,7 @@ claims/skills/source snapshots, publishing or deployment. Independent
 review of exact staged diff, bar compatibility and real native
 line evidence before completion, actual server verification and
 root gate for ordinary PR; worker does not merge.
+
+## Integration closeout claim
+
+Owner: Byte checked chart delivery worker. Record only the merged bounded implementation from PR #294 as completed in this canonical task record. Preserve every original claim, source snapshot and event. Before changing status, verify the sole complete frontier `86b6dba7-4f96-430f-9af2-31d5ed65a40b`, exact PR head `36b0bcb8098086027493f7530633c1c4c3d1074c`, merge `532398b22d6379354c39c60a68d6053bb2bc32aa` as an ancestor of current main, and the completion snapshot's seven maintained path blobs and modes still matching current main. Require successful exact-head PR and postmerge workflow receipts. This metadata-only claim changes only this task record and its own append-only Project Memory source and events. It does not modify the product, tests, prior CF-chart-handoff-v1 or CF-checked-chart-skill-routing-v1 records, ownership or claims of other tasks, installation, publication or deployment. It does not close any parent acceptance or confer release authority.
