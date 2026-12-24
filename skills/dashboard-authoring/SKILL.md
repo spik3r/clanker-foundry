@@ -69,7 +69,7 @@ JSON file and follow the
 [Tesserae guide](../../modeling/diagram/TESSERAE.md#dashboard-charts-and-diagram-views).
 Do not use the older metric/table-only export for charts.
 
-For a report containing one supported checked bar chart and its native
+For a report containing one supported checked bar or line chart and its native
 exact-value table, follow the
 [checked chart handoff](../documentation-pipeline/chart-handoff.md) from the
 retained Foundry checkout. This is narrower than the dashboard profile;

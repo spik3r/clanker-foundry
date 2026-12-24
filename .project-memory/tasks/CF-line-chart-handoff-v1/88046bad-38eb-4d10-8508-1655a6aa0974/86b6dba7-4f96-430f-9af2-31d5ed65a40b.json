@@ -1,0 +1,67 @@
+{
+  "formatVersion": 2,
+  "eventId": "86b6dba7-4f96-430f-9af2-31d5ed65a40b",
+  "runId": "88046bad-38eb-4d10-8508-1655a6aa0974",
+  "kind": "complete",
+  "parents": [
+    "e391ab71-2fef-4328-bcd4-2711f674eb38"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-line-chart-handoff-v1",
+    "path": "tasks/CF-line-chart-handoff-v1-checked-trend.md",
+    "revision": "c41026ef45e896ccae6aedb0fbc8f74699b4fb97",
+    "blob": "1f59086dd61b89a870277fcf27f014e14989e1ef",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "a09b824d0de68cee3400d8059fddb3fb49d0ba98469293e6af388d9b8bab2e0c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-line-handoff-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T03:47:00.879Z",
+  "summary": "Extend checked chart handoff to one supported numerical line chart with exact native table, preserving preexisting bar receipt contract",
+  "next": "Verify committed actual-base Project Memory and exact actual remote tree; require independent server comparison, normal PR and exact hosted CI before merge",
+  "files": [
+    "skills/documentation-pipeline/scripts/chart_handoff.py",
+    "skills/documentation-pipeline/tests/test_chart_handoff.py",
+    "skills/documentation-pipeline/chart-handoff.md",
+    "docs/generation-examples.md",
+    "skills/dashboard-authoring/SKILL.md",
+    "skills/documentation-pipeline/SKILL.md",
+    "tasks/CF-line-chart-handoff-v1-checked-trend.md"
+  ],
+  "validation": "Independent exact staged tree d90f7dad review PASS; original bar v1 stock and swapped source actual native validate/generate/check and old/new prepare/check/prepare-repeat byte-identical receipt, PNG and report with same held generator and tools; old and final forged stale receipt refused. Actual seven final line positive native bundle and prepare/check/prepare-repeat exact with separately versioned receipt and actual source, plot, legend, decimal ticks, zero-axis and exact native values; current one-point and shortened native-valid cases refused. Actual three local pinned browser positives and 29 controlled plot/mark/axis/legend/alpha/ancestor-opacity mutations refused with native table unchanged. Cross-kind both ways, table drift, unsafe symlink, inventory and forged swapped PNG plus matching updated hash refused, input bytes unchanged and no partial output. Actual native Markdown, HTML, DOCX, PDF built and inspected: source PNG/metadata/table exact; A4 PDF native table, placement and decoded RGB exact; browser HTML 320 and 1024 native rows exact without document overflow. Ordinary docgen accepts valid stale swapped PNG, actual checker refuses. Go1.27.4 held native compiler, verified Node24.24.0, Chrome159.0.8154.6, Playwright1.62.0, exact Tesserae dc213003, checksummed Pandoc3.14/Typst0.15.1. Full documentation suite 54/54 no skips; pack and whitespace PASS, optional skills-ref unavailable. Three stock bar guide fences unchanged, actual literal Bash blocks ran with exported hash de-export retained. Four disposable selected-only installer roots and exact relative links verified, no live-client/Word or Google editor, portability, external publication or deployment claim. Independent reviewer also replayed exact controls and verified final staged tree after ancestor opacity correction.",
+  "snapshot": {
+    "skills/documentation-pipeline/scripts/chart_handoff.py": {
+      "blob": "e483734f165c69e07898633f1df42d3db846f53a",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_chart_handoff.py": {
+      "blob": "2e2aaafd6d0c03d1b2d96c132a2081d0e3fd3703",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/chart-handoff.md": {
+      "blob": "9c646ded2de412a2396d7af2b53353909fb33ba0",
+      "mode": "100644"
+    },
+    "docs/generation-examples.md": {
+      "blob": "8978d080758d7424763b3b7fe1573202751358bc",
+      "mode": "100644"
+    },
+    "skills/dashboard-authoring/SKILL.md": {
+      "blob": "a683fe0cc1a9a984611602385354e2d6e1ac1df4",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/SKILL.md": {
+      "blob": "f510fb0b7f0efb371b93af91912c8ae79bafeb2c",
+      "mode": "100644"
+    },
+    "tasks/CF-line-chart-handoff-v1-checked-trend.md": {
+      "blob": "1f59086dd61b89a870277fcf27f014e14989e1ef",
+      "mode": "100644"
+    }
+  }
+}

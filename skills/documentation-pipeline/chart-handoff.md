@@ -7,18 +7,28 @@ The chart stays a projection of the numerical source. Keep the chart's
 exact values as an editable table immediately after its figure in the
 same report section.
 
-This command prepares one bar chart from a checked HTML dashboard bundle.
-It accepts one widget, one dataset, one to seven short distinct categories,
+This command prepares one bar or line chart from a checked HTML dashboard bundle.
+It accepts one widget, one dataset, one to seven short distinct bar categories
+(or two to seven line categories),
 one or two short distinct series labels, with no collapsed internal
 whitespace, and whole counts from 0 to
 999999. Every category label must be shown exactly in the browser plot.
-It refuses abbreviated, ordinal or omitted category labels, line charts,
+It refuses abbreviated, ordinal or omitted category labels, one-point line charts,
 additional figures, unrelated media and nonmatching table values instead
 of changing the model. The report author supplies the alt and caption.
 The table must have the source category column label and ordered series
 labels, with the same ordered rows and decimal strings as the checked
 source. The chart may not make tiny positive counts visible at a
-large scale; the adjacent exact table remains necessary.
+large scale; the adjacent exact table remains necessary. A line axis can
+start above zero and show fractional tick labels even for integer counts.
+State the nonzero scale in the caption or alt where it affects interpretation: a
+one-unit move can fill a tightly scaled plot. All-zero or coincident series
+can overlap and tiny changes can be subpixel. The supplied category order
+is equally spaced, not an elapsed-time scale. Use complete, comparable
+periods or disclose irregular or missing periods; do not invent zero values
+or imply continuity. Prefer the native table or a suitable time-axis chart
+when elapsed time matters. A line connects observations; it does not
+establish intermediate measured values or causation.
 
 ## Use reviewed tools
 
@@ -127,7 +137,13 @@ python3 -B "$foundry/skills/documentation-pipeline/scripts/docgen.py" build \
   "$work/handoff/report.json" --out "$work/report-output"
 ~~~
 
-The selected chart contains seven pairs of bars: Monday 120 placed and
+The stock example above remains a bar chart. For a line chart, use a separately
+reviewed model containing one supported `line` widget and its matching
+figure, alt, caption and exact native table. Use the same validate, generate,
+check and handoff commands against those reviewed inputs, in a new destination;
+do not relabel a bar receipt or substitute a screenshot.
+
+The selected bar chart contains seven pairs of bars: Monday 120 placed and
 96 shipped, Tuesday 135 placed and 130 shipped. Compare all seven rows
 with the native table. Open the Markdown, standalone HTML, Word and PDF
 outputs that you requested. For documentation export, Markdown needs only Python. HTML and Word
@@ -141,8 +157,7 @@ source with diagramgen, projects a fresh view, and renders that view via
 a private archive of the exact reviewed Tesserae source, verifying every
 regular tracked file path, Git blob and executable mode against the pinned
 commit. An omitted or attribute-substituted archive file is refused. It checks
-the actual chart title, categories and visible text bounds, series, mark positions, zero baseline
-and exact values table in a fresh browser context. It captures the title,
+the actual chart title, categories and visible text bounds, series, mark positions, observed axis and exact values table in a fresh browser context. It captures the title,
 plot and legend with a fixed print layout, not the duplicate browser
 table. The report keeps its own native editable table.
 
@@ -151,6 +166,13 @@ local HTML, with offline context and unexpected-route refusal. The
 qualification used the isolated cloud headless browser with
 `--no-sandbox`; this is **not** an OS or network sandbox. Use only the
 approved local source and trusted pinned executable/package environment.
+For line charts, the check also matches ordered polyline and point positions to
+source values using the observed numeric ticks, verifies the zero axis only
+when present in the scale, and checks the plotted strokes against their legend
+swatch or samples. Decorative legend SVGs are not data plots.
+The bar receipt remains `foundry-chart-handoff/v1`; a line uses
+`foundry-chart-line-handoff/v1` and additionally records its observed tick,
+zero-axis and series style facts. These versions are not interchangeable.
 The receipt binds the source, native manifest, view and rendered HTML
 digests, tool identities, capture clip, pixel dimensions, report bytes,
 figure/table metadata and PNG. It does not bind every OS library or
