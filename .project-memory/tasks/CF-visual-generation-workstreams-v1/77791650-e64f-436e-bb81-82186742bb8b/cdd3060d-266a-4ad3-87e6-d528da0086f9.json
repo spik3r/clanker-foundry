@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "cdd3060d-266a-4ad3-87e6-d528da0086f9",
+  "runId": "77791650-e64f-436e-bb81-82186742bb8b",
+  "kind": "complete",
+  "parents": [
+    "8d3d818f-3fba-4b25-bf07-d0ca9c02c0ce"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-visual-generation-workstreams-v1",
+    "path": "tasks/CF-visual-generation-workstreams-v1-handoff-guide.md",
+    "revision": "ec42814a243902b6c55f69877a6546a2bdd59a0d",
+    "blob": "2a177a686c19311a7318897b4560e3e70adeb06f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "b8c0b3685925e6be4fc2b534568947111469f3985403589f15b39f860eb4a576"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-generation-workstreams-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T06:24:29.318Z",
+  "summary": "Recover exact approved four-workstream guide in fresh genuine run after prior unpublished local-only run 71898f85-f16f-4741-b937-11a3c327b916 was lost; no prior event is published or reused",
+  "next": "Validate actual-base committed Project Memory and independently review exact fresh recovery lineage before normal server CAS and PR",
+  "files": [
+    "tasks/CF-visual-generation-workstreams-v1-handoff-guide.md",
+    "docs/visual-generation-workstreams.md"
+  ],
+  "validation": "Recovery actual approved guide blob e5a2137162b82e1fe0fdd62ad25666333e6a8bf0; exact four original prompt fences, numbers 1 through 4 and all 22 local links freshly checked; eight external repositories and pinned references independently verified against GitHub; unchanged scripts/validate.sh PASS, optional skills-ref unavailable, cached whitespace PASS; recovery staged tree 6faff6f2d1a2a96fd4eda6c50f486390c3086c72 and diff SHA256 0a4a30438450e4babbe29dfeb2a8efb4bbfc9a8f7e72ec8892f18ecf5196b8d1; independent previous content review verified exact guide blob and scope, current guide bytes unchanged. New recovery source/start and no prior event on server independently checked. No product, live client, renderer, viewer or publication test newly claimed.",
+  "snapshot": {
+    "tasks/CF-visual-generation-workstreams-v1-handoff-guide.md": {
+      "blob": "2a177a686c19311a7318897b4560e3e70adeb06f",
+      "mode": "100644"
+    },
+    "docs/visual-generation-workstreams.md": {
+      "blob": "e5a2137162b82e1fe0fdd62ad25666333e6a8bf0",
+      "mode": "100644"
+    }
+  }
+}
