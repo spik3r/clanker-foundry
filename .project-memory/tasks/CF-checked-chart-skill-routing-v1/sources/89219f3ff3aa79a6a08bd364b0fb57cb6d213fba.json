@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "89219f3ff3aa79a6a08bd364b0fb57cb6d213fba",
+  "id": "CF-checked-chart-skill-routing-v1",
+  "path": "tasks/CF-checked-chart-skill-routing-v1-discovery.md",
+  "blob": "ed78d36ba152ef4d2f2b46805ac948adc2fcd7c3",
+  "record": "---\nid: CF-checked-chart-skill-routing-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Make the verified chart handoff discoverable and runnable\n\n## Implementation claim\n\nByte owns only `docs/generation-examples.md`,\n`skills/dashboard-authoring/SKILL.md`,\n`skills/documentation-pipeline/SKILL.md`,\n`skills/documentation-pipeline/chart-handoff.md`, this new canonical\nrecord and its own new immutable Project Memory source and events.\n\nThe checked chart handoff was integrated in PR #292 at\n`53ae57181f7be415339a4c3ed274372aa1de81ca` with all eleven exact PR and\npostmerge workflows successful. The existing CF-chart-handoff-v1 owner,\nByte checked chart delivery worker, explicitly handed off only the\nchart-handoff.md guide for the two bounded clarifications below. This\nnew record preserves that owner's canonical record, status, original\nscope, source and events without editing them. The three discovery\npaths were released by prior completed tasks. Recheck current main,\nguide identity and all path claims before implementation.\n\nLink the actual checked chart guide from generation examples and both\nexisting authoring skills. Distinguish the narrower one supported\nchecked bar-chart PNG with adjacent native exact-value table from\nbroader dashboard and checked native diagram routes. Preserve existing\nauthoring guidance and code fences. Do not duplicate chart commands,\nconstraints, renderer or schema; no new catalogue, skill, unsupported\nchart or multi-figure promise.\n\nIn chart-handoff.md only, clarify that verified hash values are\nshell-local Bash variables and capture refuses inherited NODE_ and\nPLAYWRIGHT_ environment overrides. Add exactly one `export -n NODE_SHA256`\nafter its existing required value guard to remove only the export\nattribute in the disposable shell, preserving the hash value. Clarify\ndocumentation export prerequisites: Markdown uses Python, HTML and\nWord need Pandoc, and PDF additionally needs Typst. Preserve the\noriginal first command block and all other commands, report source,\nalt, caption, table, capture constraints and tool identities.\n\nIndependently resolve the three new relative links to the actual chart\nguide, preserving all other existing fences byte-identical. Verify\neach authoring skill installed alone in separate disposable Codex and\nClaude roots reaches the canonical guide and retained repo through\nthe actual link's real path without requiring the other skill. Replay\nthe exact chart guide literal blocks together with verified pinned\ntools using both shell-local and exported NODE_SHA256 inputs. Confirm\nthe validated source, original authored report bytes, native exact table,\ncaption and alt and actual media in requested formats; record prior\nunmodified-guide exported-harness refusal separately. Check no change\nto renderer acceptance or unsupported routes. Report unavailable\ntool, live-client or actual viewer tests honestly.\n\nPreserve all other skills, READMEs, Quickstart, catalogue, chart and\ndiagram scripts and tests, models, output artefacts, versions,\nworkflows, other claims, user installation and consumer repositories.\nNo global install, publication of generated artefacts or deployment.\nRun unchanged pack and whitespace checks and committed Project Memory\nagainst actual base. Require independent exact diff review and\nordinary hosted CI before merge.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-checked-chart-skill-routing-v1-discovery.md",
+        "id": "CF-checked-chart-skill-routing-v1",
+        "blob": "ed78d36ba152ef4d2f2b46805ac948adc2fcd7c3",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
