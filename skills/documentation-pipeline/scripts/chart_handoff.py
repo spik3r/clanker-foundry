@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Prepare and check one local Tesserae bar chart and its exact report table."""
+"""Prepare and check one local Tesserae bar or line chart and its exact report table."""
 
 import argparse
+from decimal import Decimal, InvalidOperation
 import hashlib
 import importlib.metadata
 import io
@@ -22,6 +23,7 @@ sys.dont_write_bytecode = True
 import docgen
 
 VERSION = "foundry-chart-handoff/v1"
+LINE_VERSION = "foundry-chart-line-handoff/v1"
 MAX_BYTES = 64 * 1024 * 1024
 MAX_TOOL_BYTES = 512 * 1024 * 1024
 HASH = re.compile(r"[0-9a-f]{64}")
@@ -122,10 +124,11 @@ def chart_data(model):
     if len(widgets) != 1 or len(datasets) != 1:
         raise ChartError("source: expected one widget and one dataset")
     widget, dataset = widgets[0], datasets[0]
-    if (widget["kind"] != "bar" or widget["dataset"] != dataset["id"]
+    kind = widget["kind"]
+    if (kind not in ("bar", "line") or widget["dataset"] != dataset["id"]
             or model["layout"] != [[widget["id"]]]
             or not 1 <= len(widget["series"]) <= 2):
-        raise ChartError("source: expected one bar widget with one or two series")
+        raise ChartError("source: expected one bar or line widget with one or two series")
     columns = {c["id"]: (i, c) for i, c in enumerate(dataset["columns"])}
     ids = [widget["category"], *widget["series"]]
     selected = [columns[i] for i in ids]
@@ -135,8 +138,9 @@ def chart_data(model):
                    for label in labels)):
         raise ChartError("source: expected unique short column labels")
     rows = [[row[index] for index, _ in selected] for row in dataset["rows"]]
-    if not 1 <= len(rows) <= 7:
-        raise ChartError("source: expected one to seven categories")
+    if not (2 if kind == "line" else 1) <= len(rows) <= 7:
+        raise ChartError("source: expected two to seven line categories" if kind == "line"
+                         else "source: expected one to seven categories")
     categories = [r[0] for r in rows]
     if (len(set(categories)) != len(categories) or any(
             not isinstance(c, str) or not CATEGORY.fullmatch(c)
@@ -145,10 +149,13 @@ def chart_data(model):
     if any(type(v) is not int or not 0 <= v <= 999999
            for row in rows for v in row[1:]):
         raise ChartError("source: expected whole counts 0..999999")
-    return {"id": widget["id"], "title": widget["title"], "categories": categories,
+    result = {"id": widget["id"], "title": widget["title"], "categories": categories,
             "labels": labels, "rows": rows,
             "series": [{"label": label, "values": [r[i] for r in rows]}
                        for i, label in enumerate(labels[1:], 1)]}
+    if kind == "line":
+        result["kind"] = kind
+    return result
 
 
 def report_figure(report, chart):
@@ -298,7 +305,7 @@ def renderer_snapshot(checkout, revision, stage):
 def export_view(generator, src, chart, node, tesserae, stage):
     raw = run([generator, "tesserae-view", src], stage, "diagramgen tesserae-view")
     view = json_bytes(raw)
-    expected = {"type": "bar", "title": chart["title"], "categories": chart["categories"],
+    expected = {"type": chart.get("kind", "bar"), "title": chart["title"], "categories": chart["categories"],
                 "series": chart["series"]}
     if (view.get("version") != "tesserae/view/v1" or view.get("components") != [expected]
             or view.get("rowSizes") != [1]):
@@ -346,6 +353,188 @@ def validate_geometry(chart, categories, centers, ticks, baseline, marks):
         if (not close((pair[0][0] + pair[-1][0] + pair[-1][2]) / 2, center)
                 or any(not close(a[0] + a[2], b[0]) for a, b in zip(pair, pair[1:]))):
             raise ChartError("capture: category and series positions differ")
+
+
+def validate_line_geometry(chart, categories, centers, ticks, baseline, lines, circles):
+    """Compare ordered actual points against the *observed* exact Decimal axis."""
+    if (categories != chart["categories"] or len(centers) != len(categories)
+            or not all(map(math.isfinite, centers)) or not ticks
+            or any(a >= b for a, b in zip(centers, centers[1:]))):
+        raise ChartError("capture: missing or ambiguous exact line categories")
+    try:
+        numeric = [(Decimal(label), y) for label, y in ticks]
+    except InvalidOperation as error:
+        raise ChartError("capture: invalid decimal axis label") from error
+    if (any(not value.is_finite() or not math.isfinite(y) for value, y in numeric)
+            or any(not (a[0] < b[0] and a[1] > b[1]) for a, b in zip(numeric, numeric[1:]))):
+        raise ChartError("capture: invalid line axis order")
+    low, bottom = numeric[0]
+    high, top = numeric[-1]
+    values = [v for series in chart["series"] for v in series["values"]]
+    if low > min(values) or high < max(values):
+        raise ChartError("capture: line axis does not cover source values")
+    if low == high:
+        if low != 0 or any(values):
+            raise ChartError("capture: singleton axis requires all-zero values")
+        def mapped(value):
+            return bottom
+    else:
+        def mapped(value):
+            return bottom + float((Decimal(value) - low) / (high - low)) * (top - bottom)
+    if any(not close(y, mapped(value)) for value, y in numeric):
+        raise ChartError("capture: nonuniform line axis")
+    if (low <= 0 <= high):
+        if baseline is None or not close(baseline, mapped(0)):
+            raise ChartError("capture: line zero axis differs")
+    elif baseline is not None:
+        raise ChartError("capture: unexpected line zero axis")
+    if len(lines) != len(chart["series"]) or len(circles) != len(lines):
+        raise ChartError("capture: line series inventory differs")
+    for vertices, points, series in zip(lines, circles, chart["series"]):
+        if len(vertices) != len(categories) or len(points) != len(categories):
+            raise ChartError("capture: line point inventory differs")
+        for center, value, vertex, marker in zip(centers, series["values"], vertices, points):
+            if (not close(vertex[0], center) or not close(marker[0], center)
+                    or not close(vertex[1], mapped(value)) or not close(marker[1], mapped(value))
+                    or not math.isfinite(marker[2]) or marker[2] <= 0):
+                raise ChartError("capture: source line geometry differs")
+    return {"ticks": [[label, y] for label, y in ticks], "zeroAxis": baseline}
+
+
+def opaque_rgb(value):
+    # The reviewed Tesserae palette uses computed opaque rgb() colors.
+    # Explicit opacity is separate; a matching alpha-zero rgba() line,
+    # marker and legend is not evidence of a visible series.
+    match = re.fullmatch(r"rgb\(([0-9]{1,3}), ([0-9]{1,3}), ([0-9]{1,3})\)", value)
+    return match is not None and all(int(channel) <= 255 for channel in match.groups())
+
+
+def positive_px(value):
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?px", value):
+        return False
+    width = float(value[:-2])
+    return math.isfinite(width) and width > 0
+
+
+def visible_axis_style(style):
+    return (style["visibility"] == "visible" and style["display"] != "none"
+            and style["ancestorOpacity"] == 1
+            and 0 < float(style["opacity"]) <= 1
+            and 0 < float(style["strokeOpacity"]) <= 1
+            and opaque_rgb(style["stroke"]) and positive_px(style["strokeWidth"]))
+
+
+def validate_line_styles(styles, markers, samples, swatches):
+    def visible(style):
+        return (style["display"] != "none" and style["visibility"] == "visible"
+                and style["opacity"] == "1" and style["ancestorOpacity"] == 1)
+    def line_visible(style):
+        return (visible(style) and opaque_rgb(style["stroke"])
+                and style["strokeOpacity"] == "1" and style["fill"] == "none"
+                and positive_px(style["strokeWidth"]))
+    if (not styles or len(markers) != len(styles) or any(not line_visible(s) for s in styles)
+            or any(not visible(m) or m["fillOpacity"] != "1" or m["fill"] != s["stroke"]
+                   for s, group in zip(styles, markers) for m in group)):
+        raise ChartError("capture: line or marker style differs")
+    if len(styles) == 1:
+        if samples or len(swatches) != 1 or not visible(swatches[0]) or swatches[0]["backgroundColor"] != styles[0]["stroke"]:
+            raise ChartError("capture: line legend swatch differs")
+    elif (swatches or len(samples) != len(styles) or samples != styles
+          or len({s["strokeDasharray"] for s in styles}) != len(styles)
+          or len({s["stroke"] for s in styles}) != len(styles)):
+        raise ChartError("capture: line legend stroke differs")
+    return [{key: s[key] for key in ("stroke", "strokeWidth", "strokeDasharray")} for s in styles]
+
+
+def line_capture_facts(chart, card, svg, category_nodes):
+    axis = svg.locator(".ts-view-axis")
+    grid = svg.locator(".ts-view-gridline").all()
+    labels = svg.locator('text[text-anchor="end"]').all()
+    if axis.count() > 1 or len(grid) != len(labels) or not grid:
+        raise ChartError("capture: unexpected line chart axis")
+    if (svg.locator("line").count() != len(grid) + axis.count()
+            or svg.locator("text").count() != len(labels) + category_nodes.count()
+            or svg.locator(":scope > :not(line,text,polyline,circle)").count()):
+        raise ChartError("capture: unexpected line plot shapes")
+    def attr(node, name):
+        return float(node.get_attribute(name))
+    def style(node):
+        return node.evaluate("""el => {
+          const s = getComputedStyle(el);
+          let ancestorOpacity = 1;
+          for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+            ancestorOpacity *= Number(getComputedStyle(parent).opacity);
+          }
+          return {...Object.fromEntries([
+            'stroke','strokeWidth','strokeDasharray','strokeOpacity','fill','fillOpacity',
+            'visibility','display','opacity','backgroundColor'].map(k => [k,s[k]])), ancestorOpacity};
+        }""")
+    left, right = attr(grid[0], "x1"), attr(grid[0], "x2")
+    viewport = svg.evaluate("el => { const b=el.viewBox.baseVal; return [b.x,b.y,b.width,b.height]; }")
+    def horizontal(node):
+        y = attr(node, "y1")
+        mark_style = style(node)
+        if (not close(y, attr(node, "y2")) or not left < right
+                or not close(attr(node, "x1"), left) or not close(attr(node, "x2"), right)
+                or not viewport[0] <= left < right <= viewport[0] + viewport[2]
+                or not viewport[1] <= y <= viewport[1] + viewport[3]
+                or not visible_axis_style(mark_style)):
+            raise ChartError("capture: unexpected line axis geometry")
+        return y
+    tick_rows = [(t.text_content(), horizontal(g)) for g, t in zip(grid, labels)]
+    centers = [attr(t, "x") for t in category_nodes.all()]
+    if (any(not close(center, left + (right-left)*(i+0.5)/len(centers))
+            for i, center in enumerate(centers))
+            or any(not attr(t, "x") < left or not close(attr(t, "y"), y+4)
+                   for t, (_, y) in zip(labels, tick_rows))):
+        raise ChartError("capture: line axis labels differ from plot positions")
+    lines, circles, styles, markers = [], [], [], []
+    legend = card.locator(".ts-view-legend li").all()
+    samples, swatches = [], []
+    for index in range(len(chart["series"])):
+        name = f".ts-view-series-{index}"
+        line = svg.locator(f"polyline{name}")
+        points = svg.locator(f"circle{name}").all()
+        if line.count() != 1 or not all(p.is_visible() for p in points):
+            raise ChartError("capture: expected visible line and markers")
+        vertices = line.evaluate("el => Array.from(el.points, p => [p.x,p.y])")
+        # SVGPointList stores float32; parse serialized coordinates to avoid
+        # introducing quantization not present in renderer's source geometry.
+        pairs = [tuple(map(float, pair.split(","))) for pair in line.get_attribute("points").split()]
+        if (len(vertices) != len(pairs) or any(len(pair) != 2 for pair in pairs)
+                or any(not math.isclose(a, b, rel_tol=0, abs_tol=1e-4)
+                       for pair, vertex in zip(pairs, vertices) for a, b in zip(pair, vertex))):
+            raise ChartError("capture: invalid line vertex list")
+        lines.append(pairs)
+        circles.append([tuple(attr(point, key) for key in ("cx", "cy", "r")) for point in points])
+        styles.append(style(line)); markers.append([style(point) for point in points])
+        item = legend[index]
+        if len(chart["series"]) == 1:
+            sample = item.locator(f"span{name}[aria-hidden=true]")
+            if sample.count() != 1 or item.locator("svg").count() or not sample.is_visible():
+                raise ChartError("capture: expected one visible legend swatch")
+            swatches.append(style(sample))
+        else:
+            sample = item.locator("svg.ts-view-legend-sample[aria-hidden=true][focusable=false]")
+            stroke = sample.locator(f"polyline{name}")
+            if (sample.count() != 1 or stroke.count() != 1 or sample.locator("*").count() != 1
+                    or not sample.is_visible()):
+                raise ChartError("capture: expected separate visible legend line sample")
+            sample_points = stroke.evaluate("el => Array.from(el.points, p => [p.x,p.y])")
+            sample_box = sample.evaluate("el => {const b=el.viewBox.baseVal;return [b.x,b.y,b.width,b.height];}")
+            if (len(sample_points) != 2 or not close(sample_points[0][1], sample_points[1][1])
+                    or not sample_box[0] <= sample_points[0][0] < sample_points[1][0] <= sample_box[0]+sample_box[2]
+                    or not sample_box[1] < sample_points[0][1] < sample_box[1]+sample_box[3]):
+                raise ChartError("capture: unexpected legend sample geometry")
+            samples.append(style(stroke))
+    if (svg.locator("polyline").count() != len(lines)
+            or svg.locator("circle").count() != sum(map(len, circles))):
+        raise ChartError("capture: unexpected line marks")
+    geometry = validate_line_geometry(chart, category_nodes.all_text_contents(),
+        centers, tick_rows,
+        horizontal(axis) if axis.count() else None, lines, circles)
+    geometry["seriesStyles"] = validate_line_styles(styles, markers, samples, swatches)
+    return geometry
 
 
 def validate_text_bounds(boxes, categories, plot, clip):
@@ -404,7 +593,11 @@ def browser_capture(html, chart, chromium, expected_version, sync_playwright):
             card = page.locator(".ts-view-chart")
             if card.count() != 1 or page.url != url:
                 raise ChartError("capture: expected only the model-derived chart")
-            title, svg, legend, table = (card.locator(s) for s in ("h2", "svg", ".ts-view-legend", "table"))
+            is_line = chart.get("kind") == "line"
+            plot_selector = "svg.ts-view-plot" if is_line else "svg"
+            title, svg, legend, table = (card.locator(s) for s in ("h2", plot_selector, ".ts-view-legend", "table"))
+            if is_line and card.locator("svg").count() != (3 if len(chart["series"]) == 2 else 1):
+                raise ChartError("capture: unexpected plot or legend SVG inventory")
             if (any(x.count() != 1 or not x.is_visible() for x in (title, svg, legend, table))
                     or title.inner_text() != chart["title"]
                     or card.locator(".ts-view-legend li").all_inner_texts() != chart["labels"][1:]
@@ -415,21 +608,24 @@ def browser_capture(html, chart, chromium, expected_version, sync_playwright):
             actual = [r.locator("th,td").all_text_contents() for r in card.locator("tbody tr").all()]
             if actual != [[str(v) for v in row] for row in chart["rows"]]:
                 raise ChartError("capture: exact values table differs")
-            axis = svg.locator(".ts-view-axis")
-            grid = svg.locator(".ts-view-gridline").all()
-            labels = svg.locator('text[text-anchor="end"]').all()
-            if axis.count() != 1 or len(grid) != len(labels):
-                raise ChartError("capture: unexpected chart axis")
-            ticks = [(int(t.text_content()), float(g.get_attribute("y1"))) for g, t in zip(grid, labels)]
-            groups = [[tuple(float(mark.get_attribute(name)) for name in ("x", "y", "width", "height"))
-                       for mark in svg.locator(f"rect.ts-view-series-{i}").all()]
-                      for i in range(len(chart["series"]))]
-            if svg.locator("rect").count() != sum(map(len, groups)):
-                raise ChartError("capture: unexpected bar marks")
             category_nodes = svg.locator('text[y="254"]')
-            validate_geometry(chart, category_nodes.all_text_contents(),
-                              [float(t.get_attribute("x")) for t in category_nodes.all()], ticks,
-                              float(axis.get_attribute("y1")), groups)
+            if is_line:
+                facts = line_capture_facts(chart, card, svg, category_nodes)
+            else:
+                axis = svg.locator(".ts-view-axis")
+                grid = svg.locator(".ts-view-gridline").all()
+                labels = svg.locator('text[text-anchor="end"]').all()
+                if axis.count() != 1 or len(grid) != len(labels):
+                    raise ChartError("capture: unexpected chart axis")
+                ticks = [(int(t.text_content()), float(g.get_attribute("y1"))) for g, t in zip(grid, labels)]
+                groups = [[tuple(float(mark.get_attribute(name)) for name in ("x", "y", "width", "height"))
+                           for mark in svg.locator(f"rect.ts-view-series-{i}").all()]
+                          for i in range(len(chart["series"]))]
+                if svg.locator("rect").count() != sum(map(len, groups)):
+                    raise ChartError("capture: unexpected bar marks")
+                validate_geometry(chart, category_nodes.all_text_contents(),
+                                  [float(t.get_attribute("x")) for t in category_nodes.all()], ticks,
+                                  float(axis.get_attribute("y1")), groups)
             box, head, plot, leg, tab = [x.bounding_box() for x in (card, title, svg, legend, table)]
             top, bottom = math.floor(head["y"] - 4), math.ceil(leg["y"] + leg["height"] + 4)
             clip = {"x": math.floor(box["x"] + 2), "y": top,
@@ -446,7 +642,7 @@ def browser_capture(html, chart, chromium, expected_version, sync_playwright):
             png = page.screenshot(clip=clip, animations="disabled", timeout=10000)
             if unexpected:
                 raise ChartError("capture: unexpected resource request")
-            return png, clip
+            return (png, clip, facts) if is_line else (png, clip)
         finally:
             browser.close()
 
@@ -489,7 +685,9 @@ def derive(args, stage, bundle):
     binding = report_figure(json_bytes(report), chart)
     tesserae, snapshot = renderer_snapshot(args.tesserae, args.tesserae_revision, stage)
     html, projection = export_view(generator, src, chart, node, tesserae, stage)
-    png, clip = capture(html, chart, chromium, args.chromium_version, args.playwright_version)
+    capture_result = capture(html, chart, chromium, args.chromium_version, args.playwright_version)
+    png, clip = capture_result[:2]
+    is_line = chart.get("kind") == "line"
     pixels = png_dimensions(png, clip)
     bundle.mkdir()
     figure = bundle / binding["figure"]["path"]
@@ -497,7 +695,7 @@ def derive(args, stage, bundle):
     figure.write_bytes(png)
     (bundle / "report.json").write_bytes(report)
     docgen.load_model(bundle / "report.json")
-    receipt = {"receiptVersion": VERSION, "native": native, "chart": chart,
+    receipt = {"receiptVersion": LINE_VERSION if is_line else VERSION, "native": native, "chart": chart,
                "projection": projection, "report": digest(report), "binding": binding,
                "tools": {"tesseraeRevision": args.tesserae_revision, "snapshot": snapshot,
                          "nodeVersion": args.node_version, "nodeSHA256": args.node_sha256,
@@ -505,6 +703,8 @@ def derive(args, stage, bundle):
                          "playwrightVersion": args.playwright_version},
                "capture": {"recipe": RECIPE, "clip": clip, "pixels": pixels,
                            "png": digest(png)}}
+    if is_line:
+        receipt["capture"]["line"] = capture_result[2]
     (bundle / "receipt.json").write_bytes(json_file(receipt))
 
 

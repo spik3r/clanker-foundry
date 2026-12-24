@@ -1,0 +1,34 @@
+{
+  "formatVersion": 2,
+  "eventId": "e391ab71-2fef-4328-bcd4-2711f674eb38",
+  "runId": "88046bad-38eb-4d10-8508-1655a6aa0974",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-line-chart-handoff-v1",
+    "path": "tasks/CF-line-chart-handoff-v1-checked-trend.md",
+    "revision": "c41026ef45e896ccae6aedb0fbc8f74699b4fb97",
+    "blob": "1f59086dd61b89a870277fcf27f014e14989e1ef",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "a09b824d0de68cee3400d8059fddb3fb49d0ba98469293e6af388d9b8bab2e0c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-line-handoff-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T03:30:20.050Z",
+  "summary": "Extend the checked chart handoff to a single supported line chart while retaining the existing bar receipt and native table",
+  "next": "Establish same-tool bar baseline, implement scoped line checks, validate native report and independent review",
+  "files": [
+    "skills/documentation-pipeline/scripts/chart_handoff.py",
+    "skills/documentation-pipeline/tests/test_chart_handoff.py",
+    "skills/documentation-pipeline/chart-handoff.md",
+    "docs/generation-examples.md",
+    "skills/dashboard-authoring/SKILL.md",
+    "skills/documentation-pipeline/SKILL.md",
+    "tasks/CF-line-chart-handoff-v1-checked-trend.md"
+  ]
+}

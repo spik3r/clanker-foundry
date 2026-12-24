@@ -89,7 +89,7 @@ Use the [documentation-pipeline skill](../skills/documentation-pipeline/SKILL.md
 for practical reference pages, procedures and guides. It uses Python docgen,
 not the Go diagram generator. For a PNG of one checked native diagram, use the
 [checked diagram figure handoff](../skills/documentation-pipeline/figure-handoff.md)
-before exporting the document. For one supported checked bar chart with its
+before exporting the document. For one supported checked bar or line chart with its
 native exact-value table, use the
 [checked chart handoff](../skills/documentation-pipeline/chart-handoff.md).
 

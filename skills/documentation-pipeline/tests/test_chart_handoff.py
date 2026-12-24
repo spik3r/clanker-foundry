@@ -139,6 +139,120 @@ class ChartTests(unittest.TestCase):
             with self.assertRaises(handoff.ChartError): handoff.file_bytes(root/"b","file")
 
 
+class LineTests(unittest.TestCase):
+    def setUp(self):
+        self.model = model()
+        self.model["widgets"][0]["kind"] = "line"
+        self.chart = handoff.chart_data(self.model)
+        self.categories = ["Mon", "Tue"]
+        self.centers = [40, 80]
+        self.ticks = [("80", 220), ("100", 170), ("120", 120), ("140", 70), ("160", 20)]
+        self.lines = [[(40, 120), (80, 82.5)], [(40, 180), (80, 95)]]
+        self.circles = [[(x, y, 4) for x, y in line] for line in self.lines]
+
+    def geometry(self, **changes):
+        args = dict(chart=self.chart, categories=self.categories, centers=self.centers,
+                    ticks=self.ticks, baseline=None, lines=self.lines, circles=self.circles)
+        return handoff.validate_line_geometry(**(args | changes))
+
+    def test_line_admission_and_bar_payload_compatibility(self):
+        self.assertEqual(self.chart["kind"], "line")
+        self.assertEqual({k:v for k,v in self.chart.items() if k != "kind"}, handoff.chart_data(model()))
+        self.assertNotEqual(handoff.LINE_VERSION, handoff.VERSION)
+        for operation in ("one", "extra", "collapsed", "duplicate", "fraction", "negative", "large"):
+            m = copy.deepcopy(self.model); rows = m["datasets"][0]["rows"]
+            if operation == "one": rows.pop()
+            elif operation == "extra": rows.extend([[f"D{i}", 0, 1] for i in range(6)])
+            elif operation == "collapsed": rows[0][0] = "A  B"
+            elif operation == "duplicate": rows[0][0] = rows[1][0]
+            elif operation == "fraction": rows[0][1] = 0.5
+            elif operation == "negative": rows[0][1] = -1
+            else: rows[0][1] = 1000000
+            with self.subTest(operation=operation), self.assertRaises(handoff.ChartError):
+                handoff.chart_data(m)
+        self.assertEqual(handoff.report_figure(report(self.chart), self.chart)["table"]["rows"],
+                         [["Mon", "120", "96"], ["Tue", "135", "130"]])
+
+    def test_source_order_and_nonzero_axis(self):
+        self.assertEqual(self.geometry()["zeroAxis"], None)
+        bad = copy.deepcopy(self.circles); bad[1][0] = (40, 95, 4)
+        vertices = copy.deepcopy(self.lines); vertices[0].reverse()
+        for changed in (dict(circles=bad), dict(lines=vertices), dict(baseline=300),
+                        dict(categories=["Tue", "Mon"]), dict(centers=[40, 40]),
+                        dict(ticks=[("80",220),("100",160),("160",20)]),
+                        dict(ticks=[("100",220),("160",20)]),
+                        dict(ticks=[("80",220),("NaN",20)]),
+                        dict(ticks=[("80",220),("bad",20)]),
+                        dict(lines=self.lines[:1])):
+            with self.subTest(changed=changed), self.assertRaises(handoff.ChartError):
+                self.geometry(**changed)
+
+    def test_decimal_and_singleton_zero_geometry(self):
+        chart = copy.deepcopy(self.chart)
+        chart["series"][0]["values"] = [999998, 999999]
+        chart["series"][1]["values"] = [999999, 999998]
+        lines = [[(40,220),(80,20)],[(40,20),(80,220)]]
+        circles = [[(x,y,4) for x,y in line] for line in lines]
+        ticks = [("999998",220),("999998.2",180),("999998.4",140),
+                 ("999998.6",100),("999998.8",60),("999999",20)]
+        self.assertEqual(self.geometry(chart=chart, ticks=ticks, lines=lines, circles=circles)["ticks"][1], ["999998.2",180])
+        for series in chart["series"]: series["values"] = [0,0]
+        lines = [[(40,125),(80,125)]]*2
+        circles = [[(40,125,4),(80,125,4)]]*2
+        self.geometry(chart=chart,ticks=[("0",125)],baseline=125,lines=lines,circles=circles)
+        for baseline in (None,220):
+            with self.assertRaises(handoff.ChartError):
+                self.geometry(chart=chart,ticks=[("0",125)],baseline=baseline,lines=lines,circles=circles)
+        chart["series"][0]["values"][0]=1
+        with self.assertRaises(handoff.ChartError):
+            self.geometry(chart=chart,ticks=[("0",125)],baseline=125,lines=lines,circles=circles)
+
+    def test_observed_line_legend_and_marker_styles(self):
+        style = dict(stroke="rgb(7, 107, 115)", strokeWidth="2.5px", strokeDasharray="none",
+                     strokeOpacity="1", fill="none", fillOpacity="1", visibility="visible",
+                     display="inline", opacity="1", ancestorOpacity=1, backgroundColor="rgba(0, 0, 0, 0)")
+        other = dict(style, stroke="rgb(120, 70, 0)", strokeDasharray="6px, 4px")
+        styles = [style, other]
+        marks = [[dict(s,fill=s["stroke"]) for _ in range(2)] for s in styles]
+        self.assertEqual(handoff.validate_line_styles(styles, marks, styles, [])[1]["strokeDasharray"],"6px, 4px")
+        swatch = dict(style, backgroundColor=style["stroke"])
+        handoff.validate_line_styles([style], marks[:1], [], [swatch])
+        for sample in (dict(other,strokeDasharray="none"),dict(other,strokeWidth="1px"),dict(other,visibility="hidden"),dict(other,ancestorOpacity=0)):
+            with self.assertRaises(handoff.ChartError):
+                handoff.validate_line_styles(styles, marks, [style,sample], [])
+        with self.assertRaises(handoff.ChartError):
+            handoff.validate_line_styles(styles, [marks[0], [dict(marks[1][0],ancestorOpacity=0),marks[1][1]]], styles, [])
+        with self.assertRaises(handoff.ChartError):
+            handoff.validate_line_styles([style], marks[:1], [], [dict(swatch,backgroundColor="red")])
+        with self.assertRaises(handoff.ChartError):
+            handoff.validate_line_styles([style], marks[:1], [], [dict(swatch,ancestorOpacity=0)])
+
+
+    def test_matching_transparent_plot_markers_and_legend_are_refused(self):
+        invisible = dict(stroke="rgba(0, 0, 0, 0)", strokeWidth="2.5px",
+                         strokeDasharray="none", strokeOpacity="1", fill="none",
+                         fillOpacity="1", visibility="visible", display="inline", opacity="1", ancestorOpacity=1,
+                         backgroundColor="rgba(0, 0, 0, 0)")
+        visible = dict(invisible, stroke="rgb(120, 70, 0)", strokeDasharray="6px, 4px")
+        for hidden in (invisible, dict(invisible,stroke="rgb(7, 107, 115)",strokeWidth="0px")):
+            markers = [[dict(s,fill=s["stroke"])]*2 for s in (hidden,visible)]
+            with self.assertRaises(handoff.ChartError):
+                handoff.validate_line_styles([hidden,visible],markers,[hidden,visible],[])
+            with self.assertRaises(handoff.ChartError):
+                handoff.validate_line_styles([hidden],markers[:1],[],[dict(hidden,backgroundColor=hidden["stroke"])])
+
+    def test_axis_requires_visible_color_and_positive_stroke_width(self):
+        grid = dict(stroke="rgb(128, 148, 158)",strokeWidth="1px",strokeOpacity="0.45",
+                    opacity="1",ancestorOpacity=1,visibility="visible",display="inline")
+        self.assertTrue(handoff.visible_axis_style(grid))
+        for update in [dict(stroke="rgba(0, 0, 0, 0)"),dict(stroke="none"),
+                       dict(strokeWidth="0px"),dict(strokeWidth="infinite"),
+                       dict(strokeOpacity="0"),dict(opacity="0"),dict(visibility="hidden"),
+                       dict(display="none"),dict(ancestorOpacity=0),dict(ancestorOpacity=0.5),dict(stroke="rgb(256, 0, 0)")]:
+            with self.subTest(update=update):
+                self.assertFalse(handoff.visible_axis_style(dict(grid,**update)))
+
+
 class IdentityTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
