@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "2357cf73c78668b003317fba9a91487f0e1537e2",
+  "id": "CF-field-notes-procedure",
+  "path": "tasks/CF-field-notes-procedure-order.md",
+  "blob": "615cc303981ff5ff7e0c55bc3673d183bd0f339d",
+  "record": "---\nid: CF-field-notes-procedure\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Check the published Field Notes procedure order\n\n## Implementation claim\n\nByte owns this task record and `skills/documentation-pipeline/tests/test_docgen.py`.\nCheck the four numbered steps in the example's generated `send-update.md`\nagainst their expected wording and order, not just the final Publish step.\nKeep the model, renderer, templates, and published output unchanged.\n\nRun the Markdown CLI test without converters. Show that swapping the two\nmiddle instructions in a disposable output passes the old check and fails\nthe new one. Run the pack validator and committed Project Memory checks.\n\n## Integration closeout claim\n\nOwner: Byte. Record only the merged bounded implementation from PR #271 as completed in this canonical task record. Preserve every original claim, source snapshot and event. Before changing status, verify the sole complete frontier `44843a09-0054-48c6-8598-997c3eda87a1`, exact PR head `9a0e1ab23701cff57050a4578280cd09c6731d01`, merge `50a6d2db0cbd22a583a915fb7fcbc2e213302d2a` as an ancestor of current main, and the completion snapshot's 2 maintained path blobs and modes still matching current main. Require successful exact-head PR and postmerge workflow receipts. This metadata-only claim changes only this task record and its own append-only Project Memory source and events. It does not modify the product, existing tests, ownership of other tasks, installation, publication or deployment. It does not close any parent acceptance or confer release authority.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-field-notes-procedure-order.md",
+        "id": "CF-field-notes-procedure",
+        "blob": "615cc303981ff5ff7e0c55bc3673d183bd0f339d",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "fd6ee947-df5c-4860-8a1e-4aaf5d91c3b4",
+  "runId": "5fa08299-7469-482e-b4d6-d5f330166c54",
+  "kind": "complete",
+  "parents": [
+    "c3515401-e847-4460-81c0-ec23efa102a3"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-direct-entry",
+    "path": "tasks/CF-quickstart-direct-entry-setup.md",
+    "revision": "2357cf73c78668b003317fba9a91487f0e1537e2",
+    "blob": "4920154eae6126ed41920d9d09c16fdc3f944318",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "778b1010615796d04c420db59ea9327aad4c9420c01cf53d64b4a48ffed51d92"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-artifact-closeout-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T00:55:15.193Z",
+  "summary": "Record verified merged bounded implementation as completed; canonical owner preserved",
+  "next": "Obtain independent exact committed closeout review and ordinary hosted checks before integration",
+  "files": [
+    "tasks/CF-quickstart-direct-entry-setup.md"
+  ],
+  "validation": "At exact main f5903fe9c65992aa5d3f72754c5c544ed795ca66, 2/2 original completion snapshot path blobs and modes independently matched exact PR 5adcba955e5e7e40c79d91da719dca1031c2dcfd, merge 1ec443f0ddc2c02bcdaf11b99e6f9d0e968de031 and current main; original complete event 5385b18b-f070-4f3d-8e91-874eba1dbfb0 retained, merge ancestor confirmed, original canonical owner and all previous events unchanged. Exact original PR and postmerge workflows 10/10 and 10/10 successful. Independent audit of all six claims and 126 workflow receipts PASS. Pack and whitespace PASS. Metadata-only status and receipt; no product tests rerun or new release claimed.",
+  "snapshot": {
+    "tasks/CF-quickstart-direct-entry-setup.md": {
+      "blob": "f7830a4bfbd6b818a0278175a332f54010e70ff1",
+      "mode": "100644"
+    }
+  }
+}

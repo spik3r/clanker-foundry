@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "70a0ce14-6d0c-4af9-8e3f-90a598c42754",
+  "runId": "c003b416-05dc-446c-886b-fc49d76e84ce",
+  "kind": "complete",
+  "parents": [
+    "3d89c141-a339-443b-b8fc-0529cc93d626"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-standalone-skills-install-v1",
+    "path": "tasks/CF-standalone-skills-install-v1-selected-links.md",
+    "revision": "2357cf73c78668b003317fba9a91487f0e1537e2",
+    "blob": "5e3e3847129b91fc8dfbc8e71151485710dd91a0",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "753239aa44f819431d23454fc6b5b6c8b81f29814735733c8a72a1cffe82b4bc"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-artifact-closeout-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T00:55:18.442Z",
+  "summary": "Record verified merged bounded implementation as completed; canonical owner preserved",
+  "next": "Obtain independent exact committed closeout review and ordinary hosted checks before integration",
+  "files": [
+    "tasks/CF-standalone-skills-install-v1-selected-links.md"
+  ],
+  "validation": "At exact main f5903fe9c65992aa5d3f72754c5c544ed795ca66, 6/6 original completion snapshot path blobs and modes independently matched exact PR 91f6f008cfc0f4f1462a3d48e6a55180efc3e1e3, merge c3fc697aed7ab29c7497510d8fa3e120b4ffc8da and current main; original complete event e7303519-928d-43ff-b716-dae2195365e5 retained, merge ancestor confirmed, original canonical owner and all previous events unchanged. Exact original PR and postmerge workflows 11/11 and 11/11 successful. Independent audit of all six claims and 126 workflow receipts PASS. Pack and whitespace PASS. Metadata-only status and receipt; no product tests rerun or new release claimed.",
+  "snapshot": {
+    "tasks/CF-standalone-skills-install-v1-selected-links.md": {
+      "blob": "8b47d9022f6cd54bb72a47c206656b6a21252f7c",
+      "mode": "100644"
+    }
+  }
+}

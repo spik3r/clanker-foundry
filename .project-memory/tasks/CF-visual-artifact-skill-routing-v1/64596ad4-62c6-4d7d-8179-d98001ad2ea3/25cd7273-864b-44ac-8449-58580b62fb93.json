@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "25cd7273-864b-44ac-8449-58580b62fb93",
+  "runId": "64596ad4-62c6-4d7d-8179-d98001ad2ea3",
+  "kind": "start",
+  "parents": [
+    "8ba6700d-3dd9-47f8-aeb1-5dc796837c78"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-visual-artifact-skill-routing-v1",
+    "path": "tasks/CF-visual-artifact-skill-routing-v1-guide.md",
+    "revision": "2357cf73c78668b003317fba9a91487f0e1537e2",
+    "blob": "bf10e56b311643746a8e334ab1c6d49f7480ac39",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "cdcf9e71fa0d2d763709fb4cc27cabc37950a54d812031d9a3494bab2c5110e0"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-artifact-closeout-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T00:53:53.235Z",
+  "summary": "Record approved metadata-only closeout for the already integrated and independently verified bounded implementation",
+  "next": "Await independent snapshot and CI verification before appending integration receipt and changing status",
+  "files": [
+    "tasks/CF-visual-artifact-skill-routing-v1-guide.md"
+  ]
+}

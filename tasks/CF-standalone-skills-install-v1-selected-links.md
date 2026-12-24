@@ -1,6 +1,6 @@
 ---
 id: CF-standalone-skills-install-v1
-status: in-progress
+status: completed
 owner: Byte
 repositories: [spik3r/clanker-foundry]
 ---
@@ -85,3 +85,9 @@ remain merge gates.
 ## Integration closeout claim
 
 Owner: Byte. Record only the merged bounded implementation from PR #288 as completed in this canonical task record. Preserve every original claim, source snapshot and event. Before changing status, verify the sole complete frontier `e7303519-928d-43ff-b716-dae2195365e5`, exact PR head `91f6f008cfc0f4f1462a3d48e6a55180efc3e1e3`, merge `c3fc697aed7ab29c7497510d8fa3e120b4ffc8da` as an ancestor of current main, and the completion snapshot's 6 maintained path blobs and modes still matching current main. Require successful exact-head PR and postmerge workflow receipts. This metadata-only claim changes only this task record and its own append-only Project Memory source and events. It does not modify the product, existing tests, ownership of other tasks, installation, publication or deployment. It does not close any parent acceptance or confer release authority.
+
+## Integration closeout
+
+[PR #288](https://github.com/spik3r/clanker-foundry/pull/288) merged as `c3fc697aed7ab29c7497510d8fa3e120b4ffc8da`, with exact reviewed head `91f6f008cfc0f4f1462a3d48e6a55180efc3e1e3`. Original complete event `e7303519-928d-43ff-b716-dae2195365e5` (run `ba15b40a-bbe9-4b59-935d-3e457c0e561a`, source revision `19c9c0fdf312216ed9834281763555ee820cb0bd`) is retained. The merge is an ancestor of main and all 6 completion snapshot path blobs and modes were independently rechecked against current main before closeout. Exact PR-head and merge-push workflow counts were 11/11 and 11/11 successful, respectively (PR: validate 51464976338, project-memory-conformance 51464976249, standalone-skills-install 51464976222; push: standalone-skills-install 51465794581, validate 51465794542, project-memory-conformance 51465794618).
+
+The initial inventory failure and the corrective successor stay recorded separately. The final completion records installer 13/13, lifecycle/workflow 225/225, native consumer replays and strict scheduling controls. No actual user installation, running-client discovery or scheduler cancellation timing was qualified. This closeout changes task metadata only; no new product verification or release is claimed.

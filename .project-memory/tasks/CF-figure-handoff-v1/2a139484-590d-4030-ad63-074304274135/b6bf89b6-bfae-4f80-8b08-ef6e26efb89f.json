@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "b6bf89b6-bfae-4f80-8b08-ef6e26efb89f",
+  "runId": "2a139484-590d-4030-ad63-074304274135",
+  "kind": "complete",
+  "parents": [
+    "4705cc2f-8a45-4470-9550-73a6e83a36b5"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-figure-handoff-v1",
+    "path": "tasks/CF-figure-handoff-v1-checked-native-raster.md",
+    "revision": "2357cf73c78668b003317fba9a91487f0e1537e2",
+    "blob": "25f7c1a3169e22b8903012066f984f679b19a4fc",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "20d4c0a08d418821b76bfeadc3c54b89d664853d928f91052d45ee42fd153976"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-artifact-closeout-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T00:55:19.170Z",
+  "summary": "Record verified merged bounded implementation as completed; canonical owner preserved",
+  "next": "Obtain independent exact committed closeout review and ordinary hosted checks before integration",
+  "files": [
+    "tasks/CF-figure-handoff-v1-checked-native-raster.md"
+  ],
+  "validation": "At exact main f5903fe9c65992aa5d3f72754c5c544ed795ca66, 4/4 original completion snapshot path blobs and modes independently matched exact PR 7927940f652459831566f50099d3adb87ba1ac30, merge 42ed4675dde75b0a3ff136a2dfbc911d0c69b2af and current main; original complete event 50c3ebf0-cb4b-49a9-87e7-92601f4ea045 retained, merge ancestor confirmed, original canonical owner and all previous events unchanged. Exact original PR and postmerge workflows 11/11 and 11/11 successful. Independent audit of all six claims and 126 workflow receipts PASS. Pack and whitespace PASS. Metadata-only status and receipt; no product tests rerun or new release claimed.",
+  "snapshot": {
+    "tasks/CF-figure-handoff-v1-checked-native-raster.md": {
+      "blob": "29cc94e2a95e5323ccc8459fe29511a35cbc8b8a",
+      "mode": "100644"
+    }
+  }
+}

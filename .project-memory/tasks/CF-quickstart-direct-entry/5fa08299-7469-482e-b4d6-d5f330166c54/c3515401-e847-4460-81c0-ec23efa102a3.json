@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "c3515401-e847-4460-81c0-ec23efa102a3",
+  "runId": "5fa08299-7469-482e-b4d6-d5f330166c54",
+  "kind": "start",
+  "parents": [
+    "5385b18b-f070-4f3d-8e91-874eba1dbfb0"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-quickstart-direct-entry",
+    "path": "tasks/CF-quickstart-direct-entry-setup.md",
+    "revision": "2357cf73c78668b003317fba9a91487f0e1537e2",
+    "blob": "4920154eae6126ed41920d9d09c16fdc3f944318",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "778b1010615796d04c420db59ea9327aad4c9420c01cf53d64b4a48ffed51d92"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-artifact-closeout-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T00:53:32.851Z",
+  "summary": "Record approved metadata-only closeout for the already integrated and independently verified bounded implementation",
+  "next": "Await independent snapshot and CI verification before appending integration receipt and changing status",
+  "files": [
+    "tasks/CF-quickstart-direct-entry-setup.md"
+  ]
+}
