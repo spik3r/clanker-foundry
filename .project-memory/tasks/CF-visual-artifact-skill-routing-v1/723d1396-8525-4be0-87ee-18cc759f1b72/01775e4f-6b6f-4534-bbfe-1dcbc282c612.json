@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "01775e4f-6b6f-4534-bbfe-1dcbc282c612",
+  "runId": "723d1396-8525-4be0-87ee-18cc759f1b72",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-visual-artifact-skill-routing-v1",
+    "path": "tasks/CF-visual-artifact-skill-routing-v1-guide.md",
+    "revision": "6c6557a6d3e6c40d3f3ec8cd0d27e8429754e3a1",
+    "blob": "977a3336b18cfd3a94b14b855833ea23f908e3d9",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "edc16d201862d3d70a9230289a0e8d860747cbaa8107034eb9a9c81122d135bb"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-artifact-skill-routing-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T00:28:13.882Z",
+  "summary": "Add unambiguous existing visual artifact skill links and a runnable documentation skill route",
+  "next": "Edit the two scoped files, then exercise selected linked skill and output fidelity",
+  "files": [
+    "docs/generation-examples.md",
+    "skills/documentation-pipeline/SKILL.md",
+    "tasks/CF-visual-artifact-skill-routing-v1-guide.md"
+  ]
+}

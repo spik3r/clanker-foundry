@@ -3,9 +3,19 @@
 Choose an output below, copy its example model and replace the fictional
 content. The examples can be built locally. Use the Go version named by
 the relevant generator, and use a fresh output directory when trying a
-model. `check` compares a generated bundle with its input.
+model. For Go model generators that support `check`, it compares a
+generated bundle with its input.
+
+Working with a coding agent? The [selected-skills installation guide](standalone-skills.md)
+shows how to link only the skills you need into Codex or Claude Code,
+without the full pack. Open a fresh client session if needed and choose
+the skill for the output below. Keep the reviewed Foundry checkout.
 
 ## Diagrams
+
+Use the [diagram-authoring skill](../skills/diagram-authoring/SKILL.md)
+when the graph describes relationships, decisions or handoffs rather than
+numeric values. Follow the model and output format for the selected starter.
 
 | Use this when you need | Start with | Open the result |
 | --- | --- | --- |
@@ -42,6 +52,11 @@ lanes, a decision matrix and a native BPMN handoff.
 
 ## Dashboards and web pages
 
+Use the [dashboard-authoring skill](../skills/dashboard-authoring/SKILL.md)
+for numerical charts, metrics and recurring dashboards with supplied data.
+Use its reviewed data route rather than inventing values or substituting
+unsupported chart types.
+
 Use Tesserae to present supported Foundry dashboards and diagrams in a browser.
 The native Foundry outputs are available from the same source for comparison
 and for handoff as standalone HTML, SVG or BPMN.
@@ -69,6 +84,18 @@ shows both exports and the theme settings for standalone HTML. Use
 `tesserae/v1`. See the [compatibility fixture](../modeling/diagram/TESSERAE.md#preview-the-fixture-node-only).
 
 ## Documents and reports
+
+Use the [documentation-pipeline skill](../skills/documentation-pipeline/SKILL.md)
+for practical reference pages, procedures and guides. It uses Python docgen,
+not the Go diagram generator. For a PNG of one checked native diagram, use the
+[checked diagram figure handoff](../skills/documentation-pipeline/figure-handoff.md)
+before exporting the document.
+
+Use the [security-report-writer skill](../skills/security-report-writer/SKILL.md)
+for documenting supplied, reviewed security findings or remediation progress.
+Choose a reviewed report model for deterministic generation or the editable
+templates for drafting from existing notes; these are different routes.
+Neither reviews the underlying evidence for you or submits the report.
 
 | Use this when you need | Start with | Output |
 | --- | --- | --- |

@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "8ba6700d-3dd9-47f8-aeb1-5dc796837c78",
+  "runId": "723d1396-8525-4be0-87ee-18cc759f1b72",
+  "kind": "complete",
+  "parents": [
+    "01775e4f-6b6f-4534-bbfe-1dcbc282c612"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-visual-artifact-skill-routing-v1",
+    "path": "tasks/CF-visual-artifact-skill-routing-v1-guide.md",
+    "revision": "6c6557a6d3e6c40d3f3ec8cd0d27e8429754e3a1",
+    "blob": "977a3336b18cfd3a94b14b855833ea23f908e3d9",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "edc16d201862d3d70a9230289a0e8d860747cbaa8107034eb9a9c81122d135bb"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-artifact-skill-routing-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T00:33:16.444Z",
+  "summary": "Route generation examples to selected skill installation and four real skills, and provide a working linked documentation skill recipe for reviewed sources",
+  "next": "Recheck full committed actual-base Project Memory and independently verified server tree before normal PR publication; hosted checks and merge remain separate",
+  "files": [
+    "docs/generation-examples.md",
+    "skills/documentation-pipeline/SKILL.md",
+    "tasks/CF-visual-artifact-skill-routing-v1-guide.md"
+  ],
+  "validation": "Python3.12.16: 7 new relative references resolved; 2 original generation example fenced shell blocks byte-identical; literal new Markdown shell recipe passed from checkout and two actual disposable independent Git consumer roots with spaces (selected-only Codex and Claude links, dry-run no-write/apply/check, realpath exact, handoff reference resolves), converter-free PATH. Exact output inventory, root/child links, ordered four steps, caption and copied source PNG; all Markdown file bytes identical across three replays. Wrong documentation profile validation/build refused without output; existing output refused unmodified for both client links. Checksummed repo-pinned Pandoc3.14 and Typst0.15.1: actual linked skill repeated four format flags, expected inventory, HTML navigation/alt/exact embedded PNG, DOCX native text and exact media, PDF signature and pdftotext headings/step checks PASS. All 31 unchanged documentation tests PASS no skips. Pack PASS optional skills-ref unavailable, whitespace PASS. Independent review of exact two blobs separately replayed both linked installations, all formats, negative controls, all31 tests, links and original fence parity. No actual client activation, browser visual inspection, Word or Google Docs viewer testing, user installation or publication claimed.",
+  "snapshot": {
+    "docs/generation-examples.md": {
+      "blob": "db101600579bef256819ab19a598cfc3f067d40b",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/SKILL.md": {
+      "blob": "99d7b20143a852efc7efc91e856b1e3447ed384a",
+      "mode": "100644"
+    },
+    "tasks/CF-visual-artifact-skill-routing-v1-guide.md": {
+      "blob": "977a3336b18cfd3a94b14b855833ea23f908e3d9",
+      "mode": "100644"
+    }
+  }
+}
