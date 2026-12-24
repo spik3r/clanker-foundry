@@ -1,0 +1,28 @@
+{
+  "formatVersion": 2,
+  "eventId": "408047e9-7d6a-4153-b939-247f3f875138",
+  "runId": "a8ecb6ab-3062-47fe-b96a-9d0697205b34",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-figure-handoff-v1",
+    "path": "tasks/CF-figure-handoff-v1-checked-native-raster.md",
+    "revision": "c212dbd585435fb1f54541c4c8d9057cf33099d9",
+    "blob": "b93b1db0def612c9189f7880583811eb5cc40b64",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "004d7d2b83589d13a8dbc32858eb3e0047226bd73bcfaf3416c7fd21be9b72ed"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-figure-handoff-20261224",
+  "pullRequest": null,
+  "at": "2026-12-23T23:49:26.432Z",
+  "summary": "Implement the reviewed single-figure checked native diagram handoff",
+  "next": "Implement and qualify prepare/check in private temporary directories, then independent review",
+  "files": [
+    "tasks/CF-figure-handoff-v1-checked-native-raster.md,skills/documentation-pipeline/scripts/figure_handoff.py,skills/documentation-pipeline/tests/test_figure_handoff.py,skills/documentation-pipeline/figure-handoff.md"
+  ]
+}
