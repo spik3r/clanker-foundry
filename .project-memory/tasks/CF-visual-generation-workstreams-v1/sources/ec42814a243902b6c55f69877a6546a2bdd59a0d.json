@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "ec42814a243902b6c55f69877a6546a2bdd59a0d",
+  "id": "CF-visual-generation-workstreams-v1",
+  "path": "tasks/CF-visual-generation-workstreams-v1-handoff-guide.md",
+  "blob": "2a177a686c19311a7318897b4560e3e70adeb06f",
+  "record": "---\nid: CF-visual-generation-workstreams-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Record the four visual generation workstream handoffs\n\n## Implementation claim\n\nOwner: Byte. The reviewed planning baseline is Foundry PR #294 merge\n`532398b22d6379354c39c60a68d6053bb2bc32aa` and Tesserae PR #117 merge\n`dc213003c107b24dafc8ceeb6e621f9a80ab7090`. Recheck actual main, the\nline closeout merge and ordinary hosted postmerge checks, open PRs and\noverlapping claims before implementation.\n\nWritable product scope: create only `docs/visual-generation-workstreams.md`,\nthis canonical task record, and its own new immutable source/events beneath\n`.project-memory/tasks/CF-visual-generation-workstreams-v1/`.\n\nRecord the four requested public-safe, standalone copyable planning and\nimplementation prompts in one human/agent-readable numbered document:\nFoundry skill discovery and onboarding; native document/report output;\nTesserae visual review/presentation; and a complete Foundry consumer pilot.\nPreserve the wording and acceptance of each prompt. Add a short common\nentry instruction, exact reviewed starting references, links to existing\nguides and sequencing: workstreams 1–3 may plan in parallel, each verifies\nownership before bounded implementation, workstream 4 performs read-only\nbaseline work until relevant merged dependencies pass exact postmerge\nchecks. Clarify these proposed roles do not acquire task or product scope,\noverride existing claims, authorize publication or establish a new renderer.\nReuse Tesserae for shared visual UI, Flexgo for terminal layout, and existing\nFoundry models/profiles/checked handoffs. No repository-specific private\ncontent, production material or message identifiers.\n\nDo not edit the existing READMEs, QuickStart, skill catalog, skills,\ninstaller, claims, renderers, models, examples, tests, workflows, prior source\nor event files, dependency versions or consumer repositories. Do not reserve\nor implement any of the four workstreams in this task.\n\nBefore maintained edits, independently verify this exact source revision and\nrecord a genuine Project Memory v2 start. Compare all four prompt blocks to\nthe reviewed handoffs verbatim, verify numbering and sequence, all relative\nlinks and pinned repo references, confirm the guide cannot be read as a\nblanket claim or proof of unrun tests, run the unchanged repository\n`scripts/validate.sh` and whitespace check. Stage only exact paths, record\nobserved completion, validate committed Project Memory against the actual PR\nbase. Require independent exact scope/content/link review and ordinary\nhosted PR/postmerge CI. No product verification is newly claimed.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-visual-generation-workstreams-v1-handoff-guide.md",
+        "id": "CF-visual-generation-workstreams-v1",
+        "blob": "2a177a686c19311a7318897b4560e3e70adeb06f",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

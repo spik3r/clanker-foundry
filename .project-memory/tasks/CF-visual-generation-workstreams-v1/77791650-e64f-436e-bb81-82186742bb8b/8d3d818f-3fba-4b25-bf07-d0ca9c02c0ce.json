@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "8d3d818f-3fba-4b25-bf07-d0ca9c02c0ce",
+  "runId": "77791650-e64f-436e-bb81-82186742bb8b",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-visual-generation-workstreams-v1",
+    "path": "tasks/CF-visual-generation-workstreams-v1-handoff-guide.md",
+    "revision": "ec42814a243902b6c55f69877a6546a2bdd59a0d",
+    "blob": "2a177a686c19311a7318897b4560e3e70adeb06f",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "b8c0b3685925e6be4fc2b534568947111469f3985403589f15b39f860eb4a576"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-generation-workstreams-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T06:24:06.730Z",
+  "summary": "Recover the approved workstream guide in a new genuine run after unrecoverable unpublished local-only run 71898f85-f16f-4741-b937-11a3c327b916 was abandoned; no prior event was published",
+  "next": "Re-add exact approved guide, rerun all actual documentation checks and independently confirm scope before recording new completion",
+  "files": [
+    "tasks/CF-visual-generation-workstreams-v1-handoff-guide.md",
+    "docs/visual-generation-workstreams.md"
+  ]
+}
