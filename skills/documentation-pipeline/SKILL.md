@@ -47,6 +47,12 @@ It checks one diagram's native bundle and raster identity; it does not
 attest editorial correctness or promise identical raster bytes on every
 machine. Review the figure, alternative text and caption in the actual output.
 
+For one supported checked bar-chart PNG with its adjacent native exact-value
+table, follow the [checked chart handoff](chart-handoff.md) from the retained
+Foundry checkout. It does not accept line charts or multi-figure reports.
+Keep the table and caption readable and review the full-size chart as the
+guide describes.
+
 ## Relevance
 
 Name one reader role and list the jobs they return to do. For each job, write

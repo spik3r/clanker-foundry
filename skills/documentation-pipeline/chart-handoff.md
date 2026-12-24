@@ -89,7 +89,11 @@ printf 'Example source and report: %s\n' "$work"
 In the same shell, set `TESSERAE` to the reviewed exact local checkout,
 `NODE` and `CHROMIUM` to the verified absolute executable paths, and
 `DIAGRAMGEN_SHA256`, `NODE_SHA256` and `CHROMIUM_SHA256` to the
-independently verified SHA-256 values. A newly built diagramgen binary
+independently verified SHA-256 values as shell-local Bash variables. The
+capture refuses any inherited `NODE_` or `PLAYWRIGHT_` environment
+overrides, including an exported `NODE_SHA256`. The command below removes
+the export attribute from that hash without changing its value. Unset any
+other inherited overrides in this disposable shell. A newly built diagramgen binary
 may have different bytes from another build; verify the one held from
 the reviewed checkout rather than reuse another machine's hash.
 The command checks the supplied identity, not whether it was approved.
@@ -100,6 +104,7 @@ The command checks the supplied identity, not whether it was approved.
 : "${CHROMIUM:?Set the verified Chromium executable}"
 : "${DIAGRAMGEN_SHA256:?Set verified generator hash}"
 : "${NODE_SHA256:?Set verified Node hash}"
+export -n NODE_SHA256
 : "${CHROMIUM_SHA256:?Set verified Chromium hash}"
 unset NODE_OPTIONS NODE_PATH NODE_EXTRA_CA_CERTS NODE_USE_ENV_PROXY
 unset PLAYWRIGHT_NODEJS_PATH PLAYWRIGHT_DRIVER_PATH PLAYWRIGHT_BROWSERS_PATH
@@ -125,8 +130,9 @@ python3 -B "$foundry/skills/documentation-pipeline/scripts/docgen.py" build \
 The selected chart contains seven pairs of bars: Monday 120 placed and
 96 shipped, Tuesday 135 placed and 130 shipped. Compare all seven rows
 with the native table. Open the Markdown, standalone HTML, Word and PDF
-outputs that you requested. Word and PDF require the existing converters;
-the example was qualified with Pandoc 3.14 and Typst 0.15.1.
+outputs that you requested. For documentation export, Markdown needs only Python. HTML and Word
+require Pandoc; PDF additionally requires Typst. The example was
+qualified with Pandoc 3.14 and Typst 0.15.1.
 
 ## What is checked
 

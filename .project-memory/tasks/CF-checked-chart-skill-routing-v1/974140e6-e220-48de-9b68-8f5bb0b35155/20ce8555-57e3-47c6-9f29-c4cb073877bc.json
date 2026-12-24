@@ -1,0 +1,57 @@
+{
+  "formatVersion": 2,
+  "eventId": "20ce8555-57e3-47c6-9f29-c4cb073877bc",
+  "runId": "974140e6-e220-48de-9b68-8f5bb0b35155",
+  "kind": "complete",
+  "parents": [
+    "9e3edd71-fbe2-4e21-be85-e23ad13f22dd"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-checked-chart-skill-routing-v1",
+    "path": "tasks/CF-checked-chart-skill-routing-v1-discovery.md",
+    "revision": "89219f3ff3aa79a6a08bd364b0fb57cb6d213fba",
+    "blob": "ed78d36ba152ef4d2f2b46805ac948adc2fcd7c3",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "ebe137225a338cd59e532441bdcf7a8d8ff86e7157355ef81cd9c11b34e8ccf1"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-chart-skill-routing-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T02:13:12.104Z",
+  "summary": "Expose checked bar chart and native exact-value table routing from existing skills and clarify required Bash hash export and docgen converter prerequisites",
+  "next": "Verify full committed actual-base Project Memory and exact actual server tree before normal PR publication; hosted CI and merge remain separate",
+  "files": [
+    "docs/generation-examples.md",
+    "skills/dashboard-authoring/SKILL.md",
+    "skills/documentation-pipeline/SKILL.md",
+    "skills/documentation-pipeline/chart-handoff.md",
+    "tasks/CF-checked-chart-skill-routing-v1-discovery.md"
+  ],
+  "validation": "Exact original #292 guide literal first block native validate/generate/check PASS; harness exported NODE_SHA256 refused by unchanged capture, then both literal blocks with shell-local hash PASS all native formats. Actual four-path candidate three new relative links resolve canonical chart guide; all original fences byte-identical except the one export -n NODE_SHA256 line after required guard. Four actual independent selected-only Codex/Claude disposable skill roots dry-run/apply/check and realpath to linked guide PASS. Verified official Go1.27.4 archive and module sums, official Node24.24.0 archive and executable hash, exact Chrome159.0.8154.6 prior checked binary hash, Playwright1.62.0 observed, exact reviewed Tesserae dc213003, repository checksummed Pandoc3.14 and Typst0.15.1. Both complete candidate literal native runs shell-local/exported hash inputs PASS; exact authored source/report/alt/caption, all 8 native table rows, PNG, Markdown/HTML identical to inspected original; DOCX native XML/media equal, PDF text and decoded RGB equal; same-tool candidate receipts identical. Arbitrary unrelated exported NODE_ override still refused exit2/no handoff or doc output; script/tests unchanged. Independent exact reviewer checked full staged tree, all 3 relative links, 4 separate installs, original refusal/pass and revised both inputs, all 4 native formats/semantic/media, arbitrary override negative. Pack and whitespace PASS optional skills-ref unavailable. No live-client, Word/Google Docs viewer, global install, publication or deployment qualification.",
+  "snapshot": {
+    "docs/generation-examples.md": {
+      "blob": "d2f3ba385b07773704105c57b727996590080740",
+      "mode": "100644"
+    },
+    "skills/dashboard-authoring/SKILL.md": {
+      "blob": "da612e3c93dc8fedee9ae59515e76b048300af7e",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/SKILL.md": {
+      "blob": "ee7f080f6bc80bbd8ae12e603baf8c0b66f774ec",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/chart-handoff.md": {
+      "blob": "1346ac0b4ed3187cedbb7f47b6140c15fc96b5f4",
+      "mode": "100644"
+    },
+    "tasks/CF-checked-chart-skill-routing-v1-discovery.md": {
+      "blob": "ed78d36ba152ef4d2f2b46805ac948adc2fcd7c3",
+      "mode": "100644"
+    }
+  }
+}
