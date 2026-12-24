@@ -81,3 +81,7 @@ committed actual-base Project Memory validation. Prove the old inventory
 failure and a wrong-header rejection without changing maintained tests beyond
 the inventory addition. Fresh independent review and exact hosted checks
 remain merge gates.
+
+## Integration closeout claim
+
+Owner: Byte. Record only the merged bounded implementation from PR #288 as completed in this canonical task record. Preserve every original claim, source snapshot and event. Before changing status, verify the sole complete frontier `e7303519-928d-43ff-b716-dae2195365e5`, exact PR head `91f6f008cfc0f4f1462a3d48e6a55180efc3e1e3`, merge `c3fc697aed7ab29c7497510d8fa3e120b4ffc8da` as an ancestor of current main, and the completion snapshot's 6 maintained path blobs and modes still matching current main. Require successful exact-head PR and postmerge workflow receipts. This metadata-only claim changes only this task record and its own append-only Project Memory source and events. It does not modify the product, existing tests, ownership of other tasks, installation, publication or deployment. It does not close any parent acceptance or confer release authority.

@@ -96,3 +96,7 @@ full committed project-memory validation against exact current main. Have an
 independent reviewer check the final exact diff and native evidence. Publish a
 bounded PR only after the coordinator's gate and verify remote ancestry, exact
 tree and CI; no merge or deployment by this worker.
+
+## Integration closeout claim
+
+Owner: Byte checked figure delivery worker. Byte may record this status-only closeout following the implementing owner's explicit handoff, with canonical ownership unchanged. Record only the merged bounded implementation from PR #289 as completed in this canonical task record. Preserve every original claim, source snapshot and event. Before changing status, verify the sole complete frontier `50c3ebf0-cb4b-49a9-87e7-92601f4ea045`, exact PR head `7927940f652459831566f50099d3adb87ba1ac30`, merge `42ed4675dde75b0a3ff136a2dfbc911d0c69b2af` as an ancestor of current main, and the completion snapshot's 4 maintained path blobs and modes still matching current main. Require successful exact-head PR and postmerge workflow receipts. This metadata-only claim changes only this task record and its own append-only Project Memory source and events. It does not modify the product, existing tests, ownership of this or other tasks, installation, publication or deployment. It does not close any parent acceptance or confer release authority.

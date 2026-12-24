@@ -37,3 +37,7 @@ model/output refusal. Run pack validation and committed Project Memory
 validation. If a prerequisite or visual/client test is unavailable, report
 that limit without a substitute success claim. Normal publication as a narrow
 PR follows independent review; merge is outside this claim.
+
+## Integration closeout claim
+
+Owner: Byte. Record only the merged bounded implementation from PR #287 as completed in this canonical task record. Preserve every original claim, source snapshot and event. Before changing status, verify the sole complete frontier `1c1c1332-5b1f-43f3-89e1-b5752885aad8`, exact PR head `763c35011c0c71d7b845e8871fa2570bd34147af`, merge `1eeeaca404dba288d9ea2d4a39f1a1e32f057855` as an ancestor of current main, and the completion snapshot's 3 maintained path blobs and modes still matching current main. Require successful exact-head PR and postmerge workflow receipts. This metadata-only claim changes only this task record and its own append-only Project Memory source and events. It does not modify the product, existing tests, ownership of other tasks, installation, publication or deployment. It does not close any parent acceptance or confer release authority.

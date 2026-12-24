@@ -50,3 +50,7 @@ HTML/Word/PDF formats with the documented pinned tools if available,
 and report unavailable converter/client/viewer checks as not run.
 Run committed actual-base Project Memory validation and require
 independent exact-candidate review and ordinary hosted CI before merge.
+
+## Integration closeout claim
+
+Owner: Byte. Record only the merged bounded implementation from PR #290 as completed in this canonical task record. Preserve every original claim, source snapshot and event. Before changing status, verify the sole complete frontier `8ba6700d-3dd9-47f8-aeb1-5dc796837c78`, exact PR head `597b67f3d9ece46a21643a6496f89f6e9026f208`, merge `f5903fe9c65992aa5d3f72754c5c544ed795ca66` as an ancestor of current main, and the completion snapshot's 3 maintained path blobs and modes still matching current main. Require successful exact-head PR and postmerge workflow receipts. This metadata-only claim changes only this task record and its own append-only Project Memory source and events. It does not modify the product, existing tests, ownership of other tasks, installation, publication or deployment. It does not close any parent acceptance or confer release authority.
