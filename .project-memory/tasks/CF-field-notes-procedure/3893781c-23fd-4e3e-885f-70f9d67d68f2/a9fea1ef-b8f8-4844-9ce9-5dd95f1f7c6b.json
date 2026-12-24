@@ -1,0 +1,37 @@
+{
+  "formatVersion": 2,
+  "eventId": "a9fea1ef-b8f8-4844-9ce9-5dd95f1f7c6b",
+  "runId": "3893781c-23fd-4e3e-885f-70f9d67d68f2",
+  "kind": "complete",
+  "parents": [
+    "5eb9b92f-23b5-4227-81b1-315e93f155ab"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-field-notes-procedure",
+    "path": "tasks/CF-field-notes-procedure-order.md",
+    "revision": "2357cf73c78668b003317fba9a91487f0e1537e2",
+    "blob": "615cc303981ff5ff7e0c55bc3673d183bd0f339d",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "7c4825670202a4debdcac705f000dcaa1ccbe23fdb247aeef02a263b304a36bd"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-artifact-closeout-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T00:55:16.443Z",
+  "summary": "Record verified merged bounded implementation as completed; canonical owner preserved",
+  "next": "Obtain independent exact committed closeout review and ordinary hosted checks before integration",
+  "files": [
+    "tasks/CF-field-notes-procedure-order.md"
+  ],
+  "validation": "At exact main f5903fe9c65992aa5d3f72754c5c544ed795ca66, 2/2 original completion snapshot path blobs and modes independently matched exact PR 9a0e1ab23701cff57050a4578280cd09c6731d01, merge 50a6d2db0cbd22a583a915fb7fcbc2e213302d2a and current main; original complete event 44843a09-0054-48c6-8598-997c3eda87a1 retained, merge ancestor confirmed, original canonical owner and all previous events unchanged. Exact original PR and postmerge workflows 10/10 and 10/10 successful. Independent audit of all six claims and 126 workflow receipts PASS. Pack and whitespace PASS. Metadata-only status and receipt; no product tests rerun or new release claimed.",
+  "snapshot": {
+    "tasks/CF-field-notes-procedure-order.md": {
+      "blob": "2c700a5e7eb3bf82a97f8a45acee5f0237ee13bc",
+      "mode": "100644"
+    }
+  }
+}

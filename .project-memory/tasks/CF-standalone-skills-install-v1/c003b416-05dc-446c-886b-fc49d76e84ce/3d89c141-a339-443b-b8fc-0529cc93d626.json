@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "3d89c141-a339-443b-b8fc-0529cc93d626",
+  "runId": "c003b416-05dc-446c-886b-fc49d76e84ce",
+  "kind": "start",
+  "parents": [
+    "e7303519-928d-43ff-b716-dae2195365e5"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-standalone-skills-install-v1",
+    "path": "tasks/CF-standalone-skills-install-v1-selected-links.md",
+    "revision": "2357cf73c78668b003317fba9a91487f0e1537e2",
+    "blob": "5e3e3847129b91fc8dfbc8e71151485710dd91a0",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "753239aa44f819431d23454fc6b5b6c8b81f29814735733c8a72a1cffe82b4bc"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-artifact-closeout-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T00:53:45.936Z",
+  "summary": "Record approved metadata-only closeout for the already integrated and independently verified bounded implementation",
+  "next": "Await independent snapshot and CI verification before appending integration receipt and changing status",
+  "files": [
+    "tasks/CF-standalone-skills-install-v1-selected-links.md"
+  ]
+}

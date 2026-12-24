@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "4705cc2f-8a45-4470-9550-73a6e83a36b5",
+  "runId": "2a139484-590d-4030-ad63-074304274135",
+  "kind": "start",
+  "parents": [
+    "50c3ebf0-cb4b-49a9-87e7-92601f4ea045"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-figure-handoff-v1",
+    "path": "tasks/CF-figure-handoff-v1-checked-native-raster.md",
+    "revision": "2357cf73c78668b003317fba9a91487f0e1537e2",
+    "blob": "25f7c1a3169e22b8903012066f984f679b19a4fc",
+    "claim": {
+      "heading": "Integration closeout claim",
+      "digest": "20d4c0a08d418821b76bfeadc3c54b89d664853d928f91052d45ee42fd153976"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/visual-artifact-closeout-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T00:53:49.325Z",
+  "summary": "Record approved metadata-only closeout for the already integrated and independently verified bounded implementation",
+  "next": "Await independent snapshot and CI verification before appending integration receipt and changing status",
+  "files": [
+    "tasks/CF-figure-handoff-v1-checked-native-raster.md"
+  ]
+}

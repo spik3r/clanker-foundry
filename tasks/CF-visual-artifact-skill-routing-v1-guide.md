@@ -1,6 +1,6 @@
 ---
 id: CF-visual-artifact-skill-routing-v1
-status: in-progress
+status: completed
 owner: Byte
 repositories: [spik3r/clanker-foundry]
 ---
@@ -50,3 +50,13 @@ HTML/Word/PDF formats with the documented pinned tools if available,
 and report unavailable converter/client/viewer checks as not run.
 Run committed actual-base Project Memory validation and require
 independent exact-candidate review and ordinary hosted CI before merge.
+
+## Integration closeout claim
+
+Owner: Byte. Record only the merged bounded implementation from PR #290 as completed in this canonical task record. Preserve every original claim, source snapshot and event. Before changing status, verify the sole complete frontier `8ba6700d-3dd9-47f8-aeb1-5dc796837c78`, exact PR head `597b67f3d9ece46a21643a6496f89f6e9026f208`, merge `f5903fe9c65992aa5d3f72754c5c544ed795ca66` as an ancestor of current main, and the completion snapshot's 3 maintained path blobs and modes still matching current main. Require successful exact-head PR and postmerge workflow receipts. This metadata-only claim changes only this task record and its own append-only Project Memory source and events. It does not modify the product, existing tests, ownership of other tasks, installation, publication or deployment. It does not close any parent acceptance or confer release authority.
+
+## Integration closeout
+
+[PR #290](https://github.com/spik3r/clanker-foundry/pull/290) merged as `f5903fe9c65992aa5d3f72754c5c544ed795ca66`, with exact reviewed head `597b67f3d9ece46a21643a6496f89f6e9026f208`. Original complete event `8ba6700d-3dd9-47f8-aeb1-5dc796837c78` (run `723d1396-8525-4be0-87ee-18cc759f1b72`, source revision `6c6557a6d3e6c40d3f3ec8cd0d27e8429754e3a1`) is retained. The merge is an ancestor of main and all 3 completion snapshot path blobs and modes were independently rechecked against current main before closeout. Exact PR-head and merge-push workflow counts were 11/11 and 11/11 successful, respectively (PR: validate 51474434295, project-memory-conformance 51474434199, standalone-skills-install 51474434306; push: validate 51475454701, project-memory-conformance 51475454684, standalone-skills-install 51475454776).
+
+The original completion records the seven links, unchanged command fences, three equivalent Markdown replays from canonical and selected-client links with wrong-profile and existing-output refusals, checked pinned four-format export, 31 documentation tests and independent exact-candidate review. Client activation and actual viewer qualification were not claimed. This closeout changes task metadata only; no new product verification or release is claimed.
