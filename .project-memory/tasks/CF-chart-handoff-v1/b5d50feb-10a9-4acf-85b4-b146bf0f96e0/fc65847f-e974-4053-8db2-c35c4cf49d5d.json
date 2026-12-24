@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "fc65847f-e974-4053-8db2-c35c4cf49d5d",
+  "runId": "b5d50feb-10a9-4acf-85b4-b146bf0f96e0",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-chart-handoff-v1",
+    "path": "tasks/CF-chart-handoff-v1-checked-bar-raster.md",
+    "revision": "953e34135eadb15e10584e8e2da4a2bb19607c75",
+    "blob": "02856690b1504ff1092119bd6b14f3db8e4e6b7c",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3a43d925206bd8472497a5093ce918d79f8bedff99bcdf88883c039e380f545b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/checked-chart-handoff-20261224",
+  "pullRequest": null,
+  "at": "2026-12-24T01:37:05.270Z",
+  "summary": "Implement checked one-bar chart documentation figure using the independently reviewed existing Tesserae renderer and exact adjacent source values",
+  "next": "Implement three bounded product files, run actual pinned browser/native format and stale-asset checks, then independent candidate review",
+  "files": [
+    "skills/documentation-pipeline/scripts/chart_handoff.py",
+    "skills/documentation-pipeline/tests/test_chart_handoff.py",
+    "skills/documentation-pipeline/chart-handoff.md",
+    "tasks/CF-chart-handoff-v1-checked-bar-raster.md"
+  ]
+}
