@@ -7,7 +7,45 @@ description: Use when creating or maintaining practical reference, procedure or 
 
 Write the reference someone returns to when they need to use, check or change
 a system. Copy the [starter model](assets/model.json), then validate and render
-it using the [command guide](README.md).
+it using the [command guide](README.md). Keep one reviewed
+`documentation/v1` model and its local figure assets as the editable source.
+Use Python docgen, not diagramgen, for this profile.
+
+## Run the documentation pipeline
+
+Use Python 3.10 or later. Resolve this SKILL.md's real path when installed as
+a client link; keep the Foundry checkout available. From the Foundry root,
+run the following Markdown-only example. From another directory, first set
+`SKILL_FILE` to the absolute path to this SKILL.md (it may be a Codex or Claude
+skill symlink).
+
+```sh
+(
+  set -eu
+  skill_file=${SKILL_FILE:-skills/documentation-pipeline/SKILL.md}
+  skill=$(python3 -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).resolve(strict=True).parent)' "$skill_file")
+  model="$skill/examples/field-notes.json"
+  preview=$(mktemp -d)
+  python3 "$skill/scripts/docgen.py" validate "$model"
+  python3 "$skill/scripts/docgen.py" build "$model" \
+    --format markdown --out "$preview/guide"
+  printf 'Open %s\n' "$preview/guide/markdown/trail-status.md"
+)
+```
+
+For your own guide, replace `model` with the reviewed model's path and keep
+its assets at the model-relative paths. Build in a new output directory.
+Repeat `--format` to select `markdown`, `html`, `docx` or `pdf`; omitting it
+builds all four. Markdown needs only Python. HTML and Word need Pandoc,
+and PDF needs Pandoc and Typst. The [command guide](README.md) identifies
+the tested converter versions and output paths. If a selected tool is
+unavailable, state which format was not produced.
+
+For a PNG figure derived from a checked native diagram, follow the
+[checked figure handoff](figure-handoff.md) before building the document.
+It checks one diagram's native bundle and raster identity; it does not
+attest editorial correctness or promise identical raster bytes on every
+machine. Review the figure, alternative text and caption in the actual output.
 
 ## Relevance
 
