@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "d2fe7224-aa34-4507-9a67-33bf2b703bcd",
+  "runId": "772fdfcd-e0ce-4d1a-9d1f-963f301cf942",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-visual-skill-onboarding-v1",
+    "path": "tasks/CF-visual-skill-onboarding-v1-first-use.md",
+    "revision": "2fa217cd7a1db8392415f370d1546d20d22dcbed",
+    "blob": "50af9d4819947b6344d21e1aed92492d4385ad7d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "ab833eea9344e5ee37a61b21c246ecd3a54dbb611639f0a1d18d606886628704"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/visual-skill-onboarding-v1",
+  "pullRequest": null,
+  "at": "2026-12-24T12:14:26.878Z",
+  "summary": "Add a first-use flow for installing one selected skill into a fresh Codex or Claude project and checking discovery",
+  "next": "Edit the standalone guide, validate disposable project installs, and record actual client discovery limits",
+  "files": [
+    "docs/standalone-skills.md",
+    "tasks/CF-visual-skill-onboarding-v1-first-use.md"
+  ]
+}
