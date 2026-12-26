@@ -1,0 +1,62 @@
+{
+  "acceptanceVersion": "weekly-progress-acceptance/v1",
+  "architecture": {
+    "nodes": [
+      {"id": "WorkQueue", "label": "Work Queue", "kind": "store"},
+      {"id": "CIWorkers", "label": "CI Workers", "kind": "service"},
+      {"id": "ArtifactStore", "label": "Artifact Store", "kind": "store"},
+      {"id": "ReleaseGate", "label": "Release Gate", "kind": "service"},
+      {"id": "CanaryService", "label": "Canary Service", "kind": "service"},
+      {"id": "Telemetry", "label": "Telemetry", "kind": "service"},
+      {"id": "ReleaseOperator", "label": "Release Operator", "kind": "actor"}
+    ],
+    "edges": [
+      ["WorkQueue", "CIWorkers"],
+      ["CIWorkers", "ArtifactStore"],
+      ["ArtifactStore", "ReleaseGate"],
+      ["ReleaseGate", "CanaryService"],
+      ["CanaryService", "Telemetry"],
+      ["Telemetry", "ReleaseOperator"],
+      ["ReleaseOperator", "WorkQueue"]
+    ]
+  },
+  "processFlows": [
+    ["Submit", "Build", ""],
+    ["Build", "Gate", ""],
+    ["Gate", "Return", "no"],
+    ["Return", "Submit", "requeued"],
+    ["Gate", "Canary", "yes"],
+    ["Canary", "Observe", ""],
+    ["Observe", "Decision", ""]
+  ],
+  "structuralProcessFlows": [
+    ["Start", "Submit", ""],
+    ["Decision", "End", ""]
+  ],
+  "periods": [
+    {
+      "id": "week-2026-12-20",
+      "ending": "2026-12-20",
+      "ci": {"total": 18, "passed": 14, "blocked": 3, "awaitingEvidence": 1},
+      "deployments": {"planned": 6, "successful": 4, "rolledBack": 1, "inWindow": 1},
+      "alerts": {"paged": 7, "acknowledgedWithin15Minutes": 6, "late": 1},
+      "work": [
+        {"id": "schema-replay", "label": "API schema replay", "status": "Complete"},
+        {"id": "canary-expansion", "label": "Canary expansion", "status": "Blocked", "note": "Assign a load-test environment owner."},
+        {"id": "html-export", "label": "HTML report export", "status": "In progress"}
+      ]
+    },
+    {
+      "id": "week-2026-12-27",
+      "ending": "2026-12-27",
+      "ci": {"total": 21, "passed": 17, "blocked": 2, "awaitingEvidence": 2},
+      "deployments": {"planned": 7, "successful": 5, "rolledBack": 0, "inWindow": 2},
+      "alerts": {"paged": 5, "acknowledgedWithin15Minutes": 5, "late": 0},
+      "work": [
+        {"id": "schema-replay", "label": "API schema replay", "status": "Complete"},
+        {"id": "canary-expansion", "label": "Canary expansion", "status": "In progress", "note": "Test capacity was booked; expansion is not yet complete."},
+        {"id": "html-export", "label": "HTML report export", "status": "Complete"}
+      ]
+    }
+  ]
+}

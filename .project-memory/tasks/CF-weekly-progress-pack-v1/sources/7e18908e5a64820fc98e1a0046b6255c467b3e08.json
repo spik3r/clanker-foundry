@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "7e18908e5a64820fc98e1a0046b6255c467b3e08",
+  "id": "CF-weekly-progress-pack-v1",
+  "path": "tasks/CF-weekly-progress-pack-v1-consumer-pilot.md",
+  "blob": "a48c6ccb0015a8b0c6e0a560598ae4c6d738cb5d",
+  "record": "---\nid: CF-weekly-progress-pack-v1\nstatus: in-progress\nowner: Kai\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Weekly engineering progress pack consumer pilot\n\n## Implementation claim\n\nOwn a new isolated, fictional weekly progress pack under\n`examples/weekly-progress-pack/`. The pack will trace one reviewed source input\nthrough independent acceptance, a reviewed architecture/process model, an\noperational dashboard and an editable progress report, and repeat the reporting\nperiod with the same template. It will use existing Foundry profiles and pinned\nTesserae/Flexgo references, document exact tool and source revisions, run native\nvalidation/generation/check commands, inspect actual HTML and Word/PDF output,\nand prove a stale or mismatched projection is rejected. Keep all authored inputs\nfictional. Do not edit existing examples, shared renderers, skills, QuickStart,\nTesserae, Flexgo or deployment configuration. Record unsupported multi-figure\nhandoff seams instead of inventing a combined projection.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-weekly-progress-pack-v1-consumer-pilot.md",
+        "id": "CF-weekly-progress-pack-v1",
+        "blob": "a48c6ccb0015a8b0c6e0a560598ae4c6d738cb5d",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

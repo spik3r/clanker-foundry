@@ -1,0 +1,45 @@
+{
+  "formatVersion": 2,
+  "eventId": "a82073ad-e76b-4574-a4a4-da7d58278e0e",
+  "runId": "dd3a63a5-7b77-4984-8b58-5e7074bf42e9",
+  "kind": "checkpoint",
+  "parents": [
+    "c53225d6-d363-449b-9922-50e64819f3aa"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-weekly-progress-pack-v1",
+    "path": "tasks/CF-weekly-progress-pack-v1-consumer-pilot.md",
+    "revision": "7e18908e5a64820fc98e1a0046b6255c467b3e08",
+    "blob": "a48c6ccb0015a8b0c6e0a560598ae4c6d738cb5d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "4f8b454586d7dfc73f9168ff0a70f512ca820e2aaf71d5c3e4ff6cc47801962c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/weekly-progress-pack",
+  "pullRequest": null,
+  "at": "2026-12-26T04:08:24.404Z",
+  "summary": "Expanded the exact WS4 claim to include a literal source digest pin for independent stale-source rejection.",
+  "next": "Add an explicit return relationship and source digest acceptance before models or outputs",
+  "files": [
+    "tasks/CF-weekly-progress-pack-v1-consumer-pilot.md",
+    "examples/weekly-progress-pack/README.md",
+    "examples/weekly-progress-pack/source/brain-dump.md",
+    "examples/weekly-progress-pack/source/facts.json",
+    "examples/weekly-progress-pack/source/source-pin.json",
+    "examples/weekly-progress-pack/acceptance/acceptance.md",
+    "examples/weekly-progress-pack/acceptance/progress-pack.feature",
+    "examples/weekly-progress-pack/models/architecture.json",
+    "examples/weekly-progress-pack/models/process.json",
+    "examples/weekly-progress-pack/models/dashboard-template.json",
+    "examples/weekly-progress-pack/models/report-template.json",
+    "examples/weekly-progress-pack/models/traceability.json",
+    "examples/weekly-progress-pack/scripts/project_models.py",
+    "examples/weekly-progress-pack/scripts/check_pack.py",
+    "examples/weekly-progress-pack/scripts/run.sh",
+    "examples/weekly-progress-pack/project/foundry.json"
+  ]
+}
