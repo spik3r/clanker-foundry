@@ -12,6 +12,13 @@ Use Python 3.10 or later. Markdown needs only Python. HTML and Word also need
 with Pandoc 3.14 and Typst 0.15.1. Keep converter and font versions consistent
 when comparing exports across machines.
 
+Each HTML, Word or PDF conversion uses a fresh Pandoc data directory and
+isolated home/config paths. When no explicit reference is supplied, Pandoc
+searches its user data directory for `reference.docx`; the clean default keeps
+an unrelated file or extra `PANDOC_DATA_DIRS` entry from changing page style.
+The renderer keeps Pandoc's built-in reference document as its default. This
+does not standardize installed converter versions, fonts or viewer behavior.
+
 From the repository root, run:
 
 ~~~sh

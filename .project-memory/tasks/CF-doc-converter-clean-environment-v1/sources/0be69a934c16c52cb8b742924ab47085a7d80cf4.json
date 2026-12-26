@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "0be69a934c16c52cb8b742924ab47085a7d80cf4",
+  "id": "CF-doc-converter-clean-environment-v1",
+  "path": "tasks/CF-doc-converter-clean-environment-v1-clean-pandoc-data.md",
+  "blob": "c1379e14595402a7f3c8b74e62bb1ac103cf7160",
+  "record": "---\nid: CF-doc-converter-clean-environment-v1\nstatus: in-progress\nowner: Kai Tait\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Isolate Pandoc from per-user data\n\n## Implementation claim\n\nOwner: Kai Tait. Implement the first WS2 slice for a clean Pandoc default.\nBefore every documentation-pipeline conversion, point Pandoc at a fresh,\nprivate data directory and isolated home/config locations so a user’s local\nreference document or defaults cannot change output. Keep the existing built-in\nreference behavior as the default; do not add a house-style reference option in\nthis slice. Update the README with the clean converter recipe and its actual\nlimits. Test environment and argument isolation with a subprocess stub, and run\na real Pandoc clean → synthetic reference.docx → clean replay when Pandoc is\navailable. Report real-converter and viewer checks that cannot be run.\n\n### Path-limited handoff\n\nKai Tait approved this WS2 handoff on 2026-12-26 for exactly\n`skills/documentation-pipeline/scripts/docgen.py`,\n`skills/documentation-pipeline/tests/test_docgen.py`, and\n`skills/documentation-pipeline/README.md`. These paths were listed in the\ncanonical claims CF-documentation-literal, CF-documentation-pdf-title,\nCF-doc-html-diagram-downloads and CF-field-notes-quickstart. The handoff covers\nonly the clean Pandoc user-data behavior described above; it does not change the\nother claims or release any additional files.\n\nWritable files are this task record, the three handed-off paths, and new\nimmutable Project Memory source/event files under\n`.project-memory/tasks/CF-doc-converter-clean-environment-v1/`. No other paths\nare in scope.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-doc-converter-clean-environment-v1-clean-pandoc-data.md",
+        "id": "CF-doc-converter-clean-environment-v1",
+        "blob": "c1379e14595402a7f3c8b74e62bb1ac103cf7160",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
