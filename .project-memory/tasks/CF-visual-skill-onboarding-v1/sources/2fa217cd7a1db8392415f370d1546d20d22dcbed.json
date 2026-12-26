@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "2fa217cd7a1db8392415f370d1546d20d22dcbed",
+  "id": "CF-visual-skill-onboarding-v1",
+  "path": "tasks/CF-visual-skill-onboarding-v1-first-use.md",
+  "blob": "50af9d4819947b6344d21e1aed92492d4385ad7d",
+  "record": "---\nid: CF-visual-skill-onboarding-v1\nstatus: in-progress\nowner: Kai Tait\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Add a first-use path to standalone skill installation\n\n## Implementation claim\n\nOwner: Kai Tait. Update only `docs/standalone-skills.md` to add a concise\nfirst-use flow for installing one selected skill into a fresh Codex or Claude\nproject, opening a new client session, and checking whether the skill is\ndiscoverable. Keep the standalone path independent of Stow and personal\ndotfiles. Preserve installer behavior and compatibility; do not change\ninstaller code, the catalogue, QuickStart, or any skill instructions. Keep the\nguide explicit about filesystem installation versus client discovery and report\nany client-session checks that cannot be run. Validate the documented install\nflow in disposable project roots and run the relevant repository validator.\n\nWritable files are this task record, `docs/standalone-skills.md`, and new\nimmutable Project Memory source and event files under\n`.project-memory/tasks/CF-visual-skill-onboarding-v1/`. No other paths are in\nscope.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-visual-skill-onboarding-v1-first-use.md",
+        "id": "CF-visual-skill-onboarding-v1",
+        "blob": "50af9d4819947b6344d21e1aed92492d4385ad7d",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

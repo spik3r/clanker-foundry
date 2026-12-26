@@ -48,6 +48,28 @@ python3 "$foundry/scripts/install-skills.py" --scope project --root "/path/to/my
 This creates `.agents/skills/diagram-authoring` and
 `.claude/skills/diagram-authoring` beneath that project, not in your home.
 
+## Check first use in a fresh project
+
+Start with a new empty project directory. Preview the selected skill, apply the
+link, and check it from that same project root:
+
+```sh
+project="$(mktemp -d)"
+python3 "$foundry/scripts/install-skills.py" --scope project --root "$project" --client both diagram-authoring
+python3 "$foundry/scripts/install-skills.py" --scope project --root "$project" --client both --apply diagram-authoring
+python3 "$foundry/scripts/install-skills.py" --scope project --root "$project" --client both --check diagram-authoring
+ls -l "$project/.agents/skills/diagram-authoring" "$project/.claude/skills/diagram-authoring"
+```
+
+Then open a new Codex or Claude session with that project as its working
+directory. Ask the client to use `diagram-authoring` for a small flowchart of a
+library member borrowing and returning a book, or use the client’s normal
+skill-selection command. Confirm the response follows that skill’s instructions. An already-running session may not
+rescan project skills; start a new session after installation. If the skill is
+not available, confirm the session opened the same project root and that the
+links point to the reviewed Foundry checkout. The installer checks filesystem
+links; client discovery depends on the client and session.
+
 ## What is installed
 
 - The links point at whole skill directories in the same Foundry checkout.
