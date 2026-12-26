@@ -1,5 +1,6 @@
 from base64 import b64decode
 import copy
+import os
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -150,6 +151,32 @@ class DocgenTests(unittest.TestCase):
                     docgen.build(self.load(), self.output, {"markdown", "html"})
         self.assertFalse(self.output.exists())
         self.assertFalse(list(self.directory.glob(".docgen-*")))
+
+    def test_converter_uses_a_private_pandoc_data_and_config_directory(self):
+        with patch.dict(os.environ, {
+            "HOME": "/user/home",
+            "XDG_CONFIG_HOME": "/user/config",
+            "PANDOC_DATA_DIR": "/user/pandoc-data",
+            "PANDOC_DATA_DIRS": "/shared/pandoc-data",
+        }):
+            with patch.object(docgen.subprocess, "run",
+                              return_value=subprocess.CompletedProcess([], 0, "", "")) as run:
+                docgen.convert(self.directory, self.input, "--to=html5")
+
+        command = run.call_args.args[0]
+        env = run.call_args.kwargs["env"]
+        data_dir = self.directory / ".pandoc-data"
+        home_dir = self.directory / ".pandoc-home"
+        config_dir = self.directory / ".pandoc-config"
+        self.assertIn(f"--data-dir={data_dir}", command)
+        self.assertEqual(env["PANDOC_DATA_DIR"], str(data_dir))
+        self.assertEqual(env["HOME"], str(home_dir))
+        self.assertEqual(env["USERPROFILE"], str(home_dir))
+        self.assertEqual(env["APPDATA"], str(config_dir))
+        self.assertEqual(env["XDG_CONFIG_HOME"], str(config_dir))
+        self.assertNotIn("PANDOC_DATA_DIRS", env)
+        self.assertTrue(all(path.is_dir() for path in (data_dir, home_dir, config_dir)))
+        self.assertEqual(run.call_args.kwargs["cwd"], self.directory)
 
     @unittest.skipUnless(shutil.which("pandoc"), "Pandoc is required for integration exports")
     def test_html_and_word_preserve_structure_and_literal_text(self):

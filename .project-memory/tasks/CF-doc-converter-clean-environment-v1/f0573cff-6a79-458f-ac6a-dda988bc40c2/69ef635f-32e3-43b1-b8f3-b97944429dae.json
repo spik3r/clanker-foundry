@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "69ef635f-32e3-43b1-b8f3-b97944429dae",
+  "runId": "f0573cff-6a79-458f-ac6a-dda988bc40c2",
+  "kind": "complete",
+  "parents": [
+    "a511e68a-13db-406e-930b-1029f508b23d"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-doc-converter-clean-environment-v1",
+    "path": "tasks/CF-doc-converter-clean-environment-v1-clean-pandoc-data.md",
+    "revision": "0be69a934c16c52cb8b742924ab47085a7d80cf4",
+    "blob": "c1379e14595402a7f3c8b74e62bb1ac103cf7160",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3a2863f009b854616c2a7c2a967fb90d88a5dad03245ddc35744363533b25ce0"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/doc-converter-clean-environment",
+  "pullRequest": null,
+  "at": "2026-12-26T03:50:23.722Z",
+  "summary": "Isolated Pandoc data, home and config paths for document conversions; documented built-in defaults and added regression coverage.",
+  "next": "Review, commit, and open PR",
+  "files": [
+    "skills/documentation-pipeline/scripts/docgen.py",
+    "skills/documentation-pipeline/tests/test_docgen.py",
+    "skills/documentation-pipeline/README.md",
+    "tasks/CF-doc-converter-clean-environment-v1-clean-pandoc-data.md"
+  ],
+  "validation": "Pandoc 3.14 focused docgen tests: 11 passed, 1 skipped because Typst is unavailable; real Pandoc contamination check confirmed a user reference.docx in PANDOC_DATA_DIRS changes ordinary Pandoc margins while docgen emits built-in defaults; scripts/validate.sh passed in clean git-archive copy; full documentation-pipeline suite: 42 passed, 12 failed in unrelated chart/figure handoff path-canonicalization tests, 1 skipped; git diff --check passed.",
+  "snapshot": {
+    "skills/documentation-pipeline/scripts/docgen.py": {
+      "blob": "59ef73a783a016cdab625fbfafa1c70d895ecf1a",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen.py": {
+      "blob": "cb4cc295029ca39fb8c8a66bc642f1ec29d78371",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/README.md": {
+      "blob": "5fea0148940a0dc6b4e5116531ace461c889dcdc",
+      "mode": "100644"
+    },
+    "tasks/CF-doc-converter-clean-environment-v1-clean-pandoc-data.md": {
+      "blob": "c1379e14595402a7f3c8b74e62bb1ac103cf7160",
+      "mode": "100644"
+    }
+  }
+}

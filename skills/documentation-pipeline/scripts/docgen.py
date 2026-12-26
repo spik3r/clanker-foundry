@@ -4,6 +4,7 @@
 import argparse
 from base64 import b64encode
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -304,9 +305,24 @@ def copy_media(media, directory):
 
 def convert(workdir, source, *arguments):
     # All images are local, and the model cannot supply command options or raw HTML.
-    command = ["pandoc", "--from=markdown-raw_html-raw_tex-smart-citations-implicit_figures",
+    data_dir = Path(workdir) / ".pandoc-data"
+    home_dir = Path(workdir) / ".pandoc-home"
+    config_dir = Path(workdir) / ".pandoc-config"
+    for directory in (data_dir, home_dir, config_dir):
+        directory.mkdir(exist_ok=True)
+    env = os.environ.copy()
+    env.update({
+        "HOME": str(home_dir),
+        "USERPROFILE": str(home_dir),
+        "APPDATA": str(config_dir),
+        "XDG_CONFIG_HOME": str(config_dir),
+        "PANDOC_DATA_DIR": str(data_dir),
+    })
+    env.pop("PANDOC_DATA_DIRS", None)
+    command = ["pandoc", f"--data-dir={data_dir}",
+               "--from=markdown-raw_html-raw_tex-smart-citations-implicit_figures",
                "--resource-path=.", "--fail-if-warnings", str(source), *arguments]
-    result = subprocess.run(command, cwd=workdir, capture_output=True, text=True, check=False)
+    result = subprocess.run(command, cwd=workdir, env=env, capture_output=True, text=True, check=False)
     if result.returncode:
         raise ModelError(f"export failed: {result.stderr.strip() or result.returncode}")
 
