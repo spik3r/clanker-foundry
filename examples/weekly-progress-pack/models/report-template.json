@@ -1,0 +1,17 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "security-report/v1",
+  "id": "NorthstarWeeklyProgress",
+  "title": "Northstar Telemetry weekly progress",
+  "progress": {
+    "period": "Fictional period template",
+    "scope": "Fictional Northstar Telemetry release engineering",
+    "preparedBy": "Not provided",
+    "status": "Replace from reviewed facts",
+    "summary": "Replace from reviewed facts before rendering.",
+    "measures": [{"name": "CI runs", "current": 0}],
+    "priorities": [{"item": "Template priority", "status": "Not reported", "owner": "Not provided", "due": "Not provided"}],
+    "risksAndDecisions": [],
+    "sources": ["Fictional template only; not an operational report."]
+  }
+}

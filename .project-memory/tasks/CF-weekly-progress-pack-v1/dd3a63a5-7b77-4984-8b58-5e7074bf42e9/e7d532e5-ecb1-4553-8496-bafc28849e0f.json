@@ -1,0 +1,127 @@
+{
+  "formatVersion": 2,
+  "eventId": "e7d532e5-ecb1-4553-8496-bafc28849e0f",
+  "runId": "dd3a63a5-7b77-4984-8b58-5e7074bf42e9",
+  "kind": "complete",
+  "parents": [
+    "c2809ae8-24a2-4aad-9192-9d46ea287cf6"
+  ],
+  "sequence": 5,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-weekly-progress-pack-v1",
+    "path": "tasks/CF-weekly-progress-pack-v1-consumer-pilot.md",
+    "revision": "7e18908e5a64820fc98e1a0046b6255c467b3e08",
+    "blob": "a48c6ccb0015a8b0c6e0a560598ae4c6d738cb5d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "4f8b454586d7dfc73f9168ff0a70f512ca820e2aaf71d5c3e4ff6cc47801962c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/weekly-progress-pack",
+  "pullRequest": null,
+  "at": "2026-12-26T04:48:59.138Z",
+  "summary": "Added and independently reviewed an isolated two-period fictional progress pack; pinned native generation, decoded Markdown/Word/PDF output inspection, negative controls, and same-host deterministic replay passed.",
+  "next": "Validate committed diff, independently review exact commit, then publish for hosted checks; do not mark second-machine acceptance as passed",
+  "files": [
+    "tasks/CF-weekly-progress-pack-v1-consumer-pilot.md",
+    "examples/weekly-progress-pack/README.md",
+    "examples/weekly-progress-pack/source/brain-dump.md",
+    "examples/weekly-progress-pack/source/facts.json",
+    "examples/weekly-progress-pack/source/source-pin.json",
+    "examples/weekly-progress-pack/acceptance/acceptance.md",
+    "examples/weekly-progress-pack/acceptance/expected.json",
+    "examples/weekly-progress-pack/acceptance/progress-pack.feature",
+    "examples/weekly-progress-pack/acceptance/review.md",
+    "examples/weekly-progress-pack/models/architecture.json",
+    "examples/weekly-progress-pack/models/process.json",
+    "examples/weekly-progress-pack/models/dashboard-template.json",
+    "examples/weekly-progress-pack/models/report-template.json",
+    "examples/weekly-progress-pack/models/traceability.json",
+    "examples/weekly-progress-pack/scripts/project_models.py",
+    "examples/weekly-progress-pack/scripts/check_pack.py",
+    "examples/weekly-progress-pack/scripts/run.sh",
+    "examples/weekly-progress-pack/project/foundry.json",
+    "examples/weekly-progress-pack/acceptance/run-record.md"
+  ],
+  "validation": "scripts/validate.sh passed from a clean source snapshot; pinned run.sh passed with Foundry 448a3c57, Tesserae 98bbd7a, Go 1.27.4, Node v24.24.0; diagram and foundrygen race suites passed; source-pin, wrong-relationship, and stale-output controls passed. Another physical machine run remains unverified.",
+  "snapshot": {
+    "tasks/CF-weekly-progress-pack-v1-consumer-pilot.md": {
+      "blob": "a48c6ccb0015a8b0c6e0a560598ae4c6d738cb5d",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/README.md": {
+      "blob": "f0fadf90e971469687c428950523cff243ad7110",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/source/brain-dump.md": {
+      "blob": "39f34b960296bbafc6fe489f317ba232db1b2673",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/source/facts.json": {
+      "blob": "6af9c1ec5d9cfce8f17a9d2f52a2af3822678e34",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/source/source-pin.json": {
+      "blob": "b6c2243cf447f6fc94bc6e7837b13a6f083dfe3a",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/acceptance/acceptance.md": {
+      "blob": "d3b49019ec226802b1a54b1c50fd413ea94ce955",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/acceptance/expected.json": {
+      "blob": "c23252f2ad3dbb626ddd90335a5333dedaebf168",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/acceptance/progress-pack.feature": {
+      "blob": "b2d750cb6c3f7bf18235003eae1cdc69cb669003",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/acceptance/review.md": {
+      "blob": "fd5be3c409797e7b398dff8c91d5d6e3efffaa51",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/models/architecture.json": {
+      "blob": "6d294dedd53189405cdf59aa12cf1bf43a6b5b7b",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/models/process.json": {
+      "blob": "2146babb8a5d8bfe7d87e87304a24ede3db15c70",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/models/dashboard-template.json": {
+      "blob": "56ab73eee339a84c3e9e648add19b1d546b7d392",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/models/report-template.json": {
+      "blob": "c4c7c06c06c09cf9f2def4116e35af3ee19fe170",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/models/traceability.json": {
+      "blob": "ade2efdc334aa57193e94d8715a5224b4a5bb817",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/scripts/project_models.py": {
+      "blob": "dae9a45adcf333ecc698449cc6257af462402bc4",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/scripts/check_pack.py": {
+      "blob": "ba1c740ba5a993fd1cdb131e31dc9ea4a1a9b0df",
+      "mode": "100755"
+    },
+    "examples/weekly-progress-pack/scripts/run.sh": {
+      "blob": "a5974769152065d681ecc3a62f2678f3aadc825a",
+      "mode": "100755"
+    },
+    "examples/weekly-progress-pack/project/foundry.json": {
+      "blob": "cc6ef61bed478888dec99472f78386f4c001d4a0",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/acceptance/run-record.md": {
+      "blob": "9142827e3c2e676716493882e212f2edd5a1d105",
+      "mode": "100644"
+    }
+  }
+}

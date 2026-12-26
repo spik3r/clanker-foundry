@@ -1,0 +1,24 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "architecture-diagram/v1",
+  "id": "NorthstarTelemetry",
+  "title": "Northstar Telemetry: logical architecture",
+  "nodes": [
+    {"id": "WorkQueue", "kind": "store", "label": "Work Queue"},
+    {"id": "CIWorkers", "kind": "service", "label": "CI Workers"},
+    {"id": "ArtifactStore", "kind": "store", "label": "Artifact Store"},
+    {"id": "ReleaseGate", "kind": "service", "label": "Release Gate"},
+    {"id": "CanaryService", "kind": "service", "label": "Canary Service"},
+    {"id": "Telemetry", "kind": "service", "label": "Telemetry"},
+    {"id": "ReleaseOperator", "kind": "actor", "label": "Release Operator"}
+  ],
+  "links": [
+    {"id": "L1", "from": "WorkQueue", "to": "CIWorkers", "label": "supplies change requests"},
+    {"id": "L2", "from": "CIWorkers", "to": "ArtifactStore", "label": "stores signed candidates"},
+    {"id": "L3", "from": "ArtifactStore", "to": "ReleaseGate", "label": "supplies candidate evidence"},
+    {"id": "L4", "from": "ReleaseGate", "to": "CanaryService", "label": "permits canary deployment"},
+    {"id": "L5", "from": "CanaryService", "to": "Telemetry", "label": "emits canary signals"},
+    {"id": "L6", "from": "Telemetry", "to": "ReleaseOperator", "label": "reports observations"},
+    {"id": "L7", "from": "ReleaseOperator", "to": "WorkQueue", "label": "records next action"}
+  ]
+}
