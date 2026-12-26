@@ -13,6 +13,8 @@ temporary run directory.
 - `python3 examples/weekly-progress-pack/scripts/check_pack.py --pack ... --project ...` — passed source pin, independent expected values, source-to-model bindings, diagram relationships, dashboard and report contents, Word XML tables/headings, PDF Letter geometry and decoded visible text.
 - Negative controls — changed facts with the old digest were refused before projection; a wrong process requeue edge failed independent acceptance; a stale generated dashboard returned the expected stale status without being repaired by `check`; clean regeneration passed.
 - Replay — a second clean project on the same host produced byte-identical generated outputs and Tesserae views. This is not a second physical machine run.
+- An independent exact-commit review found unsupported second-period comparability fields. The projector, accepted output tokens, and report model were corrected to omit cross-period comparisons; the pinned end-to-end run and all negative controls passed again.
+- The same review found that the canary decision note was checked but not listed in the binding manifest. The manifest now declares the mapping to `progress.risksAndDecisions[0]`, and the independent checker requires it; the pinned end-to-end run passed after this correction too.
 - `go -C modeling/diagram test -race -count=1 ./...` — passed with Go `1.27.4`.
 - `go -C modeling/foundrygen test -race -count=1 ./...` — passed with Go `1.27.4` (69.8 seconds).
 - `sh -n examples/weekly-progress-pack/scripts/run.sh`, Python AST parsing, and `git diff --check` — passed before final repository validation.

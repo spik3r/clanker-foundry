@@ -28,6 +28,9 @@ For the week ending 27 December 2026:
   HTML report export Complete.
 - Both periods use the same dashboard/report template. The second period
   reflects booked test capacity, not a completed canary expansion.
+- The periods are separate snapshots. The source does not establish stable
+  queue coverage or counting rules, so reports do not mark measures comparable
+  or calculate week-over-week changes.
 
 ## Architecture and process expectations
 

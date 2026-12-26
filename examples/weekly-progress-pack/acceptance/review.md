@@ -20,3 +20,15 @@ Review was completed before native output generation.
 The independent literal acceptance remains the authority for generated
 relationships and values. Generator manifests alone do not establish that a
 projection matches those expectations.
+
+An independent exact-commit review found that the initial second-period report
+added `comparable: true` and claimed unchanged queues/counting rules without
+source evidence. The projector and independent output checks now omit
+cross-period comparisons. Acceptance states that the two snapshots use the
+same template, while coverage continuity and week-over-week changes remain
+unknown.
+
+The same review found that the canary work note was projected to
+`progress.risksAndDecisions[0]` and checked, but missing from the binding map.
+The map now declares this source-to-report field, and the independent checker
+requires the declaration.

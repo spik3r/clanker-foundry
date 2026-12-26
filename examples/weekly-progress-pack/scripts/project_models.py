@@ -26,7 +26,7 @@ def verify_source(facts_path, pin_path):
     return json.loads(facts_bytes)
 
 
-def report_model(template, period, previous=None):
+def report_model(template, period):
     model = deepcopy(template)
     progress = model["progress"]
     ci = period["ci"]
@@ -60,46 +60,20 @@ def report_model(template, period, previous=None):
         ("Alerts acknowledged within 15 minutes", alerts["acknowledgedWithin15Minutes"]),
         ("Alerts acknowledged after 15 minutes", alerts["late"]),
     ]
-    prior_by_name = dict(measures_from_period(previous)) if previous else {}
     progress["measures"] = [
-        {"name": name, "current": count, **(
-            {"previous": prior_by_name[name], "comparable": True} if previous else {}
-        )}
+        {"name": name, "current": count}
         for name, count in measures
     ]
     progress["priorities"] = [
         {"item": work["label"], "status": work["status"], "owner": "Not provided", "due": "Not provided"}
         for work in period["work"]
     ]
-    if previous:
-        progress["previousPeriod"] = f"Week ending {previous['ending']} UTC"
-        progress["snapshotNote"] = "The same fictional queues and counting rules are used in both periods."
-    else:
-        progress.pop("previousPeriod", None)
-        progress.pop("snapshotNote", None)
+    progress.pop("previousPeriod", None)
+    progress.pop("snapshotNote", None)
     canary = next(work for work in period["work"] if work["id"] == "canary-expansion")
     progress["risksAndDecisions"] = [canary.get("note", "Canary expansion remains in progress.")]
     progress["sources"] = [f"Fictional reviewed facts: source/facts.json, period {period['id']}"]
     return model
-
-
-def measures_from_period(period):
-    ci = period["ci"]
-    deployments = period["deployments"]
-    alerts = period["alerts"]
-    return [
-        ("CI runs", ci["total"]),
-        ("CI passed", ci["passed"]),
-        ("CI blocked", ci["blocked"]),
-        ("CI awaiting evidence", ci["awaitingEvidence"]),
-        ("Deployments planned", deployments["planned"]),
-        ("Deployments successful", deployments["successful"]),
-        ("Deployments rolled back", deployments["rolledBack"]),
-        ("Deployments in window", deployments["inWindow"]),
-        ("Alerts paged", alerts["paged"]),
-        ("Alerts acknowledged within 15 minutes", alerts["acknowledgedWithin15Minutes"]),
-        ("Alerts acknowledged after 15 minutes", alerts["late"]),
-    ]
 
 
 def dashboard_data(period, template_sha256):
@@ -139,10 +113,9 @@ def main():
     template_sha256 = hashlib.sha256((models / "dashboard-template.json").read_bytes()).hexdigest()
     report_template = load_json(models / "report-template.json")
     periods = facts["periods"]
-    for index, period in enumerate(periods):
-        previous = periods[index - 1] if index else None
+    for period in periods:
         write_json(args.project / "data" / f"{period['id']}.json", dashboard_data(period, template_sha256))
-        write_json(models / f"report-{period['id']}.json", report_model(report_template, period, previous))
+        write_json(models / f"report-{period['id']}.json", report_model(report_template, period))
     (models / "traceability.json").write_bytes((args.pack / "models/traceability.json").read_bytes())
     print(f"projected {len(periods)} periods from pinned source SHA-256 {hashlib.sha256((args.pack / 'source/facts.json').read_bytes()).hexdigest()}")
 

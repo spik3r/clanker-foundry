@@ -186,7 +186,7 @@ def check_source_and_models(pack, project, expected):
     require(mapped_process_flows == source_process_flows, "process model has missing or extra source-backed flows")
 
     expected_ids = [period["id"] for period in expected["periods"]]
-    for index, period in enumerate(expected["periods"]):
+    for period in expected["periods"]:
         dashboard = load(project / f"models/dashboard-{period['id']}.json")
         report = load(project / f"models/report-{period['id']}.json")["progress"]
         dashboard_data = load(project / f"data/{period['id']}.json")
@@ -227,9 +227,10 @@ def check_source_and_models(pack, project, expected):
         actual_priorities = [(item["item"], item["status"]) for item in report["priorities"]]
         require(actual_priorities == [(work["label"], work["status"]) for work in period["work"]], f"{period['id']} report priorities mismatch")
         canary = next(work for work in period["work"] if work["id"] == "canary-expansion")
+        canary_binding = next((binding for binding in trace["periodBindings"] if binding["source"] == "work[id=canary-expansion].note"), None)
+        require(canary_binding is not None and canary_binding["report"] == "progress.risksAndDecisions[0]", "canary note traceability binding is missing")
         require(report["risksAndDecisions"] == [canary.get("note", "Canary expansion remains in progress.")], f"{period['id']} report decision binding mismatch")
-        if index:
-            require(report.get("previousPeriod") == f"Week ending {expected['periods'][index-1]['ending']} UTC", f"{period['id']} previous-period binding mismatch")
+        require("previousPeriod" not in report and "snapshotNote" not in report, f"{period['id']} makes an unreviewed cross-period comparison")
     require(expected_ids == ["week-2026-12-20", "week-2026-12-27"], "acceptance period IDs changed")
 
 
@@ -304,8 +305,6 @@ def check_outputs(project, expected):
         for work in period["work"]:
             report_tokens.extend((work["label"], work["status"]))
         report_tokens.append(canary.get("note", "Canary expansion remains in progress."))
-        if ident == expected["periods"][1]["id"]:
-            report_tokens.extend(("Week ending 2026-12-20 UTC", "Previous", "Change"))
         assert_visible(report_md, report_tokens, f"{ident} Markdown report")
         assert_visible(report_docx, report_tokens, f"{ident} Word report")
         assert_visible(pdf_body, report_tokens, f"{ident} PDF")

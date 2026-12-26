@@ -68,6 +68,7 @@
     {"source": "alerts.paged", "dashboard": "widgets[id=AlertsPaged].value", "report": "progress.measures[name=Alerts paged].current"},
     {"source": "alerts.acknowledgedWithin15Minutes", "dashboard": "widgets[id=AlertsWithin15m].value", "report": "progress.measures[name=Alerts acknowledged within 15 minutes].current"},
     {"source": "alerts.late", "dashboard": "widgets[id=LateAlerts].value", "report": "progress.measures[name=Alerts acknowledged after 15 minutes].current"},
-    {"source": "work[]", "dashboard": "datasets[id=Work].rows", "report": "progress.priorities"}
+    {"source": "work[]", "dashboard": "datasets[id=Work].rows", "report": "progress.priorities"},
+    {"source": "work[id=canary-expansion].note", "report": "progress.risksAndDecisions[0]"}
   ]
 }
