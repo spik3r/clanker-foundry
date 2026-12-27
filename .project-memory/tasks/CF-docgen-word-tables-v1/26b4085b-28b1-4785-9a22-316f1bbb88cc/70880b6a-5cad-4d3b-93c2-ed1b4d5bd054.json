@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "70880b6a-5cad-4d3b-93c2-ed1b4d5bd054",
+  "runId": "26b4085b-28b1-4785-9a22-316f1bbb88cc",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-docgen-word-tables-v1",
+    "path": "tasks/CF-docgen-word-tables-v1-ordered-cells.md",
+    "revision": "693c44ce81a6c5d76f8b9da6060c4904acade84a",
+    "blob": "dd23a42b637ac396748e817ee7e56a40b42c0c75",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e601324450549de1b339fec88ff34408d8581f63b4d72518c42d6c1983136605"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/docgen-word-table-acceptance",
+  "pullRequest": null,
+  "at": "2026-12-27T11:13:51.487Z",
+  "summary": "Check native Word table order, complete cells and repeating header markup in a fictional report.",
+  "next": "Run Word-only discovery and independent XML controls.",
+  "files": [
+    "tasks/CF-docgen-word-tables-v1-ordered-cells.md",
+    "skills/documentation-pipeline/tests/test_docgen_word_tables.py"
+  ]
+}
