@@ -1,0 +1,34 @@
+{
+  "formatVersion": 2,
+  "eventId": "41c9b0a8-96b0-45c9-bc48-ebdb62e0f7cf",
+  "runId": "80de2f3b-a2f7-405f-9e95-3c96d1b3adb7",
+  "kind": "checkpoint",
+  "parents": [
+    "6582c71d-9a94-478b-abb1-c371d1a783ec"
+  ],
+  "sequence": 2,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-gencontract-appended-lf-v1",
+    "path": "tasks/CF-gencontract-appended-lf-v1-byte-exact-drift.md",
+    "revision": "a331c09a81a8da146dd17a862a5389f8b4a10f73",
+    "blob": "50513e99c938126445670460550ebcb7e9b6abcd",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "ae5095bdcb784ee90c9dbdfed135265b7f81fdfb2d015872cc7df4c2b4fd057d"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/gencontract-appended-lf",
+  "pullRequest": null,
+  "at": "2026-12-27T01:35:53.742Z",
+  "summary": "Pinned diagram dependencies verified and Go 1.27.4 offline race tests passed with all five registered generators.",
+  "next": "Finish ordinary tests, vet and pack validation, then record completion for review.",
+  "files": [
+    "tasks/CF-gencontract-appended-lf-v1-byte-exact-drift.md",
+    "modeling/gencontract/README.md",
+    "modeling/gencontract/conformance.go",
+    "modeling/gencontract/conformance_test.go",
+    "modeling/gencontract/cmd/refgen/main.go"
+  ]
+}

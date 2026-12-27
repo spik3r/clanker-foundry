@@ -1,0 +1,34 @@
+{
+  "formatVersion": 2,
+  "eventId": "6582c71d-9a94-478b-abb1-c371d1a783ec",
+  "runId": "80de2f3b-a2f7-405f-9e95-3c96d1b3adb7",
+  "kind": "checkpoint",
+  "parents": [
+    "cfc22f79-3bae-49e6-8e45-6b5835b935a8"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-gencontract-appended-lf-v1",
+    "path": "tasks/CF-gencontract-appended-lf-v1-byte-exact-drift.md",
+    "revision": "a331c09a81a8da146dd17a862a5389f8b4a10f73",
+    "blob": "50513e99c938126445670460550ebcb7e9b6abcd",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "ae5095bdcb784ee90c9dbdfed135265b7f81fdfb2d015872cc7df4c2b4fd057d"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/gencontract-appended-lf",
+  "pullRequest": null,
+  "at": "2026-12-27T00:53:11.066Z",
+  "summary": "Go 1.27.4 offline: stock findings 0 to 0, trailing whitespace fault 0 to 3, always-success fault 17 to 20. Focused race tests and registered refgen, tuic, jsonvalidator and lifecyclegen passed. Formatting, vet, scripts/validate.sh and Git whitespace passed. Full race suite blocked building diagramgen without cached fpdf v0.9.0 and x/image v0.34.0.",
+  "next": "Resume with required diagram modules available. Rerun full race tests and other gates, complete Project Memory and validate the committed diff before review.",
+  "files": [
+    "tasks/CF-gencontract-appended-lf-v1-byte-exact-drift.md",
+    "modeling/gencontract/README.md",
+    "modeling/gencontract/conformance.go",
+    "modeling/gencontract/conformance_test.go",
+    "modeling/gencontract/cmd/refgen/main.go"
+  ]
+}

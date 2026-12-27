@@ -168,6 +168,25 @@ func TestHarnessDetectsFaults(t *testing.T) {
 	}
 }
 
+func TestHarnessDetectsAppendedLF(t *testing.T) {
+	findings, err := Check(refgen(t, "REFGEN_FAULT=ignore-trailing-whitespace"), t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, path := range []string{"data/items.txt", "names.go", ManifestName} {
+		detected := false
+		for _, f := range findings {
+			if f.Rule == "check.modified" && strings.HasPrefix(f.Detail, "append LF "+path+": exit 0, want 3") {
+				detected = true
+				break
+			}
+		}
+		if !detected {
+			t.Errorf("missed appended LF on %s; findings:%s", path, listFindings(findings))
+		}
+	}
+}
+
 func TestReformatChangesOnlyWhitespace(t *testing.T) {
 	for _, in := range []string{
 		`{"a":1.50,"b":[1,2]}`,
