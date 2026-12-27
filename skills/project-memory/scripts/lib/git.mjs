@@ -217,6 +217,12 @@ export function validateCommitted(repo, { base, repository, branch, backlogRepos
   if (backlogRepository && [...memory.sources.values()].some((source) => source.repository !== backlogRepository)) fail('task-source backlog repository disagrees with the reviewed contract');
   const fresh = new Set(memory.events.filter((event) => !before.has(eventPath(event))).map((event) => event.eventId));
   if (repository && memory.events.some((event) => fresh.has(event.eventId) && event.repository !== repository)) fail('new event code repository disagrees with validation context');
+  for (const event of memory.events) {
+    // Evidence already in the merge base remains readable under its original rules.
+    if (fresh.has(event.eventId) && ['start', 'complete'].includes(event.kind)) {
+      validateEvent(event, memory.sources, eventPath(event), { requireVisibleBody: true });
+    }
+  }
   const completions = completionHeads(memory.graph, fresh);
   const changed = repo.git('diff', '--no-ext-diff', '--no-textconv', '--ignore-submodules=none', '--no-renames', '--name-only', '-z', mergeBase, head, '--')
     .split('\0').filter((path) => path && !after.has(path));

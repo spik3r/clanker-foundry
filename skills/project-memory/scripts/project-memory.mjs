@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { relative, resolve, sep } from 'node:path';
 import {
   LEGACY, TASK, REPO, fail, claimSections, makeSource, sourcePath,
-  eventPath, filesList, buildGraph,
+  eventPath, filesList, buildGraph, validateEvent,
 } from './lib/state.mjs';
 import { createGit, localMemory, loadMemory, writeImmutable, validateCommitted } from './lib/git.mjs';
 
@@ -80,7 +80,7 @@ try {
       records.set(path, { text: backlog.readBlob(item.blob), blob: item.blob, mode: item.mode });
     }
     const source = makeSource({ repository, revision, id, path: recordPath, records });
-    const claims = claimSections(source.record);
+    const claims = claimSections(source.record, { requireVisibleBody: true });
     if (!claims.size) fail('record the bounded claim in the canonical task before importing a task-source snapshot');
     if (value('claim') && !claims.has(value('claim'))) fail('requested claim section does not exist in the pinned task record');
     const path = sourcePath(source);
@@ -129,7 +129,7 @@ try {
         if (value('source')) candidates = candidates.filter((source) => source.revision === value('source'));
         if (value('claim')) candidates = candidates.filter((source) => claimSections(source.record).has(value('claim')));
         if (candidates.length !== 1) fail('select one registered source with --source <pinned revision>; no latest-source authority is guessed');
-        const source = candidates[0]; const claims = claimSections(source.record);
+        const source = candidates[0]; const claims = claimSections(source.record, { requireVisibleBody: true });
         const claim = value('claim') ? claims.get(value('claim')) : claims.size === 1 ? [...claims.values()][0] : null;
         if (!claim) fail('select an existing canonical claim section with --claim <heading>');
         const files = providedFiles(); filesList(files);
@@ -155,7 +155,9 @@ try {
       }
       // This validates structure while intentionally retaining historical forks.
       buildGraph([...memory.events, event], memory.sources);
-      const path = eventPath(event); writeImmutable(repo.root, path, event);
+      const path = eventPath(event);
+      if (event.kind === 'complete') validateEvent(event, memory.sources, path, { requireVisibleBody: true });
+      writeImmutable(repo.root, path, event);
       console.log(JSON.stringify({ id, command, event: path, runId: event.runId, eventId: event.eventId }, null, 2));
     }
   }

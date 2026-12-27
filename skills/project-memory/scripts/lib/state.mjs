@@ -63,10 +63,10 @@ export function repositories(record) {
   if (!values.length || values.some((value) => !REPO.test(value))) fail('invalid task repository list');
   return values;
 }
-export function claimSections(record) {
+export function claimSections(record, { requireVisibleBody = false } = {}) {
   const headings = [];
   const headerLength = /^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/.exec(record)?.[0].length || 0;
-  let offset = 0; let fence = null; let comment = false;
+  let offset = 0; let fence = null; let comment = false; let visibleLines = 0;
   for (const raw of record.match(/[^\n]*(?:\n|$)/g) || []) {
     if (!raw) continue;
     const index = offset; offset += raw.length;
@@ -88,13 +88,16 @@ export function claimSections(record) {
         visible += line.slice(position, start); position = start; comment = true;
       }
     }
+    const precedingVisibleLines = visibleLines;
+    if (visible.trim()) visibleLines++;
     const opening = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(visible);
     if (opening && !(opening[1][0] === '`' && opening[2].includes('`'))) {
       fence = { character: opening[1][0], length: opening[1].length }; continue;
     }
     const match = /^ {0,3}(#{1,6})[ \t]+(.+?)\s*$/.exec(visible);
     if (match && /^ {0,3}#/.test(line)) headings.push({ level: match[1].length,
-      name: match[2].replace(/[ \t]+#+[ \t]*$/, '').trim(), index, bodyStart: offset });
+      name: match[2].replace(/[ \t]+#+[ \t]*$/, '').trim(), index, bodyStart: offset,
+      precedingVisibleLines, visibleBodyStart: visibleLines });
   }
   const claims = new Map();
   for (const [index, heading] of headings.entries()) {
@@ -103,6 +106,10 @@ export function claimSections(record) {
     if (claims.has(heading.name)) fail(`duplicate claim heading: ${heading.name}`);
     const text = record.slice(heading.index, next?.index ?? record.length);
     if (!record.slice(heading.bodyStart, next?.index ?? record.length).trim()) fail(`empty claim section: ${heading.name}`);
+    // Count visible content separately so the digest still uses exact raw bytes.
+    if (requireVisibleBody && heading.visibleBodyStart === (next?.precedingVisibleLines ?? visibleLines)) {
+      fail('empty visible claim section: ' + heading.name);
+    }
     claims.set(heading.name, { heading: heading.name, digest: digest(text) });
   }
   return claims;
@@ -187,7 +194,7 @@ export function validateSource(source, path = sourcePath(source)) {
   return source;
 }
 export const eventPath = (event) => `${ROOT}/${event.task.id}/${event.runId}/${event.eventId}.json`;
-export function validateEvent(event, sources, path = eventPath(event)) {
+export function validateEvent(event, sources, path = eventPath(event), { requireVisibleBody = false } = {}) {
   keys(event, ['formatVersion', 'eventId', 'runId', 'kind', 'parents', 'sequence', 'task', 'repository', 'branch', 'pullRequest', 'at', 'summary', 'next', 'files', 'validation', 'snapshot'], 'event');
   if (event.formatVersion !== 2 || typeof event.eventId !== 'string' || typeof event.runId !== 'string' || !UUID.test(event.eventId) || !UUID.test(event.runId)
       || !['start', 'checkpoint', 'complete', 'abandon'].includes(event.kind)
@@ -197,7 +204,7 @@ export function validateEvent(event, sources, path = eventPath(event)) {
   keys(event.task.claim, ['heading', 'digest'], 'event claim');
   const source = sources.get(`${ROOT}/${event.task.id}/sources/${event.task.revision}.json`);
   if (!source || path !== eventPath(event) || ['repository', 'id', 'path', 'revision', 'blob'].some((key) => event.task[key] !== source[key])) fail('event task/source identity mismatch');
-  const claim = claimSections(source.record).get(event.task.claim.heading);
+  const claim = claimSections(source.record, { requireVisibleBody }).get(event.task.claim.heading);
   if (!claim || claim.digest !== event.task.claim.digest) fail('event claim is not the pinned source section');
   if (!REPO.test(event.repository) || !repositories(source.record).includes(event.repository)
       || !nonempty(event.branch) || /[\0\r\n]/.test(event.branch)) fail('invalid code repository or branch');
