@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "5d976a579c4de69aeb26df61185451717cba822b",
+  "id": "CF-macos-test-paths-v1",
+  "path": "tasks/CF-macos-test-paths-v1-temp-alias.md",
+  "blob": "e9c289b62c13c93b60fe2ef17c38b62fe79551bc",
+  "record": "---\nid: CF-macos-test-paths-v1\nstatus: in-progress\nowner: Claude\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Run path tests under a symlinked temporary directory\n\n## Implementation claim\n\nClaude owns this test-only fix on base\n5cfc876. On macOS the default temporary directory is under `/var`, a symlink to\n`/private/var`. Some tests compare paths that the product resolves with the\nunresolved temporary path and fail. A separate inventory test creates a filename\nwith an invalid UTF-8 byte, which APFS refuses with `EILSEQ`.\n\nChange only these test files, this task and its immutable Project Memory records:\n\n- `modeling/lifecycle/builderdemo/prepare_test.go`\n- `modeling/lifecycle/proposalreplay/host_test.go`\n- `skills/documentation-pipeline/tests/test_figure_handoff.py`\n- `skills/documentation-pipeline/tests/test_chart_handoff.py`\n- `tests/build-inventory.test.mjs`\n\nResolve each affected test's own temporary root where it is created. Keep every\ncomparison. In the inventory test, tolerate only `EILSEQ`, only while creating\nthe invalid UTF-8 filename, and report that case with a diagnostic. Any other\nerror must still fail, and the other three cases must still run.\n\nDo not change product code, CI, fixtures or dependencies. Earlier task records\nthat name these files with status review or in-progress keep their own identity,\nowner and status; this claim does not take them over. Failures caused by a local\nPandoc or Node version that differs from the CI pin are outside this task.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-macos-test-paths-v1-temp-alias.md",
+        "id": "CF-macos-test-paths-v1",
+        "blob": "e9c289b62c13c93b60fe2ef17c38b62fe79551bc",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
