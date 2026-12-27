@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "fba9792a-a7f7-4b5c-a3ea-7ba407748b6c",
+  "runId": "dc6690b2-22a1-4b66-a0e8-dcaf37fd51f8",
+  "kind": "complete",
+  "parents": [
+    "d0368ac7-e5d1-4744-baab-4322929d6277"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-json-artifact-read-v1",
+    "path": "tasks/CF-json-artifact-read-v1-bounded-check.md",
+    "revision": "4841f9ba1dc288d0deda2e56fe68bf3215a17c55",
+    "blob": "b1ca42bc7e9ccedd5478066437c9cd6231915217",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9ecdd407d9fe06e1535f5a2e7643420d9b73fc13f9dc004fd59bef51519c84b3"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/json-artifact-read-v1",
+  "pullRequest": null,
+  "at": "2026-12-27T03:26:38.061Z",
+  "summary": "Limit JSON validator check reads to expected bytes plus one. Cover exact comparison, read failures, consumption and no repair through the CLI.",
+  "next": "Hold locally for independent review and publication authorization.",
+  "files": [
+    "tasks/CF-json-artifact-read-v1-bounded-check.md",
+    "modeling/jsonvalidator/cmd/jsonvalidator/main.go",
+    "modeling/jsonvalidator/cmd/jsonvalidator/main_test.go"
+  ],
+  "validation": "JSON validator Go 1.27.3 and gencontract Go 1.27.4 gofmt, go test -race -count=1 ./... and go vet ./... passed including all five generators. Node 24.24.0 verify/typescript.mjs passed 148/148. Generated files matched all nine fixtures and check passed. Baseline and candidate CLI agreed on intact, short, same-length edit, oversized prefix, missing and link without repairs. Removing the bound consumed 4104 instead of 9. Omitting the extra byte falsely returned exit 0. Both mutations failed regression tests. scripts/validate.sh passed with optional skills-ref unavailable.",
+  "snapshot": {
+    "tasks/CF-json-artifact-read-v1-bounded-check.md": {
+      "blob": "b1ca42bc7e9ccedd5478066437c9cd6231915217",
+      "mode": "100644"
+    },
+    "modeling/jsonvalidator/cmd/jsonvalidator/main.go": {
+      "blob": "f6244337a72b13a8f53eeab464c5153f6a1fea9d",
+      "mode": "100644"
+    },
+    "modeling/jsonvalidator/cmd/jsonvalidator/main_test.go": {
+      "blob": "982ddfa510f0ed48473ea57d0ddcdcf3fd5fa0ac",
+      "mode": "100644"
+    }
+  }
+}

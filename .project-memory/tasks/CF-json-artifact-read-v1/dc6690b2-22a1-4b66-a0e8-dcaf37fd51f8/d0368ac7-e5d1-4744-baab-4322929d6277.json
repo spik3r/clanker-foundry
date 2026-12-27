@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "d0368ac7-e5d1-4744-baab-4322929d6277",
+  "runId": "dc6690b2-22a1-4b66-a0e8-dcaf37fd51f8",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-json-artifact-read-v1",
+    "path": "tasks/CF-json-artifact-read-v1-bounded-check.md",
+    "revision": "4841f9ba1dc288d0deda2e56fe68bf3215a17c55",
+    "blob": "b1ca42bc7e9ccedd5478066437c9cd6231915217",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "9ecdd407d9fe06e1535f5a2e7643420d9b73fc13f9dc004fd59bef51519c84b3"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/json-artifact-read-v1",
+  "pullRequest": null,
+  "at": "2026-12-27T03:23:30.116Z",
+  "summary": "Bound comparison reads while preserving exact existing CLI behaviour",
+  "next": "Test the read budget and native check command against independent drift cases",
+  "files": [
+    "tasks/CF-json-artifact-read-v1-bounded-check.md",
+    "modeling/jsonvalidator/cmd/jsonvalidator/main.go",
+    "modeling/jsonvalidator/cmd/jsonvalidator/main_test.go"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "4841f9ba1dc288d0deda2e56fe68bf3215a17c55",
+  "id": "CF-json-artifact-read-v1",
+  "path": "tasks/CF-json-artifact-read-v1-bounded-check.md",
+  "blob": "b1ca42bc7e9ccedd5478066437c9cd6231915217",
+  "record": "---\nid: CF-json-artifact-read-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Limit reads of existing JSON validator outputs during drift checks\n\n## Implementation claim\n\nByte owns this task record, `modeling/jsonvalidator/cmd/jsonvalidator/main.go`,\n`modeling/jsonvalidator/cmd/jsonvalidator/main_test.go` and its own new\nimmutable Project Memory records. Base main is\n`b63b1eb959a8342dff37b7b896fe0d9af972dca6`. Prior compiler and shared\ngenerator claims have complete frontiers. Preserve their records.\n\nThe check command currently reads the entire existing regular file even\nwhen the expected artifact is small. Read at most the expected length\nplus one byte. Compare exact bytes and preserve existing errors, drift\ndiagnostics, exit codes and read-only behaviour. Leave other generators,\nmodel handling, output paths, generated files and dependencies unchanged.\n\nCheck consumption with short, exact and oversized inputs, including a\nmatching prefix and read errors. Exercise the native generate and check\ncommands and confirm no repair of changed, missing or linked artifacts.\nRun the JSON validator and generator contract race tests, vet and formatting,\nTypeScript acceptance, saved fixture parity, pack validation and committed\nProject Memory verification. Keep the result local for independent review.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-json-artifact-read-v1-bounded-check.md",
+        "id": "CF-json-artifact-read-v1",
+        "blob": "b1ca42bc7e9ccedd5478066437c9cd6231915217",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
