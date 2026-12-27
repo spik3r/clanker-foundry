@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "5c647099-8421-46d4-847f-b8e2ea6781e3",
+  "runId": "0ad9ac56-d5a0-4df9-9c00-8e7404899a87",
+  "kind": "complete",
+  "parents": [
+    "ab2cc583-b79a-4cd8-93bf-f262cf016b49"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-word-literal-bookmarks-v1",
+    "path": "tasks/CF-word-literal-bookmarks-v1-heading-acceptance.md",
+    "revision": "4fed2aafef6459a2a4f3e8d2f732509240b44006",
+    "blob": "ce121e9279695347ea09d88b8d2bf21cddd649de",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3f30c336b1ee6bfc1fad2613ee269d858a97f78371e85a864e23ac16a82d84a2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/word-literal-bookmarks",
+  "pullRequest": null,
+  "at": "2026-12-27T12:36:02.811Z",
+  "summary": "Remove the sole unrestricted trim from literal heading and link text extraction. Leave range pairing and numeric ID validation unchanged.",
+  "next": "Request independent re-review of this local successor before publication.",
+  "files": [
+    "tasks/CF-word-literal-bookmarks-v1-heading-acceptance.md",
+    "skills/documentation-pipeline/tests/test_docgen.py"
+  ],
+  "validation": "Mac Pandoc 3.9.0.2 and Python 3.15.2. Both genuine CLI exports and their paragraph-local variants passed. Parent accepted all 18 whitespace mutations including a trailing nonbreaking space on the literal revision heading. Successor rejected those and four punctuation mutations. Original range controls passed with six positives and 32 damages. All 31 selected tests passed with no skips. Pack, tabnanny and whitespace passed. Optional skills-ref absent. Pinned Pandoc 3.14 and full hosted suite pending.",
+  "snapshot": {
+    "tasks/CF-word-literal-bookmarks-v1-heading-acceptance.md": {
+      "blob": "ce121e9279695347ea09d88b8d2bf21cddd649de",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen.py": {
+      "blob": "1e5e01a3e17c344826d847425fc22351b83442a8",
+      "mode": "100644"
+    }
+  }
+}

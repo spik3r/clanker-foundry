@@ -245,7 +245,7 @@ class DocgenTests(unittest.TestCase):
         rel = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 
         def text(nodes):
-            return "".join(n.text or "" for n in nodes if n.tag == w + "t").strip()
+            return "".join(n.text or "" for n in nodes if n.tag == w + "t")
 
         # Pair all ranges by numeric ID, including bookmarks without links.
         names, ids = set(), set()
