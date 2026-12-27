@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "bfdc2437-c20f-414f-9443-304bc48a0d0a",
+  "runId": "9cf0ac97-766b-4930-9253-99f46441c890",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-foundry-replacement-inventory-v1",
+    "path": "tasks/CF-foundry-replacement-inventory-v1-preserve-consumer-files.md",
+    "revision": "ba2476ef5dabbc9b94fc84439db383f2de3e705f",
+    "blob": "82d886dd300043b7d3ec8a3fb9a4be1f291b1cd1",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "26e7f0eadde81e148d6ea54efe9d8593c7923eadf2ee7a2b48e43895ed38dd0a"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundrygen-replacement-inventory",
+  "pullRequest": null,
+  "at": "2026-12-27T06:02:07.584Z",
+  "summary": "Refuse replacement when the output contains paths outside its prior manifest",
+  "next": "Prove native refusal without disturbing declared regeneration",
+  "files": [
+    "tasks/CF-foundry-replacement-inventory-v1-preserve-consumer-files.md",
+    "modeling/foundrygen/run.go",
+    "modeling/foundrygen/replacement.go",
+    "modeling/foundrygen/replacement_test.go",
+    "modeling/foundrygen/README.md"
+  ]
+}
