@@ -121,28 +121,36 @@ class NavigationOutputTests(unittest.TestCase):
             document = ET.fromstring(publication.read("word/document.xml"))
         return self.document_navigation(document)
 
+    def bookmark_id(self, marker):
+        # ST_DecimalNumber uses the XML Schema integer lexical space. Compare
+        # canonical digits without imposing a machine integer or digit limit.
+        value = marker.get(WORD + "id", "").strip(" \t\r\n")
+        self.assertRegex(value, r"^[+-]?[0-9]+\Z", "invalid decimal Word bookmark ID")
+        digits = value.lstrip("+-").lstrip("0") or "0"
+        return "-" + digits if value.startswith("-") and digits != "0" else digits
+
     def document_navigation(self, document):
         # Field Notes has nested section ranges or paragraph-local ranges.
         # Pair every marker in document order, including unlinked bookmarks.
         names = set()
-        ids = set()
+        starts = {}
         ends = {}
         active = []
         for node in document.iter():
             if node.tag == WORD + "bookmarkStart":
                 name = node.get(WORD + "name")
-                key = node.get(WORD + "id")
-                self.assertTrue(name and key, "missing Word bookmark name or ID")
+                key = self.bookmark_id(node)
+                self.assertTrue(name, "missing Word bookmark name")
                 self.assertNotIn(name, names, "duplicate Word bookmark name")
-                self.assertNotIn(key, ids, "duplicate Word bookmark ID")
+                self.assertNotIn(key, starts, "duplicate Word bookmark ID")
                 names.add(name)
-                ids.add(key)
+                starts[key] = node
                 active.append(key)
             elif node.tag == WORD + "bookmarkEnd":
-                key = node.get(WORD + "id")
+                key = self.bookmark_id(node)
                 self.assertTrue(active, "orphan Word bookmark end")
                 self.assertEqual(active.pop(), key, "mismatched Word bookmark end")
-                ends[key] = node
+                ends[starts[key]] = node
         self.assertFalse(active, "unclosed Word bookmark")
 
         body = document.find(WORD + "body")
@@ -156,20 +164,26 @@ class NavigationOutputTests(unittest.TestCase):
         for paragraph in document.iter(WORD + "p"):
             style = paragraph.find(WORD + "pPr/" + WORD + "pStyle")
             if style is not None and style.get(WORD + "val") == "Heading1":
-                page = word_text(paragraph)
+                page = word_text(paragraph).strip(" \t\r\n")
                 headings.append(page)
                 self.assertIn(paragraph, blocks, "expected top-level Word heading")
                 index = blocks[paragraph]
                 self.assertLess(section_end, index, "bookmark crosses a page heading")
-                marks = list(paragraph.iter(WORD + "bookmarkStart"))
+                nodes = list(paragraph.iter())
+                marks = [node for node in nodes if node.tag == WORD + "bookmarkStart"]
                 for mark in marks:
-                    self.assertIn(ends[mark.get(WORD + "id")], paragraph.iter(),
-                                  "bookmark leaves its heading paragraph")
+                    end = ends[mark]
+                    self.assertIn(end, nodes, "bookmark leaves its heading paragraph")
+                    # Runs can split a title. A tab or just one word inside the
+                    # range must not inherit the rest of the paragraph's text.
+                    covered = nodes[nodes.index(mark) + 1:nodes.index(end)]
+                    title = "".join(n.text or "" for n in covered if n.tag == WORD + "t")
+                    self.assertEqual(title.strip(" \t\r\n"), page, "incomplete heading range")
                 # Some Pandoc versions wrap the whole section. Only its
                 # immediately adjacent opening marker can name this heading.
                 if index and body[index - 1].tag == WORD + "bookmarkStart":
                     section = body[index - 1]
-                    end = ends[section.get(WORD + "id")]
+                    end = ends[section]
                     self.assertIn(end, blocks, "section must close at body level")
                     section_end = blocks[end]
                     self.assertGreater(section_end, index, "empty heading range")
@@ -290,3 +304,41 @@ class NavigationOutputTests(unittest.TestCase):
                     self.assertNotEqual(changed, pages)
                     with self.assertRaisesRegex(AssertionError, reason):
                         check(changed)
+
+        # The separately named note is nested inside the root section.
+        root = page(29, "root", ROOT, links + note, True)
+        tail = page(3, "send", UPDATE, "", True) + page(5, "map", MAP, "", True)
+        check(root + tail)
+        zero = root.replace('w:id="29"', 'w:id="-0"')
+        check(zero.replace('bookmarkEnd w:id="-0"', 'bookmarkEnd w:id="+00"') + tail)
+        with self.assertRaisesRegex(AssertionError, "duplicate Word bookmark ID"):
+            check(zero.replace('w:id="8"', 'w:id="0"') + tail)
+        check(root.replace('bookmarkEnd w:id="29"', 'bookmarkEnd w:id="+029"') + tail)
+        check(root.replace('w:id="8"', 'w:id="-8"') + tail)
+        with self.assertRaisesRegex(AssertionError, "duplicate Word bookmark ID"):
+            check(root.replace('w:id="8"', 'w:id="029"') + tail)
+        for invalid in ("abc", "2.9", "2_9", "٢٩"):
+            with self.subTest(invalid=invalid):
+                with self.assertRaisesRegex(AssertionError, "invalid decimal Word bookmark ID"):
+                    check(root.replace('w:id="8"', f'w:id="{invalid}"') + tail)
+        with self.assertRaisesRegex(AssertionError, "invalid decimal Word bookmark ID"):
+            check(root.replace('bookmarkEnd w:id="8"', 'bookmarkEnd w:id="bad"') + tail)
+
+        # Preserve the same visible Heading1 in each layout. Only the range
+        # changes. Formatting, run boundaries and peripheral space are incidental.
+        prefix = '<w:r><w:t xml:space="preserve">Send the weekly trail </w:t></w:r>'
+        last = '<w:r><w:rPr><w:b/></w:rPr><w:t>update</w:t></w:r>'
+        tab = '<w:r><w:tab/></w:r>'
+        start = '<w:bookmarkStart w:id="3" w:name="send"/>'
+        end = '<w:bookmarkEnd w:id="3"/>'
+
+        def with_heading(runs):
+            heading = f'<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr>{runs}</w:p>'
+            return root + heading + page(5, "map", MAP, "", False)
+
+        space = '<w:r><w:t xml:space="preserve"> </w:t></w:r>'
+        check(with_heading(space + start + prefix + last + end + tab))
+        for damaged in (prefix + start + last + end + tab, prefix + last + start + tab + end):
+            with self.subTest(runs=damaged):
+                with self.assertRaisesRegex(AssertionError, "incomplete heading range"):
+                    check(with_heading(damaged))

@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "7c9d7fbf-6bf8-471f-abd5-6211c55096e7",
+  "runId": "ffd5fe6b-37ed-4ed1-8aa9-7552dc0166d3",
+  "kind": "complete",
+  "parents": [
+    "b8b99581-2870-4690-aa05-0695bd5bbfe7"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-word-navigation-ranges-v1",
+    "path": "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md",
+    "revision": "d5c3c80a72ab2453499af02696e3779a0ffe6cc0",
+    "blob": "ccc68c56afc191555d3bc7a3d7f13ae1d261fbb7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "98d2a384c8438f2eb746727007e34381c8e6743874f57204c003359322e4adf7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/word-navigation-ranges",
+  "pullRequest": null,
+  "at": "2026-12-27T11:46:18.219Z",
+  "summary": "Compare signed decimal bookmark IDs by numeric identity and require paragraph bookmarks to cover the intended heading text.",
+  "next": "Independent review of successor with original claim and completed run retained.",
+  "files": [
+    "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md",
+    "skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py"
+  ],
+  "validation": "Mac Pandoc 3.9.0.2 on the same Word-only Field Notes export. Original candidate accepted differently named nested 29/029 IDs, a nondecimal pair, a final-word range and a tab-only range. Follow-up rejected all four while preserving the native export and formatted split-run heading. Five navigation and fifteen related tests passed without skips including both layouts, original 21 mutations, equivalent signed IDs, new invalid-ID and partial-title controls. Pack, tabnanny and whitespace passed. Optional skills-ref absent. No Pandoc 3.14, PDF or viewer run.",
+  "snapshot": {
+    "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md": {
+      "blob": "ccc68c56afc191555d3bc7a3d7f13ae1d261fbb7",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py": {
+      "blob": "6d2b0bb4f4b25dc45054ae011c3bedf065a20d37",
+      "mode": "100644"
+    }
+  }
+}
