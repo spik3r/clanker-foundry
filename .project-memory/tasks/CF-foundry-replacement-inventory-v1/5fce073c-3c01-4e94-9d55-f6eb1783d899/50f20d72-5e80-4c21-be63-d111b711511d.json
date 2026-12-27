@@ -1,0 +1,57 @@
+{
+  "formatVersion": 2,
+  "eventId": "50f20d72-5e80-4c21-be63-d111b711511d",
+  "runId": "5fce073c-3c01-4e94-9d55-f6eb1783d899",
+  "kind": "complete",
+  "parents": [
+    "abf378e1-94eb-46a2-abb2-dcf9dfafb106"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-foundry-replacement-inventory-v1",
+    "path": "tasks/CF-foundry-replacement-inventory-v1-preserve-consumer-files.md",
+    "revision": "ba2476ef5dabbc9b94fc84439db383f2de3e705f",
+    "blob": "82d886dd300043b7d3ec8a3fb9a4be1f291b1cd1",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "26e7f0eadde81e148d6ea54efe9d8593c7923eadf2ee7a2b48e43895ed38dd0a"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundrygen-replacement-inventory",
+  "pullRequest": null,
+  "at": "2026-12-27T06:18:13.045Z",
+  "summary": "Require the selected generator and validated profile for replacement ownership",
+  "next": "Validate the committed successor, replay the pinned CLI and save a fresh exact recovery bundle",
+  "files": [
+    "tasks/CF-foundry-replacement-inventory-v1-preserve-consumer-files.md",
+    "modeling/foundrygen/run.go",
+    "modeling/foundrygen/replacement.go",
+    "modeling/foundrygen/replacement_test.go",
+    "modeling/foundrygen/README.md"
+  ],
+  "validation": "All three native regressions for a genuine copied tuic manifest with a hand-authored go.mod, swapped tuic/jsonvalidator destinations, and a same-generator profile mismatch reproduced deletion on 49f5687. Candidate plan and generate refused all three before changing either output, while check remained red. The separate native CLI replay used the real generators and four independent Node acceptance cases. Same-profile model and version changes and declared missing or edited output regenerated, preserving deterministic bytes where expected. Earlier extra, nested, malformed, unsafe, and special-file controls remain in the suite. Go 1.27.4 formatting, full ordinary and race tests, and vet passed offline. Pack and whitespace gates passed with optional skills-ref absent.",
+  "snapshot": {
+    "tasks/CF-foundry-replacement-inventory-v1-preserve-consumer-files.md": {
+      "blob": "82d886dd300043b7d3ec8a3fb9a4be1f291b1cd1",
+      "mode": "100644"
+    },
+    "modeling/foundrygen/run.go": {
+      "blob": "6e4dd3c083cad542d947127befa4f144ea88a462",
+      "mode": "100644"
+    },
+    "modeling/foundrygen/replacement.go": {
+      "blob": "8b71046e22586c34146ad10339fa368864b721fc",
+      "mode": "100644"
+    },
+    "modeling/foundrygen/replacement_test.go": {
+      "blob": "54b11659f607ee56e183e92c67ae17c99178e35b",
+      "mode": "100644"
+    },
+    "modeling/foundrygen/README.md": {
+      "blob": "cbb29fb838210c1100bcd86f74e1f5baeb8dd32d",
+      "mode": "100644"
+    }
+  }
+}

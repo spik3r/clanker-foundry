@@ -222,7 +222,7 @@ func (s *session) prepareGeneration() ([]*step, int) {
 			continue
 		}
 		st.exists = true
-		if err := replacementInventory(st.out); err != nil {
+		if err := replacementInventory(st.out, st.o.Generator, st.id.Profile); err != nil {
 			s.say(st.o.Out, err.Error())
 			codes = append(codes, exitRefused)
 			continue
@@ -343,7 +343,11 @@ func (s *session) write(st *step) (Identity, error) {
 	}
 
 	if st.exists {
-		if err := replacementInventory(st.out); err != nil {
+		if gen.id.Profile != st.id.Profile {
+			return Identity{}, cleanup(refuse("generated profile %q differs from validated profile %q. Use a new output path or move the old output aside",
+				gen.id.Profile, st.id.Profile))
+		}
+		if err := replacementInventory(st.out, st.o.Generator, st.id.Profile); err != nil {
 			return Identity{}, cleanup(err)
 		}
 		if err := os.Rename(st.out, old); err != nil {

@@ -39,9 +39,9 @@ type priorOutputManifest struct {
 }
 
 // replacementInventory checks the complete existing tree against the prior
-// manifest. Declared files can be edited or absent because replacement repairs
-// that drift. No other entries may be removed by the directory swap.
-func replacementInventory(root string) error {
+// manifest for the selected generator and profile. Declared files can be
+// edited or absent because replacement repairs that drift.
+func replacementInventory(root, generator, profile string) error {
 	info, err := os.Lstat(root)
 	if err != nil {
 		return refuse("cannot inspect the existing output: %v", err)
@@ -53,7 +53,7 @@ func replacementInventory(root string) error {
 	if err != nil {
 		return refuse("cannot read prior %s: %v", outputManifest, err)
 	}
-	allowed, err := replacementPaths(data)
+	allowed, err := replacementPaths(data, generator, profile)
 	if err != nil {
 		return err
 	}
@@ -84,7 +84,7 @@ func replacementInventory(root string) error {
 }
 
 // replacementPaths maps each allowed entry to whether it must be a directory.
-func replacementPaths(data []byte) (map[string]bool, error) {
+func replacementPaths(data []byte, generator, profile string) (map[string]bool, error) {
 	var manifest priorOutputManifest
 	invalid := "invalid prior " + outputManifest
 	if err := json.Unmarshal(data, &manifest); err != nil {
@@ -104,6 +104,11 @@ func replacementPaths(data []byte) (map[string]bool, error) {
 		!manifestVersionRE.MatchString(manifest.Generator.Version) || strings.TrimSpace(manifest.Generator.Toolchain) == "" ||
 		!hex64RE.MatchString(manifest.Model.CanonicalSHA256) || len(manifest.Files) == 0 {
 		return nil, refuse("%s: invalid manifest fields or empty inventory", invalid)
+	}
+
+	if manifest.Generator.ID != generator || manifest.Profile != profile {
+		return nil, refuse("prior manifest generator/profile %q / %q does not match selected %q / %q. Use a new output path or move the old output aside",
+			manifest.Generator.ID, manifest.Profile, generator, profile)
 	}
 
 	allowed := map[string]bool{outputManifest: false}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": 2,
+  "eventId": "abf378e1-94eb-46a2-abb2-dcf9dfafb106",
+  "runId": "5fce073c-3c01-4e94-9d55-f6eb1783d899",
+  "kind": "start",
+  "parents": [
+    "e8a207be-b539-4ed3-9810-0ef91cd5f8de"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-foundry-replacement-inventory-v1",
+    "path": "tasks/CF-foundry-replacement-inventory-v1-preserve-consumer-files.md",
+    "revision": "ba2476ef5dabbc9b94fc84439db383f2de3e705f",
+    "blob": "82d886dd300043b7d3ec8a3fb9a4be1f291b1cd1",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "26e7f0eadde81e148d6ea54efe9d8593c7923eadf2ee7a2b48e43895ed38dd0a"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundrygen-replacement-inventory",
+  "pullRequest": null,
+  "at": "2026-12-27T06:14:29.452Z",
+  "summary": "Bind replacement inventory to the configured generator and validated profile",
+  "next": "Prove copied and swapped manifests refuse before any output mutation",
+  "files": [
+    "tasks/CF-foundry-replacement-inventory-v1-preserve-consumer-files.md",
+    "modeling/foundrygen/run.go",
+    "modeling/foundrygen/replacement.go",
+    "modeling/foundrygen/replacement_test.go",
+    "modeling/foundrygen/README.md"
+  ]
+}

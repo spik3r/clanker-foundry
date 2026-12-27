@@ -1,8 +1,10 @@
 package foundrygen
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -35,6 +37,65 @@ func TestReplacementPreservesConsumerFilesAndOtherOutputs(t *testing.T) {
 	}
 }
 
+func TestReplacementRefusesGeneratorOrProfileChanges(t *testing.T) {
+	for _, scenario := range []string{"copied foreign manifest", "swapped destinations", "same generator wrong profile"} {
+		t.Run(scenario, func(t *testing.T) {
+			project := scratch(t)
+			if code, _, stderr := runCLI(t, "generate", project); code != 0 {
+				t.Fatalf("generate: %d %s", code, stderr)
+			}
+			browser := filepath.Join(project, "internal/browser")
+			sample := filepath.Join(project, "internal/sample")
+			flipByte(t, firstGenerated(t, browser))
+			wantPaths := []string{"internal/sample:"}
+			switch scenario {
+			case "copied foreign manifest":
+				manifest := readFile(t, filepath.Join(browser, outputManifest))
+				if !strings.Contains(manifest, "\"path\": \"go.mod\"") {
+					t.Fatal("genuine tuic manifest does not declare go.mod")
+				}
+				if err := os.RemoveAll(sample); err != nil {
+					t.Fatal(err)
+				}
+				writeFile(t, filepath.Join(sample, outputManifest), manifest)
+				writeFile(t, filepath.Join(sample, "go.mod"), "module invented.consumer\n\ngo 1.27.4\n")
+			case "swapped destinations":
+				writeFile(t, filepath.Join(project, "foundry.json"), projectJSON(
+					out("tuic", "design/browser.json", "internal/sample")+","+
+						out("jsonvalidator", "design/sample.json", "internal/browser")))
+				wantPaths = append(wantPaths, "internal/browser:")
+			case "same generator wrong profile":
+				manifestPath := filepath.Join(sample, outputManifest)
+				original := readFile(t, manifestPath)
+				wrongProfile := strings.Replace(original, "\"profile\": \"json-boolean/v1\"", "\"profile\": \"record-browser/v1\"", 1)
+				if wrongProfile == original {
+					t.Fatal("genuine jsonvalidator manifest does not name the expected profile")
+				}
+				writeFile(t, manifestPath, wrongProfile)
+			}
+			before := snapshot(t, project)
+			code, stdout, stderr := runCLI(t, "check", project)
+			if code != 3 || stdout != "" || (scenario == "copied foreign manifest" && !strings.Contains(stderr, "drift: unexpected go.mod")) {
+				t.Fatalf("check: code %d stdout %q stderr %q", code, stdout, stderr)
+			}
+			for _, verb := range []string{"plan", "generate"} {
+				code, stdout, stderr := runCLI(t, verb, project)
+				if code != 2 || stdout != "" || !strings.Contains(stderr, "generator/profile") {
+					t.Errorf("%s: code %d stdout %q stderr %q", verb, code, stdout, stderr)
+				}
+				for _, path := range wantPaths {
+					if !strings.Contains(stderr, path) {
+						t.Errorf("%s did not name the refused output %s: %s", verb, path, stderr)
+					}
+				}
+				if !sameSnapshot(before, snapshot(t, project)) {
+					t.Errorf("%s changed the project despite a generator/profile mismatch", verb)
+				}
+			}
+		})
+	}
+}
+
 func TestReplacementRepairsDeclaredMissingAndEditedFiles(t *testing.T) {
 	project := scratch(t)
 	if code, _, stderr := runCLI(t, "generate", project); code != 0 {
@@ -47,6 +108,17 @@ func TestReplacementRepairsDeclaredMissingAndEditedFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	flipByte(t, filepath.Join(sample, "validator.ts"))
+	manifestPath := filepath.Join(sample, outputManifest)
+	raw := readFile(t, manifestPath)
+	var previous priorOutputManifest
+	if err := json.Unmarshal([]byte(raw), &previous); err != nil {
+		t.Fatal(err)
+	}
+	older := strings.Replace(raw, strconv.Quote(previous.Generator.Version), strconv.Quote("0.0.0"), 1)
+	if older == raw {
+		t.Fatal("fixture did not change the generator version")
+	}
+	writeFile(t, manifestPath, older)
 	planActions(t, project, "unchanged", "replace")
 
 	if code, _, stderr := runCLI(t, "generate", project); code != 0 {
@@ -139,7 +211,7 @@ func TestReplacementInventoryRejectsUnexpectedOrUnsafeEntries(t *testing.T) {
 			root := t.TempDir()
 			writeFile(t, filepath.Join(root, outputManifest), nested)
 			tc.prepare(t, root)
-			err := replacementInventory(root)
+			err := replacementInventory(root, "jsonvalidator", "json-boolean/v1")
 			if tc.want == "" {
 				if err != nil {
 					t.Fatal(err)
