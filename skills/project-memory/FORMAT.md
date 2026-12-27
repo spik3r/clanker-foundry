@@ -28,8 +28,9 @@ and indented code count as visible content, including literal comment syntax.
 Committed validation applies the visible-content requirement to selected claims
 in starts and completions added since the merge base. Historical events retain
 their original claim rules. The claim digest includes exact bytes, including
-comments, through the next heading of equal or lower level. Review the actual
-text before granting authorization.
+comments, through the next heading of equal or lower level under the original
+section parser. Fresh body checks do not shift those boundaries. Review the
+actual text before granting authorization.
 
 Registration reads all Markdown records under `tasks/` at a pinned commit and
 refuses duplicate selected canonical IDs across every status. A different valid

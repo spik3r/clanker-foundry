@@ -63,10 +63,37 @@ export function repositories(record) {
   if (!values.length || values.some((value) => !REPO.test(value))) fail('invalid task repository list');
   return values;
 }
+function stripClaimComments(line, inComment) {
+  let visible = ''; let position = 0;
+  while (position < line.length) {
+    if (inComment) {
+      const end = line.indexOf('-->', position);
+      if (end === -1) { visible += ' '.repeat(line.length - position); break; }
+      visible += ' '.repeat(end + 3 - position); position = end + 3; inComment = false;
+    } else {
+      const start = line.indexOf('<!--', position);
+      if (start === -1) { visible += line.slice(position); break; }
+      visible += line.slice(position, start); position = start; inComment = true;
+    }
+  }
+  return { visible, inComment };
+}
+
+function hasVisibleClaimBody(body, comment) {
+  // Indented code is literal here. This pass never chooses section boundaries.
+  for (const line of body.split(/\r?\n/)) {
+    if (!comment && /^(?: {4}| {0,3}\t)/.test(line) && line.trim()) return true;
+    const { visible, inComment } = stripClaimComments(line, comment);
+    if (visible.trim()) return true;
+    comment = inComment;
+  }
+  return false;
+}
+
 export function claimSections(record, { visibleOnly = false } = {}) {
   const headings = [];
   const headerLength = /^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/.exec(record)?.[0].length || 0;
-  let offset = 0; let fence = null; let comment = false; let visibleLines = 0;
+  let offset = 0; let fence = null; let comment = false;
   for (const raw of record.match(/[^\n]*(?:\n|$)/g) || []) {
     if (!raw) continue;
     const index = offset; offset += raw.length;
@@ -76,25 +103,8 @@ export function claimSections(record, { visibleOnly = false } = {}) {
       if (new RegExp(`^ {0,3}${fence.character}{${fence.length},}[ \\t]*$`).test(line)) fence = null;
       continue;
     }
-    // Indented code is literal, except inside a comment opened outside code.
-    if (!comment && /^(?: {4}| {0,3}\t)/.test(line)) {
-      if (line.trim()) visibleLines++;
-      continue;
-    }
-    let visible = ''; let position = 0;
-    while (position < line.length) {
-      if (comment) {
-        const end = line.indexOf('-->', position);
-        if (end === -1) { visible += ' '.repeat(line.length - position); break; }
-        visible += ' '.repeat(end + 3 - position); position = end + 3; comment = false;
-      } else {
-        const start = line.indexOf('<!--', position);
-        if (start === -1) { visible += line.slice(position); break; }
-        visible += line.slice(position, start); position = start; comment = true;
-      }
-    }
-    const precedingVisibleLines = visibleLines;
-    if (visible.trim()) visibleLines++;
+    const { visible, inComment } = stripClaimComments(line, comment);
+    comment = inComment;
     const opening = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(visible);
     if (opening && !(opening[1][0] === '`' && opening[2].includes('`'))) {
       fence = { character: opening[1][0], length: opening[1].length }; continue;
@@ -102,7 +112,7 @@ export function claimSections(record, { visibleOnly = false } = {}) {
     const match = /^ {0,3}(#{1,6})[ \t]+(.+?)\s*$/.exec(visible);
     if (match && /^ {0,3}#/.test(line)) headings.push({ level: match[1].length,
       name: match[2].replace(/[ \t]+#+[ \t]*$/, '').trim(), index, bodyStart: offset,
-      precedingVisibleLines, visibleBodyStart: visibleLines });
+      bodyStartsInComment: comment });
   }
   const claims = new Map();
   for (const [index, heading] of headings.entries()) {
@@ -110,9 +120,10 @@ export function claimSections(record, { visibleOnly = false } = {}) {
     const next = headings.slice(index + 1).find((item) => item.level <= heading.level);
     if (claims.has(heading.name)) fail(`duplicate claim heading: ${heading.name}`);
     const text = record.slice(heading.index, next?.index ?? record.length);
-    if (!record.slice(heading.bodyStart, next?.index ?? record.length).trim()) fail(`empty claim section: ${heading.name}`);
-    // Count visible content separately so the digest still uses exact raw bytes.
-    if (visibleOnly && heading.visibleBodyStart === (next?.precedingVisibleLines ?? visibleLines)) continue;
+    const body = record.slice(heading.bodyStart, next?.index ?? record.length);
+    if (!body.trim()) fail('empty claim section: ' + heading.name);
+    // Preserve the existing raw digest even when fresh visibility treats code literally.
+    if (visibleOnly && !hasVisibleClaimBody(body, heading.bodyStartsInComment)) continue;
     claims.set(heading.name, { heading: heading.name, digest: digest(text) });
   }
   return claims;

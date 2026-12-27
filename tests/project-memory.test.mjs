@@ -501,6 +501,7 @@ for (const [name, section] of [
   ['inline comment only', '## Claim\n\n<!-- Add the real scope here. -->'],
   ['multiline comments only', '## Claim\n\n<!--\nAdd the real scope here.\n-->\n\n<!-- Another placeholder. -->'],
   ['indented text inside a comment', '## Claim\n\n<!--\n    Hidden code-like text.\n-->'],
+  ['a comment begun on the claim heading', '## Claim <!--\n\n    Hidden body.\n-->'],
   ['blank claim', '## Claim\n\n  '],
   ['hidden heading', '<!--\n## Claim\n\nInvented hidden scope.\n-->'],
 ]) {
@@ -572,6 +573,42 @@ test('CLI visible claim with comments keeps its exact digest and changed-file bi
   f.commit('file.txt');
   missingCLI(f);
 });
+
+for (const [name, indent, pinnedDigest] of [
+  ['spaces', '    ', 'b8938bdb22f62a2b6c1cd61e98c337667d0558adbd9134a98ad3d08ded643a88'],
+  ['tab', '\t', '1cb87a8ecf9fa46620972f98e193f708454c4d9007b79185f718e6659e2e9495'],
+]) {
+  test('CLI preserves baseline-authored claim boundaries with literal delimiters indented by ' + name, (t) => {
+    const f = cliFixture(t, { 'index.txt': 'before\n' });
+    const path = 'tasks/CF-101-fixture.md';
+    const body = '## Claim\n\nDocument the opening delimiter in index.txt.\n\n'
+      + indent + '<!--\n\n## Review steps\n\nCheck the closing delimiter.\n\n' + indent + '-->\n';
+    const text = record().replace('## Claim\n\nFixture-only claim for isolated tests.\n', body);
+    const revision = f.updateBacklog(path, text);
+    const historical = makeSource({ repository: BACKLOG, revision, id: 'CF-101', path,
+      records: new Map([[path, entry(text)]]) });
+    f.write(sourcePath(historical), JSON.stringify(historical) + '\n');
+
+    // Pin the digest emitted by the baseline CLI instead of recomputing it with the parser under test.
+    const pinned = { ...task(historical), claim: { heading: 'Claim', digest: pinnedDigest } };
+    const start = ev(historical, 1, 'start', null, { task: pinned, files: ['index.txt'] });
+    f.write(eventPath(start), JSON.stringify(start) + '\n');
+    f.write('index.txt', 'after\n');
+    f.stage('index.txt');
+    const complete = ev(historical, 2, 'complete', start, { task: pinned, files: ['index.txt'],
+      snapshot: { 'index.txt': { blob: f.git('rev-parse', ':index.txt'), mode: '100644' } } });
+    f.write(eventPath(complete), JSON.stringify(complete) + '\n');
+    const historicalHead = f.commit('index.txt');
+
+    assert.equal(f.memory().events.length, 2);
+    assert.equal(JSON.parse(f.pass('status').stdout).tasks[0].heads[0].kind, 'complete');
+    f.pass('validate', '--base', historicalHead, '--repository', REPO);
+    checkCLI(f);
+    f.write('index.txt', 'stale\n');
+    f.commit('index.txt');
+    missingCLI(f);
+  });
+}
 
 test('CLI rejects fresh comment-only completion and preserves historical validation', (t) => {
   const f = cliFixture(t);

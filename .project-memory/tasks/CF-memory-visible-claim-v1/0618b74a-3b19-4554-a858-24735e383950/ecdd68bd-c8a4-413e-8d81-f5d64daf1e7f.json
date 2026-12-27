@@ -1,0 +1,62 @@
+{
+  "formatVersion": 2,
+  "eventId": "ecdd68bd-c8a4-413e-8d81-f5d64daf1e7f",
+  "runId": "0618b74a-3b19-4554-a858-24735e383950",
+  "kind": "complete",
+  "parents": [
+    "53086f94-4f16-45a2-a2b9-3e4d63bc05f3"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-memory-visible-claim-v1",
+    "path": "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md",
+    "revision": "0870941be99dac331ec2544a49bb7f168dda8b58",
+    "blob": "9ed102eb83df3803a33e279c465df7fa88954ad8",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "39da58cd46873e4c9bca2c4a1d167325efa08dcfe8c8504ef2cd2d02589fff9c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/project-memory-visible-claim",
+  "pullRequest": null,
+  "at": "2026-12-27T04:55:05.905Z",
+  "summary": "Keep baseline claim segmentation and exact digests independent of new body visibility",
+  "next": "Verify the committed branch and preserve a new exact recovery bundle for independent review",
+  "files": [
+    "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md",
+    "skills/project-memory/FORMAT.md",
+    "skills/project-memory/scripts/lib/git.mjs",
+    "skills/project-memory/scripts/lib/state.mjs",
+    "skills/project-memory/scripts/project-memory.mjs",
+    "tests/project-memory.test.mjs"
+  ],
+  "validation": "Both space and tab delimiter fixtures were authored by the exact 2cc7066 baseline native CLI and validated there. The 0eb2e4d candidate rejected both unchanged histories at status and validation. The adjusted CLI passed both fixtures with unchanged commits and original digests. All 239 tests passed, including selected siblings, fresh invisible completion refusal, literal code, heading-opened comments and stale file evidence. Exact audit matched 389 historical claim headings and digests across all 348 sources and loaded 986 events. The adjusted CLI validated 2cc7066 and the #306 delta from b63b1eb. Pack validator and whitespace checks passed with optional skills-ref absent.",
+  "snapshot": {
+    "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md": {
+      "blob": "9ed102eb83df3803a33e279c465df7fa88954ad8",
+      "mode": "100644"
+    },
+    "skills/project-memory/FORMAT.md": {
+      "blob": "e8f7c2050e5f8f70b9a4fdad773bdd0154d99cae",
+      "mode": "100644"
+    },
+    "skills/project-memory/scripts/lib/git.mjs": {
+      "blob": "4fd05988442740b9c50ef899c195d8b4e354e30e",
+      "mode": "100644"
+    },
+    "skills/project-memory/scripts/lib/state.mjs": {
+      "blob": "e46b054dd9ae33a370ff17999a796355a6ab4566",
+      "mode": "100644"
+    },
+    "skills/project-memory/scripts/project-memory.mjs": {
+      "blob": "bc25ceb69e5723397be4649ed0de057b8f78ecb7",
+      "mode": "100644"
+    },
+    "tests/project-memory.test.mjs": {
+      "blob": "fadafa376b86b26f2bf1efe5245b2d34c52e6762",
+      "mode": "100644"
+    }
+  }
+}
