@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "5fefaedbe4b81604508c4babd9c3824e7df48a68",
+  "id": "CF-tuicases-field-set-v1",
+  "path": "tasks/CF-tuicases-field-set-v1-exact-keys.md",
+  "blob": "fa4b1a528fbd8f6b05f7c7c4f5e01376760bf4e8",
+  "record": "---\nid: CF-tuicases-field-set-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Compare TUI case record keys exactly\n\n## Implementation claim\n\nByte owns this record, modeling/tui/cases.go, modeling/tui/cases_test.go\nand this task's new immutable Project Memory records. The base is\n2cc7066be7d6e5a2c53f94b150d1be29a818cfcd.\n\nReject one key such as `Name,Status` in place of two declared fields.\nCompare sorted field names directly and cover the case in the existing\nbinding tests. Preserve valid field order independence, identity checks\nand generated output. Leave the schema, templates and other generators\nunchanged.\n\nCheck the native validator on the fictional browser cases, compare generated\nfiles, run available offline Go checks and validate the pack and committed\nProject Memory. Record unavailable runtime checks separately.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-tuicases-field-set-v1-exact-keys.md",
+        "id": "CF-tuicases-field-set-v1",
+        "blob": "fa4b1a528fbd8f6b05f7c7c4f5e01376760bf4e8",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

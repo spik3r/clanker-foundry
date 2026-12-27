@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "be733f9f-18ae-47d5-8448-f1837512cbd2",
+  "runId": "56387d87-c7c8-4e21-8904-b1ccecf16142",
+  "kind": "complete",
+  "parents": [
+    "ed746037-c371-46ae-a24d-f29e5aa2a9bf"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tuicases-field-set-v1",
+    "path": "tasks/CF-tuicases-field-set-v1-exact-keys.md",
+    "revision": "5fefaedbe4b81604508c4babd9c3824e7df48a68",
+    "blob": "fa4b1a528fbd8f6b05f7c7c4f5e01376760bf4e8",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "628efa586a0fdcd9ecbb46f6b3fb4aefed4368dd259e2ab414ad078c26f3e0f1"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/tuicases-field-set-v1",
+  "pullRequest": null,
+  "at": "2026-12-27T04:36:06.749Z",
+  "summary": "Compare sorted record keys with slices.Equal. Reject Name,Status as a replacement for two fields. The existing comma-separated error display can still look identical for this input.",
+  "next": "Keep local for independent review and full pinned workflow verification before merge.",
+  "files": [
+    "tasks/CF-tuicases-field-set-v1-exact-keys.md",
+    "modeling/tui/cases.go",
+    "modeling/tui/cases_test.go"
+  ],
+  "validation": "TestCheckAgainstModel failed on the original comparison and passed after the fix. Linux Go 1.27.4 offline gofmt, go test -short -race -count=1 -p=1 ./... (53 top-level passed, 11 skipped), vet, generator contract race tests for tuic and all four record-browser examples, and contract vet passed. Baseline vs candidate native CLI matched 35 artifacts and validation of 60 cases. Joined key went from exit 0 to 2, with empty stdout for candidate validate and check. Reorder, comma in data and identity, missing, renamed, extra, trailing comma, merged identity, duplicate and empty identity controls passed. scripts/validate.sh passed with optional skills-ref absent. TUI CI Go 1.27.5, generated Flexgo runtime and workflow scans unavailable locally.",
+  "snapshot": {
+    "tasks/CF-tuicases-field-set-v1-exact-keys.md": {
+      "blob": "fa4b1a528fbd8f6b05f7c7c4f5e01376760bf4e8",
+      "mode": "100644"
+    },
+    "modeling/tui/cases.go": {
+      "blob": "379ada0e30123314e5511892db15bcbe7b2a940b",
+      "mode": "100644"
+    },
+    "modeling/tui/cases_test.go": {
+      "blob": "2f368c41c785a8ae2f3604dde2474a1103439508",
+      "mode": "100644"
+    }
+  }
+}
