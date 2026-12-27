@@ -80,9 +80,9 @@ try {
       records.set(path, { text: backlog.readBlob(item.blob), blob: item.blob, mode: item.mode });
     }
     const source = makeSource({ repository, revision, id, path: recordPath, records });
-    const claims = claimSections(source.record, { requireVisibleBody: true });
+    const claims = claimSections(source.record, { visibleOnly: true });
     if (!claims.size) fail('record the bounded claim in the canonical task before importing a task-source snapshot');
-    if (value('claim') && !claims.has(value('claim'))) fail('requested claim section does not exist in the pinned task record');
+    if (value('claim') && !claims.has(value('claim'))) fail('requested claim section does not have a visible body in the pinned task record');
     const path = sourcePath(source);
     const created = writeImmutable(repo.root, path, source, { identicalOK: true });
     console.log(JSON.stringify({ id, source: path, revision, claims: [...claims.keys()], created,
@@ -129,9 +129,12 @@ try {
         if (value('source')) candidates = candidates.filter((source) => source.revision === value('source'));
         if (value('claim')) candidates = candidates.filter((source) => claimSections(source.record).has(value('claim')));
         if (candidates.length !== 1) fail('select one registered source with --source <pinned revision>; no latest-source authority is guessed');
-        const source = candidates[0]; const claims = claimSections(source.record, { requireVisibleBody: true });
+        const source = candidates[0]; const claims = claimSections(source.record);
         const claim = value('claim') ? claims.get(value('claim')) : claims.size === 1 ? [...claims.values()][0] : null;
         if (!claim) fail('select an existing canonical claim section with --claim <heading>');
+        if (!claimSections(source.record, { visibleOnly: true }).has(claim.heading)) {
+          fail('empty visible claim section: ' + claim.heading);
+        }
         const files = providedFiles(); filesList(files);
         event = { formatVersion: 2, eventId: randomUUID(), runId: randomUUID(), kind: 'start',
           parents: heads.map((head) => head.eventId).sort(), sequence: 0,

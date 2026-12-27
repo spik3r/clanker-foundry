@@ -500,6 +500,7 @@ for (const wrapper of [
 for (const [name, section] of [
   ['inline comment only', '## Claim\n\n<!-- Add the real scope here. -->'],
   ['multiline comments only', '## Claim\n\n<!--\nAdd the real scope here.\n-->\n\n<!-- Another placeholder. -->'],
+  ['indented text inside a comment', '## Claim\n\n<!--\n    Hidden code-like text.\n-->'],
   ['blank claim', '## Claim\n\n  '],
   ['hidden heading', '<!--\n## Claim\n\nInvented hidden scope.\n-->'],
 ]) {
@@ -510,6 +511,50 @@ for (const [name, section] of [
     const revision = f.updateBacklog(path, text);
     f.reject(/claim/i, 'register', '--id', 'CF-101', '--backlog', f.backlog, '--ref', revision, '--record', path);
     assert.equal(fs.existsSync(join(f.cwd, ROOT)), false);
+  });
+}
+
+test('CLI selects a visible claim independently of a hidden sibling', (t) => {
+  const f = cliFixture(t);
+  const scope = '## Scope claim\n\n<!-- Planning note. -->\nChange file.txt.\n';
+  const text = record().replace('## Claim\n\nFixture-only claim for isolated tests.\n',
+    '## Earlier claim\n\n<!-- TODO. -->\n\n' + scope);
+  const path = 'tasks/CF-101-fixture.md';
+  const revision = f.updateBacklog(path, text);
+  const register = ['register', '--id', 'CF-101', '--backlog', f.backlog, '--ref', revision, '--record', path];
+  const start = ['start', '--id', 'CF-101', '--repository', REPO, '--branch', 'codex/fixture',
+    '--files', 'file.txt', '--summary', 'Synthetic scope', '--next', 'Implement'];
+
+  f.reject(/claim/i, ...register, '--claim', 'Earlier claim');
+  assert.equal(fs.existsSync(join(f.cwd, ROOT)), false);
+  assert.deepEqual(JSON.parse(f.pass(...register).stdout).claims, ['Scope claim']);
+  f.pass(...register, '--claim', 'Scope claim');
+  f.reject(/claim/i, ...start);
+  f.reject(/empty visible claim/i, ...start, '--claim', 'Earlier claim');
+  const event = JSON.parse(f.pass(...start, '--claim', 'Scope claim').stdout);
+  assert.deepEqual(f.readEvent(event).task.claim, { heading: 'Scope claim', digest: digest(scope) });
+
+  f.write('file.txt', 'checked');
+  finishCLI(f);
+  checkCLI(f);
+});
+
+for (const [name, code] of [
+  ['indented', '    <!-- literal code -->'],
+  ['tab-indented', '\t<!-- literal code -->'],
+  ['fenced', ['~~~html', '<!-- literal code -->', '~~~'].join('\n')],
+]) {
+  test('CLI accepts literal comment syntax in ' + name + ' Markdown code', (t) => {
+    const f = cliFixture(t);
+    const body = '## Claim\n\n' + code + '\n\n';
+    const text = record().replace('## Claim\n\nFixture-only claim for isolated tests.\n',
+      body + '## Acceptance\n\nIndependent checks.\n');
+    f.updateBacklog('tasks/CF-101-fixture.md', text);
+    const event = f.start();
+    assert.equal(f.readEvent(event).task.claim.digest, digest(body));
+    f.write('file.txt', 'checked');
+    finishCLI(f);
+    checkCLI(f);
   });
 }
 

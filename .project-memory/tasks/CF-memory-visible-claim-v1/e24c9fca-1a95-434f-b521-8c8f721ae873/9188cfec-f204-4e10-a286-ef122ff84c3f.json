@@ -1,0 +1,62 @@
+{
+  "formatVersion": 2,
+  "eventId": "9188cfec-f204-4e10-a286-ef122ff84c3f",
+  "runId": "e24c9fca-1a95-434f-b521-8c8f721ae873",
+  "kind": "complete",
+  "parents": [
+    "5e53afa6-c235-4f63-b5a5-15672e989414"
+  ],
+  "sequence": 2,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-memory-visible-claim-v1",
+    "path": "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md",
+    "revision": "0870941be99dac331ec2544a49bb7f168dda8b58",
+    "blob": "9ed102eb83df3803a33e279c465df7fa88954ad8",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "39da58cd46873e4c9bca2c4a1d167325efa08dcfe8c8504ef2cd2d02589fff9c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/project-memory-visible-claim",
+  "pullRequest": null,
+  "at": "2026-12-27T04:47:01.964Z",
+  "summary": "Keep sibling claims independent and recognize literal comment syntax in Markdown code",
+  "next": "Verify committed coverage and save a replacement recovery bundle without publishing the branch",
+  "files": [
+    "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md",
+    "skills/project-memory/FORMAT.md",
+    "skills/project-memory/scripts/lib/git.mjs",
+    "skills/project-memory/scripts/lib/state.mjs",
+    "skills/project-memory/scripts/project-memory.mjs",
+    "tests/project-memory.test.mjs"
+  ],
+  "validation": "Three new native CLI cases failed on dd859e2 and passed after the adjustment. All 236 Project Memory and workflow tests passed on Node 24.24.0, including sibling selection, literal fenced and indented code, hidden heading and body refusals, fresh completion refusal, historical validation and stale artifact binding. Compared 389 exact claim headings and digests across 348 genuine source snapshots and loaded all 986 historical events. Candidate CLI validated 2cc7066 against itself and the previous main at b63b1eb. Pack lint passed with optional skills-ref absent.",
+  "snapshot": {
+    "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md": {
+      "blob": "9ed102eb83df3803a33e279c465df7fa88954ad8",
+      "mode": "100644"
+    },
+    "skills/project-memory/FORMAT.md": {
+      "blob": "2de40b7ec6de06294622ae07cd41c300419fa0a0",
+      "mode": "100644"
+    },
+    "skills/project-memory/scripts/lib/git.mjs": {
+      "blob": "4fd05988442740b9c50ef899c195d8b4e354e30e",
+      "mode": "100644"
+    },
+    "skills/project-memory/scripts/lib/state.mjs": {
+      "blob": "d49124a8536706b1b2fcb4cd53e340fe6f627210",
+      "mode": "100644"
+    },
+    "skills/project-memory/scripts/project-memory.mjs": {
+      "blob": "bc25ceb69e5723397be4649ed0de057b8f78ecb7",
+      "mode": "100644"
+    },
+    "tests/project-memory.test.mjs": {
+      "blob": "a110daf14434f516ac75825e0c63615e94db6868",
+      "mode": "100644"
+    }
+  }
+}

@@ -63,7 +63,7 @@ export function repositories(record) {
   if (!values.length || values.some((value) => !REPO.test(value))) fail('invalid task repository list');
   return values;
 }
-export function claimSections(record, { requireVisibleBody = false } = {}) {
+export function claimSections(record, { visibleOnly = false } = {}) {
   const headings = [];
   const headerLength = /^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/.exec(record)?.[0].length || 0;
   let offset = 0; let fence = null; let comment = false; let visibleLines = 0;
@@ -74,6 +74,11 @@ export function claimSections(record, { requireVisibleBody = false } = {}) {
     const line = raw.replace(/\r?\n$/, '');
     if (fence) {
       if (new RegExp(`^ {0,3}${fence.character}{${fence.length},}[ \\t]*$`).test(line)) fence = null;
+      continue;
+    }
+    // Indented code is literal, except inside a comment opened outside code.
+    if (!comment && /^(?: {4}| {0,3}\t)/.test(line)) {
+      if (line.trim()) visibleLines++;
       continue;
     }
     let visible = ''; let position = 0;
@@ -107,9 +112,7 @@ export function claimSections(record, { requireVisibleBody = false } = {}) {
     const text = record.slice(heading.index, next?.index ?? record.length);
     if (!record.slice(heading.bodyStart, next?.index ?? record.length).trim()) fail(`empty claim section: ${heading.name}`);
     // Count visible content separately so the digest still uses exact raw bytes.
-    if (requireVisibleBody && heading.visibleBodyStart === (next?.precedingVisibleLines ?? visibleLines)) {
-      fail('empty visible claim section: ' + heading.name);
-    }
+    if (visibleOnly && heading.visibleBodyStart === (next?.precedingVisibleLines ?? visibleLines)) continue;
     claims.set(heading.name, { heading: heading.name, digest: digest(text) });
   }
   return claims;
@@ -204,8 +207,11 @@ export function validateEvent(event, sources, path = eventPath(event), { require
   keys(event.task.claim, ['heading', 'digest'], 'event claim');
   const source = sources.get(`${ROOT}/${event.task.id}/sources/${event.task.revision}.json`);
   if (!source || path !== eventPath(event) || ['repository', 'id', 'path', 'revision', 'blob'].some((key) => event.task[key] !== source[key])) fail('event task/source identity mismatch');
-  const claim = claimSections(source.record, { requireVisibleBody }).get(event.task.claim.heading);
+  const claim = claimSections(source.record).get(event.task.claim.heading);
   if (!claim || claim.digest !== event.task.claim.digest) fail('event claim is not the pinned source section');
+  if (requireVisibleBody && !claimSections(source.record, { visibleOnly: true }).has(claim.heading)) {
+    fail('empty visible claim section: ' + claim.heading);
+  }
   if (!REPO.test(event.repository) || !repositories(source.record).includes(event.repository)
       || !nonempty(event.branch) || /[\0\r\n]/.test(event.branch)) fail('invalid code repository or branch');
   if (event.pullRequest !== null && event.pullRequest !== `https://github.com/${event.repository}/pull/${event.pullRequest?.split('/').at(-1)}`) fail('PR must link to the code repository');

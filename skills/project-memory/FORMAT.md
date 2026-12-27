@@ -21,12 +21,15 @@ A canonical source record is a regular UTF-8 Markdown blob at
 and an inline `repositories: [owner/repository]` list of code repositories.
 A claim is a nonempty Markdown heading of level 2–6 containing `claim` or
 `subclaim`. Fenced examples, indented code and HTML comments do not create claims.
-New registrations, starts and completions require a claim body with content
-outside HTML comments. Committed validation applies this to starts and
-completions added since the merge base. Historical events retain their original
-claim rules. The claim digest includes exact bytes, including comments, through
-the next heading of equal or lower level. Review the actual text before granting
-authorization.
+Registration requires at least one claim body with content outside HTML
+comments. When a claim is selected, only its body must have visible content.
+Starting a task with several claims still requires an explicit selection. Fenced
+and indented code count as visible content, including literal comment syntax.
+Committed validation applies the visible-content requirement to selected claims
+in starts and completions added since the merge base. Historical events retain
+their original claim rules. The claim digest includes exact bytes, including
+comments, through the next heading of equal or lower level. Review the actual
+text before granting authorization.
 
 Registration reads all Markdown records under `tasks/` at a pinned commit and
 refuses duplicate selected canonical IDs across every status. A different valid
