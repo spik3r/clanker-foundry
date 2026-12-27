@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "0870941be99dac331ec2544a49bb7f168dda8b58",
+  "id": "CF-memory-visible-claim-v1",
+  "path": "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md",
+  "blob": "9ed102eb83df3803a33e279c465df7fa88954ad8",
+  "record": "---\nid: CF-memory-visible-claim-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Require visible text in new Project Memory claims\n\n## Implementation claim\n\nByte owns only the Project Memory claim parser, its CLI and committed\nvalidation integration, the existing Project Memory CLI regression tests,\nFORMAT.md, this task record and its own immutable records. Base main is\n2cc7066be7d6e5a2c53f94b150d1be29a818cfcd.\n\nReject a claim section containing only HTML comments and whitespace when it\nis newly registered or used for fresh work and completion. Preserve visible\nclaims with comments, exact raw digest bytes, heading boundaries and all\nhistorical source and event bytes. Keep historical validation compatible.\n\nExercise the actual CLI with invented Git repositories, run both Project\nMemory suites and pack validation, and validate the committed change against\nexact main. Verify compatibility with committed historical evidence, then\npreserve the tested local commits in a verified Library Git bundle.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md",
+        "id": "CF-memory-visible-claim-v1",
+        "blob": "9ed102eb83df3803a33e279c465df7fa88954ad8",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

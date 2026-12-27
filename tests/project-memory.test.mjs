@@ -497,6 +497,147 @@ for (const wrapper of [
     f.reject(/claim/i, 'register', '--id', 'CF-101', '--backlog', f.backlog, '--ref', revision, '--record', 'tasks/CF-101-fixture.md');
   });
 }
+for (const [name, section] of [
+  ['inline comment only', '## Claim\n\n<!-- Add the real scope here. -->'],
+  ['multiline comments only', '## Claim\n\n<!--\nAdd the real scope here.\n-->\n\n<!-- Another placeholder. -->'],
+  ['indented text inside a comment', '## Claim\n\n<!--\n    Hidden code-like text.\n-->'],
+  ['a comment begun on the claim heading', '## Claim <!--\n\n    Hidden body.\n-->'],
+  ['blank claim', '## Claim\n\n  '],
+  ['hidden heading', '<!--\n## Claim\n\nInvented hidden scope.\n-->'],
+]) {
+  test('CLI registration refuses ' + name, (t) => {
+    const f = cliFixture(t);
+    const path = 'tasks/CF-101-fixture.md';
+    const text = record().replace('## Claim\n\nFixture-only claim for isolated tests.', section + '\n\n## Acceptance\n\nIndependent checks.');
+    const revision = f.updateBacklog(path, text);
+    f.reject(/claim/i, 'register', '--id', 'CF-101', '--backlog', f.backlog, '--ref', revision, '--record', path);
+    assert.equal(fs.existsSync(join(f.cwd, ROOT)), false);
+  });
+}
+
+test('CLI selects a visible claim independently of a hidden sibling', (t) => {
+  const f = cliFixture(t);
+  const scope = '## Scope claim\n\n<!-- Planning note. -->\nChange file.txt.\n';
+  const text = record().replace('## Claim\n\nFixture-only claim for isolated tests.\n',
+    '## Earlier claim\n\n<!-- TODO. -->\n\n' + scope);
+  const path = 'tasks/CF-101-fixture.md';
+  const revision = f.updateBacklog(path, text);
+  const register = ['register', '--id', 'CF-101', '--backlog', f.backlog, '--ref', revision, '--record', path];
+  const start = ['start', '--id', 'CF-101', '--repository', REPO, '--branch', 'codex/fixture',
+    '--files', 'file.txt', '--summary', 'Synthetic scope', '--next', 'Implement'];
+
+  f.reject(/claim/i, ...register, '--claim', 'Earlier claim');
+  assert.equal(fs.existsSync(join(f.cwd, ROOT)), false);
+  assert.deepEqual(JSON.parse(f.pass(...register).stdout).claims, ['Scope claim']);
+  f.pass(...register, '--claim', 'Scope claim');
+  f.reject(/claim/i, ...start);
+  f.reject(/empty visible claim/i, ...start, '--claim', 'Earlier claim');
+  const event = JSON.parse(f.pass(...start, '--claim', 'Scope claim').stdout);
+  assert.deepEqual(f.readEvent(event).task.claim, { heading: 'Scope claim', digest: digest(scope) });
+
+  f.write('file.txt', 'checked');
+  finishCLI(f);
+  checkCLI(f);
+});
+
+for (const [name, code] of [
+  ['indented', '    <!-- literal code -->'],
+  ['tab-indented', '\t<!-- literal code -->'],
+  ['fenced', ['~~~html', '<!-- literal code -->', '~~~'].join('\n')],
+]) {
+  test('CLI accepts literal comment syntax in ' + name + ' Markdown code', (t) => {
+    const f = cliFixture(t);
+    const body = '## Claim\n\n' + code + '\n\n';
+    const text = record().replace('## Claim\n\nFixture-only claim for isolated tests.\n',
+      body + '## Acceptance\n\nIndependent checks.\n');
+    f.updateBacklog('tasks/CF-101-fixture.md', text);
+    const event = f.start();
+    assert.equal(f.readEvent(event).task.claim.digest, digest(body));
+    f.write('file.txt', 'checked');
+    finishCLI(f);
+    checkCLI(f);
+  });
+}
+
+test('CLI visible claim with comments keeps its exact digest and changed-file binding', (t) => {
+  const f = cliFixture(t);
+  const body = '## Claim\n\n<!-- Planning note. -->\nChange file.txt.\n\n';
+  const text = record().replace('## Claim\n\nFixture-only claim for isolated tests.\n', body + '## Acceptance\n\nIndependent checks.\n');
+  f.updateBacklog('tasks/CF-101-fixture.md', text);
+  const start = f.start();
+  assert.equal(f.readEvent(start).task.claim.digest, digest(body));
+  f.write('file.txt', 'checked');
+  finishCLI(f);
+  checkCLI(f);
+  f.write('file.txt', 'stale');
+  f.commit('file.txt');
+  missingCLI(f);
+});
+
+for (const [name, indent, pinnedDigest] of [
+  ['spaces', '    ', 'b8938bdb22f62a2b6c1cd61e98c337667d0558adbd9134a98ad3d08ded643a88'],
+  ['tab', '\t', '1cb87a8ecf9fa46620972f98e193f708454c4d9007b79185f718e6659e2e9495'],
+]) {
+  test('CLI preserves baseline-authored claim boundaries with literal delimiters indented by ' + name, (t) => {
+    const f = cliFixture(t, { 'index.txt': 'before\n' });
+    const path = 'tasks/CF-101-fixture.md';
+    const body = '## Claim\n\nDocument the opening delimiter in index.txt.\n\n'
+      + indent + '<!--\n\n## Review steps\n\nCheck the closing delimiter.\n\n' + indent + '-->\n';
+    const text = record().replace('## Claim\n\nFixture-only claim for isolated tests.\n', body);
+    const revision = f.updateBacklog(path, text);
+    const historical = makeSource({ repository: BACKLOG, revision, id: 'CF-101', path,
+      records: new Map([[path, entry(text)]]) });
+    f.write(sourcePath(historical), JSON.stringify(historical) + '\n');
+
+    // Pin the digest emitted by the baseline CLI instead of recomputing it with the parser under test.
+    const pinned = { ...task(historical), claim: { heading: 'Claim', digest: pinnedDigest } };
+    const start = ev(historical, 1, 'start', null, { task: pinned, files: ['index.txt'] });
+    f.write(eventPath(start), JSON.stringify(start) + '\n');
+    f.write('index.txt', 'after\n');
+    f.stage('index.txt');
+    const complete = ev(historical, 2, 'complete', start, { task: pinned, files: ['index.txt'],
+      snapshot: { 'index.txt': { blob: f.git('rev-parse', ':index.txt'), mode: '100644' } } });
+    f.write(eventPath(complete), JSON.stringify(complete) + '\n');
+    const historicalHead = f.commit('index.txt');
+
+    assert.equal(f.memory().events.length, 2);
+    assert.equal(JSON.parse(f.pass('status').stdout).tasks[0].heads[0].kind, 'complete');
+    f.pass('validate', '--base', historicalHead, '--repository', REPO);
+    checkCLI(f);
+    f.write('index.txt', 'stale\n');
+    f.commit('index.txt');
+    missingCLI(f);
+  });
+}
+
+test('CLI rejects fresh comment-only completion and preserves historical validation', (t) => {
+  const f = cliFixture(t);
+  const start = f.start();
+  const path = 'tasks/CF-101-fixture.md';
+  const text = record().replace('Fixture-only claim for isolated tests.', '<!-- Older placeholder. -->');
+  const revision = f.updateBacklog(path, text);
+  // Construct the evidence an older helper could have written for this real source revision.
+  const historical = makeSource({ repository: BACKLOG, revision, id: 'CF-101', path,
+    records: new Map([[path, entry(text)]]) });
+  f.write(sourcePath(historical), JSON.stringify(historical) + '\n');
+  f.rewriteEvent(start, (event) => ({ ...event, task: task(historical) }));
+  const historicalStart = f.commit();
+  f.write('file.txt', 'changed');
+  f.stage('file.txt');
+  f.reject(/empty visible claim/i, 'complete', '--id', 'CF-101', '--summary', 'Invented result',
+    '--validation', 'Invented checks', '--next', 'Review');
+  assert.equal(f.memory().events.length, 1);
+
+  // A fresh committed completion must fail even if it came from the older helper.
+  const parent = f.readEvent(start);
+  const completion = { ...parent, eventId: randomUUID(), kind: 'complete', sequence: 1, parents: [parent.eventId],
+    validation: 'Invented checks', snapshot: { 'file.txt': { blob: f.git('rev-parse', ':file.txt'), mode: '100644' } } };
+  f.write(eventPath(completion), JSON.stringify(completion) + '\n');
+  const historicalCompletion = f.commit('file.txt');
+  f.reject(/empty visible claim/i, 'validate', '--base', historicalStart, '--repository', REPO);
+  f.pass('validate', '--base', historicalCompletion, '--repository', REPO);
+});
+
 test('fenced and hidden headings retain exact real claim digest and boundaries', () => {
   const text = record().replace('Fixture-only claim for isolated tests.', 'Owner and scope.\n\n````sh\n## Not a heading\n```\n## Still inside longer fence\n````\n<!--\n## Hidden heading\n-->\nRemaining claim.')
     + '\n## Acceptance\nActual next section.\n';

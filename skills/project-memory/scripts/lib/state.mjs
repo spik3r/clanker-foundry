@@ -63,7 +63,34 @@ export function repositories(record) {
   if (!values.length || values.some((value) => !REPO.test(value))) fail('invalid task repository list');
   return values;
 }
-export function claimSections(record) {
+function stripClaimComments(line, inComment) {
+  let visible = ''; let position = 0;
+  while (position < line.length) {
+    if (inComment) {
+      const end = line.indexOf('-->', position);
+      if (end === -1) { visible += ' '.repeat(line.length - position); break; }
+      visible += ' '.repeat(end + 3 - position); position = end + 3; inComment = false;
+    } else {
+      const start = line.indexOf('<!--', position);
+      if (start === -1) { visible += line.slice(position); break; }
+      visible += line.slice(position, start); position = start; inComment = true;
+    }
+  }
+  return { visible, inComment };
+}
+
+function hasVisibleClaimBody(body, comment) {
+  // Indented code is literal here. This pass never chooses section boundaries.
+  for (const line of body.split(/\r?\n/)) {
+    if (!comment && /^(?: {4}| {0,3}\t)/.test(line) && line.trim()) return true;
+    const { visible, inComment } = stripClaimComments(line, comment);
+    if (visible.trim()) return true;
+    comment = inComment;
+  }
+  return false;
+}
+
+export function claimSections(record, { visibleOnly = false } = {}) {
   const headings = [];
   const headerLength = /^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/.exec(record)?.[0].length || 0;
   let offset = 0; let fence = null; let comment = false;
@@ -76,25 +103,16 @@ export function claimSections(record) {
       if (new RegExp(`^ {0,3}${fence.character}{${fence.length},}[ \\t]*$`).test(line)) fence = null;
       continue;
     }
-    let visible = ''; let position = 0;
-    while (position < line.length) {
-      if (comment) {
-        const end = line.indexOf('-->', position);
-        if (end === -1) { visible += ' '.repeat(line.length - position); break; }
-        visible += ' '.repeat(end + 3 - position); position = end + 3; comment = false;
-      } else {
-        const start = line.indexOf('<!--', position);
-        if (start === -1) { visible += line.slice(position); break; }
-        visible += line.slice(position, start); position = start; comment = true;
-      }
-    }
+    const { visible, inComment } = stripClaimComments(line, comment);
+    comment = inComment;
     const opening = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(visible);
     if (opening && !(opening[1][0] === '`' && opening[2].includes('`'))) {
       fence = { character: opening[1][0], length: opening[1].length }; continue;
     }
     const match = /^ {0,3}(#{1,6})[ \t]+(.+?)\s*$/.exec(visible);
     if (match && /^ {0,3}#/.test(line)) headings.push({ level: match[1].length,
-      name: match[2].replace(/[ \t]+#+[ \t]*$/, '').trim(), index, bodyStart: offset });
+      name: match[2].replace(/[ \t]+#+[ \t]*$/, '').trim(), index, bodyStart: offset,
+      bodyStartsInComment: comment });
   }
   const claims = new Map();
   for (const [index, heading] of headings.entries()) {
@@ -102,7 +120,10 @@ export function claimSections(record) {
     const next = headings.slice(index + 1).find((item) => item.level <= heading.level);
     if (claims.has(heading.name)) fail(`duplicate claim heading: ${heading.name}`);
     const text = record.slice(heading.index, next?.index ?? record.length);
-    if (!record.slice(heading.bodyStart, next?.index ?? record.length).trim()) fail(`empty claim section: ${heading.name}`);
+    const body = record.slice(heading.bodyStart, next?.index ?? record.length);
+    if (!body.trim()) fail('empty claim section: ' + heading.name);
+    // Preserve the existing raw digest even when fresh visibility treats code literally.
+    if (visibleOnly && !hasVisibleClaimBody(body, heading.bodyStartsInComment)) continue;
     claims.set(heading.name, { heading: heading.name, digest: digest(text) });
   }
   return claims;
@@ -187,7 +208,7 @@ export function validateSource(source, path = sourcePath(source)) {
   return source;
 }
 export const eventPath = (event) => `${ROOT}/${event.task.id}/${event.runId}/${event.eventId}.json`;
-export function validateEvent(event, sources, path = eventPath(event)) {
+export function validateEvent(event, sources, path = eventPath(event), { requireVisibleBody = false } = {}) {
   keys(event, ['formatVersion', 'eventId', 'runId', 'kind', 'parents', 'sequence', 'task', 'repository', 'branch', 'pullRequest', 'at', 'summary', 'next', 'files', 'validation', 'snapshot'], 'event');
   if (event.formatVersion !== 2 || typeof event.eventId !== 'string' || typeof event.runId !== 'string' || !UUID.test(event.eventId) || !UUID.test(event.runId)
       || !['start', 'checkpoint', 'complete', 'abandon'].includes(event.kind)
@@ -199,6 +220,9 @@ export function validateEvent(event, sources, path = eventPath(event)) {
   if (!source || path !== eventPath(event) || ['repository', 'id', 'path', 'revision', 'blob'].some((key) => event.task[key] !== source[key])) fail('event task/source identity mismatch');
   const claim = claimSections(source.record).get(event.task.claim.heading);
   if (!claim || claim.digest !== event.task.claim.digest) fail('event claim is not the pinned source section');
+  if (requireVisibleBody && !claimSections(source.record, { visibleOnly: true }).has(claim.heading)) {
+    fail('empty visible claim section: ' + claim.heading);
+  }
   if (!REPO.test(event.repository) || !repositories(source.record).includes(event.repository)
       || !nonempty(event.branch) || /[\0\r\n]/.test(event.branch)) fail('invalid code repository or branch');
   if (event.pullRequest !== null && event.pullRequest !== `https://github.com/${event.repository}/pull/${event.pullRequest?.split('/').at(-1)}`) fail('PR must link to the code repository');

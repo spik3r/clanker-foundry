@@ -1,0 +1,35 @@
+{
+  "formatVersion": 2,
+  "eventId": "5e53afa6-c235-4f63-b5a5-15672e989414",
+  "runId": "e24c9fca-1a95-434f-b521-8c8f721ae873",
+  "kind": "checkpoint",
+  "parents": [
+    "ba967416-98ae-4812-a64f-ac827138f02f"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-memory-visible-claim-v1",
+    "path": "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md",
+    "revision": "0870941be99dac331ec2544a49bb7f168dda8b58",
+    "blob": "9ed102eb83df3803a33e279c465df7fa88954ad8",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "39da58cd46873e4c9bca2c4a1d167325efa08dcfe8c8504ef2cd2d02589fff9c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/project-memory-visible-claim",
+  "pullRequest": null,
+  "at": "2026-12-27T04:45:52.648Z",
+  "summary": "Include the full branch diff in the final completion snapshot against main",
+  "next": "Complete after the full Project Memory suite, historical check and pack gate pass",
+  "files": [
+    "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md",
+    "skills/project-memory/FORMAT.md",
+    "skills/project-memory/scripts/lib/git.mjs",
+    "skills/project-memory/scripts/lib/state.mjs",
+    "skills/project-memory/scripts/project-memory.mjs",
+    "tests/project-memory.test.mjs"
+  ]
+}

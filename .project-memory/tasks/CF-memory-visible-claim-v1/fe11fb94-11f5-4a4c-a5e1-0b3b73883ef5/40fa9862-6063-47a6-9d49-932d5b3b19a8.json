@@ -1,0 +1,62 @@
+{
+  "formatVersion": 2,
+  "eventId": "40fa9862-6063-47a6-9d49-932d5b3b19a8",
+  "runId": "fe11fb94-11f5-4a4c-a5e1-0b3b73883ef5",
+  "kind": "complete",
+  "parents": [
+    "5c73dc2e-442f-4427-ad7c-41dc0260dcae"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-memory-visible-claim-v1",
+    "path": "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md",
+    "revision": "0870941be99dac331ec2544a49bb7f168dda8b58",
+    "blob": "9ed102eb83df3803a33e279c465df7fa88954ad8",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "39da58cd46873e4c9bca2c4a1d167325efa08dcfe8c8504ef2cd2d02589fff9c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/project-memory-visible-claim",
+  "pullRequest": null,
+  "at": "2026-12-27T04:38:34.183Z",
+  "summary": "Reject HTML-comment-only claim bodies when registering or using fresh claim evidence",
+  "next": "Verify the committed change and preserve a local-only recovery bundle",
+  "files": [
+    "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md",
+    "skills/project-memory/scripts/lib/state.mjs",
+    "skills/project-memory/scripts/lib/git.mjs",
+    "skills/project-memory/scripts/project-memory.mjs",
+    "skills/project-memory/FORMAT.md",
+    "tests/project-memory.test.mjs"
+  ],
+  "validation": "On exact main, native CLI regressions reproduced the inline and multiline registration false passes and the fresh completion false pass. All 231 Project Memory and workflow tests passed under Node 24.24.0, including hidden headings, blank claims, unchanged raw digest, visible claims with comments, stale changed-file bytes, and legacy evidence compatibility. Pack validator passed with optional skills-ref absent. Candidate CLI validated all genuine historical metadata at exact main (348 source snapshots and 986 events) and validated the #306 committed delta against b63b1eb. Git diff whitespace check passed.",
+  "snapshot": {
+    "tasks/CF-memory-visible-claim-v1-comment-only-bodies.md": {
+      "blob": "9ed102eb83df3803a33e279c465df7fa88954ad8",
+      "mode": "100644"
+    },
+    "skills/project-memory/scripts/lib/state.mjs": {
+      "blob": "aa80f3a41a3febfefe2bd165a2b613b931ae467b",
+      "mode": "100644"
+    },
+    "skills/project-memory/scripts/lib/git.mjs": {
+      "blob": "4fd05988442740b9c50ef899c195d8b4e354e30e",
+      "mode": "100644"
+    },
+    "skills/project-memory/scripts/project-memory.mjs": {
+      "blob": "a94c024981fa30cf326e169aca33c90d634cd41c",
+      "mode": "100644"
+    },
+    "skills/project-memory/FORMAT.md": {
+      "blob": "bb32b4b7caa6d47fdf5b60ba6e7f9e6a95b6e1e3",
+      "mode": "100644"
+    },
+    "tests/project-memory.test.mjs": {
+      "blob": "5836811dde8f5fb4fd20ca7904489489d0b74d08",
+      "mode": "100644"
+    }
+  }
+}

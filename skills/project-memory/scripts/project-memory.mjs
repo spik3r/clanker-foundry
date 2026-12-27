@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { relative, resolve, sep } from 'node:path';
 import {
   LEGACY, TASK, REPO, fail, claimSections, makeSource, sourcePath,
-  eventPath, filesList, buildGraph,
+  eventPath, filesList, buildGraph, validateEvent,
 } from './lib/state.mjs';
 import { createGit, localMemory, loadMemory, writeImmutable, validateCommitted } from './lib/git.mjs';
 
@@ -80,9 +80,9 @@ try {
       records.set(path, { text: backlog.readBlob(item.blob), blob: item.blob, mode: item.mode });
     }
     const source = makeSource({ repository, revision, id, path: recordPath, records });
-    const claims = claimSections(source.record);
+    const claims = claimSections(source.record, { visibleOnly: true });
     if (!claims.size) fail('record the bounded claim in the canonical task before importing a task-source snapshot');
-    if (value('claim') && !claims.has(value('claim'))) fail('requested claim section does not exist in the pinned task record');
+    if (value('claim') && !claims.has(value('claim'))) fail('requested claim section does not have a visible body in the pinned task record');
     const path = sourcePath(source);
     const created = writeImmutable(repo.root, path, source, { identicalOK: true });
     console.log(JSON.stringify({ id, source: path, revision, claims: [...claims.keys()], created,
@@ -132,6 +132,9 @@ try {
         const source = candidates[0]; const claims = claimSections(source.record);
         const claim = value('claim') ? claims.get(value('claim')) : claims.size === 1 ? [...claims.values()][0] : null;
         if (!claim) fail('select an existing canonical claim section with --claim <heading>');
+        if (!claimSections(source.record, { visibleOnly: true }).has(claim.heading)) {
+          fail('empty visible claim section: ' + claim.heading);
+        }
         const files = providedFiles(); filesList(files);
         event = { formatVersion: 2, eventId: randomUUID(), runId: randomUUID(), kind: 'start',
           parents: heads.map((head) => head.eventId).sort(), sequence: 0,
@@ -155,7 +158,9 @@ try {
       }
       // This validates structure while intentionally retaining historical forks.
       buildGraph([...memory.events, event], memory.sources);
-      const path = eventPath(event); writeImmutable(repo.root, path, event);
+      const path = eventPath(event);
+      if (event.kind === 'complete') validateEvent(event, memory.sources, path, { requireVisibleBody: true });
+      writeImmutable(repo.root, path, event);
       console.log(JSON.stringify({ id, command, event: path, runId: event.runId, eventId: event.eventId }, null, 2));
     }
   }
