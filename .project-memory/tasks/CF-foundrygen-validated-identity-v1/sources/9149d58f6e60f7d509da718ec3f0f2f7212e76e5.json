@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "9149d58f6e60f7d509da718ec3f0f2f7212e76e5",
+  "id": "CF-foundrygen-validated-identity-v1",
+  "path": "tasks/CF-foundrygen-validated-identity-v1-bind-output.md",
+  "blob": "d56ba1839ba1726486fac9b0659f5a5c387ad139",
+  "record": "---\nid: CF-foundrygen-validated-identity-v1\nstatus: in-progress\nowner: Byte (Foundry coordinator delegation)\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Bind successful generator output to the validated model\n\n## Implementation claim\n\nRequire full equality with the model validation identity before a successful\ncheck can certify an output and before generation can install any requested\noutput. Preserve current drift and output custody rules. Exercise a disposable\nfaulty producer and an independent literal consumer. Keep the v1 contracts,\ngenerator code, and generated schemas unchanged.\n\nScope: `modeling/foundrygen/run.go`,\n`modeling/foundrygen/validated_identity_test.go`,\n`modeling/foundrygen/README.md`, this task record, and new immutable Project\nMemory source and event records. Verification uses fictional local fixtures.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-foundrygen-validated-identity-v1-bind-output.md",
+        "id": "CF-foundrygen-validated-identity-v1",
+        "blob": "d56ba1839ba1726486fac9b0659f5a5c387ad139",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

@@ -105,13 +105,15 @@ Drift lines are printed to stderr with the output path in front:
 internal/browser: drift: modified view.go
 ```
 
-On success it prints `ok OUT GENERATOR CANONICAL_SHA256` per output. It never
-writes inside the project.
+Before reporting success for an output, `check` confirms its full generator
+identity against `validate` for the model. On success it prints
+`ok OUT GENERATOR CANONICAL_SHA256` per output. It never writes inside the project.
 
 `generate` validates every model first, so one bad model changes nothing. Then,
 per output:
 
-- if `check` passes, the output is left alone (`unchanged`);
+- if `check` passes and its full identity matches validation, the output is
+  left alone (`unchanged`);
 - if `OUT` does not exist, it is generated (`generated`);
 - an existing output with drift is replaced (`regenerated`) only if its prior
   `foundry-manifest.json` is a valid v1 manifest of at most 1 MiB for the
@@ -124,11 +126,14 @@ per output:
   is no override to discard undeclared entries. Keep hand-authored acceptance
   suites outside generated output directories.
 
-New output is written to a temporary sibling directory next to `OUT`, checked,
-and then moved into place. If a step fails, the old output is restored where
-possible and the message names any leftover directory. Missing parent
-directories of `OUT` are created. The prior inventory is checked again before
-replacement. To switch generator or profile, choose a new output path or move
+Pending outputs are staged in temporary directories on their destination
+filesystems. Both `generate` and the staged `check` must report the same full
+identity as `validate`. An identity disagreement returns exit 1 before any
+output is installed or destination parent created. Once all staging checks
+pass, outputs are installed in order. An installation failure can leave
+earlier installations in place. Any output moved aside is restored where
+possible, and the message names any leftover directory. The prior inventory
+is checked again before replacement. To switch generator or profile, choose a new output path or move
 the old output aside before generating. Foundry does not migrate an existing
 output automatically. The manifest is a trusted inventory declaration. It
 cannot authenticate the generator's authorship, the project or the destination,
@@ -179,8 +184,9 @@ Success returns one JSON document, in declared output order:
 ```
 
 The actions are `create` for an absent output, `replace` for an owned output
-with drift, and `unchanged` when check passes. A valid plan exits 0 even when it
-contains changes. Invalid models, unowned outputs and other failures produce
+with drift, and `unchanged` when check passes with the validated identity.
+A valid plan exits 0 even when it contains changes. Invalid models, unowned
+outputs and other failures produce
 no JSON on stdout; diagnostics and exit codes follow `generate`.
 
 This is an observation, not a saved execution plan or permission to overwrite
