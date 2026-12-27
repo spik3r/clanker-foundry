@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "2c21acc3-839b-4d17-964c-22fb05fd7711",
+  "runId": "bc82f3f6-414b-4b9e-8d56-c0d2e8c83813",
+  "kind": "complete",
+  "parents": [
+    "e503073e-a8f7-45d0-80de-9df1e4bc2a6d"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-word-literal-bookmarks-v1",
+    "path": "tasks/CF-word-literal-bookmarks-v1-heading-acceptance.md",
+    "revision": "4fed2aafef6459a2a4f3e8d2f732509240b44006",
+    "blob": "ce121e9279695347ea09d88b8d2bf21cddd649de",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3f30c336b1ee6bfc1fad2613ee269d858a97f78371e85a864e23ac16a82d84a2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/word-literal-bookmarks",
+  "pullRequest": null,
+  "at": "2026-12-27T12:30:06.944Z",
+  "summary": "Resolve section and paragraph bookmarks for the two authorized Word assertions with an isolated private helper. Preserve other tests and exporter behavior.",
+  "next": "Independent Linux review and coordination before any publication. Require the hosted documentation export gate.",
+  "files": [
+    "tasks/CF-word-literal-bookmarks-v1-heading-acceptance.md",
+    "skills/documentation-pipeline/tests/test_docgen.py"
+  ],
+  "validation": "Python 3.15.2 and Pandoc 3.9.0.2 on macOS. Both original failures reproduced on base. Both native fixtures passed, with word/document.xml byte-identical between original exports and DOCX-only CLI builds. Three positives and sixteen XML mutations per fixture passed in disposable controls. 31 selected tests passed without skips out of 69 discovered. AST comparison confirmed only the two approved existing functions changed. tabnanny, pack and whitespace passed. Optional skills-ref unavailable. Pinned Pandoc 3.14 hosted run, full suite, PDF and GUI unverified.",
+  "snapshot": {
+    "tasks/CF-word-literal-bookmarks-v1-heading-acceptance.md": {
+      "blob": "ce121e9279695347ea09d88b8d2bf21cddd649de",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen.py": {
+      "blob": "e83b8f61c24d83eed73c860864e9134476345e62",
+      "mode": "100644"
+    }
+  }
+}

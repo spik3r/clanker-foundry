@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "4fed2aafef6459a2a4f3e8d2f732509240b44006",
+  "id": "CF-word-literal-bookmarks-v1",
+  "path": "tasks/CF-word-literal-bookmarks-v1-heading-acceptance.md",
+  "blob": "ce121e9279695347ea09d88b8d2bf21cddd649de",
+  "record": "---\nid: CF-word-literal-bookmarks-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Resolve native Word bookmarks in the two literal document checks\n\n## Implementation claim\n\nKai Tait approved a narrow handoff to Byte on main\n`c92a2dc3b8459e9d057c38762759d9a2987b8a50` for the Word bookmark\nassertions in exactly two methods of\n`skills/documentation-pipeline/tests/test_docgen.py`:\n\n- `DocgenTests.test_html_and_word_preserve_structure_and_literal_text`\n- `DocgenTests.test_author_braces_are_literal_in_document_headings`\n\nFactor those two assertion blocks into one private test assertion for\ntheir distinct fixtures. Preserve every other assertion and all existing\ninput and output behavior. Validate heading-local and section bookmarks,\nliteral titles, section text and exact native hyperlink destinations.\nUse real exports, damaged XML controls and the repository checks.\n\nThis handoff leaves CF-doc-converter-clean-environment-v1,\nCF-documentation-literal, CF-documentation-pdf-title and\nCF-doc-html-diagram-downloads otherwise unchanged. It does not release\nany other methods, converter behavior, README, navigation tests, fixtures\nor workflows. The only other writable paths are this task and its own new\nimmutable Project Memory source and events. Retain a local review bundle.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-word-literal-bookmarks-v1-heading-acceptance.md",
+        "id": "CF-word-literal-bookmarks-v1",
+        "blob": "ce121e9279695347ea09d88b8d2bf21cddd649de",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
