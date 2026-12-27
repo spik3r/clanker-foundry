@@ -127,11 +127,18 @@ def install(missing_dirs, links):
         raise
 
 
+def root_path(value):
+    # Path("") would silently target the working directory.
+    if not value:
+        raise argparse.ArgumentTypeError("expected a nonempty path (use . for the current directory)")
+    return Path(value)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scope", choices=("user", "project"), required=True)
     parser.add_argument("--client", choices=("codex", "claude", "both"), required=True)
-    parser.add_argument("--root", type=Path, help="Existing project root or explicit user home root")
+    parser.add_argument("--root", type=root_path, help="Existing project root or explicit user home root")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="Show changes without writing (default)")
     mode.add_argument("--apply", action="store_true", help="Create missing links")

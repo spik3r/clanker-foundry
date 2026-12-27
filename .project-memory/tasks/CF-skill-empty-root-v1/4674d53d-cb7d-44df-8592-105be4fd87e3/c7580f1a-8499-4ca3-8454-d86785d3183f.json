@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "c7580f1a-8499-4ca3-8454-d86785d3183f",
+  "runId": "4674d53d-cb7d-44df-8592-105be4fd87e3",
+  "kind": "complete",
+  "parents": [
+    "50fd1aa5-73db-44c6-9b42-092e999d9081"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-skill-empty-root-v1",
+    "path": "tasks/CF-skill-empty-root-v1-explicit-destination.md",
+    "revision": "2997c557ef6fe593205c11a88d5fa3ddb02bec0a",
+    "blob": "3cc79006b8d74d8a68611048c723d30ac89230d0",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5de5d723051533e4c61c616027dae0e259501e743cfc16cce5bef0bcad5bdf4b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/skill-empty-root-v1",
+  "pullRequest": null,
+  "at": "2026-12-27T02:51:42.202Z",
+  "summary": "Reject an empty explicit root before path normalization, retaining intentional dot and existing spaced paths",
+  "next": "Verify committed evidence and request review",
+  "files": [
+    "tasks/CF-skill-empty-root-v1-explicit-destination.md",
+    "scripts/install-skills.py",
+    "tests/test-install-skills.py"
+  ],
+  "validation": "The CLI regression failed on the base. Python 3.12.16 standalone suite passed 14/14. Separate disposable CLI checks rejected empty variables in both scopes including checks with matching links, and accepted dot and a space-named directory. scripts/validate.sh passed with optional skills-ref absent. Pack tests passed 47 model-map and 92 path checks. Project setup passed. Node 24.24.0 Project Memory tests passed 225/225. git diff --check passed. No live client discovery or personal installations.",
+  "snapshot": {
+    "tasks/CF-skill-empty-root-v1-explicit-destination.md": {
+      "blob": "3cc79006b8d74d8a68611048c723d30ac89230d0",
+      "mode": "100644"
+    },
+    "scripts/install-skills.py": {
+      "blob": "6db64b42032bde8920fd70490e78056ec70971a1",
+      "mode": "100644"
+    },
+    "tests/test-install-skills.py": {
+      "blob": "bcb6977841bd5f9191db4714fb8efb4dcd22148e",
+      "mode": "100644"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "2997c557ef6fe593205c11a88d5fa3ddb02bec0a",
+  "id": "CF-skill-empty-root-v1",
+  "path": "tasks/CF-skill-empty-root-v1-explicit-destination.md",
+  "blob": "3cc79006b8d74d8a68611048c723d30ac89230d0",
+  "record": "---\nid: CF-skill-empty-root-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Refuse an empty destination in the selected skill installer\n\n## Implementation claim\n\nByte owns only `scripts/install-skills.py`, `tests/test-install-skills.py`,\nthis task record and its own new immutable Project Memory source and events.\nBase main is `9c7e84405317750c429b038c2223a530367cf77e`.\nThe standalone installer task is completed. The visual skill onboarding\nclaim covers its guide. Leave that guide and existing records unchanged.\n\nIn a disposable project, an empty quoted root argument resolved to the\nworking directory. Apply created both clients' links there and check then\nreported success. Reject the empty argument before path conversion in both\nscopes. Keep explicit dot, valid paths with spaces and omitted user roots\nworking. No Stow, global setup, skill content, runtime or workflow changes.\n\nExercise the actual CLI with disposable roots. Check preview, apply and\nverification against empty and explicit destinations, including a directory\nwith valid links. Run the standalone installer tests, pack validator and\ncommitted Project Memory validation. No personal installs or claims about\nclient discovery.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-skill-empty-root-v1-explicit-destination.md",
+        "id": "CF-skill-empty-root-v1",
+        "blob": "3cc79006b8d74d8a68611048c723d30ac89230d0",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

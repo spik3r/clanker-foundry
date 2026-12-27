@@ -66,6 +66,23 @@ class InstallerTest(unittest.TestCase):
         self.assertEqual(list(self.home.iterdir()), [])
         self.assertEqual(list(self.project.iterdir()), [])
 
+    def test_empty_root_cannot_select_working_directory(self):
+        for scope in ("project", "user"):
+            for mode in ((), ("--dry-run",), ("--apply",)):
+                with self.subTest(scope=scope, mode=mode):
+                    output = self.run_cli("--scope", scope, "--root", "", "--client", "both",
+                                          *mode, SELECTION, ok=False)
+                    self.assertIn("--root", output)
+                    self.assertEqual(list(self.project.iterdir()), [])
+                    self.assertEqual(list(self.home.iterdir()), [])
+
+        # Even when both links exist here, check must require an intentional root.
+        args = ("--scope", "project", "--client", "both", SELECTION)
+        self.run_cli("--apply", "--root", ".", *args)
+        self.run_cli("--check", "--root", ".", *args)
+        for scope in ("project", "user"):
+            self.run_cli("--check", "--scope", scope, "--root=", "--client", "both", SELECTION, ok=False)
+
     def test_user_install_is_selected_only_and_idempotent(self):
         args = ("--scope", "user", "--client", "codex", SELECTION, OTHER)
         preserved_dir = self.home / ".agents/skills"
