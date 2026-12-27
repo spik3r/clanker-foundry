@@ -49,14 +49,21 @@ test("an unreferenced identical-byte file added after the first inventory change
 });
 
 test("unsupported path or symlink fails without partial inventory", (t) => {
-  for (const [add, reason] of [
+  for (const [add, reason, refusedByFilesystem] of [
     [(root) => writeFileSync(join(root, "z space"), ""), /unsupported path component/],
     [(root) => writeFileSync(join(root, "z\n"), ""), /unsupported path component/],
-    [(root) => writeFileSync(Buffer.concat([Buffer.from(root + "/z"), Buffer.from([0xff])]), ""), /unsupported path component/],
+    [(root) => writeFileSync(Buffer.concat([Buffer.from(root + "/z"), Buffer.from([0xff])]), ""), /unsupported path component/, "EILSEQ"],
     [(root) => symlinkSync("a-1.txt", join(root, "z-link")), /not a regular file/],
   ]) {
     const root = build(t);
-    add(root);
+    try {
+      add(root);
+    } catch (error) {
+      // APFS cannot store an invalid UTF-8 name, so that case cannot exist there.
+      if (!refusedByFilesystem || error.code !== refusedByFilesystem) throw error;
+      t.diagnostic(`case not run: filesystem refused the invalid UTF-8 filename (${error.code})`);
+      continue;
+    }
     const result = invoke(root);
     assert.equal(result.status, 1);
     assert.equal(result.stdout, "");
