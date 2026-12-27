@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "ed746037-c371-46ae-a24d-f29e5aa2a9bf",
+  "runId": "56387d87-c7c8-4e21-8904-b1ccecf16142",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tuicases-field-set-v1",
+    "path": "tasks/CF-tuicases-field-set-v1-exact-keys.md",
+    "revision": "5fefaedbe4b81604508c4babd9c3824e7df48a68",
+    "blob": "fa4b1a528fbd8f6b05f7c7c4f5e01376760bf4e8",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "628efa586a0fdcd9ecbb46f6b3fb4aefed4368dd259e2ab414ad078c26f3e0f1"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/tuicases-field-set-v1",
+  "pullRequest": null,
+  "at": "2026-12-27T04:34:40.547Z",
+  "summary": "Reject comma-joined substitutes for declared record fields",
+  "next": "Reproduce in the binding test and compare sorted key slices",
+  "files": [
+    "tasks/CF-tuicases-field-set-v1-exact-keys.md",
+    "modeling/tui/cases.go",
+    "modeling/tui/cases_test.go"
+  ]
+}

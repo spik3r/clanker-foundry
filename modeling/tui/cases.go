@@ -543,7 +543,7 @@ func (c Cases) CheckAgainst(m Model, digest string) error {
 				}
 			}
 			sort.Strings(got)
-			if strings.Join(got, ",") != strings.Join(want, ",") {
+			if !slices.Equal(got, want) {
 				return fmt.Errorf("records.%s[%d] must have exactly the fields %s, has %s",
 					name, i, strings.Join(want, ","), strings.Join(got, ","))
 			}

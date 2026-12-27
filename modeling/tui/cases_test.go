@@ -288,6 +288,7 @@ func TestCheckAgainstModel(t *testing.T) {
 		t.Fatalf("digest mismatch: %v", err)
 	}
 	for name, c := range map[string]Cases{
+		"joined field names": cases(`"Name": "Alpha", "Description": "d", "Status": "s"`, `"Name,Status": "Alpha,s", "Description": "d"`),
 		"missing field":      cases(`"Name": "Alpha", `, ``),
 		"extra field":        cases(`"Name": "Alpha", `, `"Name": "Alpha", "Extra": "x", `),
 		"case variant field": cases(`"Name": "Alpha"`, `"name": "Alpha"`),
