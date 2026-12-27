@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "a1040815-4069-4beb-8f4e-694a9da15eb1",
+  "runId": "74cd0610-2a4d-4aa5-b93a-7085a0b02728",
+  "kind": "complete",
+  "parents": [
+    "70626122-efb8-4516-b419-e32fb9f9bb77"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-skill-catalog-coverage-v1",
+    "path": "tasks/CF-skill-catalog-coverage-v1-included-skills.md",
+    "revision": "bf13ff10cc99ad86bddfac0267c738a867a0b86e",
+    "blob": "6294c086f5757b093ae0c14cf4a34e82b1218e56",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "13cbea90f9b0896855bfb2db070caca8514a3493b25cbc7147bafb9646c9b16c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/skill-catalog-coverage-v1",
+  "pullRequest": null,
+  "at": "2026-12-27T08:32:10.274Z",
+  "summary": "Added the two missing skills and clarified existing swimlane and BPMN-style coverage.",
+  "next": "Independently review the local catalog candidate before publication.",
+  "files": [
+    "tasks/CF-skill-catalog-coverage-v1-included-skills.md",
+    "docs/skills.md"
+  ],
+  "validation": "Compared Included skills with all 23 shipped directories. Base had 21 unique links, missing dashboard-authoring and security-report-writer. Candidate has 23 unique exact README targets and matching SKILL.md files, no stale entries. scripts/validate.sh and git diff --check passed. Optional skills-ref unavailable.",
+  "snapshot": {
+    "tasks/CF-skill-catalog-coverage-v1-included-skills.md": {
+      "blob": "6294c086f5757b093ae0c14cf4a34e82b1218e56",
+      "mode": "100644"
+    },
+    "docs/skills.md": {
+      "blob": "9e4ceeac6cf066197f6f727d36c704bba3146cab",
+      "mode": "100644"
+    }
+  }
+}
