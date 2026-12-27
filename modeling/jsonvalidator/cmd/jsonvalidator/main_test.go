@@ -14,6 +14,7 @@ import (
 	"sort"
 	"strings"
 	"testing"
+	"testing/iotest"
 )
 
 func wrap(root string) string { return `{"profile":"` + profile + `","root":` + root + `}` }
@@ -74,6 +75,24 @@ func runCLI(t *testing.T, binary string, args ...string) (int, string, string) {
 		exit = exitError.ExitCode()
 	}
 	return exit, stdout.String(), stderr.String()
+}
+
+func TestMatchesArtifactReadBudget(t *testing.T) {
+	want := []byte("expected")
+	for _, data := range []string{"expect", "expected", "Expected", "expected" + strings.Repeat("x", 4096)} {
+		input := strings.NewReader(data)
+		matches, err := matchesArtifact(input, want)
+		if err != nil || matches != (data == string(want)) {
+			t.Errorf("size %d: matches=%v, err=%v", len(data), matches, err)
+		}
+		if got, limit := len(data)-input.Len(), min(len(data), len(want)+1); got != limit {
+			t.Errorf("size %d: consumed %d bytes, want %d", len(data), got, limit)
+		}
+	}
+	failure := errors.New("artifact read failed")
+	if matches, err := matchesArtifact(iotest.ErrReader(failure), nil); matches || !errors.Is(err, failure) {
+		t.Errorf("read failure: matches=%v, err=%v", matches, err)
+	}
 }
 
 func TestCLI(t *testing.T) {
@@ -236,6 +255,22 @@ func TestCLI(t *testing.T) {
 				t.Fatalf("check: exit %d stdout %q stderr %q", exit, stdout, stderr)
 			}
 			return strings.Split(strings.TrimSuffix(stderr, "\n"), "\n")
+		}
+		// An otherwise exact prefix with one extra byte must drift without repair.
+		path := filepath.Join(out, "validator.ts")
+		original, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		longer := append(original, ' ')
+		if err := os.WriteFile(path, longer, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if got := driftLines(t); !slices.Equal(got, []string{"drift: modified validator.ts"}) {
+			t.Errorf("longer artifact: %q", got)
+		}
+		if got, err := os.ReadFile(path); err != nil || !bytes.Equal(got, longer) {
+			t.Fatalf("longer artifact changed after check: %v", err)
 		}
 		// modified
 		if err := os.WriteFile(filepath.Join(out, "validator.ts"), []byte("changed"), 0600); err != nil {

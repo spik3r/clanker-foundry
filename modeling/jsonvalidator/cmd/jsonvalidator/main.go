@@ -749,11 +749,16 @@ func check(l loaded, out string) ([]string, error) {
 		case !e.Type().IsRegular():
 			lines = append(lines, "drift: unexpected "+f.path)
 		default:
-			got, err := os.ReadFile(filepath.Join(out, f.path))
+			artifact, err := os.Open(filepath.Join(out, f.path))
 			if err != nil {
 				return nil, err
 			}
-			if !bytes.Equal(got, f.data) {
+			matches, err := matchesArtifact(artifact, f.data)
+			artifact.Close()
+			if err != nil {
+				return nil, err
+			}
+			if !matches {
 				lines = append(lines, "drift: modified "+f.path)
 			}
 		}
@@ -765,6 +770,12 @@ func check(l loaded, out string) ([]string, error) {
 	}
 	sort.Strings(lines)
 	return lines, nil
+}
+
+func matchesArtifact(r io.Reader, want []byte) (bool, error) {
+	// One byte past the expected prefix distinguishes a longer artifact.
+	got, err := io.ReadAll(io.LimitReader(r, int64(len(want))+1))
+	return err == nil && bytes.Equal(got, want), err
 }
 
 func main() {
