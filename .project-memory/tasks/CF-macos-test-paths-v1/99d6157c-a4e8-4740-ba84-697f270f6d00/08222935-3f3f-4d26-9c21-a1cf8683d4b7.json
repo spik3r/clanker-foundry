@@ -1,0 +1,33 @@
+{
+  "formatVersion": 2,
+  "eventId": "08222935-3f3f-4d26-9c21-a1cf8683d4b7",
+  "runId": "99d6157c-a4e8-4740-ba84-697f270f6d00",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-macos-test-paths-v1",
+    "path": "tasks/CF-macos-test-paths-v1-temp-alias.md",
+    "revision": "5d976a579c4de69aeb26df61185451717cba822b",
+    "blob": "e9c289b62c13c93b60fe2ef17c38b62fe79551bc",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "98ef100913e89587dd28967690dc9d112cd91e06522cd8c8296fab54b3c90f27"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "claude/macos-test-paths",
+  "pullRequest": null,
+  "at": "2026-12-27T08:34:06.760Z",
+  "summary": "Resolve test temporary roots and tolerate EILSEQ for one inventory fixture",
+  "next": "Implement and run affected suites under default, canonical and symlinked TMPDIR",
+  "files": [
+    "modeling/lifecycle/builderdemo/prepare_test.go",
+    "modeling/lifecycle/proposalreplay/host_test.go",
+    "skills/documentation-pipeline/tests/test_figure_handoff.py",
+    "skills/documentation-pipeline/tests/test_chart_handoff.py",
+    "tests/build-inventory.test.mjs",
+    "tasks/CF-macos-test-paths-v1-temp-alias.md"
+  ]
+}

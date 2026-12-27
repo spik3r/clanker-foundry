@@ -257,7 +257,9 @@ class IdentityTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.root=Path(self.tmp.name)
+        # executable() resolves paths; the temporary directory may be reached
+        # through a symlink, such as /var on macOS.
+        self.root=Path(self.tmp.name).resolve()
 
     def test_executable_identity(self):
         p=self.root/"tool";p.write_bytes(b"public-fixture");p.chmod(0o700)

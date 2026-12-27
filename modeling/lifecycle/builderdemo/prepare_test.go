@@ -124,7 +124,13 @@ func compareReport(t *testing.T, got any, manifest []byte, root string) {
 }
 
 func TestPreparationPreservesOriginalsAndCreatesOnlyNamedFiles(t *testing.T) {
-	root, parent := fixture(t), t.TempDir()
+	root := fixture(t)
+	// Prepare reports paths under the resolved work parent; t.TempDir may be
+	// reached through a symlink, such as /var on macOS.
+	parent, e := filepath.EvalSymlinks(t.TempDir())
+	if e != nil {
+		t.Fatal(e)
+	}
 	raw, m := inventory(t)
 	// A nonexistent tool path is valid: preparation may not probe or run it.
 	tool := filepath.Join(t.TempDir(), "not-installed-go")
