@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "2d8542fc-62d6-471d-b019-52ff067aba47",
+  "runId": "fc71909b-3f43-4cf1-9877-1d1d2410fb44",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-class-visible-relation-endpoints-v1",
+    "path": "tasks/CF-class-visible-relation-endpoints-v1-class-svg-acceptance.md",
+    "revision": "7775a41b146ec3425bdfed0282327ba13e3b73af",
+    "blob": "69346e12a16aeb11baf8c387b8a05c511f8b6b8d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "1080992c2c98c2f5b07fe3c547c1ca98122667e325af264a1975adf73729ae8c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/class-visible-relation-endpoints",
+  "pullRequest": null,
+  "at": "2026-12-27T08:32:44.530Z",
+  "summary": "Check class relationship endpoints using actual SVG paths and class rectangles",
+  "next": "Verify the literal greenhouse relationships and wrong-end controls",
+  "files": [
+    "tasks/CF-class-visible-relation-endpoints-v1-class-svg-acceptance.md",
+    "modeling/diagram/class/visible_relationships_test.go"
+  ]
+}
