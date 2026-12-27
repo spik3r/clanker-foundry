@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "7775a41b146ec3425bdfed0282327ba13e3b73af",
+  "id": "CF-class-visible-relation-endpoints-v1",
+  "path": "tasks/CF-class-visible-relation-endpoints-v1-class-svg-acceptance.md",
+  "blob": "69346e12a16aeb11baf8c387b8a05c511f8b6b8d",
+  "record": "---\nid: CF-class-visible-relation-endpoints-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Verify visible class relation endpoints\n\n## Implementation claim\n\nByte owns one fictional class-diagram semantic test in\nmodeling/diagram/class/visible_relationships_test.go, this task record and\nits own Project Memory metadata. Base main is\n5cfc87629f4383bbfa5e966dcc67e31927b821af.\n\nCheck emitted SVG paths against literal composition, dependency and\nrealization expectations. Verify end shapes and label text and reject\nwrong-end decoration paths whose metadata is unchanged. Keep emitted bytes\nand all renderer, layout, schema, snapshots and other profiles unchanged.\n\nRun the available native class profiler, ordinary and race tests, vet,\nformat, pack and exact-base committed memory checks. Keep the branch local\nand verify its recovery bundle.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-class-visible-relation-endpoints-v1-class-svg-acceptance.md",
+        "id": "CF-class-visible-relation-endpoints-v1",
+        "blob": "69346e12a16aeb11baf8c387b8a05c511f8b6b8d",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

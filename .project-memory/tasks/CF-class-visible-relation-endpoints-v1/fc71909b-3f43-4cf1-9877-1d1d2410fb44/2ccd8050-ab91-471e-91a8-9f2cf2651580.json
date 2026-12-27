@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "2ccd8050-ab91-471e-91a8-9f2cf2651580",
+  "runId": "fc71909b-3f43-4cf1-9877-1d1d2410fb44",
+  "kind": "complete",
+  "parents": [
+    "2d8542fc-62d6-471d-b019-52ff067aba47"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-class-visible-relation-endpoints-v1",
+    "path": "tasks/CF-class-visible-relation-endpoints-v1-class-svg-acceptance.md",
+    "revision": "7775a41b146ec3425bdfed0282327ba13e3b73af",
+    "blob": "69346e12a16aeb11baf8c387b8a05c511f8b6b8d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "1080992c2c98c2f5b07fe3c547c1ca98122667e325af264a1975adf73729ae8c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/class-visible-relation-endpoints",
+  "pullRequest": null,
+  "at": "2026-12-27T08:35:15.664Z",
+  "summary": "Verify native class SVG relationship geometry with an independent literal oracle",
+  "next": "Validate exact committed evidence and verify a local recovery bundle",
+  "files": [
+    "tasks/CF-class-visible-relation-endpoints-v1-class-svg-acceptance.md",
+    "modeling/diagram/class/visible_relationships_test.go"
+  ],
+  "validation": "Pinned Go 1.27.4 native class profiler plus contract assembly produced SVG, model and manifest byte-identical to exact main. The literal greenhouse oracle passed stock composition, dependency and realization, including visible route endpoints, decoration geometry, styles and labels. The original geometry checker accepted both opposite-end path mutations with unchanged annotations, while the new oracle rejected both. Class ordinary and race suites, vet, formatting, pack and whitespace checks passed. Optional skills-ref was absent. The aggregate diagramgen CLI was not built because its pinned PDF and image modules are uncached and downloads were prohibited.",
+  "snapshot": {
+    "tasks/CF-class-visible-relation-endpoints-v1-class-svg-acceptance.md": {
+      "blob": "69346e12a16aeb11baf8c387b8a05c511f8b6b8d",
+      "mode": "100644"
+    },
+    "modeling/diagram/class/visible_relationships_test.go": {
+      "blob": "a7ae6aaec4a9e3627f1780898ac2678fbd122de7",
+      "mode": "100644"
+    }
+  }
+}
