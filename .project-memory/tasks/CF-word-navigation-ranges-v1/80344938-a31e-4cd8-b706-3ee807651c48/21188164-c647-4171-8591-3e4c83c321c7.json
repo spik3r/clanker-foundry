@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "21188164-c647-4171-8591-3e4c83c321c7",
+  "runId": "80344938-a31e-4cd8-b706-3ee807651c48",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-word-navigation-ranges-v1",
+    "path": "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md",
+    "revision": "d5c3c80a72ab2453499af02696e3779a0ffe6cc0",
+    "blob": "ccc68c56afc191555d3bc7a3d7f13ae1d261fbb7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "98d2a384c8438f2eb746727007e34381c8e6743874f57204c003359322e4adf7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/word-navigation-ranges",
+  "pullRequest": null,
+  "at": "2026-12-27T11:37:16.098Z",
+  "summary": "Resolve paired native Word heading and section bookmarks without changing the required navigation.",
+  "next": "Exercise both shapes, mutations and native exports.",
+  "files": [
+    "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md",
+    "skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py"
+  ]
+}

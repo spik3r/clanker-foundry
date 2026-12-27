@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d5c3c80a72ab2453499af02696e3779a0ffe6cc0",
+  "id": "CF-word-navigation-ranges-v1",
+  "path": "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md",
+  "blob": "ccc68c56afc191555d3bc7a3d7f13ae1d261fbb7",
+  "record": "---\nid: CF-word-navigation-ranges-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Resolve native Word navigation through heading and section bookmarks\n\n## Implementation claim\n\nByte owns a local acceptance-only follow-up on main\n`3f72d63477042aa20e2cf4cd0f9e583d42519950` after the explicit release in\nCF-docgen-navigation-receipts. Scope is limited to\n`skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py`,\nthis record and its new immutable Project Memory source and events.\n\nAccept a paired bookmark within the heading paragraph or a section\nbookmark immediately preceding that heading. Require unique names and IDs,\nordered native headings and exact internal links, labels, source pages and\ndestinations. Exercise both layouts and reject damaged ranges and targets.\nPreserve the original export and swapped-link checks. Leave other tests,\nconverter code, models, documentation, dependencies and CI untouched.\n\nCompare focused native navigation tests with main, exercise the Word-only\nCLI, run pack, whitespace and committed memory checks and retain a local\nreview bundle. No viewer, pagination or PDF acceptance is implied.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md",
+        "id": "CF-word-navigation-ranges-v1",
+        "blob": "ccc68c56afc191555d3bc7a3d7f13ae1d261fbb7",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

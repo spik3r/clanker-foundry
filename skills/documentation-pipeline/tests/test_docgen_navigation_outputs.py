@@ -119,11 +119,36 @@ class NavigationOutputTests(unittest.TestCase):
     def word_navigation(self, path):
         with ZipFile(path) as publication:
             document = ET.fromstring(publication.read("word/document.xml"))
-        # Check all bookmark names for uniqueness, not just the two expected
-        # links. Resolve destinations only through native Heading1 bookmarks.
-        names = [mark.get(WORD + "name") for mark in document.iter(WORD + "bookmarkStart")]
-        self.assertTrue(all(names))
-        self.assertEqual(len(names), len(set(names)), "duplicate Word bookmark")
+        return self.document_navigation(document)
+
+    def document_navigation(self, document):
+        # Field Notes has nested section ranges or paragraph-local ranges.
+        # Pair every marker in document order, including unlinked bookmarks.
+        names = set()
+        ids = set()
+        ends = {}
+        active = []
+        for node in document.iter():
+            if node.tag == WORD + "bookmarkStart":
+                name = node.get(WORD + "name")
+                key = node.get(WORD + "id")
+                self.assertTrue(name and key, "missing Word bookmark name or ID")
+                self.assertNotIn(name, names, "duplicate Word bookmark name")
+                self.assertNotIn(key, ids, "duplicate Word bookmark ID")
+                names.add(name)
+                ids.add(key)
+                active.append(key)
+            elif node.tag == WORD + "bookmarkEnd":
+                key = node.get(WORD + "id")
+                self.assertTrue(active, "orphan Word bookmark end")
+                self.assertEqual(active.pop(), key, "mismatched Word bookmark end")
+                ends[key] = node
+        self.assertFalse(active, "unclosed Word bookmark")
+
+        body = document.find(WORD + "body")
+        self.assertIsNotNone(body)
+        blocks = {block: index for index, block in enumerate(body)}
+        section_end = -1
         headings = []
         heading_bookmarks = {}
         links = []
@@ -133,7 +158,22 @@ class NavigationOutputTests(unittest.TestCase):
             if style is not None and style.get(WORD + "val") == "Heading1":
                 page = word_text(paragraph)
                 headings.append(page)
+                self.assertIn(paragraph, blocks, "expected top-level Word heading")
+                index = blocks[paragraph]
+                self.assertLess(section_end, index, "bookmark crosses a page heading")
                 marks = list(paragraph.iter(WORD + "bookmarkStart"))
+                for mark in marks:
+                    self.assertIn(ends[mark.get(WORD + "id")], paragraph.iter(),
+                                  "bookmark leaves its heading paragraph")
+                # Some Pandoc versions wrap the whole section. Only its
+                # immediately adjacent opening marker can name this heading.
+                if index and body[index - 1].tag == WORD + "bookmarkStart":
+                    section = body[index - 1]
+                    end = ends[section.get(WORD + "id")]
+                    self.assertIn(end, blocks, "section must close at body level")
+                    section_end = blocks[end]
+                    self.assertGreater(section_end, index, "empty heading range")
+                    marks.append(section)
                 self.assertEqual(len(marks), 1, f"{page} unique native heading bookmark")
                 heading_bookmarks[marks[0].get(WORD + "name")] = page
             for link in paragraph.iter(WORD + "hyperlink"):
@@ -147,7 +187,9 @@ class NavigationOutputTests(unittest.TestCase):
         return heading_bookmarks, links
 
     def assert_word_navigation(self, path):
-        bookmarks, links = self.word_navigation(path)
+        self.assert_word_targets(*self.word_navigation(path))
+
+    def assert_word_targets(self, bookmarks, links):
         resolved = []
         for page, label, anchor in links:
             self.assertIn(anchor, bookmarks, "Word target must be a Heading1 bookmark")
@@ -195,3 +237,56 @@ class NavigationOutputTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "Word navigation targets"):
             self.assert_word_navigation(swapped_path)
         self.assert_word_navigation(self.word)
+
+    def test_word_bookmark_ranges(self):
+        # Independently authored Word fragments exercise both representations
+        # even when the installed converter emits only one of them.
+        def page(key, name, title, content, section):
+            start = f'<w:bookmarkStart w:id="{key}" w:name="{name}"/>'
+            end = f'<w:bookmarkEnd w:id="{key}"/>'
+            style = '<w:pPr><w:pStyle w:val="Heading1"/></w:pPr>'
+            run = f'<w:r><w:t>{title}</w:t></w:r>'
+            if section:
+                return f'{start}<w:p>{style}{run}</w:p>{content}{end}'
+            return f'<w:p>{style}{start}{run}{end}</w:p>{content}'
+
+        def check(pages):
+            xml = f'<w:document xmlns:w="{WORD[1:-1]}"><w:body>{pages}</w:body></w:document>'
+            self.assert_word_targets(*self.document_navigation(ET.fromstring(xml)))
+
+        links = (f'<w:p><w:hyperlink w:anchor="send"><w:r><w:t>{UPDATE}</w:t></w:r>'
+                 f'</w:hyperlink><w:hyperlink w:anchor="map"><w:r><w:t>{MAP}</w:t>'
+                 '</w:r></w:hyperlink></w:p>')
+        note = ('<w:p><w:bookmarkStart w:id="8" w:name="note"/>'
+                '<w:r><w:t>Note</w:t></w:r><w:bookmarkEnd w:id="8"/></w:p>')
+        for section in (True, False):
+            root = page(7, "root", ROOT, links + note, section)
+            update = page(3, "send", UPDATE, "", section)
+            overview = page(5, "map", MAP, "", section)
+            pages = root + update + overview
+            with self.subTest(section=section):
+                check(pages)
+
+            mutations = [
+                (root.replace('w:anchor="map"', 'w:anchor="missing"') + update + overview,
+                 "actual bookmark"),
+                (root.replace('w:anchor="map"', 'w:anchor="note"') + update + overview,
+                 "Heading1 bookmark"),
+                (root.replace(MAP, "Other") + update + overview, "Word navigation targets"),
+                (root.replace(links, "") + page(3, "send", UPDATE, links, section) + overview,
+                 "Word navigation targets"),
+                (root + overview + update, "page headings"),
+                (root + update + overview.replace(MAP, "Wrong heading"), "page headings"),
+                (pages.replace('w:name="map"', 'w:name="send"'), "duplicate Word bookmark name"),
+                (pages.replace('w:id="5"', 'w:id="3"'), "duplicate Word bookmark ID"),
+                (pages.replace('<w:bookmarkEnd w:id="5"/>', ''), "unclosed Word bookmark"),
+                (pages.replace('bookmarkEnd w:id="3"', 'bookmarkEnd w:id="9"'), "mismatched"),
+            ]
+            if section:
+                mutations.append((pages.replace('w:name="send"/>', 'w:name="send"/><w:p/>'),
+                                  "unique native heading bookmark"))
+            for index, (changed, reason) in enumerate(mutations):
+                with self.subTest(section=section, mutation=index, reason=reason):
+                    self.assertNotEqual(changed, pages)
+                    with self.assertRaisesRegex(AssertionError, reason):
+                        check(changed)
