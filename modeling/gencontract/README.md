@@ -48,7 +48,7 @@ appear. Normal builds of `refgen` contain no fault code.
 | `check.clean` | `check` exits 0 on fresh output | check |
 | `check.identity` | `check` prints a valid identity line equal to `validate`'s | Identity line |
 | `check.writes` | `check` leaves fresh output unchanged | check |
-| `check.modified` | a changed byte in any file, manifest included, gives exit 3 and `drift: modified PATH` | check |
+| `check.modified` | a byte flip and an appended LF are tested separately for each file, including the manifest. Each must give exit 3 and `drift: modified PATH` | check |
 | `check.missing` | a deleted file gives exit 3 and `drift: missing PATH` | check |
 | `check.unexpected` | an extra file or directory, at the top level or in a subdirectory, gives exit 3 and `drift: unexpected PATH` | check |
 | `check.symlink` | a symlink in place of a file gives exit 3 and `drift: unexpected PATH` | check |

@@ -867,6 +867,18 @@ func (c *checker) stepDrift(tree map[string]entry) error {
 			return err
 		}
 
+		// A byte flip cannot detect a checker that trims trailing whitespace.
+		if out, err = c.freshCopy(tree); err != nil {
+			return err
+		}
+		extended := append(bytes.Clone(tree[p].data), '\n')
+		if err := os.WriteFile(filepath.Join(out, filepath.FromSlash(p)), extended, 0o644); err != nil {
+			return err
+		}
+		if err := c.driftCase("check.modified", "append LF "+p, out, "drift: modified "+p, true); err != nil {
+			return err
+		}
+
 		// (b) deleted file
 		if out, err = c.freshCopy(tree); err != nil {
 			return err

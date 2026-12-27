@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "a331c09a81a8da146dd17a862a5389f8b4a10f73",
+  "id": "CF-gencontract-appended-lf-v1",
+  "path": "tasks/CF-gencontract-appended-lf-v1-byte-exact-drift.md",
+  "blob": "50513e99c938126445670460550ebcb7e9b6abcd",
+  "record": "---\nid: CF-gencontract-appended-lf-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Check appended newlines in generator outputs\n\n## Implementation claim\n\nByte owns this record, the immutable Project Memory entries for this task,\nand only these files under `modeling/gencontract/` for this change:\n\n- `conformance.go`\n- `conformance_test.go`\n- `cmd/refgen/main.go`\n- `README.md`\n\nCheck an extra LF on each emitted file and the manifest independently of\nthe existing byte flip. Require exit 3, empty stdout, the exact modified\npath and no repair. Reuse `check.modified`. Prove the harness detects a\ntagged reference fault that ignores trailing whitespace on every path.\nKeep stock generation, the existing fault controls, all profiles, schemas,\nrenderers, other generators and consumer examples unchanged.\n\nVerify the stock and fault cases, formatting, race tests including registered\ngenerators, vet, repository validation, whitespace and Project Memory.\nRecord any unavailable checks before review.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-gencontract-appended-lf-v1-byte-exact-drift.md",
+        "id": "CF-gencontract-appended-lf-v1",
+        "blob": "50513e99c938126445670460550ebcb7e9b6abcd",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

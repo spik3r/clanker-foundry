@@ -533,7 +533,12 @@ func check(l loaded, out string) ([]string, error) {
 				if err != nil {
 					return err
 				}
-				if !bytes.Equal(got, expected[p].data) {
+				want := expected[p].data
+				if fault() == "ignore-trailing-whitespace" {
+					got = bytes.TrimRight(got, " \t\r\n")
+					want = bytes.TrimRight(want, " \t\r\n")
+				}
+				if !bytes.Equal(got, want) {
 					add("modified", p)
 					if fault() == "check-repairs" {
 						if err := writeFile(out, expected[p]); err != nil {
