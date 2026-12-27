@@ -210,7 +210,7 @@ func (s *session) prepareGeneration() ([]*step, int) {
 
 	// Phase 2: decide what each output needs, still without writing.
 	for _, st := range steps {
-		fi, err := os.Lstat(st.out)
+		_, err := os.Lstat(st.out)
 		switch {
 		case os.IsNotExist(err):
 			st.pendingWrite = true
@@ -222,7 +222,7 @@ func (s *session) prepareGeneration() ([]*step, int) {
 			continue
 		}
 		st.exists = true
-		if err := ownedDir(st.out, fi); err != nil {
+		if err := replacementInventory(st.out); err != nil {
 			s.say(st.o.Out, err.Error())
 			codes = append(codes, exitRefused)
 			continue
@@ -308,19 +308,6 @@ func (s *session) cmdGenerate(out *bytes.Buffer) int {
 	return exitOK
 }
 
-// ownedDir refuses an existing OUT unless it is a real directory holding a
-// regular foundry-manifest.json.
-func ownedDir(path string, fi os.FileInfo) error {
-	if !fi.IsDir() {
-		return refuse("%s exists and is not a directory; refusing to replace it", path)
-	}
-	mf, err := os.Lstat(filepath.Join(path, "foundry-manifest.json"))
-	if err != nil || !mf.Mode().IsRegular() {
-		return refuse("%s exists but holds no foundry-manifest.json; it was not generated, refusing to replace it", path)
-	}
-	return nil
-}
-
 // write generates into a new sibling directory, verifies it, then swaps it in.
 func (s *session) write(st *step) (Identity, error) {
 	// Earlier writes may have given formerly absent names a shared identity.
@@ -356,6 +343,9 @@ func (s *session) write(st *step) (Identity, error) {
 	}
 
 	if st.exists {
+		if err := replacementInventory(st.out); err != nil {
+			return Identity{}, cleanup(err)
+		}
 		if err := os.Rename(st.out, old); err != nil {
 			return Identity{}, cleanup(fail("move aside %s: %v", st.out, err))
 		}

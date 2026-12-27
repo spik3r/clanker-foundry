@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "ba2476ef5dabbc9b94fc84439db383f2de3e705f",
+  "id": "CF-foundry-replacement-inventory-v1",
+  "path": "tasks/CF-foundry-replacement-inventory-v1-preserve-consumer-files.md",
+  "blob": "82d886dd300043b7d3ec8a3fb9a4be1f291b1cd1",
+  "record": "---\nid: CF-foundry-replacement-inventory-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Preserve undeclared files during Foundry output replacement\n\n## Implementation claim\n\nByte owns only foundrygen replacement preflight, its focused tests and CLI\ndocumentation, this task record and its own Project Memory records.\nBase main is 88bdd574e08991910da9691e8d4a7a7dcb07cd45.\n\nBefore plan or generate can replace existing output, validate the previous\nmanifest and check the complete existing output inventory. Refuse undeclared\nfiles or directories and unsafe entries. Preserve ordinary regeneration when\ndeclared files are edited or missing, and keep the existing check semantics,\nwire schema and single-writer guarantees.\n\nUse invented consumer projects and literal acceptance cases to verify refusal\nand byte preservation, all-output preflight, deterministic repaired output\nand successful independent acceptance. Run pinned Go tests, race and vet,\npack validation and committed Project Memory validation. Keep the branch\nlocal and preserve the exact candidate in a verified Library Git bundle.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-foundry-replacement-inventory-v1-preserve-consumer-files.md",
+        "id": "CF-foundry-replacement-inventory-v1",
+        "blob": "82d886dd300043b7d3ec8a3fb9a4be1f291b1cd1",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

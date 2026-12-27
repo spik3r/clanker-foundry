@@ -113,15 +113,22 @@ per output:
 
 - if `check` passes, the output is left alone (`unchanged`);
 - if `OUT` does not exist, it is generated (`generated`);
-- if `OUT` exists and holds a regular `foundry-manifest.json`, it is replaced
-  (`regenerated`);
-- any other existing `OUT` is refused and left untouched. A directory that was
-  not generated is never replaced.
+- an existing output with drift is replaced (`regenerated`) only if its prior
+  `foundry-manifest.json` is a valid v1 manifest of at most 1 MiB, and the tree
+  contains only the manifest, declared regular files, and their real ancestor
+  directories. Declared files may be missing or edited;
+- invalid inventories, undeclared entries, symbolic links and special files
+  are refused. A preflight refusal leaves every project output untouched. There
+  is no override to discard undeclared entries. Keep hand-authored acceptance
+  suites outside generated output directories.
 
 New output is written to a temporary sibling directory next to `OUT`, checked,
 and then moved into place. If a step fails, the old output is restored where
 possible and the message names any leftover directory. Missing parent
-directories of `OUT` are created.
+directories of `OUT` are created. The prior inventory is checked again before
+replacement. The manifest declares the prior file set and provides no proof of
+authorship. Use a trusted single-writer project directory because these checks
+do not lock the tree against concurrent changes.
 
 Output lines are `generated|regenerated|unchanged OUT GENERATOR CANONICAL_SHA256`.
 On a command failure stdout is empty. Delivery failures are the exception:
