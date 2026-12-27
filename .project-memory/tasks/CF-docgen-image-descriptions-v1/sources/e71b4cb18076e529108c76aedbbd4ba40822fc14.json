@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "e71b4cb18076e529108c76aedbbd4ba40822fc14",
+  "id": "CF-docgen-image-descriptions-v1",
+  "path": "tasks/CF-docgen-image-descriptions-v1-native-word.md",
+  "blob": "9a23aa04038e3493b54d353b39021b94df266f23",
+  "record": "---\nid: CF-docgen-image-descriptions-v1\nstatus: in-progress\nowner: Claude documentation test contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Bind native Word image descriptions to their own drawings\n\n## Implementation claim\n\nThe Claude documentation test contributor owns this bounded test addition for\nissue #304, on branch `claude/word-image-descriptions-304` from main\n`5cfc876`. Exact writable paths are the new\n`skills/documentation-pipeline/tests/test_docgen_image_descriptions.py`, this\ntask record, and this task's own new immutable Project Memory source and events.\n\nExport a fictional model with two distinct fictional PNG images to Word through\nthe docgen entry point. For each drawing, read `wp:docPr/@descr` and resolve the\n`a:blip/@r:embed` value in that same drawing through\n`word/_rels/document.xml.rels` to the media bytes. Compare each description with\nthe exact authored text for those image bytes. Do not hardcode generated media\nnames or relationship IDs.\n\nIn disposable DOCX copies, remove a description, alter one, and swap the two\nwhile keeping both strings and both media parts. Each copy must fail the\ndescription oracle. Check captions, media and the table separately, so those\nchecks still pass on each copy.\n\nDo not change the exporter, models, templates, existing tests, CI, dependencies\nor other tasks. If the exporter loses a description, stop and report it. The\nclaim covers Word metadata only, not Word viewers, screen readers, PDF\naccessibility or Google Docs import. It grants no merge or release authority.\n\n## Validation plan\n\nRun the new test and full documentation test discovery with the local Pandoc,\nand compare discovery failures with the unchanged base. Run the pack validator,\nwhitespace checks and committed Project Memory validation. The existing\n`documentation-exports` CI job runs the test with pinned Pandoc 3.14 and rejects\nskipped tests; report its result separately.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-docgen-image-descriptions-v1-native-word.md",
+        "id": "CF-docgen-image-descriptions-v1",
+        "blob": "9a23aa04038e3493b54d353b39021b94df266f23",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

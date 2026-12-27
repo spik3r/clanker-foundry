@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "dd85886f-5fd9-4200-a69d-3d5678849f69",
+  "runId": "9301fcfc-9172-46ec-ae27-64967712d97f",
+  "kind": "complete",
+  "parents": [
+    "700f4192-2292-4630-9f53-f5dacb9a33a3"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-docgen-image-descriptions-v1",
+    "path": "tasks/CF-docgen-image-descriptions-v1-native-word.md",
+    "revision": "e71b4cb18076e529108c76aedbbd4ba40822fc14",
+    "blob": "9a23aa04038e3493b54d353b39021b94df266f23",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "6351317f21da5d5fee048cbfe7d3e52a188d8045db53f2328ddc5fddfbba2090"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "claude/word-image-descriptions-304",
+  "pullRequest": null,
+  "at": "2026-12-27T08:35:01.163Z",
+  "summary": "Added a per-drawing Word description test with removed, altered and swapped negative controls; the exporter is unchanged and keeps both descriptions",
+  "next": "Review the pull request and its documentation-exports result",
+  "files": [
+    "skills/documentation-pipeline/tests/test_docgen_image_descriptions.py",
+    "tasks/CF-docgen-image-descriptions-v1-native-word.md"
+  ],
+  "validation": "Local Pandoc 3.9.0.2: new file 5/5 passed; full documentation discovery 60 tests with the same 16 failures and errors as the base run of 55 (4 Pandoc-version, 12 macOS TMPDIR symlink) and 1 Typst skip; two exporter faults in a scratch copy failed the new tests; scripts/validate.sh passed with skills-ref not installed; git diff --cached --check passed. Pinned Pandoc 3.14 not run locally.",
+  "snapshot": {
+    "skills/documentation-pipeline/tests/test_docgen_image_descriptions.py": {
+      "blob": "50032496d5fe8cc83c6fa177255ad1116922172b",
+      "mode": "100644"
+    },
+    "tasks/CF-docgen-image-descriptions-v1-native-word.md": {
+      "blob": "9219718f596c0adc063f6e7552e0a7bacd4ef200",
+      "mode": "100644"
+    }
+  }
+}
