@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "ab2cc583-b79a-4cd8-93bf-f262cf016b49",
+  "runId": "0ad9ac56-d5a0-4df9-9c00-8e7404899a87",
+  "kind": "start",
+  "parents": [
+    "2c21acc3-839b-4d17-964c-22fb05fd7711"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-word-literal-bookmarks-v1",
+    "path": "tasks/CF-word-literal-bookmarks-v1-heading-acceptance.md",
+    "revision": "4fed2aafef6459a2a4f3e8d2f732509240b44006",
+    "blob": "ce121e9279695347ea09d88b8d2bf21cddd649de",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3f30c336b1ee6bfc1fad2613ee269d858a97f78371e85a864e23ac16a82d84a2"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/word-literal-bookmarks",
+  "pullRequest": null,
+  "at": "2026-12-27T12:35:16.329Z",
+  "summary": "Preserve authored whitespace in the two approved Word bookmark assertions after independent review.",
+  "next": "Repeat native DOCX exports, exact-literal mutations, original range controls and focused tests.",
+  "files": [
+    "tasks/CF-word-literal-bookmarks-v1-heading-acceptance.md",
+    "skills/documentation-pipeline/tests/test_docgen.py"
+  ]
+}

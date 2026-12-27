@@ -215,15 +215,8 @@ class DocgenTests(unittest.TestCase):
             self.assertIsNotNone(document.find(f".//{{{WORD}}}tbl"))
             self.assertIsNotNone(document.find(f".//{{{WORD}}}numPr"))
             self.assertTrue(any(name.startswith("word/media/") for name in publication.namelist()))
-            bookmarks = {
-                mark.get(f"{{{WORD}}}name"): "".join(paragraph.itertext())
-                for paragraph in document.iter(f"{{{WORD}}}p")
-                for mark in paragraph.iter(f"{{{WORD}}}bookmarkStart")
-            }
-            anchors = {link.get(f"{{{WORD}}}anchor")
-                       for link in document.iter(f"{{{WORD}}}hyperlink")} - {None}
-            self.assertEqual({bookmarks[anchor] for anchor in anchors},
-                             {"Send the weekly trail update", "How trail status reaches the map"})
+            self._assert_word_bookmarks(document, "Weekly trail status", "Page send update",
+                                        external_labels=["An example"])
 
     @unittest.skipUnless(shutil.which("pandoc"), "Pandoc is required for integration exports")
     def test_author_braces_are_literal_in_document_headings(self):
@@ -243,16 +236,104 @@ class DocgenTests(unittest.TestCase):
 
         with ZipFile(self.output / "publication.docx") as publication:
             doc = ET.fromstring(publication.read("word/document.xml"))
-        bookmarks = {
-            mark.get(f"{{{WORD}}}name"): "".join(paragraph.itertext())
-            for paragraph in doc.iter(f"{{{WORD}}}p")
-            for mark in paragraph.iter(f"{{{WORD}}}bookmarkStart")
-        }
-        anchors = {link.get(f"{{{WORD}}}anchor") for link in doc.iter(f"{{{WORD}}}hyperlink")} - {None}
-        self.assertIn(title, bookmarks.values())
-        self.assertIn(heading, bookmarks.values())
-        self.assertEqual({bookmarks[anchor] for anchor in anchors},
-                         {"Send the weekly trail update", "How trail status reaches the map"})
+        self._assert_word_bookmarks(doc, title, heading)
+
+    def _assert_word_bookmarks(self, document, title, heading, *, external_labels=()):
+        # These variants change the stock navigation fixture's title or add
+        # an external link. Check both heading levels against their own text.
+        w = f"{{{WORD}}}"
+        rel = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+
+        def text(nodes):
+            return "".join(n.text or "" for n in nodes if n.tag == w + "t")
+
+        # Pair all ranges by numeric ID, including bookmarks without links.
+        names, ids = set(), set()
+        active, ends = [], {}
+        for node in document.iter():
+            if node.tag not in (w + "bookmarkStart", w + "bookmarkEnd"):
+                continue
+            value = node.get(w + "id", "").strip(" \t\r\n")
+            self.assertRegex(value, r"^[+-]?[0-9]+\Z", "invalid bookmark ID")
+            digits = value.lstrip("+-").lstrip("0") or "0"
+            key = (value.startswith("-") and digits != "0", digits)
+            if node.tag == w + "bookmarkStart":
+                name = node.get(w + "name")
+                self.assertTrue(name, "missing bookmark name")
+                self.assertNotIn(name, names, "duplicate bookmark name")
+                self.assertNotIn(key, ids, "duplicate bookmark ID")
+                names.add(name)
+                ids.add(key)
+                active.append((key, node))
+            else:
+                self.assertTrue(active, "orphan bookmark end")
+                expected, start = active.pop()
+                self.assertEqual(key, expected, "mismatched bookmark end")
+                ends[start] = node
+        self.assertFalse(active, "unclosed bookmark")
+
+        body = document.find(w + "body")
+        self.assertIsNotNone(body)
+        positions = {block: i for i, block in enumerate(body)}
+        headings, pages = [], {}
+        links, external = [], []
+        section_starts = set()
+        page = None
+        section_end = {1: -1, 2: -1}
+        for paragraph in document.iter(w + "p"):
+            style = paragraph.find(w + "pPr/" + w + "pStyle")
+            kind = style.get(w + "val") if style is not None else None
+            if kind in ("Heading1", "Heading2"):
+                level = 1 if kind == "Heading1" else 2
+                self.assertIn(paragraph, positions, "expected top-level heading")
+                index = positions[paragraph]
+                for depth in range(level, 3):
+                    self.assertLess(section_end[depth], index, "bookmark crosses next heading")
+                nodes = list(paragraph.iter())
+                label = text(nodes)
+                headings.append((level, label))
+                marks = list(paragraph.iter(w + "bookmarkStart"))
+                for mark in marks:
+                    end = ends[mark]
+                    self.assertIn(end, nodes, "bookmark leaves heading paragraph")
+                    covered = nodes[nodes.index(mark) + 1:nodes.index(end)]
+                    self.assertEqual(text(covered), label, "incomplete heading range")
+
+                # Older Pandoc places a section start immediately before the
+                # heading and its paired end after the section body.
+                if index and body[index - 1].tag == w + "bookmarkStart":
+                    mark = body[index - 1]
+                    self.assertIn(ends[mark], positions, "section end must be a body child")
+                    section_starts.add(mark)
+                    section_end[level] = positions[ends[mark]]
+                    self.assertGreater(section_end[level], index, "empty section range")
+                    marks.append(mark)
+                self.assertEqual(len(marks), 1, f"unique bookmark for {label}")
+                if level == 1:
+                    page = label
+                    pages[marks[0].get(w + "name")] = page
+
+            for link in paragraph.iter(w + "hyperlink"):
+                anchor = link.get(w + "anchor")
+                if anchor is None:
+                    self.assertTrue(link.get(rel), "missing hyperlink target")
+                    external.append(text(link.iter()))
+                else:
+                    self.assertIsNone(link.get(rel), "ambiguous internal target")
+                    links.append((page, text(link.iter()), anchor))
+
+        self.assertEqual(set(body.findall(w + "bookmarkStart")), section_starts,
+                         "unbound section bookmark")
+        targets = ["Send the weekly trail update", "How trail status reaches the map"]
+        self.assertEqual(headings[:2], [(1, title), (2, heading)])
+        self.assertEqual(list(pages.values()), [title, *targets], "native page order")
+        self.assertEqual(external, list(external_labels))
+        self.assertEqual(len(list(document.iter(w + "hyperlink"))), len(links) + len(external))
+        resolved = []
+        for source, label, anchor in links:
+            self.assertIn(anchor, pages, "target must name a Heading1 bookmark")
+            resolved.append((source, label, pages[anchor]))
+        self.assertEqual(resolved, [(title, target, target) for target in targets])
 
     def test_diagram_download_option_requires_html(self):
         result = subprocess.run(
