@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "bf13ff10cc99ad86bddfac0267c738a867a0b86e",
+  "id": "CF-skill-catalog-coverage-v1",
+  "path": "tasks/CF-skill-catalog-coverage-v1-included-skills.md",
+  "blob": "6294c086f5757b093ae0c14cf4a34e82b1218e56",
+  "record": "---\nid: CF-skill-catalog-coverage-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Complete the included skills catalog\n\n## Implementation claim\n\nByte owns a local documentation change from main\n`5cfc87629f4383bbfa5e966dcc67e31927b821af` limited to `docs/skills.md`,\nthis record and its new Project Memory source and events. Add the dashboard\nand security report README links and describe their inputs and limits.\nClarify the existing diagram skill's swimlane and BPMN scope. Preserve all\nskills, tools, installers, generators and other workstream files.\n\nCompare every included row with the shipped directories, check unique names\nand exact README targets, run the repository validator, check whitespace and\nvalidate committed Project Memory against main. Prepare a local bundle for\nindependent review. This scope does not certify client routing or generation.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-skill-catalog-coverage-v1-included-skills.md",
+        "id": "CF-skill-catalog-coverage-v1",
+        "blob": "6294c086f5757b093ae0c14cf4a34e82b1218e56",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
