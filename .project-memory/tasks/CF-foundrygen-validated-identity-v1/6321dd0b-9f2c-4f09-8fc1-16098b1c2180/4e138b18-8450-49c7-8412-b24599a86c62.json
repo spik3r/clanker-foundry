@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "4e138b18-8450-49c7-8412-b24599a86c62",
+  "runId": "6321dd0b-9f2c-4f09-8fc1-16098b1c2180",
+  "kind": "complete",
+  "parents": [
+    "f5ab670a-e5a4-4b0b-bd22-1388e30d8134"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-foundrygen-validated-identity-v1",
+    "path": "tasks/CF-foundrygen-validated-identity-v1-bind-output.md",
+    "revision": "9149d58f6e60f7d509da718ec3f0f2f7212e76e5",
+    "blob": "d56ba1839ba1726486fac9b0659f5a5c387ad139",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "c805173346f0ec9afdd16f540bc97d9d8147240410d956239fcae1f42ab3edc1"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/foundrygen-validated-identity",
+  "pullRequest": null,
+  "at": "2026-12-27T12:46:58.690Z",
+  "summary": "Successful checks and staged outputs must match the full validation identity before installation",
+  "next": "Independent exact-head review before any publication",
+  "files": [
+    "tasks/CF-foundrygen-validated-identity-v1-bind-output.md",
+    "modeling/foundrygen/run.go",
+    "modeling/foundrygen/validated_identity_test.go",
+    "modeling/foundrygen/README.md"
+  ],
+  "validation": "Go 1.27.4 Foundrygen ordinary, race, vet and format passed; pack and whitespace passed. Baseline stale producer falsely certified output and failed the independent TypeScript consumer. Candidate refused agreement on the stale rule and a source-only staged check mismatch without output changes. Stock generation and regeneration passed the literal acceptance cases. Case and Unicode alias fixtures require a filesystem unavailable on this host.",
+  "snapshot": {
+    "tasks/CF-foundrygen-validated-identity-v1-bind-output.md": {
+      "blob": "d56ba1839ba1726486fac9b0659f5a5c387ad139",
+      "mode": "100644"
+    },
+    "modeling/foundrygen/run.go": {
+      "blob": "05b7054adb90d417059ef75d8fad195a05f4194e",
+      "mode": "100644"
+    },
+    "modeling/foundrygen/validated_identity_test.go": {
+      "blob": "f5724bb644cdbe84adf51b79280b20ad3bc95da9",
+      "mode": "100644"
+    },
+    "modeling/foundrygen/README.md": {
+      "blob": "98a217539a3dd8f6784c59aa87b0e00fcbd65bbc",
+      "mode": "100644"
+    }
+  }
+}

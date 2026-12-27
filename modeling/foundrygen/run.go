@@ -155,6 +155,15 @@ func (s *session) cmdCheck(out *bytes.Buffer) int {
 		}
 		oc := s.run(o, "check", model, outPath)
 		s.say(o.Out, oc.lines)
+		if oc.code == exitOK {
+			validated := s.run(o, "validate", model, "")
+			s.say(o.Out, validated.lines)
+			if validated.err != nil {
+				oc = validated
+			} else if oc.id != validated.id {
+				oc = outcome{code: exitFailure, err: identityMismatch(o, "check")}
+			}
+		}
 		if oc.err != nil {
 			s.say(o.Out, oc.err.Error())
 		}
@@ -174,9 +183,9 @@ type step struct {
 	o            Output
 	model, out   string
 	exists       bool
-	unchanged    bool
 	id           Identity
 	status       string
+	holder       string
 	pendingWrite bool
 }
 
@@ -230,7 +239,12 @@ func (s *session) prepareGeneration() ([]*step, int) {
 		oc := s.run(st.o, "check", st.model, st.out)
 		switch oc.code {
 		case exitOK:
-			st.unchanged, st.id, st.status = true, oc.id, "unchanged"
+			if oc.id != st.id {
+				s.say(st.o.Out, identityMismatch(st.o, "check").Error())
+				codes = append(codes, exitFailure)
+				continue
+			}
+			st.status = "unchanged"
 		case exitDrift:
 			st.pendingWrite, st.status = true, "regenerated"
 		default:
@@ -280,17 +294,48 @@ func (s *session) cmdPlan(out *bytes.Buffer) int {
 	return exitOK
 }
 
-func (s *session) cmdGenerate(out *bytes.Buffer) int {
+func identityMismatch(o Output, verb string) error {
+	return fail("%s %s identity differs from validated model identity", o.Generator, verb)
+}
+
+func (s *session) cmdGenerate(out *bytes.Buffer) (code int) {
 	steps, code := s.prepareGeneration()
 	if code != exitOK {
 		return code
 	}
-	// Phase 3: write.
+	defer func() {
+		for _, st := range steps {
+			if st.holder == "" {
+				continue
+			}
+			if err := os.RemoveAll(st.holder); err != nil {
+				s.say(st.o.Out, fmt.Sprintf("could not remove temporary directory %s: %v", st.holder, err))
+				code = exitFailure
+			}
+		}
+	}()
+
+	// Verify every staged identity before installing any output.
+	for _, st := range steps {
+		if st.pendingWrite {
+			if err := s.stage(st); err != nil {
+				s.say(st.o.Out, err.Error())
+				return codeOf(err)
+			}
+		}
+	}
+
 	for i, st := range steps {
 		if !st.pendingWrite {
 			continue
 		}
-		id, err := s.write(st)
+		err := s.install(st)
+		if err == nil {
+			if removeErr := os.RemoveAll(st.holder); removeErr != nil {
+				err = fail("%s was written but the temporary directory %s could not be removed: %v", st.out, st.holder, removeErr)
+			}
+			st.holder = ""
+		}
 		if err != nil {
 			s.say(st.o.Out, err.Error())
 			for _, done := range steps[:i] {
@@ -300,7 +345,6 @@ func (s *session) cmdGenerate(out *bytes.Buffer) int {
 			}
 			return codeOf(err)
 		}
-		st.id = id
 	}
 	for _, st := range steps {
 		fmt.Fprintf(out, "%s %s %s %s\n", st.status, st.o.Out, st.o.Generator, st.id.CanonicalSHA256)
@@ -308,67 +352,78 @@ func (s *session) cmdGenerate(out *bytes.Buffer) int {
 	return exitOK
 }
 
-// write generates into a new sibling directory, verifies it, then swaps it in.
-func (s *session) write(st *step) (Identity, error) {
-	// Earlier writes may have given formerly absent names a shared identity.
-	if err := s.checkPathAliases(); err != nil {
-		return Identity{}, err
-	}
+// stage prepares output on the destination filesystem without creating its
+// missing parent directories. They are only needed once installation starts.
+func (s *session) stage(st *step) error {
 	parent := filepath.Dir(st.out)
-	if err := os.MkdirAll(parent, 0o755); err != nil {
-		return Identity{}, fail("create %s: %v", parent, err)
-	}
-	holder, err := os.MkdirTemp(parent, ".foundrygen-")
-	if err != nil {
-		return Identity{}, fail("temp dir in %s: %v", parent, err)
-	}
-	cleanup := func(err error) error {
-		if rerr := os.RemoveAll(holder); rerr != nil {
-			return fail("%v; leftover directory %s could not be removed: %v", err, holder, rerr)
+	for {
+		_, err := os.Stat(parent)
+		if !os.IsNotExist(err) || parent == s.root {
+			if err != nil {
+				return fail("inspect %s: %v", parent, err)
+			}
+			break
 		}
-		return err
+		parent = filepath.Dir(parent)
 	}
-	fresh := filepath.Join(holder, "out")
-	old := filepath.Join(holder, "old")
-
+	var err error
+	st.holder, err = os.MkdirTemp(parent, ".foundrygen-")
+	if err != nil {
+		return fail("temp dir in %s: %v", parent, err)
+	}
+	fresh := filepath.Join(st.holder, "out")
 	gen := s.run(st.o, "generate", st.model, fresh)
 	s.say(st.o.Out, gen.lines)
 	if gen.err != nil {
-		return Identity{}, cleanup(gen.err)
+		return gen.err
+	}
+	if gen.id != st.id {
+		return identityMismatch(st.o, "generate")
 	}
 	chk := s.run(st.o, "check", st.model, fresh)
-	if chk.code != exitOK || chk.id != gen.id {
+	if chk.code != exitOK {
 		s.say(st.o.Out, chk.lines)
-		return Identity{}, cleanup(fail("%s: freshly generated output did not pass check", st.o.Generator))
+		return fail("%s: freshly generated output did not pass check", st.o.Generator)
+	}
+	if chk.id != st.id {
+		return identityMismatch(st.o, "staged check")
+	}
+	return nil
+}
+
+func (s *session) install(st *step) error {
+	// Earlier writes may have given formerly absent names a shared identity.
+	if err := s.checkPathAliases(); err != nil {
+		return err
+	}
+	parent := filepath.Dir(st.out)
+	if err := os.MkdirAll(parent, 0o755); err != nil {
+		return fail("create %s: %v", parent, err)
+	}
+	fresh := filepath.Join(st.holder, "out")
+	if !st.exists {
+		if _, err := os.Lstat(st.out); err == nil {
+			return refuse("%s appeared while generating; leaving it alone", st.out)
+		}
+		if err := os.Rename(fresh, st.out); err != nil {
+			return fail("install %s: %v", st.out, err)
+		}
+		return nil
 	}
 
-	if st.exists {
-		if gen.id.Profile != st.id.Profile {
-			return Identity{}, cleanup(refuse("generated profile %q differs from validated profile %q. Use a new output path or move the old output aside",
-				gen.id.Profile, st.id.Profile))
-		}
-		if err := replacementInventory(st.out, st.o.Generator, st.id.Profile); err != nil {
-			return Identity{}, cleanup(err)
-		}
-		if err := os.Rename(st.out, old); err != nil {
-			return Identity{}, cleanup(fail("move aside %s: %v", st.out, err))
-		}
-		if err := os.Rename(fresh, st.out); err != nil {
-			if rerr := os.Rename(old, st.out); rerr != nil {
-				return Identity{}, fail("install %s: %v; restoring the old output failed: %v; the old output is at %s", st.out, err, rerr, old)
-			}
-			return Identity{}, cleanup(fail("install %s: %v; the old output was restored", st.out, err))
-		}
-	} else {
-		if _, err := os.Lstat(st.out); err == nil {
-			return Identity{}, cleanup(refuse("%s appeared while generating; leaving it alone", st.out))
-		}
-		if err := os.Rename(fresh, st.out); err != nil {
-			return Identity{}, cleanup(fail("install %s: %v", st.out, err))
-		}
+	if err := replacementInventory(st.out, st.o.Generator, st.id.Profile); err != nil {
+		return err
 	}
-	if err := os.RemoveAll(holder); err != nil {
-		return gen.id, fail("%s was written but the temporary directory %s could not be removed: %v", st.out, holder, err)
+	old := filepath.Join(st.holder, "old")
+	if err := os.Rename(st.out, old); err != nil {
+		return fail("move aside %s: %v", st.out, err)
 	}
-	return gen.id, nil
+	if err := os.Rename(fresh, st.out); err != nil {
+		if rerr := os.Rename(old, st.out); rerr != nil {
+			st.holder = "" // Keep the prior output for recovery.
+			return fail("install %s: %v; restoring the old output failed: %v; the old output is at %s", st.out, err, rerr, old)
+		}
+		return fail("install %s: %v; the old output was restored", st.out, err)
+	}
+	return nil
 }
