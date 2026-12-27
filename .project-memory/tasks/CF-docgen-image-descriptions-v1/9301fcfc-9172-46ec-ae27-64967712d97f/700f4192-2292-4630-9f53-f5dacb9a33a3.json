@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "700f4192-2292-4630-9f53-f5dacb9a33a3",
+  "runId": "9301fcfc-9172-46ec-ae27-64967712d97f",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-docgen-image-descriptions-v1",
+    "path": "tasks/CF-docgen-image-descriptions-v1-native-word.md",
+    "revision": "e71b4cb18076e529108c76aedbbd4ba40822fc14",
+    "blob": "9a23aa04038e3493b54d353b39021b94df266f23",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "6351317f21da5d5fee048cbfe7d3e52a188d8045db53f2328ddc5fddfbba2090"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "claude/word-image-descriptions-304",
+  "pullRequest": null,
+  "at": "2026-12-27T08:33:46.314Z",
+  "summary": "Test that each exported Word drawing carries the authored description for its own image",
+  "next": "Add the test, run negative controls and validate",
+  "files": [
+    "skills/documentation-pipeline/tests/test_docgen_image_descriptions.py",
+    "tasks/CF-docgen-image-descriptions-v1-native-word.md"
+  ]
+}

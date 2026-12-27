@@ -39,3 +39,23 @@ and compare discovery failures with the unchanged base. Run the pack validator,
 whitespace checks and committed Project Memory validation. The existing
 `documentation-exports` CI job runs the test with pinned Pandoc 3.14 and rejects
 skipped tests; report its result separately.
+
+## Observed validation
+
+With local Pandoc 3.9.0.2, the five new tests pass and the exporter keeps both
+descriptions. Removing either description, altering either one, or swapping the
+two fails the description oracle. The caption, media and table checks still pass
+on every changed copy. On the swapped copy, an unordered check for both strings
+and both images also passes, so only the per-drawing pairing finds the fault.
+
+Two faults placed in a scratch copy of the exporter also failed the new tests:
+using the caption as the description, and giving both images the same one.
+
+Full documentation discovery ran 55 tests before the change and 60 after it.
+The same 16 failures and errors occurred in both runs. Four are bookmark
+differences in the older local Pandoc; twelve come from the macOS temporary
+directory symlink and disappear with a resolved `TMPDIR`. One PDF test skipped
+because Typst is not installed locally. This task leaves these failures alone.
+
+Pinned Pandoc 3.14 was not run locally. Its result comes from the
+`documentation-exports` job on the pull request.
