@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "d9c57d3c997d869cd94ee7479ef7db6c08d0e2a5",
+  "id": "CF-lifecycle-criteria-conformance-v1",
+  "path": "tasks/CF-lifecycle-criteria-conformance-v1-order-and-multiplicity.md",
+  "blob": "3d61525d735fdf949c6da7dc8af1b43166ca44ba",
+  "record": "---\nid: CF-lifecycle-criteria-conformance-v1\nstatus: in-progress\nowner: Byte (Foundry coordinator delegation)\nrepositories: [spik3r/clanker-foundry]\ndepends_on: [CF-adapter-conformance-v1]\n---\n\n# Check acceptance criteria order and multiplicity in lifecycle adapters\n\n## Implementation claim\n\nUse one unsorted acceptance-criteria probe with a repeated entry. Prove the\nadapter conformance helper rejects sorting and deduplication independently\nin ToTask, FromTask and the task nested in FromResult. Verify the faithful\nexternal consumer and keep refusal checks and frozen replay intact.\n\nScope: `modeling/lifecycle/adapterconformance/conformance.go`,\n`modeling/lifecycle/adapterconformance/conformance_test.go`,\n`modeling/lifecycle/adapterconformance/README.md`, this task, and its new\nimmutable Project Memory source and events. Reducers, generators, schemas,\nfrozen fixtures, consumer source and UI are outside this change.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-lifecycle-criteria-conformance-v1-order-and-multiplicity.md",
+        "id": "CF-lifecycle-criteria-conformance-v1",
+        "blob": "3d61525d735fdf949c6da7dc8af1b43166ca44ba",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

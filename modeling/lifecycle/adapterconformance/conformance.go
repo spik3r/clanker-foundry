@@ -80,7 +80,7 @@ func literalTask(revision uint64, list, owner int) transport.Task {
 	case 1:
 		t.Acceptance = make([]string, 0, 2)
 	case 2:
-		t.Acceptance = []string{"criterion-first", "criterion-second"}
+		t.Acceptance = []string{"Verify", "Verify", "Archive"}
 	}
 	if owner != 0 {
 		s := ""

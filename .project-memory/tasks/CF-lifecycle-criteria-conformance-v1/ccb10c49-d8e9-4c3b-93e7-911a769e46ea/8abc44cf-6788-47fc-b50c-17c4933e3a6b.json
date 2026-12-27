@@ -1,0 +1,52 @@
+{
+  "formatVersion": 2,
+  "eventId": "8abc44cf-6788-47fc-b50c-17c4933e3a6b",
+  "runId": "ccb10c49-d8e9-4c3b-93e7-911a769e46ea",
+  "kind": "complete",
+  "parents": [
+    "0ea11f20-ea40-4fe4-8a26-1c42b811cc29"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-lifecycle-criteria-conformance-v1",
+    "path": "tasks/CF-lifecycle-criteria-conformance-v1-order-and-multiplicity.md",
+    "revision": "d9c57d3c997d869cd94ee7479ef7db6c08d0e2a5",
+    "blob": "3d61525d735fdf949c6da7dc8af1b43166ca44ba",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "f28c0a6d3e5a7a4144f5ccc20c36dd77d7eb1d5cccc989b1301ca975d6ea5804"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/lifecycle-criteria-conformance",
+  "pullRequest": null,
+  "at": "2026-12-27T13:46:19.854Z",
+  "summary": "The adapter helper rejects sorted or deduplicated acceptance criteria in all three task conversions",
+  "next": "Independent exact-head review before publication",
+  "files": [
+    "tasks/CF-lifecycle-criteria-conformance-v1-order-and-multiplicity.md",
+    "modeling/lifecycle/adapterconformance/conformance.go",
+    "modeling/lifecycle/adapterconformance/conformance_test.go",
+    "modeling/lifecycle/adapterconformance/README.md"
+  ],
+  "validation": "Go 1.27.3 lifecycle ordinary, race, vet and formatting passed. modelc validate and check passed, and the pack validator and whitespace passed. All six focused mutations produced false passes on baseline and named-field refusals after the sentinel change. Faithful external v1/v2 frozen and literal replay matched; the baseline deduplicating adapters passed frozen replay but failed an independently authored duplicate-criteria scenario. The new helper rejected them.",
+  "snapshot": {
+    "tasks/CF-lifecycle-criteria-conformance-v1-order-and-multiplicity.md": {
+      "blob": "3d61525d735fdf949c6da7dc8af1b43166ca44ba",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/adapterconformance/conformance.go": {
+      "blob": "a58c4de74e6e89bbb927b0db9369b2412f1100e2",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/adapterconformance/conformance_test.go": {
+      "blob": "c8c3b1b60266bb3417a407f65fecd1a031d9365f",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/adapterconformance/README.md": {
+      "blob": "d02633f0b33acacc709de5cf42c0e8e55f49d382",
+      "mode": "100644"
+    }
+  }
+}

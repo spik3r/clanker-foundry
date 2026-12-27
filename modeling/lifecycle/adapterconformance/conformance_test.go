@@ -6,6 +6,7 @@ import (
 	transport "github.com/spik3r/clanker-foundry/modeling/lifecycle/generated"
 	"math"
 	"reflect"
+	"slices"
 	"sort"
 	"strings"
 	"testing"
@@ -255,6 +256,51 @@ func TestNilEmptyAndNarrowing(t *testing.T) {
 		})
 	}
 }
+func TestAcceptanceCriteriaAreOrderedWithMultiplicity(t *testing.T) {
+	for _, change := range []struct {
+		name string
+		run  func([]string) []string
+	}{
+		{"sort", func(criteria []string) []string {
+			slices.Sort(criteria)
+			return criteria
+		}},
+		{"deduplicate", slices.Compact[[]string]},
+	} {
+		for _, direction := range []string{"ToTask", "FromTask", "FromResult"} {
+			t.Run(direction+"/"+change.name, func(t *testing.T) {
+				a := good()
+				// Change only the detached output of the one callback under test.
+				switch direction {
+				case "ToTask":
+					a.ToTask = func(x transport.Task) sampleTask {
+						y := fieldOnlyToTask(x)
+						y.Acceptance = change.run(y.Acceptance)
+						return y
+					}
+				case "FromTask":
+					a.FromTask = func(x sampleTask) transport.Task {
+						y := fieldOnlyFromTask(x)
+						y.Acceptance = change.run(y.Acceptance)
+						return y
+					}
+				case "FromResult":
+					a.FromResult = func(x sampleResult) transport.Result {
+						y := fieldOnlyFromResult(x)
+						if y.Task != nil {
+							y.Task.Acceptance = change.run(y.Task.Acceptance)
+						}
+						return y
+					}
+				}
+				if err := ac.Check(a); err == nil || !strings.HasPrefix(err.Error(), direction+": named fields") {
+					t.Fatalf("wanted a %s field mismatch, got %v", direction, err)
+				}
+			})
+		}
+	}
+}
+
 func TestRefusalsAreOrderedWithMultiplicity(t *testing.T) {
 	for _, dedup := range []bool{false, true} {
 		t.Run(map[bool]string{true: "dedup", false: "sort"}[dedup], func(t *testing.T) {

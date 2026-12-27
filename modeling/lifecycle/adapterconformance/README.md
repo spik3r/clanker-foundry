@@ -48,7 +48,8 @@ both directions can cancel in a round trip and must still fail here. Probes cove
 - Nil, empty and populated lists and owners, absent/present reviews and tasks,
   and both success flags. Invented sentinel strings need not be valid model data:
   the adapter must copy them, not apply business rules or rewrite them.
-- Refusal order and duplicate entries; nil and empty are distinct.
+- Order and duplicate entries in task acceptance criteria, including the task
+  nested in a result, and in result refusals. Nil and empty are distinct.
 - Unchanged callback input values **and storage**: pre-call snapshots cover
   pointer/slice identities, length/capacity and the contents of spare capacity.
   Equal-value replacement of caller-visible nested storage still fails.
