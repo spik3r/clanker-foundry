@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "4452facc-a7a9-4df3-a34a-5cf9c14687bc",
+  "runId": "fe9c5d9a-1341-4f5b-92e8-00f8bb4a3575",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-change-stale-model-v1",
+    "path": "tasks/CF-change-stale-model-v1-compiled-regression.md",
+    "revision": "29ae5aa4b7bffacbe45973c871fb19968e3ced12",
+    "blob": "82f90dce38937d293141ac7241f553e3aaa85b02",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "5652f2f5b18fbf069896aa0402dbe5a3bd6eedf536ddc36caed1e812a93a2c02"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "claude/stale-model-regression-305",
+  "pullRequest": null,
+  "at": "2026-12-27T08:33:48.871Z",
+  "summary": "Add a compiled regression for a valid model edit with unchanged reviewed suite and manifest bytes",
+  "next": "Implement the test, prove it fails without the model binding check, and validate",
+  "files": [
+    "tasks/CF-change-stale-model-v1-compiled-regression.md",
+    "modeling/lifecycle/internal/operatorcli/change_stale_model_test.go"
+  ]
+}
