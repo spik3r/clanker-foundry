@@ -1,0 +1,47 @@
+{
+  "formatVersion": 2,
+  "eventId": "00eeb35b-2d51-4fc4-9768-2e7b20355d29",
+  "runId": "b688c1d5-50c0-46ea-b860-6f9e343249dc",
+  "kind": "complete",
+  "parents": [
+    "0255f2c3-ac16-48f3-b81e-d08f896b13c8"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tuicases-key-diagnostics-v1",
+    "path": "tasks/CF-tuicases-key-diagnostics-v1-quoted-fields.md",
+    "revision": "2150aaf9282e04209c4e7fca36ad969ef5fa8271",
+    "blob": "582575f62ac29e6ed350c8a93b13e6ef05f57113",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d79e3383afe77b9b83bb6450c775399ed6abd58a47e66c9bcc1588f28b60658e"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/tuicases-key-diagnostics",
+  "pullRequest": null,
+  "at": "2026-12-27T05:44:57.639Z",
+  "summary": "Quote keys separately in exact-field and size diagnostics. Check values in sorted key order to make the first failure deterministic.",
+  "next": "Keep local for independent review and serial publication approval. Require full hosted checks before merge.",
+  "files": [
+    "tasks/CF-tuicases-key-diagnostics-v1-quoted-fields.md",
+    "modeling/tui/cases.go",
+    "modeling/tui/cmd/tuicases/diagnostics_test.go"
+  ],
+  "validation": "Go 1.27.5 darwin/arm64 offline. Five regression cases failed on main and passed on candidate. Native tuicases validate and check both returned 2 and empty stdout for five malformed inputs, with matching one-line candidate diagnostics. All 60 example cases validated identically and all 35 generated files matched byte-for-byte across four examples with tuic check passing. gofmt clean, go vet ./... and go test -short -race -count=1 -p=1 ./... passed (54 top-level passes, 11 skips). Pack validation and git diff --check passed. Optional skills-ref unavailable. Generated Flexgo runtime and hosted CI unverified.",
+  "snapshot": {
+    "tasks/CF-tuicases-key-diagnostics-v1-quoted-fields.md": {
+      "blob": "582575f62ac29e6ed350c8a93b13e6ef05f57113",
+      "mode": "100644"
+    },
+    "modeling/tui/cases.go": {
+      "blob": "066c6f84826f93e2e40baea23ad9b45dff4a7203",
+      "mode": "100644"
+    },
+    "modeling/tui/cmd/tuicases/diagnostics_test.go": {
+      "blob": "89fdc6d12d860f67d491113a1e98268fbd33039f",
+      "mode": "100644"
+    }
+  }
+}

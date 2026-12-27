@@ -536,16 +536,19 @@ func (c Cases) CheckAgainst(m Model, digest string) error {
 		identities := map[string]bool{}
 		for i, rec := range c.Records[name] {
 			got := make([]string, 0, len(rec))
-			for k, v := range rec {
+			for k := range rec {
 				got = append(got, k)
-				if len(v) > maxValueBytes || !utf8.ValidString(v) {
-					return fmt.Errorf("records.%s[%d].%s must be at most %d UTF-8 bytes", name, i, k, maxValueBytes)
-				}
 			}
 			sort.Strings(got)
+			for _, k := range got {
+				v := rec[k]
+				if len(v) > maxValueBytes || !utf8.ValidString(v) {
+					return fmt.Errorf("records.%s[%d] field %q must be at most %d UTF-8 bytes", name, i, k, maxValueBytes)
+				}
+			}
 			if !slices.Equal(got, want) {
-				return fmt.Errorf("records.%s[%d] must have exactly the fields %s, has %s",
-					name, i, strings.Join(want, ","), strings.Join(got, ","))
+				return fmt.Errorf("records.%s[%d] must have exactly the fields %q, has %q",
+					name, i, want, got)
 			}
 			id := rec[m.Identity]
 			if id == "" || identities[id] {

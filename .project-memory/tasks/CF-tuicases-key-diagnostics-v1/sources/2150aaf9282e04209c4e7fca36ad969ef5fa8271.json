@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "2150aaf9282e04209c4e7fca36ad969ef5fa8271",
+  "id": "CF-tuicases-key-diagnostics-v1",
+  "path": "tasks/CF-tuicases-key-diagnostics-v1-quoted-fields.md",
+  "blob": "582575f62ac29e6ed350c8a93b13e6ef05f57113",
+  "record": "---\nid: CF-tuicases-key-diagnostics-v1\nstatus: in-progress\nowner: Byte\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Distinguish record keys in TUI case diagnostics\n\n## Implementation claim\n\nByte owns this diagnostic follow-up to the completed CF-tuicases-field-set-v1\nimplementation on base cf1cbfed56ed95084dab482f55580e56cc73c2cb. Limit\nthe follow-up in `modeling/tui/cases.go` to quoting field names and choosing\na deterministic key when several values exceed the limit. Add native\ncommand regression tests in `modeling/tui/cmd/tuicases/diagnostics_test.go`.\nOnly this task and its immutable Project Memory records are also in scope.\n\nKeep exact field matching, identity validation, exit codes, empty refusal\nstdout and valid generated output unchanged. Cover joined names, punctuation,\nnewlines and reordered inputs through validate and check. Compare all four\nfictional example suites and generated files against the base. Run offline\nGo checks, pack validation and committed Project Memory validation. Keep the\ncandidate local for independent review. Do not change schemas, snapshots,\ndependencies, templates or other workstreams.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-tuicases-key-diagnostics-v1-quoted-fields.md",
+        "id": "CF-tuicases-key-diagnostics-v1",
+        "blob": "582575f62ac29e6ed350c8a93b13e6ef05f57113",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}
