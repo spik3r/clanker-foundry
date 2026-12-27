@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "b8b99581-2870-4690-aa05-0695bd5bbfe7",
+  "runId": "ffd5fe6b-37ed-4ed1-8aa9-7552dc0166d3",
+  "kind": "start",
+  "parents": [
+    "fdccb7ff-f3b3-4fd7-b3e6-c4a202b48638"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-word-navigation-ranges-v1",
+    "path": "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md",
+    "revision": "d5c3c80a72ab2453499af02696e3779a0ffe6cc0",
+    "blob": "ccc68c56afc191555d3bc7a3d7f13ae1d261fbb7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "98d2a384c8438f2eb746727007e34381c8e6743874f57204c003359322e4adf7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/word-navigation-ranges",
+  "pullRequest": null,
+  "at": "2026-12-27T11:44:58.810Z",
+  "summary": "Address review false passes for decimal bookmark IDs and paragraph ranges covering only a suffix or tab.",
+  "next": "Compare the original acceptance function with the corrected version on identical DOCX controls and rerun native exports.",
+  "files": [
+    "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md",
+    "skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py"
+  ]
+}

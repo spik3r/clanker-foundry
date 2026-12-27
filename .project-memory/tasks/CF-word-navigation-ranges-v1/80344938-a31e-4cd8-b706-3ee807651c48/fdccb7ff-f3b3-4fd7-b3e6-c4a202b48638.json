@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "fdccb7ff-f3b3-4fd7-b3e6-c4a202b48638",
+  "runId": "80344938-a31e-4cd8-b706-3ee807651c48",
+  "kind": "complete",
+  "parents": [
+    "21188164-c647-4171-8591-3e4c83c321c7"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-word-navigation-ranges-v1",
+    "path": "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md",
+    "revision": "d5c3c80a72ab2453499af02696e3779a0ffe6cc0",
+    "blob": "ccc68c56afc191555d3bc7a3d7f13ae1d261fbb7",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "98d2a384c8438f2eb746727007e34381c8e6743874f57204c003359322e4adf7"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/word-navigation-ranges",
+  "pullRequest": null,
+  "at": "2026-12-27T11:39:01.482Z",
+  "summary": "Resolved heading-local and paired section bookmarks in the navigation acceptance test only, preserving the native swapped-anchor rejection.",
+  "next": "Independent review and pinned qualification. Keep other test paths outside this claim.",
+  "files": [
+    "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md",
+    "skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py"
+  ],
+  "validation": "Mac Pandoc 3.9.0.2. Unchanged base failed both native Word navigation checks and passed two HTML checks. Candidate passed all five navigation tests including both synthetic layouts and 21 damaged cases. Separate docgen build with --format docx resolved both links to the correct Heading1 pages. CI-style discovery found 69 tests and the 20 selected navigation, image, table and Word procedure tests passed without skips. Pack, tabnanny and staged whitespace passed. Optional skills-ref unavailable. No pinned Pandoc 3.14, full suite, PDF or viewer run.",
+  "snapshot": {
+    "tasks/CF-word-navigation-ranges-v1-section-bookmarks.md": {
+      "blob": "ccc68c56afc191555d3bc7a3d7f13ae1d261fbb7",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen_navigation_outputs.py": {
+      "blob": "49cdf893f178c313558ede94d7ca0fd4882c7667",
+      "mode": "100644"
+    }
+  }
+}
