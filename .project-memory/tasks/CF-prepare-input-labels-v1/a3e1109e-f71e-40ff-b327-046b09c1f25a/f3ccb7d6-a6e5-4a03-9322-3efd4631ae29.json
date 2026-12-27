@@ -1,0 +1,57 @@
+{
+  "formatVersion": 2,
+  "eventId": "f3ccb7d6-a6e5-4a03-9322-3efd4631ae29",
+  "runId": "a3e1109e-f71e-40ff-b327-046b09c1f25a",
+  "kind": "complete",
+  "parents": [
+    "9e903273-289f-4fbb-8242-11525da692f9"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-prepare-input-labels-v1",
+    "path": "tasks/CF-prepare-input-labels-v1-fixed-read-diagnostics.md",
+    "revision": "c5ea50b9bccb3453b004ede39d2ad056738f2d9c",
+    "blob": "9ce2ff7e0df50a017c785c3e997e89fba65cf0af",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "7b6990e6e5858f21502cc20ebf1a91ef33a7a04342d8ce17f5fcfa43945b4010"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/prepare-input-labels",
+  "pullRequest": null,
+  "at": "2026-12-27T17:50:00.291Z",
+  "summary": "Label each prepare file-read refusal with its fixed built-in flag",
+  "next": "Independent exact-head review and normal publisher handoff",
+  "files": [
+    "tasks/CF-prepare-input-labels-v1-fixed-read-diagnostics.md",
+    "modeling/lifecycle/internal/operatorcli/prepare.go",
+    "modeling/lifecycle/internal/operatorcli/contract_test.go",
+    "modeling/lifecycle/internal/operatorcli/dispatch_test.go",
+    "modeling/lifecycle/internal/operatorcli/native_parity_test.go"
+  ],
+  "validation": "Go 1.27.3 lifecycle ordinary, race, vet, formatting, modelc validate and check, and repository pack and whitespace passed. The original compiled CLI gave the same generic refusal for all five missing files. The candidate identifies each flag with exit 2 and empty stdout, retains FIFO refusal, and preserves the byte-for-byte guide prepare, review and preflight results and changed-brief and changed-observation conflicts.",
+  "snapshot": {
+    "tasks/CF-prepare-input-labels-v1-fixed-read-diagnostics.md": {
+      "blob": "9ce2ff7e0df50a017c785c3e997e89fba65cf0af",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/internal/operatorcli/prepare.go": {
+      "blob": "0251e7998b2c6ea74c7022e3c36419762ad4e7ff",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/internal/operatorcli/contract_test.go": {
+      "blob": "1e87bdc0ec873de047b6be84df7a1e491bb60d57",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/internal/operatorcli/dispatch_test.go": {
+      "blob": "6714c7c4cdcf00d50e85ac454b46ef7ee0565ebe",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/internal/operatorcli/native_parity_test.go": {
+      "blob": "3e8bc3399abbb82649b0d1b559ad66b15a22780e",
+      "mode": "100644"
+    }
+  }
+}

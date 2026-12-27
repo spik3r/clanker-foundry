@@ -117,10 +117,22 @@ func TestCompiledNativeEntrypointsAndFoundryKeepFullOutputsAndPipeStatuses(t *te
 			t.Fatalf("compiled refusal %s: code%d diag%q", v.ID, code, diag)
 		}
 	}
-	// A FIFO must be refused before Open could block. The actual child timeout
-	// also bounds this regression if the regular-file admission check is removed.
 	fixture := c.Prepare[0]
 	args, paths := prepareFiles(t, fixture.Intake, fixture.Artifacts)
+	missing := filepath.Join(t.TempDir(), "invented-private-path\n--other-flag")
+	for i := 1; i < len(args); i += 2 {
+		t.Run("missing/"+args[i], func(t *testing.T) {
+			missingArgs := append([]string(nil), args...)
+			missingArgs[i+1] = missing
+			code, out, diag := binaryResult(t, root, binaries["foundry"], missingArgs, nil, false)
+			want := "foundry prepare: input rejected for " + args[i] + "\n"
+			if code != 2 || len(out) != 0 || diag != want {
+				t.Fatalf("missing input: exit %d, stdout %q, stderr %q; want %q", code, out, diag, want)
+			}
+		})
+	}
+	// A FIFO must be refused before Open could block. The actual child timeout
+	// also bounds this regression if the regular-file admission check is removed.
 	if err := os.Remove(paths["model"]); err != nil {
 		t.Fatal(err)
 	}
@@ -128,7 +140,7 @@ func TestCompiledNativeEntrypointsAndFoundryKeepFullOutputsAndPipeStatuses(t *te
 		t.Fatal(err)
 	}
 	code, out, diag := binaryResult(t, root, binaries["foundry"], args, nil, false)
-	if code != 2 || len(out) != 0 || diag != "foundry prepare: input rejected\n" {
+	if code != 2 || len(out) != 0 || diag != "foundry prepare: input rejected for --model\n" {
 		t.Fatal("FIFO admitted", code, diag)
 	}
 }

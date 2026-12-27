@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "c5ea50b9bccb3453b004ede39d2ad056738f2d9c",
+  "id": "CF-prepare-input-labels-v1",
+  "path": "tasks/CF-prepare-input-labels-v1-fixed-read-diagnostics.md",
+  "blob": "9ce2ff7e0df50a017c785c3e997e89fba65cf0af",
+  "record": "---\nid: CF-prepare-input-labels-v1\nstatus: in-progress\nowner: Byte (Foundry coordinator delegation)\nrepositories: [spik3r/clanker-foundry]\ndepends_on: [CF-operator-entrypoint-v1]\n---\n\n# Identify unreadable inputs in foundry prepare\n\n## Implementation claim\n\nReport the fixed built-in flag for a refused file read in `foundry prepare`.\nKeep exit 2, empty stdout, input read order, and existing refusal and request\nsemantics. The diagnostic must omit paths, file contents and underlying errors.\n\nScope: `modeling/lifecycle/internal/operatorcli/prepare.go`,\n`modeling/lifecycle/internal/operatorcli/contract_test.go`,\n`modeling/lifecycle/internal/operatorcli/dispatch_test.go`,\n`modeling/lifecycle/internal/operatorcli/native_parity_test.go`,\nthis record, and its new immutable Project Memory files.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-prepare-input-labels-v1-fixed-read-diagnostics.md",
+        "id": "CF-prepare-input-labels-v1",
+        "blob": "9ce2ff7e0df50a017c785c3e997e89fba65cf0af",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

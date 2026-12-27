@@ -1,0 +1,32 @@
+{
+  "formatVersion": 2,
+  "eventId": "9e903273-289f-4fbb-8242-11525da692f9",
+  "runId": "a3e1109e-f71e-40ff-b327-046b09c1f25a",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-prepare-input-labels-v1",
+    "path": "tasks/CF-prepare-input-labels-v1-fixed-read-diagnostics.md",
+    "revision": "c5ea50b9bccb3453b004ede39d2ad056738f2d9c",
+    "blob": "9ce2ff7e0df50a017c785c3e997e89fba65cf0af",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "7b6990e6e5858f21502cc20ebf1a91ef33a7a04342d8ce17f5fcfa43945b4010"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/prepare-input-labels",
+  "pullRequest": null,
+  "at": "2026-12-27T17:44:56.749Z",
+  "summary": "Label read refusals with only the fixed required input flag",
+  "next": "Add native controls and update the two prepare read failures",
+  "files": [
+    "tasks/CF-prepare-input-labels-v1-fixed-read-diagnostics.md",
+    "modeling/lifecycle/internal/operatorcli/prepare.go",
+    "modeling/lifecycle/internal/operatorcli/contract_test.go",
+    "modeling/lifecycle/internal/operatorcli/dispatch_test.go",
+    "modeling/lifecycle/internal/operatorcli/native_parity_test.go"
+  ]
+}
