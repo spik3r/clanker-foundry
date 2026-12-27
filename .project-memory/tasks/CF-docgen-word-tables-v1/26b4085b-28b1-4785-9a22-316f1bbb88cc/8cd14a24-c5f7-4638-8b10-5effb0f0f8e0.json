@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "8cd14a24-c5f7-4638-8b10-5effb0f0f8e0",
+  "runId": "26b4085b-28b1-4785-9a22-316f1bbb88cc",
+  "kind": "complete",
+  "parents": [
+    "70880b6a-5cad-4d3b-93c2-ed1b4d5bd054"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-docgen-word-tables-v1",
+    "path": "tasks/CF-docgen-word-tables-v1-ordered-cells.md",
+    "revision": "693c44ce81a6c5d76f8b9da6060c4904acade84a",
+    "blob": "dd23a42b637ac396748e817ee7e56a40b42c0c75",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "e601324450549de1b339fec88ff34408d8581f63b4d72518c42d6c1983136605"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/docgen-word-table-acceptance",
+  "pullRequest": null,
+  "at": "2026-12-27T11:15:31.995Z",
+  "summary": "Added only dedicated native Word table tests with one real CLI build and seven in-memory damage controls.",
+  "next": "Independent review and pinned Pandoc verification before publication.",
+  "files": [
+    "tasks/CF-docgen-word-tables-v1-ordered-cells.md",
+    "skills/documentation-pipeline/tests/test_docgen_word_tables.py"
+  ],
+  "validation": "Mac Python 3.15.2 and Pandoc 3.9.0.2. Focused unittest discovery passed 8/8 with no skips. Full discovery found all eight among 68 tests. Seven related existing image and procedure tests passed. The same two existing Word navigation failures and one combined HTML and Word bookmark error reproduced on the untouched base and candidate. tabnanny, scripts/validate.sh and staged whitespace passed. Optional skills-ref absent. No full suite, pinned Pandoc 3.14, PDF or viewer run.",
+  "snapshot": {
+    "tasks/CF-docgen-word-tables-v1-ordered-cells.md": {
+      "blob": "dd23a42b637ac396748e817ee7e56a40b42c0c75",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_docgen_word_tables.py": {
+      "blob": "57316711c5d98415b2f42f38813e8583be85edbf",
+      "mode": "100644"
+    }
+  }
+}
