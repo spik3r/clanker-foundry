@@ -186,7 +186,7 @@ func TestPrepareRefusalsAreFixedAndReturnNoPartialOutput(t *testing.T) {
 				}
 			}
 			code, out, diag := run(args, poisonReader{})
-			if code != 2 || len(out) != 0 || diag != "foundry prepare: input rejected\n" {
+			if code != 2 || len(out) != 0 || diag != "foundry prepare: input rejected for --model\n" {
 				t.Fatal("leaf refusal", code, diag)
 			}
 		})

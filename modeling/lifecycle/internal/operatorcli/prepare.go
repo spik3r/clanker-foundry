@@ -96,7 +96,7 @@ func prepare(args []string, _ io.Reader, out, diag io.Writer) int {
 	}
 	original, err := readRegular(paths["--intake"], limits["--intake"])
 	if err != nil {
-		return fail("input rejected")
+		return fail("input rejected for --intake")
 	}
 	if _, err := intake.Execute(original); err != nil {
 		return fail("input rejected")
@@ -105,7 +105,7 @@ func prepare(args []string, _ io.Reader, out, diag io.Writer) int {
 	for _, flag := range []string{"--requirements", "--model", "--suite", "--manifest"} {
 		b, err := readRegular(paths[flag], limits[flag])
 		if err != nil {
-			return fail("input rejected")
+			return fail("input rejected for " + flag)
 		}
 		texts[flag] = string(b)
 	}

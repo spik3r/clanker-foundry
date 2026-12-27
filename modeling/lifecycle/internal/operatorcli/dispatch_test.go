@@ -96,7 +96,7 @@ func TestPrepareFileAndEncodedRequestBounds(t *testing.T) {
 				t.Fatal(err)
 			}
 			var out, diag bytes.Buffer
-			if code := Run(context.Background(), args, unreadableInput{}, &out, &diag); code != 2 || out.Len() != 0 || diag.String() != "foundry prepare: input rejected\n" {
+			if code := Run(context.Background(), args, unreadableInput{}, &out, &diag); code != 2 || out.Len() != 0 || diag.String() != "foundry prepare: input rejected for --"+role+"\n" {
 				t.Fatal("source bound", code, diag.String())
 			}
 		})
