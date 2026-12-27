@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "70626122-efb8-4516-b419-e32fb9f9bb77",
+  "runId": "74cd0610-2a4d-4aa5-b93a-7085a0b02728",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-skill-catalog-coverage-v1",
+    "path": "tasks/CF-skill-catalog-coverage-v1-included-skills.md",
+    "revision": "bf13ff10cc99ad86bddfac0267c738a867a0b86e",
+    "blob": "6294c086f5757b093ae0c14cf4a34e82b1218e56",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "13cbea90f9b0896855bfb2db070caca8514a3493b25cbc7147bafb9646c9b16c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/skill-catalog-coverage-v1",
+  "pullRequest": null,
+  "at": "2026-12-27T08:31:52.544Z",
+  "summary": "Complete the included skills table and clarify supported diagram choices.",
+  "next": "Check scope, exact README targets and pack validation.",
+  "files": [
+    "tasks/CF-skill-catalog-coverage-v1-included-skills.md",
+    "docs/skills.md"
+  ]
+}

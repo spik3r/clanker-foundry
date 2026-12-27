@@ -31,7 +31,9 @@ class FigureHandoffTests(unittest.TestCase):
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
+        # The product resolves paths; the temporary directory may be reached
+        # through a symlink, such as /var on macOS.
+        self.root = Path(temporary.name).resolve()
         self.source = self.root / "order.json"
         shutil.copyfile(FOUNDRY / "modeling/diagram/examples/order.json", self.source)
         self.native = self.root / "native"

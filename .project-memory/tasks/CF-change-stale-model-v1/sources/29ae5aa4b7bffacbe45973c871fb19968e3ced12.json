@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "29ae5aa4b7bffacbe45973c871fb19968e3ced12",
+  "id": "CF-change-stale-model-v1",
+  "path": "tasks/CF-change-stale-model-v1-compiled-regression.md",
+  "blob": "82f90dce38937d293141ac7241f553e3aaa85b02",
+  "record": "---\nid: CF-change-stale-model-v1\nstatus: in-progress\nowner: Foundry stale-model regression contributor\nrepositories: [spik3r/clanker-foundry]\n---\n\n# Refuse a changed model with unchanged reviewed evidence in the compiled command\n\n## Implementation claim\n\nThis claim covers issue #305 from base main\n`5cfc87629f4383bbfa5e966dcc67e31927b821af`.\nExact paths, plus this task's new immutable Project Memory records:\n\n- tasks/CF-change-stale-model-v1-compiled-regression.md\n- modeling/lifecycle/internal/operatorcli/change_stale_model_test.go\n\nIt does not take over or change the claim in\n`CF-change-entrypoint-v1-file-preserving-rehearsal.md`. That contributor still\nowns `change_contract_test.go`; this task calls its helpers and does not edit it.\nProduct code, fixtures, schemas, CI and other task records are excluded. A product\ndefect found by the test is reported, not fixed here.\n\n## Intended result\n\nAdd one regression that runs the compiled `foundry change execute` and\n`modelchangerehearsal execute` commands. Change the fictional ParcelSeal actor\nguard from Courier to Relay, derive the candidate digest with `modelpatch`, and\nkeep the reviewed candidate suite and manifest bytes unchanged. Require exit 1,\na stale model binding, a current suite binding, no execution on either side and\nidentical output from both commands. Check that the edited model is valid, so the\nstale binding is the only reason for refusal. Keep the existing intact positive\nand stale-suite negative unchanged.\n\n## Acceptance\n\nShow that the test fails when the model binding check is disabled locally, then\nrestore that check. Run gofmt, vet and the full lifecycle race tests on Go 1.27.3,\nthe repository validator and committed Project Memory validation.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-change-stale-model-v1-compiled-regression.md",
+        "id": "CF-change-stale-model-v1",
+        "blob": "82f90dce38937d293141ac7241f553e3aaa85b02",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

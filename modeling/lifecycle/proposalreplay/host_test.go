@@ -17,7 +17,12 @@ import (
 )
 
 func TestWritablePathsStayOutsideCheckout(t *testing.T) {
-	base := t.TempDir()
+	// writableHostPaths returns resolved paths; t.TempDir may be reached through
+	// a symlink, such as /var on macOS.
+	base, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
 	checkout := filepath.Join(base, "checkout")
 	module := filepath.Join(checkout, "modeling", "lifecycle")
 	temp := filepath.Join(base, "temp")

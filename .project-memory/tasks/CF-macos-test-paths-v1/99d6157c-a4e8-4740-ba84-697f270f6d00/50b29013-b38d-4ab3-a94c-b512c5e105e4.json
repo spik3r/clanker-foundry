@@ -1,0 +1,62 @@
+{
+  "formatVersion": 2,
+  "eventId": "50b29013-b38d-4ab3-a94c-b512c5e105e4",
+  "runId": "99d6157c-a4e8-4740-ba84-697f270f6d00",
+  "kind": "complete",
+  "parents": [
+    "08222935-3f3f-4d26-9c21-a1cf8683d4b7"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-macos-test-paths-v1",
+    "path": "tasks/CF-macos-test-paths-v1-temp-alias.md",
+    "revision": "5d976a579c4de69aeb26df61185451717cba822b",
+    "blob": "e9c289b62c13c93b60fe2ef17c38b62fe79551bc",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "98ef100913e89587dd28967690dc9d112cd91e06522cd8c8296fab54b3c90f27"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "claude/macos-test-paths",
+  "pullRequest": null,
+  "at": "2026-12-27T08:37:32.189Z",
+  "summary": "Affected path tests use a resolved temporary root; the inventory test reports a filename refused with EILSEQ. No product code changed.",
+  "next": "Review PR and Linux CI",
+  "files": [
+    "modeling/lifecycle/builderdemo/prepare_test.go",
+    "modeling/lifecycle/proposalreplay/host_test.go",
+    "skills/documentation-pipeline/tests/test_figure_handoff.py",
+    "skills/documentation-pipeline/tests/test_chart_handoff.py",
+    "tests/build-inventory.test.mjs",
+    "tasks/CF-macos-test-paths-v1-temp-alias.md"
+  ],
+  "validation": "macOS, each suite with default, canonical and symlinked TMPDIR: builderdemo and proposalreplay 0 failures; build-inventory 5/5 with the invalid UTF-8 case reported as not run; documentation unittest 55 run, 3 failures and 1 error in Pandoc output tests that also fail on the base with canonical TMPDIR (local Pandoc 3.9.0.2, CI 3.14), 1 skipped without Typst. modeling/lifecycle gofmt, go vet and go test -race -count=1 -p 4 ./... passed. Linux not run locally.",
+  "snapshot": {
+    "modeling/lifecycle/builderdemo/prepare_test.go": {
+      "blob": "e9db61d05abe99bfb84ffa2cf1fe7e8927a57df0",
+      "mode": "100644"
+    },
+    "modeling/lifecycle/proposalreplay/host_test.go": {
+      "blob": "557e28447f0acbb2afb02dc61c19a9213c2b63fb",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_figure_handoff.py": {
+      "blob": "d51e6ca3a37aea64f0b99aaafe116fc0adf30d18",
+      "mode": "100644"
+    },
+    "skills/documentation-pipeline/tests/test_chart_handoff.py": {
+      "blob": "271c6db6c1f3b4178f5d20abb3cde92aa800ff96",
+      "mode": "100644"
+    },
+    "tests/build-inventory.test.mjs": {
+      "blob": "ecb44e7db8da5194457dcf18e19761314b72cb73",
+      "mode": "100644"
+    },
+    "tasks/CF-macos-test-paths-v1-temp-alias.md": {
+      "blob": "e7cf214b68aa424e86c9bca3d3272698f7bf074b",
+      "mode": "100644"
+    }
+  }
+}
