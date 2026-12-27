@@ -1,0 +1,30 @@
+{
+  "formatVersion": 2,
+  "eventId": "0255f2c3-ac16-48f3-b81e-d08f896b13c8",
+  "runId": "b688c1d5-50c0-46ea-b860-6f9e343249dc",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-tuicases-key-diagnostics-v1",
+    "path": "tasks/CF-tuicases-key-diagnostics-v1-quoted-fields.md",
+    "revision": "2150aaf9282e04209c4e7fca36ad969ef5fa8271",
+    "blob": "582575f62ac29e6ed350c8a93b13e6ef05f57113",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "d79e3383afe77b9b83bb6450c775399ed6abd58a47e66c9bcc1588f28b60658e"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/tuicases-key-diagnostics",
+  "pullRequest": null,
+  "at": "2026-12-27T05:43:15.465Z",
+  "summary": "Quote record keys in field-set and overlong-value refusals and select invalid keys in sorted order.",
+  "next": "Run the CLI regression on unmodified main, then verify diagnostics and valid output parity.",
+  "files": [
+    "tasks/CF-tuicases-key-diagnostics-v1-quoted-fields.md",
+    "modeling/tui/cases.go",
+    "modeling/tui/cmd/tuicases/diagnostics_test.go"
+  ]
+}
