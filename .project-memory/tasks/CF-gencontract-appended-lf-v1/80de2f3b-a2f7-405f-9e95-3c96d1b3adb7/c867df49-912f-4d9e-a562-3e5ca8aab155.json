@@ -1,0 +1,57 @@
+{
+  "formatVersion": 2,
+  "eventId": "c867df49-912f-4d9e-a562-3e5ca8aab155",
+  "runId": "80de2f3b-a2f7-405f-9e95-3c96d1b3adb7",
+  "kind": "complete",
+  "parents": [
+    "41c9b0a8-96b0-45c9-bc48-ebdb62e0f7cf"
+  ],
+  "sequence": 3,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-gencontract-appended-lf-v1",
+    "path": "tasks/CF-gencontract-appended-lf-v1-byte-exact-drift.md",
+    "revision": "a331c09a81a8da146dd17a862a5389f8b4a10f73",
+    "blob": "50513e99c938126445670460550ebcb7e9b6abcd",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "ae5095bdcb784ee90c9dbdfed135265b7f81fdfb2d015872cc7df4c2b4fd057d"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/gencontract-appended-lf",
+  "pullRequest": null,
+  "at": "2026-12-27T01:36:21.506Z",
+  "summary": "Appended LF is independently checked for each output and the manifest. All five registered generators passed.",
+  "next": "Review the exact committed diff and require hosted checks.",
+  "files": [
+    "tasks/CF-gencontract-appended-lf-v1-byte-exact-drift.md",
+    "modeling/gencontract/README.md",
+    "modeling/gencontract/conformance.go",
+    "modeling/gencontract/conformance_test.go",
+    "modeling/gencontract/cmd/refgen/main.go"
+  ],
+  "validation": "Go 1.27.4 darwin/arm64. Diagram go mod verify passed. Offline gencontract gofmt -l . silent, go test -count=1 ./..., go test -race -count=1 ./..., go vet ./... passed. TestRegisteredGeneratorsConform passed refgen, tuic, jsonvalidator, lifecyclegen and diagramgen. Findings before/after: stock 0/0, ignore-trailing-whitespace 0/3 and check-always-ok 17/20. scripts/validate.sh passed with optional skills-ref unavailable. Git whitespace checks passed.",
+  "snapshot": {
+    "tasks/CF-gencontract-appended-lf-v1-byte-exact-drift.md": {
+      "blob": "50513e99c938126445670460550ebcb7e9b6abcd",
+      "mode": "100644"
+    },
+    "modeling/gencontract/README.md": {
+      "blob": "026cd42dfb4128064fb7e2bdb0c7451a21472f37",
+      "mode": "100644"
+    },
+    "modeling/gencontract/conformance.go": {
+      "blob": "f42d6ac0ef055111ca6136b7104d47be98d3ed57",
+      "mode": "100644"
+    },
+    "modeling/gencontract/conformance_test.go": {
+      "blob": "b8634a776dffbfa162bf1ca059d2f497b079420a",
+      "mode": "100644"
+    },
+    "modeling/gencontract/cmd/refgen/main.go": {
+      "blob": "1ded9bc80b0c6b603d47d4ba2df867233a6282ae",
+      "mode": "100644"
+    }
+  }
+}
