@@ -1,0 +1,31 @@
+{
+  "formatVersion": 2,
+  "eventId": "22eece8b-388f-4b3c-9a66-60c09842e8d9",
+  "runId": "015abbc0-ed40-4abc-aaa3-7efe26190c31",
+  "kind": "start",
+  "parents": [
+    "1b9a0dba-0eaa-459c-8fd7-0579a67af1ae"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-receipt-local",
+    "path": "tasks/CF-consumer-receipt-local-files.md",
+    "revision": "9f2e1eaa767fa04a853e0795819329ceb722996c",
+    "blob": "95560a8b17b5cc23e98257a48c67b70fd1ead5c5",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3154f5c9f787b016236f99fb5abaa8590e8513b55db24e8006478a085aaf1b0f"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/receipt-directory-identity",
+  "pullRequest": null,
+  "at": "2026-12-27T02:48:50.414Z",
+  "summary": "Byte follow-up to the completed receipt file checks. Preserve the observed directory selected by the filesystem across an interior symlink and parent component. Keep terminal symlink refusal and expected input policy unchanged.",
+  "next": "Compare direct and aliased stale receipts through the CLI before changing path handling.",
+  "files": [
+    "scripts/verify-consumer-receipt.mjs",
+    "tests/verify-consumer-receipt.test.mjs"
+  ]
+}

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, realpathSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -23,7 +23,7 @@ function fixture(t) {
   const receipt = join(observed, "receipt.sha256");
   writeFileSync(receipt, rows.join(""));
   const run = (directory = observed, expected = expectedFile) =>
-    spawnSync(process.execPath, [tool, expected, directory], { encoding: "utf8", timeout: 3000 });
+    spawnSync(process.execPath, [tool, expected, directory], { cwd: root, encoding: "utf8", timeout: 3000 });
   return { root, observed, expectedFile, receipt, rows, run };
 }
 
@@ -54,13 +54,44 @@ test("verifier accepts a copy of the same self-contained receipt at a new path",
   assert.match(result.stdout, /verdict and provenance not verified/);
 });
 
+test("verifier reads the receipt selected by an interior symlink followed by ..", {
+  skip: process.platform === "win32",
+}, (t) => {
+  const { root, observed, rows, run } = fixture(t);
+  const review = join(root, "review");
+  const work = join(review, "work");
+  mkdirSync(work, { recursive: true });
+  const stale = join(review, "observed");
+  cpSync(observed, stale, { recursive: true });
+  const oldModel = '{"version":"old"}';
+  writeFileSync(join(stale, "model.json"), oldModel);
+  writeFileSync(join(stale, "receipt.sha256"), rows.with(1, sum(oldModel, "model.json")).join(""));
+  symlinkSync(work, join(root, "current"), "dir");
+  symlinkSync(root, join(root, "alias"), "dir");
+
+  // Keep .. literal so the filesystem traverses current first.
+  const viaParent = "current/../observed";
+  assert.equal(realpathSync.native(root + "/" + viaParent), realpathSync.native(stale));
+  assert.notEqual(realpathSync.native(stale), realpathSync.native(observed));
+  for (const directory of [observed, "./observed/", "alias/observed", "review/../observed"]) {
+    const result = run(directory);
+    assert.equal(result.status, 0, result.stderr);
+  }
+  for (const directory of [stale, viaParent, root + "/" + viaParent + "/."]) {
+    const result = run(directory);
+    assert.equal(result.status, 1, directory);
+    assert.equal(result.stdout, "");
+    assert.match(result.stderr, /different from independently expected model\.json/);
+  }
+});
+
 test("verifier refuses a symlinked observed directory, including a trailing separator", {
   skip: process.platform === "win32",
 }, (t) => {
   const { root, observed, run } = fixture(t);
   const linked = join(root, "linked-observed");
   symlinkSync(observed, linked, "dir");
-  for (const directory of [linked, linked + "/", linked + "/."]) {
+  for (const directory of [linked, linked + "/", linked + "/.", linked + "/.//./"]) {
     const result = run(directory);
     assert.equal(result.status, 1, result.stderr);
     assert.match(result.stderr, /observed receipt root must be a directory, not a symlink/);

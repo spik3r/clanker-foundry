@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "11706edd-249a-414d-8379-8aa06edd4ed7",
+  "runId": "015abbc0-ed40-4abc-aaa3-7efe26190c31",
+  "kind": "complete",
+  "parents": [
+    "22eece8b-388f-4b3c-9a66-60c09842e8d9"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-consumer-receipt-local",
+    "path": "tasks/CF-consumer-receipt-local-files.md",
+    "revision": "9f2e1eaa767fa04a853e0795819329ceb722996c",
+    "blob": "95560a8b17b5cc23e98257a48c67b70fd1ead5c5",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "3154f5c9f787b016236f99fb5abaa8590e8513b55db24e8006478a085aaf1b0f"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "byte/receipt-directory-identity",
+  "pullRequest": null,
+  "at": "2026-12-27T02:50:59.766Z",
+  "summary": "Use the filesystem-selected observed root after refusing terminal symlinks. Direct and aliased stale receipts now fail identically.",
+  "next": "Hold publication for the complete Linux inventory run and committed validation against the live squash base.",
+  "files": [
+    "scripts/verify-consumer-receipt.mjs",
+    "tests/verify-consumer-receipt.test.mjs"
+  ],
+  "validation": "Node 24.15.0 macOS. Original CLI accepted the stale alias. Patched CLI rejected direct and aliased stale model receipts with exit 1 and accepted current receipt with exit 0. Independent device and inode comparison matched both stale paths. All 8 focused receipt tests passed. Combined run 12/13: unrelated inventory fixture could not create a raw 0xff filename (EILSEQ), also reproduced on unchanged base. scripts/validate.sh passed, optional skills-ref absent. Git whitespace passed.",
+  "snapshot": {
+    "scripts/verify-consumer-receipt.mjs": {
+      "blob": "3961216040fb33850a59ace1e06f62378b23310f",
+      "mode": "100644"
+    },
+    "tests/verify-consumer-receipt.test.mjs": {
+      "blob": "2d7b4209e2cbcb30b687f6ee42ee1e78b29e62fd",
+      "mode": "100644"
+    }
+  }
+}
