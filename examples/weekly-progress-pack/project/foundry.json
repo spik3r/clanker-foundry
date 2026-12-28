@@ -1,0 +1,12 @@
+{
+  "projectVersion": "foundry-project/v1",
+  "foundry": {"revision": "448a3c57f58b9a5aed51fec33207e011f033a725"},
+  "outputs": [
+    {"generator": "diagramgen", "model": "models/architecture.json", "out": "generated/architecture"},
+    {"generator": "diagramgen", "model": "models/process.json", "out": "generated/process"},
+    {"generator": "diagramgen", "model": "models/dashboard-week-2026-12-20.json", "out": "generated/dashboard-week-2026-12-20"},
+    {"generator": "diagramgen", "model": "models/dashboard-week-2026-12-27.json", "out": "generated/dashboard-week-2026-12-27"},
+    {"generator": "diagramgen", "model": "models/report-week-2026-12-20.json", "out": "generated/report-week-2026-12-20"},
+    {"generator": "diagramgen", "model": "models/report-week-2026-12-27.json", "out": "generated/report-week-2026-12-27"}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "formatVersion": 2,
+  "eventId": "be4f5fd5-7f6d-4848-9930-95a5e1cec105",
+  "runId": "5d8d8f6e-923e-440a-87fe-038d8a91728d",
+  "kind": "complete",
+  "parents": [
+    "b7cc9214-d534-4069-b46b-15ca755554e7"
+  ],
+  "sequence": 2,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-weekly-progress-pack-v1",
+    "path": "tasks/CF-weekly-progress-pack-v1-consumer-pilot.md",
+    "revision": "7e18908e5a64820fc98e1a0046b6255c467b3e08",
+    "blob": "a48c6ccb0015a8b0c6e0a560598ae4c6d738cb5d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "4f8b454586d7dfc73f9168ff0a70f512ca820e2aaf71d5c3e4ff6cc47801962c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/weekly-progress-pack",
+  "pullRequest": null,
+  "at": "2026-12-26T05:13:42.273Z",
+  "summary": "Resolved independent traceability review findings: removed unsupported cross-period report comparisons and declared/enforced the canary decision-note binding.",
+  "next": "Commit corrected result, validate full diff, publish for hosted checks; retain second-machine acceptance as unmet",
+  "files": [
+    "examples/weekly-progress-pack/acceptance/acceptance.md",
+    "examples/weekly-progress-pack/acceptance/expected.json",
+    "examples/weekly-progress-pack/acceptance/review.md",
+    "examples/weekly-progress-pack/acceptance/run-record.md",
+    "examples/weekly-progress-pack/models/traceability.json",
+    "examples/weekly-progress-pack/scripts/project_models.py",
+    "examples/weekly-progress-pack/scripts/check_pack.py"
+  ],
+  "validation": "Pinned run.sh passed after both corrections with Foundry 448a3c57, Tesserae 98bbd7a, Go 1.27.4, Node v24.24.0; source pin refusal, wrong relationship rejection, stale-output refusal, and byte-identical same-host replay passed. scripts/validate.sh passed from a clean source snapshot. Independent review confirmed no remaining code blocker. Another physical machine run remains unverified.",
+  "snapshot": {
+    "examples/weekly-progress-pack/acceptance/acceptance.md": {
+      "blob": "034649702080031425a55a13e5b0341231e6bf30",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/acceptance/expected.json": {
+      "blob": "c23252f2ad3dbb626ddd90335a5333dedaebf168",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/acceptance/review.md": {
+      "blob": "b75147a5a60424f5d240c654dcd3008575e6dd41",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/acceptance/run-record.md": {
+      "blob": "11bfdf35e58efd1292ea3820c3b581650b912831",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/models/traceability.json": {
+      "blob": "cdd899912f02ec8e440064030e9fb8a98c088229",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/scripts/project_models.py": {
+      "blob": "dac6b1cc23c2616789db0611873eb2353d8d269d",
+      "mode": "100644"
+    },
+    "examples/weekly-progress-pack/scripts/check_pack.py": {
+      "blob": "ce7ee3f8e82cef54e955c8cb85d2247865d488c7",
+      "mode": "100755"
+    }
+  }
+}

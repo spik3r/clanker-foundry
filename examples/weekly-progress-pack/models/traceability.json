@@ -1,0 +1,74 @@
+{
+  "traceVersion": "weekly-progress-bindings/v1",
+  "source": "source/facts.json",
+  "periodSelector": "{period} is week-YYYY-MM-DD.",
+  "architectureIds": {
+    "work-queue": "WorkQueue",
+    "ci-workers": "CIWorkers",
+    "artifact-store": "ArtifactStore",
+    "release-gate": "ReleaseGate",
+    "canary-service": "CanaryService",
+    "telemetry": "Telemetry",
+    "operator": "ReleaseOperator"
+  },
+  "architectureKindProjection": {
+    "queue": {"modelKind": "store", "meaning": "logical queue boundary; not a claim about physical storage"},
+    "service": {"modelKind": "service"},
+    "store": {"modelKind": "store"},
+    "actor": {"modelKind": "actor"}
+  },
+  "architectureLinks": [
+    {"source": ["work-queue", "ci-workers"], "modelId": "L1"},
+    {"source": ["ci-workers", "artifact-store"], "modelId": "L2"},
+    {"source": ["artifact-store", "release-gate"], "modelId": "L3"},
+    {"source": ["release-gate", "canary-service"], "modelId": "L4"},
+    {"source": ["canary-service", "telemetry"], "modelId": "L5"},
+    {"source": ["telemetry", "operator"], "modelId": "L6"},
+    {"source": ["operator", "work-queue"], "modelId": "L7"}
+  ],
+  "processIds": {
+    "submit": "Submit",
+    "build": "Build",
+    "gate": "Gate",
+    "return": "Return",
+    "canary": "Canary",
+    "observe": "Observe",
+    "decision": "Decision",
+    "structuralNodes": ["Start", "End"]
+  },
+  "processLaneIds": {
+    "Operator": "Operator",
+    "CI": "CI",
+    "Release gate": "ReleaseGate",
+    "Operations": "Operations"
+  },
+  "structuralProcessFlows": [
+    {"modelId": "F1", "from": "Start", "to": "Submit", "derivation": "required start-event connector to the source submit step"},
+    {"modelId": "F9", "from": "Decision", "to": "End", "derivation": "required end-event connector from the source decision step"}
+  ],
+  "processFlows": [
+    {"source": ["submit", "build", ""], "modelId": "F2"},
+    {"source": ["build", "gate", ""], "modelId": "F3"},
+    {"source": ["gate", "return", "no"], "modelId": "F4"},
+    {"source": ["return", "submit", "requeued"], "modelId": "F5"},
+    {"source": ["gate", "canary", "yes"], "modelId": "F6"},
+    {"source": ["canary", "observe", ""], "modelId": "F7"},
+    {"source": ["observe", "decision", ""], "modelId": "F8"}
+  ],
+  "periodBindings": [
+    {"source": "ending", "dashboard": "widgets[id=Period].value", "report": "progress.period"},
+    {"source": "ci.total", "dashboard": "widgets[id=CIRuns].value", "report": "progress.measures[name=CI runs].current"},
+    {"source": "ci.passed", "dashboard": "datasets[id=CI].rows[Passed]", "report": "progress.measures[name=CI passed].current"},
+    {"source": "ci.blocked", "dashboard": "datasets[id=CI].rows[Blocked]", "report": "progress.measures[name=CI blocked].current"},
+    {"source": "ci.awaitingEvidence", "dashboard": "datasets[id=CI].rows[Awaiting evidence]", "report": "progress.measures[name=CI awaiting evidence].current"},
+    {"source": "deployments.planned", "dashboard": "widgets[id=DeploymentsDone].value denominator", "report": "progress.measures[name=Deployments planned].current"},
+    {"source": "deployments.successful", "dashboard": "widgets[id=DeploymentsDone].value numerator; datasets[id=Deployments].rows[Successful]", "report": "progress.measures[name=Deployments successful].current"},
+    {"source": "deployments.rolledBack", "dashboard": "datasets[id=Deployments].rows[Rolled back]", "report": "progress.measures[name=Deployments rolled back].current"},
+    {"source": "deployments.inWindow", "dashboard": "datasets[id=Deployments].rows[In window]", "report": "progress.measures[name=Deployments in window].current"},
+    {"source": "alerts.paged", "dashboard": "widgets[id=AlertsPaged].value", "report": "progress.measures[name=Alerts paged].current"},
+    {"source": "alerts.acknowledgedWithin15Minutes", "dashboard": "widgets[id=AlertsWithin15m].value", "report": "progress.measures[name=Alerts acknowledged within 15 minutes].current"},
+    {"source": "alerts.late", "dashboard": "widgets[id=LateAlerts].value", "report": "progress.measures[name=Alerts acknowledged after 15 minutes].current"},
+    {"source": "work[]", "dashboard": "datasets[id=Work].rows", "report": "progress.priorities"},
+    {"source": "work[id=canary-expansion].note", "report": "progress.risksAndDecisions[0]"}
+  ]
+}

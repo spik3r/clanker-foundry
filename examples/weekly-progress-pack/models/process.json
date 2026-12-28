@@ -1,0 +1,34 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "process-diagram/v1",
+  "id": "NorthstarRelease",
+  "title": "Northstar release candidate process",
+  "lanes": [
+    {"id": "Operator", "label": "Operator"},
+    {"id": "CI", "label": "CI"},
+    {"id": "ReleaseGate", "label": "Release gate"},
+    {"id": "Operations", "label": "Operations"}
+  ],
+  "nodes": [
+    {"id": "Start", "kind": "start", "label": "Request received", "lane": "Operator"},
+    {"id": "Submit", "kind": "task", "label": "Submit change request", "lane": "Operator"},
+    {"id": "Build", "kind": "task", "label": "Build and test candidate", "lane": "CI"},
+    {"id": "Gate", "kind": "exclusive", "label": "Checks and evidence pass?", "lane": "ReleaseGate"},
+    {"id": "Return", "kind": "task", "label": "Return to work queue", "lane": "CI"},
+    {"id": "Canary", "kind": "task", "label": "Deploy to canary", "lane": "Operations"},
+    {"id": "Observe", "kind": "task", "label": "Observe telemetry", "lane": "Operations"},
+    {"id": "Decision", "kind": "task", "label": "Continue or roll back", "lane": "Operator"},
+    {"id": "End", "kind": "end", "label": "Decision recorded", "lane": "Operator"}
+  ],
+  "flows": [
+    {"id": "F1", "from": "Start", "to": "Submit"},
+    {"id": "F2", "from": "Submit", "to": "Build"},
+    {"id": "F3", "from": "Build", "to": "Gate"},
+    {"id": "F4", "from": "Gate", "to": "Return", "label": "no"},
+    {"id": "F5", "from": "Return", "to": "Submit", "label": "requeued"},
+    {"id": "F6", "from": "Gate", "to": "Canary", "label": "yes"},
+    {"id": "F7", "from": "Canary", "to": "Observe"},
+    {"id": "F8", "from": "Observe", "to": "Decision"},
+    {"id": "F9", "from": "Decision", "to": "End"}
+  ]
+}

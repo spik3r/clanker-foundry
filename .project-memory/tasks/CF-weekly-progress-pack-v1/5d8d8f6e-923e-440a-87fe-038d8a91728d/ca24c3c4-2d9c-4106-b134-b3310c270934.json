@@ -1,0 +1,35 @@
+{
+  "formatVersion": 2,
+  "eventId": "ca24c3c4-2d9c-4106-b134-b3310c270934",
+  "runId": "5d8d8f6e-923e-440a-87fe-038d8a91728d",
+  "kind": "start",
+  "parents": [
+    "e7d532e5-ecb1-4553-8496-bafc28849e0f"
+  ],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-weekly-progress-pack-v1",
+    "path": "tasks/CF-weekly-progress-pack-v1-consumer-pilot.md",
+    "revision": "7e18908e5a64820fc98e1a0046b6255c467b3e08",
+    "blob": "a48c6ccb0015a8b0c6e0a560598ae4c6d738cb5d",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "4f8b454586d7dfc73f9168ff0a70f512ca820e2aaf71d5c3e4ff6cc47801962c"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/weekly-progress-pack",
+  "pullRequest": null,
+  "at": "2026-12-26T04:51:59.819Z",
+  "summary": "Correct an unsupported second-period report comparability claim found in independent exact-commit review.",
+  "next": "Remove comparison fields and unsupported snapshot note, update independent acceptance, rerun all relevant checks, and record the correction",
+  "files": [
+    "examples/weekly-progress-pack/acceptance/acceptance.md",
+    "examples/weekly-progress-pack/acceptance/expected.json",
+    "examples/weekly-progress-pack/acceptance/review.md",
+    "examples/weekly-progress-pack/scripts/project_models.py",
+    "examples/weekly-progress-pack/scripts/check_pack.py",
+    "examples/weekly-progress-pack/acceptance/run-record.md"
+  ]
+}

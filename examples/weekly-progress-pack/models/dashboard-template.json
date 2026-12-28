@@ -1,0 +1,24 @@
+{
+  "formatVersion": "diagram-json/v1",
+  "profileVersion": "dashboard/v1",
+  "id": "NorthstarWeekly",
+  "title": "Northstar Telemetry weekly operations",
+  "subtitle": "Fictional release engineering snapshot",
+  "datasets": [
+    {"id": "CI", "columns": [{"id": "Outcome", "label": "CI outcome", "type": "text"}, {"id": "Runs", "label": "Runs", "type": "number"}], "rows": [["Passed", 14], ["Blocked", 3], ["Awaiting evidence", 1]]},
+    {"id": "Deployments", "columns": [{"id": "Outcome", "label": "Deployment outcome", "type": "text"}, {"id": "Count", "label": "Deployments", "type": "number"}], "rows": [["Successful", 4], ["Rolled back", 1], ["In window", 1]]},
+    {"id": "Work", "columns": [{"id": "Item", "label": "Work item", "type": "text"}, {"id": "Status", "label": "Status", "type": "text"}, {"id": "Note", "label": "Review note", "type": "text"}], "rows": [["API schema replay", "Complete", ""], ["Canary expansion", "Blocked", "Assign a load-test environment owner."], ["HTML report export", "In progress", ""]]}
+  ],
+  "widgets": [
+    {"id": "Period", "kind": "stat", "label": "Week ending (UTC)", "value": "2026-12-20"},
+    {"id": "CIRuns", "kind": "stat", "label": "CI runs", "value": "18"},
+    {"id": "DeploymentsDone", "kind": "stat", "label": "Deployments successful / planned", "value": "4 / 6"},
+    {"id": "AlertsPaged", "kind": "stat", "label": "Alerts paged", "value": "7"},
+    {"id": "AlertsWithin15m", "kind": "stat", "label": "Alerts acknowledged within 15 minutes", "value": "6"},
+    {"id": "LateAlerts", "kind": "stat", "label": "Alerts acknowledged after 15 minutes", "value": "1"},
+    {"id": "CIChart", "kind": "bar", "title": "CI run outcomes", "dataset": "CI", "category": "Outcome", "series": ["Runs"]},
+    {"id": "DeploymentChart", "kind": "bar", "title": "Deployment outcomes", "dataset": "Deployments", "category": "Outcome", "series": ["Count"]},
+    {"id": "WorkTable", "kind": "table", "title": "Priority work", "dataset": "Work", "columns": ["Item", "Status", "Note"]}
+  ],
+  "layout": [["Period"], ["CIRuns", "DeploymentsDone", "AlertsPaged"], ["AlertsWithin15m", "LateAlerts"], ["CIChart", "DeploymentChart"], ["WorkTable"]]
+}
