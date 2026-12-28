@@ -1,0 +1,20 @@
+{
+  "sourceVersion": 1,
+  "repository": "spik3r/clanker-foundry",
+  "revision": "b298ac1c3884e29b6830935f91d9eab8bf98d858",
+  "id": "CF-prepare-leaf-types-v1",
+  "path": "tasks/CF-prepare-leaf-types-v1-fixed-refusal.md",
+  "blob": "1187866874a622f37510d5f81c8811c3c69770dd",
+  "record": "---\nid: CF-prepare-leaf-types-v1\nstatus: in-progress\nowner: Codex implementation\nrepositories: [spik3r/clanker-foundry]\ndepends_on: [CF-prepare-input-labels-v1]\n---\n\n# Cover non-file leaves in prepare refusals\n\n## Implementation claim\n\nAdd regression coverage proving that `foundry prepare` rejects directory and\nsymlink input leaves with the fixed role-specific diagnostic, exit code 2 and\nempty stdout. Keep production behavior and input ordering unchanged.\n\nScope: `modeling/lifecycle/internal/operatorcli/dispatch_test.go`, this task\nrecord, and new immutable Project Memory source and event records.\n",
+  "identityEvidence": {
+    "canonicals": [
+      {
+        "path": "tasks/CF-prepare-leaf-types-v1-fixed-refusal.md",
+        "id": "CF-prepare-leaf-types-v1",
+        "blob": "1187866874a622f37510d5f81c8811c3c69770dd",
+        "status": "in-progress"
+      }
+    ],
+    "redirects": []
+  }
+}

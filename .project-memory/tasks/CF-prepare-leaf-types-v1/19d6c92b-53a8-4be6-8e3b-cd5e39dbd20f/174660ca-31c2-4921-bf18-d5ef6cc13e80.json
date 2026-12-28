@@ -1,0 +1,29 @@
+{
+  "formatVersion": 2,
+  "eventId": "174660ca-31c2-4921-bf18-d5ef6cc13e80",
+  "runId": "19d6c92b-53a8-4be6-8e3b-cd5e39dbd20f",
+  "kind": "start",
+  "parents": [],
+  "sequence": 0,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-prepare-leaf-types-v1",
+    "path": "tasks/CF-prepare-leaf-types-v1-fixed-refusal.md",
+    "revision": "b298ac1c3884e29b6830935f91d9eab8bf98d858",
+    "blob": "1187866874a622f37510d5f81c8811c3c69770dd",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "37a686d91672da1ff2bb84f1fdf9b51cb95346a8e7f50c278671c41ab5dc8c4b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/prepare-refusal-parity-coverage",
+  "pullRequest": null,
+  "at": "2026-12-28T22:31:29.521Z",
+  "summary": "Add fixed refusal coverage for directory and symlink prepare inputs",
+  "next": "Implement edge-case tests and validate",
+  "files": [
+    "modeling/lifecycle/internal/operatorcli/dispatch_test.go",
+    "tasks/CF-prepare-leaf-types-v1-fixed-refusal.md"
+  ]
+}

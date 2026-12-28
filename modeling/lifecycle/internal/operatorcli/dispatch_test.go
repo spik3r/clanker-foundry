@@ -137,6 +137,38 @@ func TestPrepareFileAndEncodedRequestBounds(t *testing.T) {
 		})
 	}
 }
+
+func TestPrepareRejectsDirectoryAndSymlinkInputLeaves(t *testing.T) {
+	original, artifacts := prepareFixture(t)
+	for _, kind := range []string{"directory", "symlink"} {
+		for _, role := range []string{"intake", "requirements", "model", "suite", "manifest"} {
+			t.Run(kind+"/"+role, func(t *testing.T) {
+				args, paths := writePrepareFiles(t, original, artifacts)
+				target := paths[role]
+				if err := os.Remove(target); err != nil {
+					t.Fatal(err)
+				}
+				if kind == "directory" {
+					if err := os.Mkdir(target, 0700); err != nil {
+						t.Fatal(err)
+					}
+				} else {
+					linkTarget := filepath.Join(t.TempDir(), "regular")
+					if err := os.WriteFile(linkTarget, []byte("link target"), 0600); err != nil {
+						t.Fatal(err)
+					}
+					if err := os.Symlink(linkTarget, target); err != nil {
+						t.Skipf("symlinks unavailable: %v", err)
+					}
+				}
+				var out, diag bytes.Buffer
+				if code := Run(context.Background(), args, unreadableInput{}, &out, &diag); code != 2 || out.Len() != 0 || diag.String() != "foundry prepare: input rejected for --"+role+"\n" {
+					t.Fatalf("code=%d stdout=%q diagnostic=%q", code, out.String(), diag.String())
+				}
+			})
+		}
+	}
+}
 func TestPrepareAcceptsParentAliasButLeavesInputsUntouched(t *testing.T) {
 	original, artifacts := prepareFixture(t)
 	args, paths := writePrepareFiles(t, original, artifacts)
