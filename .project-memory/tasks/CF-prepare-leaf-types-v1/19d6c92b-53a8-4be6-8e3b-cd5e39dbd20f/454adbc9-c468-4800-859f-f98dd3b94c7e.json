@@ -1,0 +1,42 @@
+{
+  "formatVersion": 2,
+  "eventId": "454adbc9-c468-4800-859f-f98dd3b94c7e",
+  "runId": "19d6c92b-53a8-4be6-8e3b-cd5e39dbd20f",
+  "kind": "complete",
+  "parents": [
+    "174660ca-31c2-4921-bf18-d5ef6cc13e80"
+  ],
+  "sequence": 1,
+  "task": {
+    "repository": "spik3r/clanker-foundry",
+    "id": "CF-prepare-leaf-types-v1",
+    "path": "tasks/CF-prepare-leaf-types-v1-fixed-refusal.md",
+    "revision": "b298ac1c3884e29b6830935f91d9eab8bf98d858",
+    "blob": "1187866874a622f37510d5f81c8811c3c69770dd",
+    "claim": {
+      "heading": "Implementation claim",
+      "digest": "37a686d91672da1ff2bb84f1fdf9b51cb95346a8e7f50c278671c41ab5dc8c4b"
+    }
+  },
+  "repository": "spik3r/clanker-foundry",
+  "branch": "codex/prepare-refusal-parity-coverage",
+  "pullRequest": null,
+  "at": "2026-12-28T22:33:28.036Z",
+  "summary": "Added fixed refusal regressions for directory and symlink input leaves across all prepare roles",
+  "next": "Open pull request",
+  "files": [
+    "modeling/lifecycle/internal/operatorcli/dispatch_test.go",
+    "tasks/CF-prepare-leaf-types-v1-fixed-refusal.md"
+  ],
+  "validation": "GOCACHE=/tmp/clanker-foundry-gocache go test -C modeling/lifecycle ./internal/operatorcli (passed); scripts/validate.sh (passed)",
+  "snapshot": {
+    "modeling/lifecycle/internal/operatorcli/dispatch_test.go": {
+      "blob": "519b5f7a952700d8a09999f1206735d3e26da138",
+      "mode": "100644"
+    },
+    "tasks/CF-prepare-leaf-types-v1-fixed-refusal.md": {
+      "blob": "1187866874a622f37510d5f81c8811c3c69770dd",
+      "mode": "100644"
+    }
+  }
+}
